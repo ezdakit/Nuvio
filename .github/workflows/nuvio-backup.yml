@@ -15,7 +15,9 @@ permissions:
 
 env:
   NUVIO_URL: https://api.nuvio.tv
-  OUT_DIR: fuengiles_config
+  OUT_DIR: conf_fuengiles
+  # "false" para NO guardar credenciales de proveedores ni tokens de trackers
+  INCLUDE_CREDENTIALS: "true"
 
 jobs:
   backup:
@@ -47,57 +49,98 @@ jobs:
           fi
           echo "::add-mask::$TOKEN"
 
-          # --- Helper: guarda el JSON si HTTP 200; si no, avisa con el error del servidor ---
-          call() { # call <método> <ruta> <salida> [cuerpo]
+          HDR=(-H "apikey: $NUVIO_ANON_KEY" -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json")
+
+          # call <método> <ruta> <salida> [cuerpo] [quiet]
+          call() {
             local code
-            code=$(curl -sS -o "$3.tmp" -w '%{http_code}' -X "$1" "$NUVIO_URL/$2" \
-              -H "apikey: $NUVIO_ANON_KEY" \
-              -H "Authorization: Bearer $TOKEN" \
-              -H "Content-Type: application/json" \
+            code=$(curl -sS -o "$3.tmp" -w '%{http_code}' -X "$1" "$NUVIO_URL/$2" "${HDR[@]}" \
               ${4:+-d "$4"})
             if [ "$code" = 200 ]; then
               jq -S . "$3.tmp" > "$3"; rm -f "$3.tmp"; return 0
             fi
-            echo "::warning::$2 ${4:-} -> HTTP $code: $(head -c 200 "$3.tmp" 2>/dev/null)"
+            [ "${5:-}" = quiet ] || echo "::warning::$2 ${4:-} -> HTTP $code: $(head -c 250 "$3.tmp" 2>/dev/null)"
             rm -f "$3.tmp"; return 1
           }
 
-          # --- Descubrimiento opcional (solo log, no se commitea) ---
+          # table_all <tabla> <salida>: descarga la tabla entera paginando de 1000 en 1000
+          table_all() {
+            local off=0 size=1000 code n pages="$2.pages"
+            : > "$pages"
+            while :; do
+              code=$(curl -sS -o "$2.page" -w '%{http_code}' \
+                "$NUVIO_URL/rest/v1/$1?select=*&limit=$size&offset=$off" "${HDR[@]}")
+              if [ "$code" != 200 ]; then
+                echo "::warning::tabla $1 -> HTTP $code: $(head -c 250 "$2.page" 2>/dev/null)"
+                rm -f "$2.page" "$pages"; return 1
+              fi
+              cat "$2.page" >> "$pages"
+              n=$(jq length "$2.page")
+              [ "$n" -lt "$size" ] && break
+              off=$((off + size))
+            done
+            jq -s 'add // []' "$pages" | jq -S . > "$2"
+            rm -f "$2.page" "$pages"
+          }
+
+          # pull_any <función> <nombre>: primero sin parámetros; si falla, una vez por perfil
+          pull_any() {
+            call POST "rest/v1/rpc/$1" "$OUT_DIR/$2.json" '{}' quiet && return 0
+            for idx in $PROFILES; do
+              call POST "rest/v1/rpc/$1" "$OUT_DIR/${2}_p$idx.json" "{\"p_profile_id\":$idx}"
+            done
+          }
+
+          # --- Descubrimiento opcional (solo log) ---
           if [ "$DISCOVER" = "true" ]; then
             echo "== RPC y tablas expuestas =="
-            curl -sS "$NUVIO_URL/rest/v1/" -H "apikey: $NUVIO_ANON_KEY" \
-              -H "Authorization: Bearer $TOKEN" \
-              | jq -r '.paths // {} | keys[]' || echo "El servidor no expone el esquema"
+            curl -sS "$NUVIO_URL/rest/v1/" "${HDR[@]}" | jq -r '.paths // {} | keys[]'
           fi
 
           # --- Cuenta y perfiles ---
           call GET  auth/v1/user "$OUT_DIR/account.json"
           call POST rest/v1/rpc/sync_pull_profiles "$OUT_DIR/profiles.json" '{}'
+          PROFILES=$(jq -r '.[].profile_index' "$OUT_DIR/profiles.json" 2>/dev/null)
 
-          # --- Tablas directas (RLS: solo tus filas) ---
-          for t in profiles addons; do
-            call GET "rest/v1/$t?select=*" "$OUT_DIR/table_$t.json"
-          done
+          # --- Tablas de configuración (todos los perfiles de una vez) ---
+          table_all profiles                 "$OUT_DIR/table_profiles.json"
+          table_all addons                   "$OUT_DIR/table_addons.json"
+          table_all plugins                  "$OUT_DIR/table_plugins.json"
+          table_all profile_tracker_settings "$OUT_DIR/table_profile_tracker_settings.json"
 
-          # --- RPC a nivel de cuenta (sin parámetros) ---
-          for fn in sync_pull_addons sync_pull_settings sync_pull_collections sync_pull_library; do
-            call POST "rest/v1/rpc/$fn" "$OUT_DIR/${fn#sync_pull_}_account.json" '{}'
-          done
-
-          # --- Por perfil ---
-          if [ -f "$OUT_DIR/profiles.json" ]; then
-            for idx in $(jq -r '.[].profile_index' "$OUT_DIR/profiles.json"); do
-              for fn in sync_pull_addons sync_pull_settings sync_pull_collections sync_pull_library; do
-                call POST "rest/v1/rpc/$fn" "$OUT_DIR/${fn#sync_pull_}_p$idx.json" \
-                  "{\"p_profile_id\":$idx}"
-              done
-              call POST rest/v1/rpc/sync_pull_watch_progress \
-                "$OUT_DIR/watch_progress_p$idx.json" \
-                "{\"p_profile_id\":$idx,\"p_since_last_watched\":0,\"p_limit\":10000}"
-              call POST rest/v1/rpc/sync_pull_watched_items \
-                "$OUT_DIR/watched_items_p$idx.json" \
-                "{\"p_profile_id\":$idx,\"p_page\":1,\"p_page_size\":10000}"
+          # Ajustes y catálogo de inicio: si la tabla falla, probar con el RPC por perfil
+          table_all profile_settings_blobs "$OUT_DIR/table_profile_settings_blobs.json" || \
+            for idx in $PROFILES; do
+              call POST rest/v1/rpc/sync_pull_profile_settings_blob \
+                "$OUT_DIR/profile_settings_blob_p$idx.json" "{\"p_profile_id\":$idx}"
             done
+          table_all home_catalog_settings "$OUT_DIR/table_home_catalog_settings.json" || \
+            for idx in $PROFILES; do
+              call POST rest/v1/rpc/sync_pull_home_catalog_settings \
+                "$OUT_DIR/home_catalog_settings_p$idx.json" "{\"p_profile_id\":$idx}"
+            done
+
+          # --- RPC por perfil (los cuatro primeros ya funcionaban) ---
+          for idx in $PROFILES; do
+            call POST rest/v1/rpc/sync_pull_collections "$OUT_DIR/collections_p$idx.json" "{\"p_profile_id\":$idx}"
+            call POST rest/v1/rpc/sync_pull_library     "$OUT_DIR/library_p$idx.json"     "{\"p_profile_id\":$idx}"
+            call POST rest/v1/rpc/sync_pull_watch_progress "$OUT_DIR/watch_progress_p$idx.json" \
+              "{\"p_profile_id\":$idx,\"p_since_last_watched\":0,\"p_limit\":10000}"
+            call POST rest/v1/rpc/sync_pull_watched_items "$OUT_DIR/watched_items_p$idx.json" \
+              "{\"p_profile_id\":$idx,\"p_page\":1,\"p_page_size\":10000}"
+            call POST rest/v1/rpc/sync_pull_media_servers   "$OUT_DIR/media_servers_p$idx.json"   "{\"p_profile_id\":$idx}"
+            call POST rest/v1/rpc/sync_pull_calendar_series "$OUT_DIR/calendar_series_p$idx.json" "{\"p_profile_id\":$idx}"
+          done
+
+          # --- Nivel cuenta ---
+          pull_any sync_export_account_backup account_backup
+          pull_any get_sync_overview          sync_overview
+          pull_any sync_pull_profile_locks    profile_locks
+
+          # --- Credenciales (Trakt, debrid, TMDB, MDBList...) ---
+          if [ "$INCLUDE_CREDENTIALS" = "true" ]; then
+            pull_any sync_pull_provider_credentials provider_credentials
+            table_all user_tracker_tokens "$OUT_DIR/table_user_tracker_tokens.json"
           fi
 
           ls -la "$OUT_DIR"
