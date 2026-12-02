@@ -1,0 +1,386 @@
+name: Nuvio restore
+
+on:
+  workflow_dispatch:
+    inputs:
+      backup_dir:
+        description: "Backup directory in this repository"
+        required: true
+        default: "conf_fuengiles"
+        type: string
+      profile_filter:
+        description: "Profile indexes to restore: all, 1, or comma-separated (1,2)"
+        required: true
+        default: "all"
+        type: string
+      restore_profiles:
+        description: "Restore profiles (FULL REPLACE within slots 1..6)"
+        required: true
+        default: true
+        type: boolean
+      restore_addons:
+        description: "Restore addons (FULL REPLACE per selected profile)"
+        required: true
+        default: true
+        type: boolean
+      restore_settings:
+        description: "Restore profile settings blobs"
+        required: true
+        default: true
+        type: boolean
+      restore_home:
+        description: "Restore home catalog settings"
+        required: true
+        default: true
+        type: boolean
+      restore_collections:
+        description: "Restore collections (FULL REPLACE per selected profile)"
+        required: true
+        default: true
+        type: boolean
+      restore_library:
+        description: "Restore library (non-destructive upsert)"
+        required: true
+        default: true
+        type: boolean
+      restore_watch_progress:
+        description: "Restore watch progress (non-destructive upsert)"
+        required: true
+        default: true
+        type: boolean
+      restore_watched_items:
+        description: "Restore watch history (non-destructive upsert)"
+        required: true
+        default: true
+        type: boolean
+      restore_plugins:
+        description: "INTERNAL: restore plugins"
+        required: true
+        default: false
+        type: boolean
+      restore_provider_credentials:
+        description: "INTERNAL/SENSITIVE: restore provider credentials"
+        required: true
+        default: false
+        type: boolean
+      restore_tracker_tokens:
+        description: "INTERNAL/SENSITIVE: restore tracker tokens"
+        required: true
+        default: false
+        type: boolean
+      restore_tracker_settings:
+        description: "INTERNAL: restore profile tracker settings"
+        required: true
+        default: false
+        type: boolean
+      restore_media_servers:
+        description: "INTERNAL: restore media servers"
+        required: true
+        default: false
+        type: boolean
+      restore_calendar_series:
+        description: "INTERNAL: restore calendar series"
+        required: true
+        default: false
+        type: boolean
+      dry_run:
+        description: "Validate and print the plan without modifying Nuvio"
+        required: true
+        default: true
+        type: boolean
+      confirm:
+        description: "For a real restore type exactly: RESTORE NUVIO"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nuvio-restore
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NUVIO_URL: https://api.nuvio.tv
+      BACKUP_DIR: ${{ inputs.backup_dir }}
+      PROFILE_FILTER: ${{ inputs.profile_filter }}
+      DRY_RUN: ${{ inputs.dry_run }}
+      CONFIRM: ${{ inputs.confirm }}
+      NUVIO_EMAIL: ${{ secrets.NUVIO_EMAIL }}
+      NUVIO_PASSWORD: ${{ secrets.NUVIO_PASSWORD }}
+      NUVIO_PUBLISHABLE_KEY: ${{ secrets.NUVIO_PUBLISHABLE_KEY }}
+
+    steps:
+      - name: Checkout backup
+        uses: actions/checkout@v4
+
+      - name: Validate inputs and backup files
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          [[ -d "$BACKUP_DIR" ]] || { echo "::error::Backup directory not found: $BACKUP_DIR"; exit 1; }
+          command -v jq >/dev/null
+
+          if [[ "$DRY_RUN" != "true" && "$CONFIRM" != "RESTORE NUVIO" ]]; then
+            echo "::error::A real restore requires confirm=RESTORE NUVIO"
+            exit 1
+          fi
+
+          case "$PROFILE_FILTER" in
+            all|ALL) ;;
+            *) [[ "$PROFILE_FILTER" =~ ^[1-6](,[1-6])*$ ]] || {
+                 echo "::error::profile_filter must be all or comma-separated indexes from 1 to 6"
+                 exit 1
+               } ;;
+          esac
+
+          find "$BACKUP_DIR" -maxdepth 1 -name '*.json' -print0 | xargs -0 -r -n1 jq empty
+          echo "Backup JSON validation completed."
+
+      - name: Authenticate
+        id: auth
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          API_KEY="${NUVIO_PUBLISHABLE_KEY:-}"
+          [[ -n "$API_KEY" ]] || { echo "::error::Define NUVIO_PUBLISHABLE_KEY."; exit 1; }
+          [[ -n "${NUVIO_EMAIL:-}" && -n "${NUVIO_PASSWORD:-}" ]] || {
+            echo "::error::Define NUVIO_EMAIL and NUVIO_PASSWORD secrets."
+            exit 1
+          }
+
+          RESPONSE=$(curl --fail-with-body --silent --show-error \
+            -X POST "$NUVIO_URL/auth/v1/token?grant_type=password" \
+            -H "apikey: $API_KEY" \
+            -H "Content-Type: application/json" \
+            --data "$(jq -nc --arg email "$NUVIO_EMAIL" --arg password "$NUVIO_PASSWORD" '{email:$email,password:$password}')")
+
+          ACCESS_TOKEN=$(jq -er '.access_token' <<<"$RESPONSE")
+          echo "::add-mask::$ACCESS_TOKEN"
+          echo "::add-mask::$API_KEY"
+          echo "access_token=$ACCESS_TOKEN" >> "$GITHUB_OUTPUT"
+          echo "api_key=$API_KEY" >> "$GITHUB_OUTPUT"
+
+      - name: Restore selected data
+        shell: bash
+        env:
+          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          API_KEY: ${{ steps.auth.outputs.api_key }}
+          RESTORE_PROFILES: ${{ inputs.restore_profiles }}
+          RESTORE_ADDONS: ${{ inputs.restore_addons }}
+          RESTORE_SETTINGS: ${{ inputs.restore_settings }}
+          RESTORE_HOME: ${{ inputs.restore_home }}
+          RESTORE_COLLECTIONS: ${{ inputs.restore_collections }}
+          RESTORE_LIBRARY: ${{ inputs.restore_library }}
+          RESTORE_WATCH_PROGRESS: ${{ inputs.restore_watch_progress }}
+          RESTORE_WATCHED_ITEMS: ${{ inputs.restore_watched_items }}
+          RESTORE_PLUGINS: ${{ inputs.restore_plugins }}
+          RESTORE_PROVIDER_CREDENTIALS: ${{ inputs.restore_provider_credentials }}
+          RESTORE_TRACKER_TOKENS: ${{ inputs.restore_tracker_tokens }}
+          RESTORE_TRACKER_SETTINGS: ${{ inputs.restore_tracker_settings }}
+          RESTORE_MEDIA_SERVERS: ${{ inputs.restore_media_servers }}
+          RESTORE_CALENDAR_SERIES: ${{ inputs.restore_calendar_series }}
+        run: |
+          set -Eeuo pipefail
+
+          selected_profile() {
+            local p="$1"
+            [[ "$PROFILE_FILTER" == "all" || "$PROFILE_FILTER" == "ALL" ]] || [[ ",${PROFILE_FILTER}," == *",${p},"* ]]
+          }
+
+          require_file() {
+            [[ -f "$1" ]] || { echo "::error::Required backup file not found: $1"; exit 1; }
+          }
+
+          optional_file() {
+            if [[ ! -f "$1" ]]; then
+              echo "::warning::Optional backup file not found, skipping: $1"
+              return 1
+            fi
+          }
+
+          rpc() {
+            local function_name="$1"
+            local payload="$2"
+            local sensitive="${3:-false}"
+
+            jq -e 'type == "object"' <<<"$payload" >/dev/null
+            if [[ "$DRY_RUN" == "true" ]]; then
+              if [[ "$sensitive" == "true" ]]; then
+                echo "DRY RUN: POST /rpc/$function_name (sensitive payload redacted)"
+              else
+                echo "DRY RUN: POST /rpc/$function_name"
+                jq -c '.' <<<"$payload"
+              fi
+              return 0
+            fi
+
+            local body_file status
+            body_file=$(mktemp)
+            status=$(curl --silent --show-error \
+              -o "$body_file" -w '%{http_code}' \
+              -X POST "$NUVIO_URL/rest/v1/rpc/$function_name" \
+              -H "apikey: $API_KEY" \
+              -H "Authorization: Bearer $ACCESS_TOKEN" \
+              -H "Content-Type: application/json" \
+              -H "Prefer: return=minimal" \
+              --data "$payload")
+
+            if [[ "$status" -lt 200 || "$status" -ge 300 ]]; then
+              echo "::error::RPC $function_name failed with HTTP $status"
+              if [[ "$sensitive" != "true" ]]; then cat "$body_file"; fi
+              rm -f "$body_file"
+              exit 1
+            fi
+            rm -f "$body_file"
+            echo "OK: $function_name"
+          }
+
+          profile_ids() {
+            local source="$BACKUP_DIR/profiles.json"
+            [[ -f "$source" ]] || source="$BACKUP_DIR/table_profiles.json"
+            require_file "$source"
+            jq -r '.[].profile_index' "$source" | sort -nu
+          }
+
+          # 1. Profiles. This is a full replacement for slots 1..6.
+          if [[ "$RESTORE_PROFILES" == "true" ]]; then
+            SOURCE="$BACKUP_DIR/profiles.json"
+            [[ -f "$SOURCE" ]] || SOURCE="$BACKUP_DIR/table_profiles.json"
+            require_file "$SOURCE"
+
+            PROFILES=$(jq '[.[] | select(.profile_index >= 1 and .profile_index <= 6) |
+              {profile_index,name,avatar_color_hex,uses_primary_addons,avatar_id,avatar_url,
+               profile_background_id,profile_background_url,uses_primary_plugins} |
+              with_entries(select(.value != null))]' "$SOURCE")
+
+            if [[ "$PROFILE_FILTER" != "all" && "$PROFILE_FILTER" != "ALL" ]]; then
+              echo "::error::restore_profiles requires profile_filter=all because sync_push_profiles is a full replace."
+              exit 1
+            fi
+            rpc sync_push_profiles "$(jq -nc --argjson profiles "$PROFILES" '{p_client_max_profiles:6,p_profiles:$profiles}')"
+          fi
+
+          for PROFILE_ID in $(profile_ids); do
+            selected_profile "$PROFILE_ID" || continue
+            echo "===== Profile $PROFILE_ID ====="
+
+            # 2. Addons: full replacement.
+            if [[ "$RESTORE_ADDONS" == "true" ]]; then
+              require_file "$BACKUP_DIR/table_addons.json"
+              ITEMS=$(jq --argjson p "$PROFILE_ID" '[.[] | select(.profile_id == $p) |
+                {url,name,enabled,sort_order} | with_entries(select(.value != null))]' "$BACKUP_DIR/table_addons.json")
+              rpc sync_push_addons "$(jq -nc --argjson p "$PROFILE_ID" --argjson items "$ITEMS" '{p_profile_id:$p,p_addons:$items}')"
+            fi
+
+            # 3. Public settings, one call per platform.
+            if [[ "$RESTORE_SETTINGS" == "true" ]]; then
+              require_file "$BACKUP_DIR/table_profile_settings_blobs.json"
+              while IFS= read -r ROW; do
+                PLATFORM=$(jq -r '.platform // "tv"' <<<"$ROW")
+                SETTINGS=$(jq '.settings_json' <<<"$ROW")
+                rpc sync_push_profile_settings_blob "$(jq -nc --argjson p "$PROFILE_ID" --arg platform "$PLATFORM" --argjson settings "$SETTINGS" '{p_profile_id:$p,p_platform:$platform,p_settings_json:$settings}')"
+              done < <(jq -c --argjson p "$PROFILE_ID" '.[] | select(.profile_id == $p)' "$BACKUP_DIR/table_profile_settings_blobs.json")
+            fi
+
+            if [[ "$RESTORE_HOME" == "true" ]]; then
+              require_file "$BACKUP_DIR/table_home_catalog_settings.json"
+              while IFS= read -r ROW; do
+                PLATFORM=$(jq -r '.platform // "tv"' <<<"$ROW")
+                SETTINGS=$(jq '.settings_json' <<<"$ROW")
+                rpc sync_push_home_catalog_settings "$(jq -nc --argjson p "$PROFILE_ID" --arg platform "$PLATFORM" --argjson settings "$SETTINGS" '{p_profile_id:$p,p_platform:$platform,p_settings_json:$settings}')"
+              done < <(jq -c --argjson p "$PROFILE_ID" '.[] | select(.profile_id == $p)' "$BACKUP_DIR/table_home_catalog_settings.json")
+            fi
+
+            if [[ "$RESTORE_COLLECTIONS" == "true" ]]; then
+              FILE="$BACKUP_DIR/collections_p${PROFILE_ID}.json"
+              require_file "$FILE"
+              COLLECTIONS=$(jq 'if length == 0 then [] else (.[0].collections_json // []) end' "$FILE")
+              rpc sync_push_collections "$(jq -nc --argjson p "$PROFILE_ID" --argjson collections "$COLLECTIONS" '{p_profile_id:$p,p_collections_json:$collections}')"
+            fi
+
+            # 4. Public non-destructive upserts, batched to 500 records.
+            if [[ "$RESTORE_LIBRARY" == "true" ]]; then
+              FILE="$BACKUP_DIR/library_p${PROFILE_ID}.json"
+              [[ -f "$FILE" ]] || FILE="$BACKUP_DIR/library_account.json"
+              require_file "$FILE"
+              jq -c --argjson p "$PROFILE_ID" '[.[] | select((.profile_id // $p) == $p) |
+                {content_id,content_type,name,poster,poster_shape,background,description,release_info,
+                 imdb_rating,genres,addon_base_url,added_at,logo} |
+                with_entries(select(.value != null))] | _nwise(500)' "$FILE" |
+              while IFS= read -r BATCH; do
+                [[ $(jq 'length' <<<"$BATCH") -gt 0 ]] || continue
+                rpc sync_push_library_items "$(jq -nc --argjson p "$PROFILE_ID" --arg client "github-nuvio-restore" --argjson items "$BATCH" '{p_profile_id:$p,p_origin_client_id:$client,p_items:$items}')"
+              done
+            fi
+
+            if [[ "$RESTORE_WATCH_PROGRESS" == "true" ]]; then
+              FILE="$BACKUP_DIR/watch_progress_p${PROFILE_ID}.json"
+              require_file "$FILE"
+              jq -c '[.[] | {content_id,content_type,video_id,season,episode,position,duration,last_watched} |
+                with_entries(select(.value != null))] | _nwise(500)' "$FILE" |
+              while IFS= read -r BATCH; do
+                [[ $(jq 'length' <<<"$BATCH") -gt 0 ]] || continue
+                rpc sync_push_watch_progress "$(jq -nc --argjson p "$PROFILE_ID" --argjson entries "$BATCH" '{p_profile_id:$p,p_entries:$entries}')"
+              done
+            fi
+
+            if [[ "$RESTORE_WATCHED_ITEMS" == "true" ]]; then
+              FILE="$BACKUP_DIR/watched_items_p${PROFILE_ID}.json"
+              require_file "$FILE"
+              jq -c '[.[] | {content_id,content_type,title,season,episode,watched_at} |
+                with_entries(select(.value != null))] | _nwise(500)' "$FILE" |
+              while IFS= read -r BATCH; do
+                [[ $(jq 'length' <<<"$BATCH") -gt 0 ]] || continue
+                rpc sync_push_watched_items "$(jq -nc --argjson p "$PROFILE_ID" --argjson items "$BATCH" '{p_profile_id:$p,p_items:$items}')"
+              done
+            fi
+
+            # 5. Internal APIs. Disabled by default because they are not covered by the public compatibility contract.
+            if [[ "$RESTORE_PLUGINS" == "true" ]] && optional_file "$BACKUP_DIR/table_plugins.json"; then
+              ITEMS=$(jq --argjson p "$PROFILE_ID" '[.[] | select(.profile_id == $p) |
+                del(.id,.user_id,.profile_id,.created_at,.updated_at)]' "$BACKUP_DIR/table_plugins.json")
+              rpc sync_push_plugins "$(jq -nc --argjson p "$PROFILE_ID" --argjson items "$ITEMS" '{p_profile_id:$p,p_plugins:$items}')"
+            fi
+
+            if [[ "$RESTORE_PROVIDER_CREDENTIALS" == "true" ]] && optional_file "$BACKUP_DIR/provider_credentials_p${PROFILE_ID}.json"; then
+              ITEMS=$(jq '[.[] | {provider,credential_json}]' "$BACKUP_DIR/provider_credentials_p${PROFILE_ID}.json")
+              rpc sync_push_provider_credentials "$(jq -nc --argjson p "$PROFILE_ID" --argjson items "$ITEMS" '{p_profile_id:$p,p_credentials:$items}')" true
+            fi
+
+            if [[ "$RESTORE_TRACKER_SETTINGS" == "true" ]] && optional_file "$BACKUP_DIR/table_profile_tracker_settings.json"; then
+              while IFS= read -r ROW; do
+                CLEAN=$(jq 'del(.id,.user_id,.profile_id,.created_at,.updated_at)' <<<"$ROW")
+                rpc upsert_profile_tracker_settings "$(jq -nc --argjson p "$PROFILE_ID" --argjson settings "$CLEAN" '{p_profile_id:$p,p_settings:$settings}')" true
+              done < <(jq -c --argjson p "$PROFILE_ID" '.[] | select(.profile_id == $p)' "$BACKUP_DIR/table_profile_tracker_settings.json")
+            fi
+
+            if [[ "$RESTORE_MEDIA_SERVERS" == "true" ]] && optional_file "$BACKUP_DIR/media_servers_p${PROFILE_ID}.json"; then
+              ITEMS=$(jq '[.[] | del(.id,.user_id,.profile_id,.created_at,.updated_at)]' "$BACKUP_DIR/media_servers_p${PROFILE_ID}.json")
+              rpc sync_push_media_servers "$(jq -nc --argjson p "$PROFILE_ID" --argjson items "$ITEMS" '{p_profile_id:$p,p_servers:$items}')" true
+            fi
+
+            if [[ "$RESTORE_CALENDAR_SERIES" == "true" ]] && optional_file "$BACKUP_DIR/calendar_series_p${PROFILE_ID}.json"; then
+              ITEMS=$(jq '[.[] | del(.id,.user_id,.profile_id,.created_at,.updated_at)]' "$BACKUP_DIR/calendar_series_p${PROFILE_ID}.json")
+              rpc sync_push_calendar_series "$(jq -nc --argjson p "$PROFILE_ID" --argjson items "$ITEMS" '{p_profile_id:$p,p_series:$items}')"
+            fi
+          done
+
+          # Tracker tokens are account-scoped rather than profile-scoped.
+          if [[ "$RESTORE_TRACKER_TOKENS" == "true" ]] && optional_file "$BACKUP_DIR/table_user_tracker_tokens.json"; then
+            ITEMS=$(jq '[.[] | del(.id,.user_id,.created_at,.updated_at)]' "$BACKUP_DIR/table_user_tracker_tokens.json")
+            rpc upsert_tracker_tokens "$(jq -nc --argjson items "$ITEMS" '{p_tokens:$items}')" true
+          fi
+
+          if [[ "$DRY_RUN" == "true" ]]; then
+            echo "Dry run completed. Nuvio was not modified."
+          else
+            echo "Restore completed."
+          fi
