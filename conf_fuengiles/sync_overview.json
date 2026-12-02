@@ -1,0 +1,21 @@
+{
+  "addons": {
+    "1": 4
+  },
+  "library_items": {
+    "1": 6
+  },
+  "plugins": {},
+  "profiles": {
+    "1": {
+      "color": "#FF7900",
+      "name": "Familia"
+    }
+  },
+  "watch_progress": {
+    "1": 7
+  },
+  "watched_items": {
+    "1": 7
+  }
+}

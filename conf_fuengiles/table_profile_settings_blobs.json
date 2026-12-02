@@ -1,0 +1,198 @@
+[
+  {
+    "created_at": "2026-11-29T21:33:53.45648+00:00",
+    "id": "09866226-cac7-4fa1-aa1b-c5f06eab4001",
+    "platform": "mobile",
+    "profile_id": 1,
+    "settings_json": {
+      "features": {
+        "tmdb_settings": {
+          "tmdb_api_key": {
+            "type": "string",
+            "value": "887aa74ccf8ba5e59c75f51d444fe1ea"
+          },
+          "tmdb_enabled": {
+            "type": "boolean",
+            "value": true
+          }
+        }
+      },
+      "version": 3
+    },
+    "updated_at": "2026-12-01T19:17:54.862294+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "created_at": "2026-11-29T21:20:29.482034+00:00",
+    "id": "8ac5ebc8-6a9d-4836-9f77-6274d5376b04",
+    "platform": "tv",
+    "profile_id": 1,
+    "settings_json": {
+      "features": {
+        "animeskip_settings": {},
+        "debrid_settings": {},
+        "experience_settings": {
+          "mode": {
+            "type": "string",
+            "value": "ADVANCED"
+          }
+        },
+        "layout_settings": {
+          "discover_location": {
+            "type": "string",
+            "value": "IN_SEARCH"
+          },
+          "focused_poster_backdrop_trailer_playback_target": {
+            "type": "string",
+            "value": "HERO_MEDIA"
+          },
+          "has_chosen_layout": {
+            "type": "boolean",
+            "value": true
+          },
+          "hero_catalog_key": {
+            "type": "string",
+            "value": "aio-metadata_movie_tmdb.discover.movie.latest_movies.mltmmzhu"
+          },
+          "hero_catalog_keys": {
+            "type": "string",
+            "value": "[\"aio-metadata_movie_tmdb.discover.movie.latest_movies.mltmmzhu\",\"aio-metadata_series_tmdb.discover.tv.latest_shows.mltmnwjd\"]"
+          },
+          "hero_description_auto_scroll_enabled": {
+            "type": "boolean",
+            "value": true
+          },
+          "hide_unreleased_content": {
+            "type": "boolean",
+            "value": true
+          },
+          "modern_hero_full_screen_backdrop": {
+            "type": "boolean",
+            "value": false
+          },
+          "modern_sidebar_enabled": {
+            "type": "boolean",
+            "value": true
+          },
+          "selected_layout": {
+            "type": "string",
+            "value": "MODERN"
+          }
+        },
+        "mdblist_settings": {},
+        "player_settings": {
+          "preferred_audio_language": {
+            "type": "string",
+            "value": "es"
+          },
+          "subtitle_outline_color": {
+            "type": "int",
+            "value": -16777216
+          }
+        },
+        "plugin_settings": {},
+        "stream_badge_settings": {},
+        "theme_settings": {
+          "settings_ui_style": {
+            "type": "string",
+            "value": "CLASSIC"
+          }
+        },
+        "tmdb_settings": {
+          "tmdb_enabled": {
+            "type": "boolean",
+            "value": true
+          },
+          "tmdb_language": {
+            "type": "string",
+            "value": "es"
+          },
+          "tmdb_modern_home_enabled": {
+            "type": "boolean",
+            "value": true
+          }
+        },
+        "track_preference": {
+          "audio_lang|tt27419420": {
+            "type": "string",
+            "value": "es"
+          },
+          "audio_lang|tt32213169": {
+            "type": "string",
+            "value": "es"
+          },
+          "audio_lang|tt50389959": {
+            "type": "string",
+            "value": "es"
+          },
+          "audio_name|tt27419420": {
+            "type": "string",
+            "value": "Español (AC-3 5.1)"
+          },
+          "audio_name|tt32213169": {
+            "type": "string",
+            "value": "Español (E-AC-3 5.1)"
+          },
+          "audio_name|tt50389959": {
+            "type": "string",
+            "value": "Spanish (E-AC-3 5.1)"
+          },
+          "audio_track_id|tt27419420": {
+            "type": "string",
+            "value": "2"
+          },
+          "audio_track_id|tt32213169": {
+            "type": "string",
+            "value": "9"
+          },
+          "audio_track_id|tt50389959": {
+            "type": "string",
+            "value": "3"
+          },
+          "sub_is_forced|tt26598805": {
+            "type": "string",
+            "value": "false"
+          },
+          "sub_lang|tt26598805": {
+            "type": "string",
+            "value": "es"
+          },
+          "sub_name|tt26598805": {
+            "type": "string",
+            "value": "es"
+          },
+          "sub_track_id|tt26598805": {
+            "type": "string",
+            "value": "5"
+          },
+          "sub_type|tt26598805": {
+            "type": "string",
+            "value": "INTERNAL"
+          }
+        },
+        "trailer_settings": {},
+        "trakt_settings": {
+          "library_source_mode": {
+            "type": "string",
+            "value": "LOCAL"
+          },
+          "remembered_library_source_mode": {
+            "type": "string",
+            "value": "TRAKT"
+          },
+          "remembered_watch_progress_source": {
+            "type": "string",
+            "value": "TRAKT"
+          },
+          "watch_progress_source": {
+            "type": "string",
+            "value": "NUVIO_SYNC"
+          }
+        }
+      },
+      "version": 1
+    },
+    "updated_at": "2026-12-01T18:10:40.527191+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  }
+]
