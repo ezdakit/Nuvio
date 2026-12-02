@@ -2,6 +2,11 @@ name: Backup Nuvio
 
 on:
   workflow_dispatch:
+    inputs:
+      discover:
+        description: "Listar en el log las funciones RPC y tablas que expone el servidor"
+        type: boolean
+        default: false
   schedule:
     - cron: "0 5 * * *"
 
@@ -23,45 +28,74 @@ jobs:
           NUVIO_EMAIL: ${{ secrets.NUVIO_EMAIL }}
           NUVIO_PASSWORD: ${{ secrets.NUVIO_PASSWORD }}
           NUVIO_ANON_KEY: ${{ secrets.NUVIO_ANON_KEY }}
+          DISCOVER: ${{ inputs.discover }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           mkdir -p "$OUT_DIR"
 
-          # Login (Supabase auth, email + password)
+          # --- Login ---
           TOKEN=$(jq -n --arg e "$NUVIO_EMAIL" --arg p "$NUVIO_PASSWORD" \
               '{email:$e, password:$p}' \
             | curl -fsS "$NUVIO_URL/auth/v1/token?grant_type=password" \
                 -H "apikey: $NUVIO_ANON_KEY" \
                 -H "Content-Type: application/json" -d @- \
-            | jq -r .access_token)
+            | jq -r .access_token) || { echo "::error::Login fallido"; exit 1; }
           echo "::add-mask::$TOKEN"
 
-          api() { # api <método> <ruta> <fichero_salida> [cuerpo_json]
-            local body="${4:-}"
-            if curl -fsS -X "$1" "$NUVIO_URL/rest/v1/$2" \
-                 -H "apikey: $NUVIO_ANON_KEY" \
-                 -H "Authorization: Bearer $TOKEN" \
-                 -H "Content-Type: application/json" \
-                 ${body:+-d "$body"} | jq -S . > "$3.tmp"; then
-              mv "$3.tmp" "$3"
-            else
-              echo "::warning::Falló $2"; rm -f "$3.tmp"
+          # --- Helper: guarda el JSON si HTTP 200; si no, avisa con el error del servidor ---
+          call() { # call <método> <ruta-completa> <salida> [cuerpo]
+            local code
+            code=$(curl -sS -o "$3.tmp" -w '%{http_code}' -X "$1" "$NUVIO_URL/$2" \
+              -H "apikey: $NUVIO_ANON_KEY" \
+              -H "Authorization: Bearer $TOKEN" \
+              -H "Content-Type: application/json" \
+              ${4:+-d "$4"}) || code=000
+            if [ "$code" = 200 ]; then
+              jq -S . "$3.tmp" > "$3"; rm -f "$3.tmp"; return 0
             fi
+            echo "::warning::$2 ${4:-} -> HTTP $code: $(head -c 200 "$3.tmp" 2>/dev/null)"
+            rm -f "$3.tmp"; return 1
           }
 
-          api POST rpc/sync_pull_profiles "$OUT_DIR/profiles.json" '{}'
-          api GET  "addons?select=*"      "$OUT_DIR/addons.json"
+          # --- Descubrimiento opcional (solo se imprime en el log, no se commitea) ---
+          if [ "$DISCOVER" = "true" ]; then
+            echo "== RPC y tablas expuestas =="
+            curl -sS "$NUVIO_URL/rest/v1/" -H "apikey: $NUVIO_ANON_KEY" \
+              -H "Authorization: Bearer $TOKEN" \
+              | jq -r '.paths // {} | keys[]' || echo "El servidor no expone el esquema"
+          fi
 
+          # --- Cuenta y perfiles ---
+          call GET  auth/v1/user "$OUT_DIR/account.json"
+          call POST rest/v1/rpc/sync_pull_profiles "$OUT_DIR/profiles.json" '{}'
+
+          # --- Tablas directas (RLS: solo devuelven tus filas) ---
+          for t in profiles addons user_addons user_collections; do
+            call GET "rest/v1/$t?select=*" "$OUT_DIR/table_$t.json"
+          done
+
+          # --- Cuenta sin perfiles: RPC sin parámetros ---
+          for fn in sync_pull_addons sync_pull_settings sync_pull_collections sync_pull_library; do
+            call POST "rest/v1/rpc/$fn" "$OUT_DIR/${fn#sync_pull_}_account.json" '{}' || true
+          done
+
+          # --- Por perfil ---
           if [ -f "$OUT_DIR/profiles.json" ]; then
             for idx in $(jq -r '.[].profile_index' "$OUT_DIR/profiles.json"); do
-              api POST rpc/sync_pull_watch_progress \
+              for fn in sync_pull_addons sync_pull_settings sync_pull_collections sync_pull_library; do
+                call POST "rest/v1/rpc/$fn" "$OUT_DIR/${fn#sync_pull_}_p$idx.json" \
+                  "{\"p_profile_id\":$idx}" || true
+              done
+              call POST rest/v1/rpc/sync_pull_watch_progress \
                 "$OUT_DIR/watch_progress_p$idx.json" \
-                "{\"p_profile_id\":$idx,\"p_since_last_watched\":0,\"p_limit\":10000}"
-              api POST rpc/sync_pull_watched_items \
+                "{\"p_profile_id\":$idx,\"p_since_last_watched\":0,\"p_limit\":10000}" || true
+              call POST rest/v1/rpc/sync_pull_watched_items \
                 "$OUT_DIR/watched_items_p$idx.json" \
-                "{\"p_profile_id\":$idx,\"p_page\":1,\"p_page_size\":10000}"
+                "{\"p_profile_id\":$idx,\"p_page\":1,\"p_page_size\":10000}" || true
             done
           fi
+
+          ls -la "$OUT_DIR"
 
       - name: Commit y push si hay cambios
         run: |
