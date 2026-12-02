@@ -15,7 +15,7 @@ permissions:
 
 env:
   NUVIO_URL: https://api.nuvio.tv
-  OUT_DIR: fuengiles
+  OUT_DIR: fuengiles_config
 
 jobs:
   backup:
