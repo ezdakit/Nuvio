@@ -1,0 +1,71 @@
+name: Backup Nuvio
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 * * *"
+
+permissions:
+  contents: write
+
+env:
+  NUVIO_URL: https://api.nuvio.tv
+  OUT_DIR: fuengiles
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Descargar configuración de Nuvio
+        env:
+          NUVIO_EMAIL: ${{ secrets.NUVIO_EMAIL }}
+          NUVIO_PASSWORD: ${{ secrets.NUVIO_PASSWORD }}
+          NUVIO_ANON_KEY: ${{ secrets.NUVIO_ANON_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$OUT_DIR"
+
+          # Login (Supabase auth, email + password)
+          TOKEN=$(jq -n --arg e "$NUVIO_EMAIL" --arg p "$NUVIO_PASSWORD" \
+              '{email:$e, password:$p}' \
+            | curl -fsS "$NUVIO_URL/auth/v1/token?grant_type=password" \
+                -H "apikey: $NUVIO_ANON_KEY" \
+                -H "Content-Type: application/json" -d @- \
+            | jq -r .access_token)
+          echo "::add-mask::$TOKEN"
+
+          api() { # api <método> <ruta> <fichero_salida> [cuerpo_json]
+            local body="${4:-}"
+            if curl -fsS -X "$1" "$NUVIO_URL/rest/v1/$2" \
+                 -H "apikey: $NUVIO_ANON_KEY" \
+                 -H "Authorization: Bearer $TOKEN" \
+                 -H "Content-Type: application/json" \
+                 ${body:+-d "$body"} | jq -S . > "$3.tmp"; then
+              mv "$3.tmp" "$3"
+            else
+              echo "::warning::Falló $2"; rm -f "$3.tmp"
+            fi
+          }
+
+          api POST rpc/sync_pull_profiles "$OUT_DIR/profiles.json" '{}'
+          api GET  "addons?select=*"      "$OUT_DIR/addons.json"
+
+          if [ -f "$OUT_DIR/profiles.json" ]; then
+            for idx in $(jq -r '.[].profile_index' "$OUT_DIR/profiles.json"); do
+              api POST rpc/sync_pull_watch_progress \
+                "$OUT_DIR/watch_progress_p$idx.json" \
+                "{\"p_profile_id\":$idx,\"p_since_last_watched\":0,\"p_limit\":10000}"
+              api POST rpc/sync_pull_watched_items \
+                "$OUT_DIR/watched_items_p$idx.json" \
+                "{\"p_profile_id\":$idx,\"p_page\":1,\"p_page_size\":10000}"
+            done
+          fi
+
+      - name: Commit y push si hay cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT_DIR"
+          git diff --cached --quiet || { git commit -m "Backup Nuvio $(date -u +%F)"; git push; }
