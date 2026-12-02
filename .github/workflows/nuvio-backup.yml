@@ -29,7 +29,7 @@ jobs:
         env:
           NUVIO_EMAIL: ${{ secrets.NUVIO_EMAIL }}
           NUVIO_PASSWORD: ${{ secrets.NUVIO_PASSWORD }}
-          NUVIO_ANON_KEY: ${{ secrets.NUVIO_ANON_KEY }}
+          NUVIO_PUBLISHABLE_KEY: ${{ secrets.NUVIO_PUBLISHABLE_KEY }}
           DISCOVER: ${{ inputs.discover }}
         run: |
           set -u -o pipefail
@@ -40,16 +40,16 @@ jobs:
           TOKEN=$(jq -n --arg e "$NUVIO_EMAIL" --arg p "$NUVIO_PASSWORD" \
               '{email:$e, password:$p}' \
             | curl -fsS "$NUVIO_URL/auth/v1/token?grant_type=password" \
-                -H "apikey: $NUVIO_ANON_KEY" \
+                -H "apikey: $NUVIO_PUBLISHABLE_KEY" \
                 -H "Content-Type: application/json" -d @- \
             | jq -r .access_token)
           if [ -z "$TOKEN" ] || [ "$TOKEN" = "null" ]; then
-            echo "::error::Login fallido (revisa NUVIO_EMAIL, NUVIO_PASSWORD y NUVIO_ANON_KEY)"
+            echo "::error::Login fallido (revisa NUVIO_EMAIL, NUVIO_PASSWORD y NUVIO_PUBLISHABLE_KEY)"
             exit 1
           fi
           echo "::add-mask::$TOKEN"
 
-          HDR=(-H "apikey: $NUVIO_ANON_KEY" -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json")
+          HDR=(-H "apikey: $NUVIO_PUBLISHABLE_KEY" -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json")
 
           # call <método> <ruta> <salida> [cuerpo] [quiet]
           call() {
