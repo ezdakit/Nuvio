@@ -1,0 +1,142 @@
+[
+  {
+    "added_at": 1796145414170,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/original/jIArNHIekrCSVgdMbKPAXpPY03Y.jpg",
+    "content_id": "tt0096697",
+    "content_type": "series",
+    "created_at": "2026-12-01T17:16:54.097714+00:00",
+    "description": "El día a día de una peculiar familia formada por Homer, Marge, Bart, Maggie y Lisa Simpson y otros divertidos personajes de la localidad norteamericana de Springfield. Homer, el padre, es un desastroso inspector de seguridad de una central nuclear. Marge, la madre, es un ama de casa acostumbrada a soportar a su peculiar familia. Bart, de diez años, intenta divertirse con travesuras de todo tipo. Lisa es la más inteligente de la familia, y Maggie, la más pequeña, es un bebé que todavía no habla, pero que juega un importante papel.",
+    "genres": [
+      "Animación",
+      "Comedia"
+    ],
+    "id": "add2b302-4455-4637-878c-ef663e4e1468",
+    "imdb_rating": 8.6,
+    "logo": "https://image.tmdb.org/t/p/original/8faXjkxFwHry3pjz7jrQPcnlGvi.svg",
+    "name": "Los Simpson",
+    "poster": "https://image.tmdb.org/t/p/w500/9hmoEmntaYrrlb4HKSFisWUQnqy.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 1,
+    "release_info": "1989-",
+    "updated_at": "2026-12-01T17:16:54.097714+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1796145158211,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/original/3NA7FxkqAaG1buZC1WtdPDpMlZg.jpg",
+    "content_id": "tt47021035",
+    "content_type": "series",
+    "created_at": "2026-12-01T17:12:38.184212+00:00",
+    "description": "Philomena Cunk repasa la historia del cine con su peculiar sentido del humor en esta serie que parodia los documentales y desconcierta a más de un experto.",
+    "genres": [
+      "Comedia",
+      "Documental"
+    ],
+    "id": "8f97a34d-cd49-476d-827a-eeb0acfa57d2",
+    "imdb_rating": 7.4,
+    "logo": "https://image.tmdb.org/t/p/original/wySudlXWMJKwzdlXZIe73Rpz1Pj.png",
+    "name": "El cine según Philomena Cunk",
+    "poster": "https://image.tmdb.org/t/p/w500/zrrRRvavkLQupkC6aEkdA8sX4E8.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 1,
+    "release_info": "2026",
+    "updated_at": "2026-12-01T17:12:38.184212+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1796144112723,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/original/ygjcwHWhhCaNPaPP965Du7eR2gO.jpg",
+    "content_id": "tt39957390",
+    "content_type": "series",
+    "created_at": "2026-12-01T16:55:12.671682+00:00",
+    "description": "En un Oeste ‘steampunk’ invadido por forajidos, máquinas y fuerzas sobrenaturales, un padre se ve obligado a ser juez, jurado y verdugo para proteger a su familia.",
+    "genres": [
+      "Animación",
+      "Western",
+      "Sci-Fi & Fantasy"
+    ],
+    "id": "ea0329ed-7e58-4cf4-9969-f18fd57c40ab",
+    "imdb_rating": 7.3,
+    "logo": "https://image.tmdb.org/t/p/original/2QuNyg8OaRxhBs395xAn0UdcoEa.png",
+    "name": "Bass X Machina",
+    "poster": "https://image.tmdb.org/t/p/w500/q7eWmFOfdHqm15YrKiYmR8XEVRx.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 1,
+    "release_info": "2026",
+    "updated_at": "2026-12-01T16:55:12.671682+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1796142368145,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/original/j1eW6rSf2rpa9FqU6sg3YuUuoqE.jpg",
+    "content_id": "tt40225961",
+    "content_type": "series",
+    "created_at": "2026-12-01T16:26:08.173433+00:00",
+    "description": "Emma Cruz, una abogada tenaz, se hace cargo de un caso sin resolver sobre la desaparición de dos niñas en su ciudad natal hace veinte años. Atormentada por la trágica muerte de su hermana cuando eran niñas —de la que se culpa a sí misma—, se obsesiona con resolver el caso como una forma de superar su trauma. Pero los responsables de la desaparición de las niñas no se detendrán ante nada para mantener el pasado enterrado y evitar que la verdad salga a la luz.",
+    "genres": [
+      "Misterio",
+      "Drama"
+    ],
+    "id": "2a4fddcf-ce95-496e-9702-adb9a357ba7e",
+    "imdb_rating": 7,
+    "logo": "https://image.tmdb.org/t/p/original/ewzO1LD45KJM6nkPUM28YOlLeuL.png",
+    "name": "Infamia",
+    "poster": "https://image.tmdb.org/t/p/w500/ngq8DgkTahjjMM4UGbfmPIopjUX.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 1,
+    "release_info": "2026-",
+    "updated_at": "2026-12-01T16:26:08.173433+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1796141959579,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/original/kgVE5TVF1luXr19kRxu0vDLYOS.jpg",
+    "content_id": "tt6601950",
+    "content_type": "series",
+    "created_at": "2026-12-01T16:19:19.578675+00:00",
+    "description": "\"Félix\" es la historia de una búsqueda. Un thriller romántico lleno de humor y misterio que transcurre a lo largo de 10 días de acción y sorpresas donde nada es lo que parece y donde todo es posible. Félix (Leonardo Sbaraglia), un hombre normal y corriente de vida tranquila y solitaria, un buen día se cruza en el camino de Julia (Mi Hoa Lee), una mujer de origen asiático a la que apenas conoce pero de la que se enamora. Unos cuantos encuentros casuales y una noche en un hotel son todo lo que les une. Eso, y vivir en una pequeña ciudad rodeada de montañas nevadas, pistas de esquí y vacas.",
+    "genres": [
+      "Drama",
+      "Comedia",
+      "Misterio"
+    ],
+    "id": "5ae6f486-6622-4fe1-9362-2e5b734bbb8e",
+    "imdb_rating": 6.6,
+    "logo": null,
+    "name": "Félix",
+    "poster": "https://image.tmdb.org/t/p/w500/x7K3Tpm7AKMuGeEI6J64yP0pMRR.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 1,
+    "release_info": "2018",
+    "updated_at": "2026-12-01T16:19:19.578675+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1795990963938,
+    "addon_base_url": "",
+    "background": "https://artworks.thetvdb.com/banners/v4/series/430654/backgrounds/6b088f1588d98.jpg",
+    "content_id": "tt26598805",
+    "content_type": "series",
+    "created_at": "2026-11-29T22:22:49.377072+00:00",
+    "description": "Cuando una víctima del famoso asesino en serie Jurek Walter reaparece viva de manera inesperada, el inspector Jonah Lynn inicia una carrera contrarreloj para encontrar a la única persona que sigue desaparecida, mientras que su protegida, Saga Bauer, se infiltra para obtener respuestas directamente del asesino.",
+    "genres": [
+      "Thriller",
+      "Mystery"
+    ],
+    "id": "97b45893-7274-4276-a667-acf669c01562",
+    "imdb_rating": 7.4,
+    "logo": null,
+    "name": "Nocturno",
+    "poster": "https://aiometadata.elfhosted.com/poster-cache/proxy/poster/series/tt26598805?fallback=https%3A%2F%2Fartworks.thetvdb.com%2Fbanners%2Fv4%2Fseries%2F430654%2Fposters%2F6af2453ed0bd9.jpg&lang=es-ES&key=t0-free-rpdb",
+    "poster_shape": "POSTER",
+    "profile_id": 1,
+    "release_info": "2026-",
+    "updated_at": "2026-11-29T22:22:49.377072+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  }
+]
