@@ -1,5 +1,41 @@
 [
   {
+    "content_id": "tt23148340",
+    "content_type": "series",
+    "created_at": "2026-12-04T20:35:09.542859+00:00",
+    "episode": 3,
+    "id": "3f9b171b-13ad-4cdd-947e-847dd7d0827e",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Crystal Lake",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796416509501
+  },
+  {
+    "content_id": "tt23148340",
+    "content_type": "series",
+    "created_at": "2026-12-04T19:37:51.808172+00:00",
+    "episode": 2,
+    "id": "52129939-ce93-46ae-9f23-87cbd809db17",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Crystal Lake",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796413071864
+  },
+  {
+    "content_id": "tt23148340",
+    "content_type": "series",
+    "created_at": "2026-12-04T18:36:25.03729+00:00",
+    "episode": 1,
+    "id": "17d421eb-599b-4598-9093-36251036f818",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Crystal Lake",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796409385003
+  },
+  {
     "content_id": "tt26598805",
     "content_type": "series",
     "created_at": "2026-12-04T17:10:14.447564+00:00",

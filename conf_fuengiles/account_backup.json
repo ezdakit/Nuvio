@@ -5,11 +5,11 @@
     "home_catalog_settings": 1,
     "library_items": 12,
     "plugins": 0,
-    "profile_settings_blobs": 3,
+    "profile_settings_blobs": 4,
     "profile_tracker_settings": 0,
-    "profiles": 1,
-    "watch_progress": 12,
-    "watched_items": 128
+    "profiles": 5,
+    "watch_progress": 15,
+    "watched_items": 131
   },
   "data": {
     "addons": [
@@ -1730,6 +1730,10 @@
               "episode_release_alerts_enabled": true
             },
             "player_settings": {
+              "auto_switch_playback_engine_on_error": {
+                "type": "boolean",
+                "value": false
+              },
               "preferred_audio_language": {
                 "type": "string",
                 "value": "es"
@@ -1746,9 +1750,27 @@
                 "type": "string",
                 "value": "en"
               },
+              "stream_auto_play_fallback_max_sources": {
+                "type": "int",
+                "value": 5
+              },
+              "stream_auto_play_fallback_on_failure": {
+                "type": "boolean",
+                "value": true
+              },
               "stream_auto_play_mode": {
                 "type": "string",
                 "value": "FIRST_STREAM"
+              },
+              "stream_auto_play_selected_addons": {
+                "type": "string_set",
+                "value": [
+                  "PeLis"
+                ]
+              },
+              "stream_auto_play_timeout_seconds": {
+                "type": "int",
+                "value": 6
               },
               "stream_reuse_last_link_enabled": {
                 "type": "boolean",
@@ -1786,7 +1808,7 @@
           },
           "version": 4
         },
-        "updated_at": "2026-12-04T07:02:34.234428+00:00"
+        "updated_at": "2026-12-04T19:43:52.263894+00:00"
       },
       {
         "created_at": "2026-11-29T21:20:29.482034+00:00",
@@ -1865,7 +1887,21 @@
               },
               "stream_auto_play_mode": {
                 "type": "string",
-                "value": "MANUAL"
+                "value": "FIRST_STREAM"
+              },
+              "stream_auto_play_selected_addons": {
+                "type": "string_set",
+                "value": [
+                  "PeLis"
+                ]
+              },
+              "stream_auto_play_selected_plugins": {
+                "type": "string_set",
+                "value": []
+              },
+              "stream_auto_play_timeout_seconds": {
+                "type": "int",
+                "value": 6
               },
               "subtitle_outline_color": {
                 "type": "int",
@@ -2006,21 +2042,111 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-04T14:37:27.612984+00:00"
+        "updated_at": "2026-12-04T21:10:56.874562+00:00"
+      },
+      {
+        "created_at": "2026-12-04T21:06:03.427661+00:00",
+        "platform": "tv",
+        "profile_id": 2,
+        "settings_json": {
+          "features": {
+            "animeskip_settings": {},
+            "debrid_settings": {},
+            "experience_settings": {
+              "mode": {
+                "type": "string",
+                "value": "ADVANCED"
+              }
+            },
+            "layout_settings": {
+              "focused_poster_backdrop_trailer_playback_target": {
+                "type": "string",
+                "value": "HERO_MEDIA"
+              },
+              "has_chosen_layout": {
+                "type": "boolean",
+                "value": true
+              },
+              "selected_layout": {
+                "type": "string",
+                "value": "MODERN"
+              }
+            },
+            "mdblist_settings": {},
+            "player_settings": {},
+            "plugin_settings": {},
+            "stream_badge_settings": {},
+            "theme_settings": {},
+            "tmdb_settings": {},
+            "track_preference": {},
+            "trailer_settings": {},
+            "trakt_settings": {}
+          },
+          "version": 1
+        },
+        "updated_at": "2026-12-04T21:06:10.520047+00:00"
       }
     ],
     "profile_tracker_settings": [],
     "profiles": [
       {
-        "avatar_color_hex": "#FF7900",
-        "avatar_id": "avatar_saul_goodman",
+        "avatar_color_hex": "#6F8EAA",
+        "avatar_id": "avatar_arthur_morgan",
         "avatar_url": null,
         "created_at": "2026-11-29T21:43:34.643314+00:00",
-        "name": "Familia",
+        "name": "familia",
         "profile_id": 1,
         "profile_index": 1,
-        "updated_at": "2026-12-01T18:03:35.623145+00:00",
+        "updated_at": "2026-12-04T20:30:14.531631+00:00",
         "uses_primary_addons": false,
+        "uses_primary_plugins": false
+      },
+      {
+        "avatar_color_hex": "#E9E8F2",
+        "avatar_id": "avatar_jack_sparrow",
+        "avatar_url": null,
+        "created_at": "2026-12-04T20:22:13.173236+00:00",
+        "name": "aita",
+        "profile_id": 2,
+        "profile_index": 2,
+        "updated_at": "2026-12-04T20:30:14.531631+00:00",
+        "uses_primary_addons": true,
+        "uses_primary_plugins": false
+      },
+      {
+        "avatar_color_hex": "#E9E8F2",
+        "avatar_id": "avatar_goku",
+        "avatar_url": null,
+        "created_at": "2026-12-04T20:23:14.852381+00:00",
+        "name": "ama",
+        "profile_id": 3,
+        "profile_index": 3,
+        "updated_at": "2026-12-04T20:30:14.531631+00:00",
+        "uses_primary_addons": true,
+        "uses_primary_plugins": false
+      },
+      {
+        "avatar_color_hex": "#699B99",
+        "avatar_id": "avatar_tommy_shelby",
+        "avatar_url": null,
+        "created_at": "2026-12-04T20:23:51.338289+00:00",
+        "name": "haizene",
+        "profile_id": 4,
+        "profile_index": 4,
+        "updated_at": "2026-12-04T20:30:14.531631+00:00",
+        "uses_primary_addons": true,
+        "uses_primary_plugins": false
+      },
+      {
+        "avatar_color_hex": "#D47AC8",
+        "avatar_id": "avatar_wednesday",
+        "avatar_url": null,
+        "created_at": "2026-12-04T20:24:27.586031+00:00",
+        "name": "malen",
+        "profile_id": 5,
+        "profile_index": 5,
+        "updated_at": "2026-12-04T20:30:14.531631+00:00",
+        "uses_primary_addons": true,
         "uses_primary_plugins": false
       }
     ],
@@ -2028,10 +2154,46 @@
       {
         "content_id": "tt23148340",
         "content_type": "series",
+        "duration": 3224192,
+        "episode": 4,
+        "last_watched": 1796419161187,
+        "position": 492185,
+        "profile_id": 1,
+        "progress_key": "tt23148340_s1e4",
+        "season": 1,
+        "video_id": "tt23148340:1:4"
+      },
+      {
+        "content_id": "tt23148340",
+        "content_type": "series",
+        "duration": 2914880,
+        "episode": 3,
+        "last_watched": 1796416509501,
+        "position": 2914880,
+        "profile_id": 1,
+        "progress_key": "tt23148340_s1e3",
+        "season": 1,
+        "video_id": "tt23148340:1:3"
+      },
+      {
+        "content_id": "tt23148340",
+        "content_type": "series",
+        "duration": 3209184,
+        "episode": 2,
+        "last_watched": 1796413071864,
+        "position": 3209184,
+        "profile_id": 1,
+        "progress_key": "tt23148340_s1e2",
+        "season": 1,
+        "video_id": "tt23148340:1:2"
+      },
+      {
+        "content_id": "tt23148340",
+        "content_type": "series",
         "duration": 3350336,
         "episode": 1,
-        "last_watched": 1796406169360,
-        "position": 72096,
+        "last_watched": 1796409385003,
+        "position": 3350336,
         "profile_id": 1,
         "progress_key": "tt23148340_s1e1",
         "season": 1,
@@ -2171,6 +2333,36 @@
       }
     ],
     "watched_items": [
+      {
+        "content_id": "tt23148340",
+        "content_type": "series",
+        "created_at": "2026-12-04T20:35:09.542859+00:00",
+        "episode": 3,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Crystal Lake",
+        "watched_at": 1796416509501
+      },
+      {
+        "content_id": "tt23148340",
+        "content_type": "series",
+        "created_at": "2026-12-04T19:37:51.808172+00:00",
+        "episode": 2,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Crystal Lake",
+        "watched_at": 1796413071864
+      },
+      {
+        "content_id": "tt23148340",
+        "content_type": "series",
+        "created_at": "2026-12-04T18:36:25.03729+00:00",
+        "episode": 1,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Crystal Lake",
+        "watched_at": 1796409385003
+      },
       {
         "content_id": "tt26598805",
         "content_type": "series",
@@ -3453,7 +3645,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-04T17:55:19.364437+00:00",
+  "exported_at": "2026-12-04T21:42:14.141769+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [

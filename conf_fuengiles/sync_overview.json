@@ -8,14 +8,30 @@
   "plugins": {},
   "profiles": {
     "1": {
-      "color": "#FF7900",
-      "name": "Familia"
+      "color": "#6F8EAA",
+      "name": "familia"
+    },
+    "2": {
+      "color": "#E9E8F2",
+      "name": "aita"
+    },
+    "3": {
+      "color": "#E9E8F2",
+      "name": "ama"
+    },
+    "4": {
+      "color": "#699B99",
+      "name": "haizene"
+    },
+    "5": {
+      "color": "#D47AC8",
+      "name": "malen"
     }
   },
   "watch_progress": {
     "1": 6
   },
   "watched_items": {
-    "1": 13
+    "1": 14
   }
 }

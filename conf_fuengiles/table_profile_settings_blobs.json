@@ -58,6 +58,10 @@
           "episode_release_alerts_enabled": true
         },
         "player_settings": {
+          "auto_switch_playback_engine_on_error": {
+            "type": "boolean",
+            "value": false
+          },
           "preferred_audio_language": {
             "type": "string",
             "value": "es"
@@ -74,9 +78,27 @@
             "type": "string",
             "value": "en"
           },
+          "stream_auto_play_fallback_max_sources": {
+            "type": "int",
+            "value": 5
+          },
+          "stream_auto_play_fallback_on_failure": {
+            "type": "boolean",
+            "value": true
+          },
           "stream_auto_play_mode": {
             "type": "string",
             "value": "FIRST_STREAM"
+          },
+          "stream_auto_play_selected_addons": {
+            "type": "string_set",
+            "value": [
+              "PeLis"
+            ]
+          },
+          "stream_auto_play_timeout_seconds": {
+            "type": "int",
+            "value": 6
           },
           "stream_reuse_last_link_enabled": {
             "type": "boolean",
@@ -114,7 +136,7 @@
       },
       "version": 4
     },
-    "updated_at": "2026-12-04T07:02:34.234428+00:00",
+    "updated_at": "2026-12-04T19:43:52.263894+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -195,7 +217,21 @@
           },
           "stream_auto_play_mode": {
             "type": "string",
-            "value": "MANUAL"
+            "value": "FIRST_STREAM"
+          },
+          "stream_auto_play_selected_addons": {
+            "type": "string_set",
+            "value": [
+              "PeLis"
+            ]
+          },
+          "stream_auto_play_selected_plugins": {
+            "type": "string_set",
+            "value": []
+          },
+          "stream_auto_play_timeout_seconds": {
+            "type": "int",
+            "value": 6
           },
           "subtitle_outline_color": {
             "type": "int",
@@ -336,7 +372,51 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-04T14:37:27.612984+00:00",
+    "updated_at": "2026-12-04T21:10:56.874562+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "created_at": "2026-12-04T21:06:03.427661+00:00",
+    "id": "721d1942-8cff-4d00-9576-8390f55a2a7d",
+    "platform": "tv",
+    "profile_id": 2,
+    "settings_json": {
+      "features": {
+        "animeskip_settings": {},
+        "debrid_settings": {},
+        "experience_settings": {
+          "mode": {
+            "type": "string",
+            "value": "ADVANCED"
+          }
+        },
+        "layout_settings": {
+          "focused_poster_backdrop_trailer_playback_target": {
+            "type": "string",
+            "value": "HERO_MEDIA"
+          },
+          "has_chosen_layout": {
+            "type": "boolean",
+            "value": true
+          },
+          "selected_layout": {
+            "type": "string",
+            "value": "MODERN"
+          }
+        },
+        "mdblist_settings": {},
+        "player_settings": {},
+        "plugin_settings": {},
+        "stream_badge_settings": {},
+        "theme_settings": {},
+        "tmdb_settings": {},
+        "track_preference": {},
+        "trailer_settings": {},
+        "trakt_settings": {}
+      },
+      "version": 1
+    },
+    "updated_at": "2026-12-04T21:06:10.520047+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   }
 ]

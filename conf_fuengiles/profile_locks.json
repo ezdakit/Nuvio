@@ -3,5 +3,25 @@
     "pin_enabled": false,
     "pin_locked_until": null,
     "profile_index": 1
+  },
+  {
+    "pin_enabled": false,
+    "pin_locked_until": null,
+    "profile_index": 2
+  },
+  {
+    "pin_enabled": false,
+    "pin_locked_until": null,
+    "profile_index": 3
+  },
+  {
+    "pin_enabled": false,
+    "pin_locked_until": null,
+    "profile_index": 4
+  },
+  {
+    "pin_enabled": false,
+    "pin_locked_until": null,
+    "profile_index": 5
   }
 ]
