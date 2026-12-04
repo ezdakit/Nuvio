@@ -4,8 +4,11 @@ name: Copiar ajustes entre perfiles
 # leyendo y escribiendo directamente en la nube de Nuvio (no usa el backup del repo).
 #
 # - Los addons NO se copian: activa "Usar addons principales" en cada perfil secundario.
-# - Las cuentas vinculadas (Trakt, debrid, MDBList, TMDB, claves de AnimeSkip/IntroDB)
-#   se mantienen las que ya tenga cada perfil de destino, salvo que marques copy_accounts.
+# - Servicios compartidos (TMDB, MDBList, debrid integrado, AnimeSkip, IntroDB): se copian
+#   sus ajustes Y sus claves de API (copy_shared_services, activado por defecto).
+#   Los debrid configurados dentro de la URL de un addon (p. ej. AllDebrid en Peerflix)
+#   ya se comparten con "Usar addons principales".
+# - Trakt: es una cuenta personal; por defecto cada perfil conserva la suya (copy_trakt).
 # - Los dispositivos aplican los cambios al reiniciar la app o al cambiar de perfil.
 
 on:
@@ -50,8 +53,13 @@ on:
         required: true
         default: true
         type: boolean
-      copy_accounts:
-        description: "SENSIBLE: copiar también las cuentas vinculadas (Trakt, debrid, MDBList, TMDB...)"
+      copy_shared_services:
+        description: "SENSIBLE: copiar ajustes y claves de API de TMDB, MDBList, debrid, AnimeSkip e IntroDB"
+        required: true
+        default: true
+        type: boolean
+      copy_trakt:
+        description: "Copiar los ajustes de Trakt (normalmente personales de cada perfil)"
         required: true
         default: false
         type: boolean
@@ -91,7 +99,8 @@ jobs:
       COPY_HOME: ${{ inputs.copy_home }}
       TARGET_EXPERIENCE_MODE: ${{ inputs.target_experience_mode }}
       COPY_COLLECTIONS: ${{ inputs.copy_collections }}
-      COPY_ACCOUNTS: ${{ inputs.copy_accounts }}
+      COPY_SHARED: ${{ inputs.copy_shared_services }}
+      COPY_TRAKT: ${{ inputs.copy_trakt }}
       COPY_TRACKS: ${{ inputs.copy_track_preferences }}
       DRY_RUN: ${{ inputs.dry_run }}
       CONFIRM: ${{ inputs.confirm }}
@@ -160,17 +169,22 @@ jobs:
             rm -f "$body"; echo "    OK: $1"
           }
 
-          # Secciones con cuentas vinculadas y claves con credenciales dentro de otras secciones.
-          # Si copy_accounts=false se conserva lo que ya tenga el perfil de destino.
-          ACCOUNT_SECTIONS='["debrid_settings","mdblist_settings","tmdb_settings","trakt_settings","trakt_settings_payload","trakt_comments_settings","animeskip_settings"]'
-          ACCOUNT_KEYS='{"player_settings":["animeskip_client_id","introdb_api_key"]}'
+          # Servicios compartidos: secciones de ajustes y claves con credenciales dentro de otras secciones
+          SHARED_SECTIONS='["debrid_settings","mdblist_settings","tmdb_settings","animeskip_settings"]'
+          SHARED_KEYS='{"player_settings":["animeskip_client_id","introdb_api_key"]}'
+          # Proveedores de provider_credentials (claves de API) que se copian con los servicios compartidos
+          SHARED_PROVIDERS='["tmdb","mdblist","animeskip","introdb","debrid:realdebrid","debrid:premiumize","debrid:torbox"]'
+          # Trakt: cuenta personal de cada perfil
+          TRAKT_SECTIONS='["trakt_settings","trakt_settings_payload","trakt_comments_settings"]'
           # Pistas de audio/subtítulos recordadas por título: personales de cada perfil.
           TRACK_SECTIONS='["track_preference"]'
 
           # Secciones que se conservan del destino en lugar de copiarlas
           KEEP_SECTIONS='[]'; KEEP_KEYS='{}'
-          if [[ "$COPY_ACCOUNTS" != "true" ]]; then KEEP_SECTIONS="$ACCOUNT_SECTIONS"; KEEP_KEYS="$ACCOUNT_KEYS"; fi
-          if [[ "$COPY_TRACKS" != "true" ]]; then KEEP_SECTIONS=$(jq -nc --argjson a "$KEEP_SECTIONS" --argjson b "$TRACK_SECTIONS" '$a + $b'); fi
+          add_keep() { KEEP_SECTIONS=$(jq -nc --argjson a "$KEEP_SECTIONS" --argjson b "$1" '$a + $b'); }
+          if [[ "$COPY_SHARED" != "true" ]]; then add_keep "$SHARED_SECTIONS"; KEEP_KEYS="$SHARED_KEYS"; fi
+          if [[ "$COPY_TRAKT" != "true" ]]; then add_keep "$TRAKT_SECTIONS"; fi
+          if [[ "$COPY_TRACKS" != "true" ]]; then add_keep "$TRACK_SECTIONS"; fi
 
           # merge_settings <origen.json> <destino.json>: features del origen, conservando del destino
           # las secciones de KEEP_SECTIONS y las claves de KEEP_KEYS
@@ -234,12 +248,17 @@ jobs:
             avanzado) EXPERIENCE_VALUE=ADVANCED ;;
             *)        EXPERIENCE_VALUE="" ;;
           esac
-          echo "Prueba (dry run): $DRY_RUN   Copiar cuentas: $COPY_ACCOUNTS   Copiar pistas: $COPY_TRACKS   Interfaz destino: $TARGET_EXPERIENCE_MODE"
+          echo "Prueba (dry run): $DRY_RUN   Servicios compartidos: $COPY_SHARED   Trakt: $COPY_TRAKT   Pistas: $COPY_TRACKS   Interfaz destino: $TARGET_EXPERIENCE_MODE"
 
           # --- Datos del origen ---
           get "profile_settings_blobs?select=profile_id,platform,settings_json&profile_id=eq.$SOURCE" "$WORK/src_settings.json"
           get "home_catalog_settings?select=profile_id,platform,settings_json&profile_id=eq.$SOURCE" "$WORK/src_home.json"
           pull sync_pull_collections "{\"p_profile_id\":$SOURCE}" "$WORK/src_collections.json"
+          if [[ "$COPY_SHARED" == "true" ]]; then
+            pull sync_pull_provider_credentials "{\"p_profile_id\":$SOURCE}" "$WORK/src_creds.json"
+            # Las claves no deben salir nunca en el log
+            jq -r '.[]?.credential_json | .. | strings | select(length > 3)' "$WORK/src_creds.json" | while IFS= read -r v; do echo "::add-mask::$v"; done
+          fi
 
           case "$PLATFORMS" in
             todas|TODAS|all) PLATFORM_LIST=$(jq -r '.[].platform' "$WORK/src_settings.json" | sort -u) ;;
@@ -286,6 +305,28 @@ jobs:
                 push sync_push_home_catalog_settings "$(jq -nc --argjson p "$T" --arg pl "$P" --slurpfile s "$WORK/s.json" \
                   '{p_profile_id:$p,p_platform:$pl,p_settings_json:$s[0]}')"
               done < <(jq -c '.[]' "$WORK/src_home.json")
+            fi
+
+            if [[ "$COPY_SHARED" == "true" ]]; then
+              # Claves de API: se parte de las del destino y se sustituyen las de los servicios compartidos
+              pull sync_pull_provider_credentials "{\"p_profile_id\":$T}" "$WORK/dst_creds.json"
+              jq --slurpfile src "$WORK/src_creds.json" --argjson shared "$SHARED_PROVIDERS" '
+                def norm: map({provider, credential_json}) | sort_by(.provider);
+                (($src[0] // []) | norm | map(select(.provider as $p | $shared | index($p)))) as $copy |
+                (($copy | map(.provider)) as $names | (. // []) | norm | map(select(.provider as $p | $names | index($p) | not)))
+                + $copy | sort_by(.provider)' "$WORK/dst_creds.json" > "$WORK/new_creds.json"
+              jq '(. // []) | map({provider, credential_json}) | sort_by(.provider)' "$WORK/dst_creds.json" > "$WORK/old_creds.json"
+              CHANGED=$(jq -rn --slurpfile a "$WORK/old_creds.json" --slurpfile b "$WORK/new_creds.json" '
+                ($a[0] | map({(.provider): .credential_json}) | add // {}) as $x |
+                ($b[0] | map({(.provider): .credential_json}) | add // {}) as $y |
+                [($x + $y | keys[]) | select($x[.] != $y[.])] | join(", ")')
+              if [[ -z "$CHANGED" ]]; then
+                echo "  Claves de API: (sin cambios)"
+              else
+                echo "  Claves de API que cambian (valores ocultos): $CHANGED"
+                push sync_push_provider_credentials "$(jq -nc --argjson p "$T" --slurpfile c "$WORK/new_creds.json" \
+                  '{p_profile_id:$p,p_credentials:$c[0],p_origin_client_id:"github-nuvio-clone"}')"
+              fi
             fi
 
             if [[ "$COPY_COLLECTIONS" == "true" ]]; then

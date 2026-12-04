@@ -92,6 +92,8 @@ Sirve para que todos los perfiles se comporten igual que el principal sin config
 
 **Antes de usarlo:** crea los perfiles en la app y activa en cada uno **"Usar addons principales"**. Los addons no se copian: con esa opción, cada perfil usa siempre los del perfil principal, y un cambio en un addon del principal vale para todos. El workflow avisa si algún perfil no tiene la opción activada.
 
+Los debrid que van configurados dentro de la URL de un addon (por ejemplo AllDebrid en Peerflix) se comparten automáticamente con esa opción, porque forman parte del propio addon.
+
 | Parámetro | Por defecto | Uso |
 |---|---|---|
 | `source_profile` | `1` | Perfil del que se copian los ajustes. |
@@ -101,11 +103,12 @@ Sirve para que todos los perfiles se comporten igual que el principal sin config
 | `target_experience_mode` | `sencillo` | Interfaz de los perfiles de destino en la app de TV: `sencillo`, `avanzado` o `igual_que_origen`. |
 | `copy_home` | sí | Pantalla de inicio: catálogos, orden y títulos. |
 | `copy_collections` | sí | Colecciones (**sustituye** las del perfil de destino). |
-| `copy_accounts` | no | Si se marca, copia también las cuentas vinculadas (Trakt, debrid, MDBList, TMDB, AnimeSkip/IntroDB). Si no, cada perfil conserva las suyas. |
+| `copy_shared_services` | sí | Servicios compartidos: copia los ajustes **y las claves de API** de TMDB, MDBList, debrid integrado (Real-Debrid, Premiumize, TorBox), AnimeSkip e IntroDB. Así no hay que meterlas a mano en cada perfil. |
+| `copy_trakt` | no | Ajustes de Trakt. Trakt es una cuenta personal: si se comparte, lo que vea cada perfil se marca como visto en la misma cuenta. |
 | `copy_track_preferences` | no | Pistas de audio y subtítulos recordadas en cada título. Si no se marca, cada perfil conserva las suyas. |
 | `confirm` | | `COPIAR AJUSTES` |
 
-En modo prueba, el log lista por perfil y plataforma qué ajustes cambiarían, sin mostrar sus valores.
+En modo prueba, el log lista por perfil y plataforma qué ajustes cambiarían, sin mostrar sus valores. Las claves de API se enmascaran siempre en el log.
 
 **Después de aplicarlo**, reinicia la app (o cambia de perfil) en cada dispositivo: Nuvio descarga los ajustes de la nube al arrancar.
 
