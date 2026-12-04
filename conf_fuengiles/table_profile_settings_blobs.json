@@ -195,7 +195,7 @@
           },
           "stream_auto_play_mode": {
             "type": "string",
-            "value": "FIRST_STREAM"
+            "value": "MANUAL"
           },
           "subtitle_outline_color": {
             "type": "int",
@@ -336,7 +336,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-04T12:01:12.321088+00:00",
+    "updated_at": "2026-12-04T14:37:27.612984+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   }
 ]

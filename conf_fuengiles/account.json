@@ -8,16 +8,16 @@
   "aud": "authenticated",
   "confirmed_at": "2026-11-29T21:13:55.381513Z",
   "created_at": "2026-11-29T21:13:55.376093Z",
-  "email": "fuentesgilfamily@gmail.com",
+  "email": "fuen…[oculto 26]",
   "email_confirmed_at": "2026-11-29T21:13:55.381513Z",
   "id": "27442522-b429-4c54-bd8e-04202afef6c2",
   "identities": [
     {
       "created_at": "2026-11-29T21:13:55.378963Z",
-      "email": "fuentesgilfamily@gmail.com",
+      "email": "fuen…[oculto 26]",
       "id": "27442522-b429-4c54-bd8e-04202afef6c2",
       "identity_data": {
-        "email": "fuentesgilfamily@gmail.com",
+        "email": "fuen…[oculto 26]",
         "email_verified": false,
         "phone_verified": false,
         "sub": "27442522-b429-4c54-bd8e-04202afef6c2"
@@ -30,13 +30,13 @@
     }
   ],
   "is_anonymous": false,
-  "last_sign_in_at": "2026-12-04T13:46:48.765706Z",
+  "last_sign_in_at": "2026-12-04T16:29:53.84207Z",
   "phone": "",
   "recovery_sent_at": "2026-12-04T13:26:18.510085Z",
   "role": "authenticated",
-  "updated_at": "2026-12-04T13:46:48.767371Z",
+  "updated_at": "2026-12-04T16:29:53.844252Z",
   "user_metadata": {
-    "email": "fuentesgilfamily@gmail.com",
+    "email": "fuen…[oculto 26]",
     "email_verified": true,
     "phone_verified": false,
     "sub": "27442522-b429-4c54-bd8e-04202afef6c2"
