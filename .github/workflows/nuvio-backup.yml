@@ -212,16 +212,18 @@ jobs:
           for f in "$RAW"/*.json; do
             name=$(basename "$f")
             jq -S -f "$RUNNER_TEMP/ofuscar.jq" "$f" > "$PUBLIC_DIR/$name"
+            NORM="$RUNNER_TEMP/norm.json"
+            jq -S . "$f" > "$NORM"
 
             # Si la ofuscación cambió algo, el fichero tiene secretos -> guardar también cifrado
-            if ! cmp -s <(jq -S . "$f") "$PUBLIC_DIR/$name"; then
+            if ! cmp -s "$NORM" "$PUBLIC_DIR/$name"; then
               PRODUCED["$name.gpg"]=1
               # Huella HMAC del contenido en claro: solo se re-cifra si cambia (evita commits diarios)
-              mac=$(jq -S . "$f" | openssl dgst -sha256 -hmac "$BACKUP_PASSPHRASE" -r | cut -d' ' -f1)
+              mac=$(openssl dgst -sha256 -hmac "$BACKUP_PASSPHRASE" -r < "$NORM" | cut -d' ' -f1)
               if [ "$(cat "$ENC_DIR/$name.hmac" 2>/dev/null)" != "$mac" ]; then
-                jq -S . "$f" | gpg --batch --yes --quiet --pinentry-mode loopback \
+                gpg --batch --yes --quiet --pinentry-mode loopback \
                   --passphrase-file "$PASSFILE" --symmetric --cipher-algo AES256 \
-                  -o "$ENC_DIR/$name.gpg"
+                  -o "$ENC_DIR/$name.gpg" "$NORM"
                 echo "$mac" > "$ENC_DIR/$name.hmac"
                 echo "Cifrado: $name"
               fi
@@ -240,7 +242,7 @@ jobs:
             exit 1
           fi
 
-          rm -rf "$RAW" "$PASSFILE"
+          rm -rf "$RAW" "$PASSFILE" "$RUNNER_TEMP/norm.json"
           ls -la "$PUBLIC_DIR" "$ENC_DIR"
 
       - name: Commit y push si hay cambios
