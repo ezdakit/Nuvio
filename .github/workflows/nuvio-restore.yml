@@ -8,6 +8,16 @@ on:
         required: true
         default: "conf_fuengiles"
         type: string
+      mode:
+        description: "What to restore. configuracion = profiles, addons, settings, home, collections (keeps library, progress and history untouched). uso = library, progress, history. completo = both. personalizado = use the checkboxes below. The INTERNAL options always follow their checkboxes."
+        required: true
+        default: "configuracion"
+        type: choice
+        options:
+          - configuracion
+          - uso
+          - completo
+          - personalizado
       profile_filter:
         description: "Profile indexes to restore: all, 1, or comma-separated (1,2)"
         required: true
@@ -98,7 +108,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: nuvio-restore
+  group: nuvio-write
   cancel-in-progress: false
 
 jobs:
@@ -109,6 +119,7 @@ jobs:
       NUVIO_URL: https://api.nuvio.tv
       BACKUP_DIR: ${{ inputs.backup_dir }}
       PROFILE_FILTER: ${{ inputs.profile_filter }}
+      MODE: ${{ inputs.mode }}
       DRY_RUN: ${{ inputs.dry_run }}
       CONFIRM: ${{ inputs.confirm }}
       NUVIO_EMAIL: ${{ secrets.NUVIO_EMAIL }}
@@ -227,6 +238,34 @@ jobs:
         run: |
           set -Eeuo pipefail
           BACKUP_DIR="${RESTORE_DIR:?decrypt step did not run}"
+
+          # Mode presets override the checkboxes (except INTERNAL ones, which always follow their checkbox)
+          set_group() {  # set_group <true|false> VAR...
+            local v="$1"; shift
+            for n in "$@"; do printf -v "$n" '%s' "$v"; done
+          }
+          CONFIG_VARS=(RESTORE_PROFILES RESTORE_ADDONS RESTORE_SETTINGS RESTORE_HOME RESTORE_COLLECTIONS)
+          USAGE_VARS=(RESTORE_LIBRARY RESTORE_WATCH_PROGRESS RESTORE_WATCHED_ITEMS)
+          case "$MODE" in
+            configuracion) set_group true "${CONFIG_VARS[@]}"; set_group false "${USAGE_VARS[@]}" RESTORE_CALENDAR_SERIES ;;
+            uso)           set_group false "${CONFIG_VARS[@]}"; set_group true "${USAGE_VARS[@]}" ;;
+            completo)      set_group true "${CONFIG_VARS[@]}" "${USAGE_VARS[@]}" ;;
+            personalizado) ;;
+            *) echo "::error::Unknown mode: $MODE"; exit 1 ;;
+          esac
+          if [[ "$RESTORE_PROFILES" == "true" && "$PROFILE_FILTER" != "all" && "$PROFILE_FILTER" != "ALL" ]]; then
+            if [[ "$MODE" == "personalizado" ]]; then
+              echo "::error::restore_profiles requires profile_filter=all because sync_push_profiles is a full replace."; exit 1
+            fi
+            echo "::notice::profile_filter=$PROFILE_FILTER: profiles are skipped (they can only be restored with all)."
+            RESTORE_PROFILES=false
+          fi
+
+          echo "Mode: $MODE"
+          for n in "${CONFIG_VARS[@]}" "${USAGE_VARS[@]}" RESTORE_PLUGINS RESTORE_PROVIDER_CREDENTIALS \
+                   RESTORE_TRACKER_TOKENS RESTORE_TRACKER_SETTINGS RESTORE_MEDIA_SERVERS RESTORE_CALENDAR_SERIES; do
+            printf '  %-30s %s\n' "${n#RESTORE_}" "${!n}"
+          done
 
           selected_profile() {
             local p="$1"
