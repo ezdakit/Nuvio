@@ -55,6 +55,11 @@ on:
         required: true
         default: false
         type: boolean
+      copy_track_preferences:
+        description: "Copiar las pistas de audio/subtítulos recordadas por título (normalmente personales de cada perfil)"
+        required: true
+        default: false
+        type: boolean
       dry_run:
         description: "Prueba: mostrar qué cambiaría sin modificar Nuvio"
         required: true
@@ -87,6 +92,7 @@ jobs:
       TARGET_EXPERIENCE_MODE: ${{ inputs.target_experience_mode }}
       COPY_COLLECTIONS: ${{ inputs.copy_collections }}
       COPY_ACCOUNTS: ${{ inputs.copy_accounts }}
+      COPY_TRACKS: ${{ inputs.copy_track_preferences }}
       DRY_RUN: ${{ inputs.dry_run }}
       CONFIRM: ${{ inputs.confirm }}
       NUVIO_EMAIL: ${{ secrets.NUVIO_EMAIL }}
@@ -158,24 +164,37 @@ jobs:
           # Si copy_accounts=false se conserva lo que ya tenga el perfil de destino.
           ACCOUNT_SECTIONS='["debrid_settings","mdblist_settings","tmdb_settings","trakt_settings","trakt_settings_payload","trakt_comments_settings","animeskip_settings"]'
           ACCOUNT_KEYS='{"player_settings":["animeskip_client_id","introdb_api_key"]}'
+          # Pistas de audio/subtítulos recordadas por título: personales de cada perfil.
+          TRACK_SECTIONS='["track_preference"]'
 
-          # merge_settings <origen.json> <destino.json>: features del origen, con las cuentas del destino
+          # Secciones que se conservan del destino en lugar de copiarlas
+          KEEP_SECTIONS='[]'; KEEP_KEYS='{}'
+          if [[ "$COPY_ACCOUNTS" != "true" ]]; then KEEP_SECTIONS="$ACCOUNT_SECTIONS"; KEEP_KEYS="$ACCOUNT_KEYS"; fi
+          if [[ "$COPY_TRACKS" != "true" ]]; then KEEP_SECTIONS=$(jq -nc --argjson a "$KEEP_SECTIONS" --argjson b "$TRACK_SECTIONS" '$a + $b'); fi
+
+          # merge_settings <origen.json> <destino.json>: features del origen, conservando del destino
+          # las secciones de KEEP_SECTIONS y las claves de KEEP_KEYS
           merge_settings() {
             jq -n --slurpfile s "$1" --slurpfile t "$2" \
-                  --argjson secs "$ACCOUNT_SECTIONS" --argjson keys "$ACCOUNT_KEYS" --arg accounts "$COPY_ACCOUNTS" '
+                  --argjson secs "$KEEP_SECTIONS" --argjson keys "$KEEP_KEYS" '
               ($s[0]) as $src | ($t[0] // {}) as $dst |
-              if $accounts == "true" then $src else
-                $src
-                | .features = (
-                    ($src.features // {}) as $sf | ($dst.features // {}) as $df |
-                    reduce $secs[] as $k ($sf;
-                      if $df | has($k) then .[$k] = $df[$k] else del(.[$k]) end)
-                    | reduce ($keys | to_entries[]) as $e (.;
+              $src
+              | .features = (
+                  ($src.features // {}) as $sf | ($dst.features // {}) as $df |
+                  reduce $secs[] as $k ($sf;
+                    if $df | has($k) then .[$k] = $df[$k] else del(.[$k]) end)
+                  | reduce ($keys | to_entries[]) as $e (.;
+                      if has($e.key) or ($df | has($e.key)) then
                         .[$e.key] = (
                           ((.[$e.key] // {}) | with_entries(select(.key as $x | $e.value | index($x) | not)))
-                          + (($df[$e.key] // {}) | with_entries(select(.key as $x | $e.value | index($x)))) ))
-                  )
-              end'
+                          + (($df[$e.key] // {}) | with_entries(select(.key as $x | $e.value | index($x)))) )
+                      else . end)
+                )'
+          }
+
+          # same_json <a.json> <b.json>: true si el contenido es igual
+          same_json() {
+            jq -en --slurpfile a "$1" --slurpfile b "$2" '$a[0] == $b[0]' >/dev/null
           }
 
           # changed_keys <antes.json> <después.json>: lista de secciones/claves que cambian (sin valores)
@@ -215,7 +234,7 @@ jobs:
             avanzado) EXPERIENCE_VALUE=ADVANCED ;;
             *)        EXPERIENCE_VALUE="" ;;
           esac
-          echo "Prueba (dry run): $DRY_RUN   Copiar cuentas: $COPY_ACCOUNTS   Interfaz destino: $TARGET_EXPERIENCE_MODE"
+          echo "Prueba (dry run): $DRY_RUN   Copiar cuentas: $COPY_ACCOUNTS   Copiar pistas: $COPY_TRACKS   Interfaz destino: $TARGET_EXPERIENCE_MODE"
 
           # --- Datos del origen ---
           get "profile_settings_blobs?select=profile_id,platform,settings_json&profile_id=eq.$SOURCE" "$WORK/src_settings.json"
@@ -249,7 +268,7 @@ jobs:
                 echo "  Ajustes [$P]:"
                 jq '.features // {}' "$WORK/d.json" > "$WORK/df.json"; jq '.features // {}' "$WORK/new.json" > "$WORK/nf.json"
                 changed_keys "$WORK/df.json" "$WORK/nf.json"
-                if cmp -s <(jq -S . "$WORK/d.json") <(jq -S . "$WORK/new.json"); then continue; fi
+                if same_json "$WORK/d.json" "$WORK/new.json"; then continue; fi
                 push sync_push_profile_settings_blob "$(jq -nc --argjson p "$T" --arg pl "$P" --slurpfile s "$WORK/new.json" \
                   '{p_profile_id:$p,p_platform:$pl,p_settings_json:$s[0]}')"
               done
@@ -263,7 +282,7 @@ jobs:
                 jq --arg p "$P" '[.[] | select(.platform == $p)][0].settings_json // {}' "$WORK/dst_home.json" > "$WORK/d.json"
                 echo "  Inicio [$P]:"
                 changed_keys "$WORK/d.json" "$WORK/s.json"
-                if cmp -s <(jq -S . "$WORK/d.json") <(jq -S . "$WORK/s.json"); then continue; fi
+                if same_json "$WORK/d.json" "$WORK/s.json"; then continue; fi
                 push sync_push_home_catalog_settings "$(jq -nc --argjson p "$T" --arg pl "$P" --slurpfile s "$WORK/s.json" \
                   '{p_profile_id:$p,p_platform:$pl,p_settings_json:$s[0]}')"
               done < <(jq -c '.[]' "$WORK/src_home.json")
