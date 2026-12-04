@@ -1,5 +1,55 @@
 [
   {
+    "added_at": 1796404796895,
+    "addon_base_url": "",
+    "background": "https://image.tmdb.org/t/p/w1280/aHj7d7wSLqrg5cjAcgHhiGr97Ih.jpg",
+    "content_id": "tt14107334",
+    "content_type": "movie",
+    "created_at": "2026-12-04T17:19:57.274881+00:00",
+    "description": "En una América distópica en el año 2025, Ben Richards participa en el violento reality show \"The Running Man\" con el fin de ganar suficiente dinero para revivir a su hija gravemente enferma.",
+    "genres": [
+      "Acción",
+      "Suspense",
+      "Ciencia ficción"
+    ],
+    "id": "585571b5-8d60-4653-9091-3381aaa01a40",
+    "imdb_rating": 6.3,
+    "logo": null,
+    "name": "The Running Man",
+    "poster": "https://images.metahub.space/poster/small/tt14107334/img",
+    "poster_shape": "POSTER",
+    "profile_id": 1,
+    "release_info": "2025",
+    "updated_at": "2026-12-04T17:19:57.274881+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1796404686371,
+    "addon_base_url": "",
+    "background": "https://image.tmdb.org/t/p/w1280/2o9FzuBzCqrDTdlHRuEVnGD2d5h.jpg",
+    "content_id": "tt36583977",
+    "content_type": "movie",
+    "created_at": "2026-12-04T17:18:06.743398+00:00",
+    "description": "Dos amigas se quedan varadas en el místico mundo de Nakali, donde su único escape podría costarles su vida compartida de recuerdos.",
+    "genres": [
+      "Animación",
+      "Fantasía",
+      "Aventura",
+      "Familia",
+      "Comedia"
+    ],
+    "id": "154c61f4-225f-40b5-b3b7-5f35cbca35a0",
+    "imdb_rating": 7.7,
+    "logo": null,
+    "name": "La isla olvidada",
+    "poster": "https://images.metahub.space/poster/small/tt36583977/img",
+    "poster_shape": "POSTER",
+    "profile_id": 1,
+    "release_info": "2026",
+    "updated_at": "2026-12-04T17:18:06.743398+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
     "added_at": 1796395002848,
     "addon_base_url": "https://v3-cinemeta.strem.io",
     "background": "https://images.metahub.space/background/medium/tt0412142/img",
@@ -202,30 +252,6 @@
     "profile_id": 1,
     "release_info": "2026-",
     "updated_at": "2026-12-01T16:26:08.173433+00:00",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
-  },
-  {
-    "added_at": 1796141959579,
-    "addon_base_url": null,
-    "background": "https://image.tmdb.org/t/p/original/kgVE5TVF1luXr19kRxu0vDLYOS.jpg",
-    "content_id": "tt6601950",
-    "content_type": "series",
-    "created_at": "2026-12-01T16:19:19.578675+00:00",
-    "description": "\"Félix\" es la historia de una búsqueda. Un thriller romántico lleno de humor y misterio que transcurre a lo largo de 10 días de acción y sorpresas donde nada es lo que parece y donde todo es posible. Félix (Leonardo Sbaraglia), un hombre normal y corriente de vida tranquila y solitaria, un buen día se cruza en el camino de Julia (Mi Hoa Lee), una mujer de origen asiático a la que apenas conoce pero de la que se enamora. Unos cuantos encuentros casuales y una noche en un hotel son todo lo que les une. Eso, y vivir en una pequeña ciudad rodeada de montañas nevadas, pistas de esquí y vacas.",
-    "genres": [
-      "Drama",
-      "Comedia",
-      "Misterio"
-    ],
-    "id": "5ae6f486-6622-4fe1-9362-2e5b734bbb8e",
-    "imdb_rating": 6.6,
-    "logo": null,
-    "name": "Félix",
-    "poster": "https://image.tmdb.org/t/p/w500/x7K3Tpm7AKMuGeEI6J64yP0pMRR.jpg",
-    "poster_shape": "POSTER",
-    "profile_id": 1,
-    "release_info": "2018",
-    "updated_at": "2026-12-01T16:19:19.578675+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
