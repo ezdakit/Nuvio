@@ -119,12 +119,49 @@ jobs:
       - name: Checkout backup
         uses: actions/checkout@v4
 
+      - name: Decrypt sensitive files
+        shell: bash
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -Eeuo pipefail
+          [[ -d "$BACKUP_DIR" ]] || { echo "::error::Backup directory not found: $BACKUP_DIR"; exit 1; }
+
+          # Working copy outside the repo: readable files + decrypted files on top
+          WORK="$RUNNER_TEMP/restore"
+          mkdir -p "$WORK"; chmod 700 "$WORK"
+          cp "$BACKUP_DIR"/*.json "$WORK"/ 2>/dev/null || true
+
+          shopt -s nullglob
+          ENC=("$BACKUP_DIR"/encrypted/*.json.gpg)
+          if (( ${#ENC[@]} > 0 )); then
+            [[ -n "${BACKUP_PASSPHRASE:-}" ]] || { echo "::error::Define the BACKUP_PASSPHRASE secret to decrypt the backup."; exit 1; }
+            PASSFILE="$RUNNER_TEMP/pass"
+            printf '%s' "$BACKUP_PASSPHRASE" > "$PASSFILE"; chmod 600 "$PASSFILE"
+            for g in "${ENC[@]}"; do
+              name=$(basename "$g" .gpg)
+              gpg --batch --yes --quiet --pinentry-mode loopback --passphrase-file "$PASSFILE" \
+                --decrypt -o "$WORK/$name" "$g" || { echo "::error::Could not decrypt $name (wrong BACKUP_PASSPHRASE?)"; exit 1; }
+              echo "Decrypted: $name"
+            done
+            rm -f "$PASSFILE"
+          fi
+
+          # Never push obfuscated values back to Nuvio
+          LEFT=$(grep -l '…\[oculto' "$WORK"/*.json || true)
+          if [[ -n "$LEFT" ]]; then
+            echo "::error::These files still contain obfuscated values and have no encrypted copy: $LEFT"
+            exit 1
+          fi
+
+          echo "RESTORE_DIR=$WORK" >> "$GITHUB_ENV"
+
       - name: Validate inputs and backup files
         shell: bash
         run: |
           set -Eeuo pipefail
+          BACKUP_DIR="${RESTORE_DIR:?decrypt step did not run}"
 
-          [[ -d "$BACKUP_DIR" ]] || { echo "::error::Backup directory not found: $BACKUP_DIR"; exit 1; }
           command -v jq >/dev/null
 
           if [[ "$DRY_RUN" != "true" && "$CONFIRM" != "RESTORE NUVIO" ]]; then
@@ -189,6 +226,7 @@ jobs:
           RESTORE_CALENDAR_SERIES: ${{ inputs.restore_calendar_series }}
         run: |
           set -Eeuo pipefail
+          BACKUP_DIR="${RESTORE_DIR:?decrypt step did not run}"
 
           selected_profile() {
             local p="$1"
@@ -277,7 +315,7 @@ jobs:
               require_file "$BACKUP_DIR/table_addons.json"
               ITEMS=$(jq --argjson p "$PROFILE_ID" '[.[] | select(.profile_id == $p) |
                 {url,name,enabled,sort_order} | with_entries(select(.value != null))]' "$BACKUP_DIR/table_addons.json")
-              rpc sync_push_addons "$(jq -nc --argjson p "$PROFILE_ID" --argjson items "$ITEMS" '{p_profile_id:$p,p_addons:$items}')"
+              rpc sync_push_addons "$(jq -nc --argjson p "$PROFILE_ID" --argjson items "$ITEMS" '{p_profile_id:$p,p_addons:$items}')" true
             fi
 
             # 3. Public settings, one call per platform.
@@ -317,7 +355,7 @@ jobs:
                 with_entries(select(.value != null))] | _nwise(500)' "$FILE" |
               while IFS= read -r BATCH; do
                 [[ $(jq 'length' <<<"$BATCH") -gt 0 ]] || continue
-                rpc sync_push_library_items "$(jq -nc --argjson p "$PROFILE_ID" --arg client "github-nuvio-restore" --argjson items "$BATCH" '{p_profile_id:$p,p_origin_client_id:$client,p_items:$items}')"
+                rpc sync_push_library_items "$(jq -nc --argjson p "$PROFILE_ID" --arg client "github-nuvio-restore" --argjson items "$BATCH" '{p_profile_id:$p,p_origin_client_id:$client,p_items:$items}')" true
               done
             fi
 

@@ -15,7 +15,10 @@ permissions:
 
 env:
   NUVIO_URL: https://api.nuvio.tv
-  OUT_DIR: conf_fuengiles
+  # Carpeta del repo: copia LEGIBLE con los secretos ofuscados (no sirve para restaurar)
+  PUBLIC_DIR: conf_fuengiles
+  # Subcarpeta con los ficheros sensibles completos, cifrados con GPG (AES-256)
+  ENC_SUBDIR: encrypted
   # "false" para NO guardar credenciales de proveedores ni tokens de trackers
   INCLUDE_CREDENTIALS: "true"
 
@@ -25,6 +28,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Comprobar la contraseña de cifrado
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "${BACKUP_PASSPHRASE:-}" ]; then
+            echo "::error::Falta el secret BACKUP_PASSPHRASE: sin él no se puede cifrar y no se guarda nada."
+            exit 1
+          fi
+
       - name: Descargar configuración de Nuvio
         env:
           NUVIO_EMAIL: ${{ secrets.NUVIO_EMAIL }}
@@ -32,6 +44,8 @@ jobs:
           NUVIO_PUBLISHABLE_KEY: ${{ secrets.NUVIO_PUBLISHABLE_KEY }}
           DISCOVER: ${{ inputs.discover }}
         run: |
+          # La descarga en claro va a una carpeta temporal del runner, nunca al repo
+          OUT_DIR="$RUNNER_TEMP/raw"
           set -u -o pipefail
           set +e   # un endpoint fallido avisa pero no mata el script
           mkdir -p "$OUT_DIR"
@@ -146,9 +160,92 @@ jobs:
           ls -la "$OUT_DIR"
           exit 0
 
+      - name: Ofuscar (copia legible) y cifrar (copia restaurable)
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -Eeuo pipefail
+          RAW="$RUNNER_TEMP/raw"
+          ENC_DIR="$PUBLIC_DIR/$ENC_SUBDIR"
+          mkdir -p "$PUBLIC_DIR" "$ENC_DIR"
+          PASSFILE="$RUNNER_TEMP/pass"
+          printf '%s' "$BACKUP_PASSPHRASE" > "$PASSFILE"; chmod 600 "$PASSFILE"
+
+          # Filtro jq de ofuscación: claves *_key/token/secret/password/email,
+          # claves debrid en URLs (alldebrid=...), JWT y segmentos-token de URLs de addons.
+          cat > "$RUNNER_TEMP/ofuscar.jq" <<'JQ'
+          # Ofusca secretos dejando el JSON legible: "abcd…[oculto 32]"
+          def mask:
+            if type != "string" or length == 0 then .
+            elif length <= 6 then "…[oculto]"
+            else .[0:4] + "…[oculto " + (length | tostring) + "]" end;
+
+          def sensitive_key:
+            ascii_downcase
+            | test("(^|_)(api_?key|apikey|token|access_token|refresh_token|id_token|secret|client_secret|client_id|password|passphrase|pin|email|phone)$");
+
+          def scrub:
+            # Claves de debrid / API incrustadas en URLs o textos (Torrentio: alldebrid=XXXX)
+            gsub("(?<k>(?:alldebrid|realdebrid|premiumize|torbox|debridlink|offcloud|putio|easydebrid|api_?key|apikey|token|key)=)(?<v>[A-Za-z0-9_.-]{8,})";
+                 "\(.k)\(.v | mask)"; "i")
+            # JWT sueltos
+            | gsub("(?<j>eyJ[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,})"; "\(.j | mask)")
+            # Segmentos de ruta tipo token en URLs (código de Pelis, enc_ de Peerflix, configs de AIOStreams...)
+            | if test("^https?://") and (test("^https?://image\\.tmdb\\.org/") | not) then
+                gsub("/(?<t>[A-Za-z0-9_-]{16,})(?=/|\\?|$)"; "/\(.t | mask)")
+              else . end;
+
+          def ofuscar:
+            walk(
+              if type == "object" then
+                with_entries(
+                  if (.key | sensitive_key) and (.value | type) == "string" and (.value | length) > 0
+                  then .value |= mask else . end)
+              elif type == "string" then scrub
+              else . end);
+
+          ofuscar
+          JQ
+
+          shopt -s nullglob
+          declare -A PRODUCED=()
+          for f in "$RAW"/*.json; do
+            name=$(basename "$f")
+            jq -S -f "$RUNNER_TEMP/ofuscar.jq" "$f" > "$PUBLIC_DIR/$name"
+
+            # Si la ofuscación cambió algo, el fichero tiene secretos -> guardar también cifrado
+            if ! cmp -s <(jq -S . "$f") "$PUBLIC_DIR/$name"; then
+              PRODUCED["$name.gpg"]=1
+              # Huella HMAC del contenido en claro: solo se re-cifra si cambia (evita commits diarios)
+              mac=$(jq -S . "$f" | openssl dgst -sha256 -hmac "$BACKUP_PASSPHRASE" -r | cut -d' ' -f1)
+              if [ "$(cat "$ENC_DIR/$name.hmac" 2>/dev/null)" != "$mac" ]; then
+                jq -S . "$f" | gpg --batch --yes --quiet --pinentry-mode loopback \
+                  --passphrase-file "$PASSFILE" --symmetric --cipher-algo AES256 \
+                  -o "$ENC_DIR/$name.gpg"
+                echo "$mac" > "$ENC_DIR/$name.hmac"
+                echo "Cifrado: $name"
+              fi
+            fi
+          done
+
+          # Quitar cifrados de ficheros que ya no existen o ya no tienen secretos
+          for g in "$ENC_DIR"/*.gpg; do
+            b=$(basename "$g")
+            [ -n "${PRODUCED[$b]:-}" ] || { rm -f "$g" "${g%.gpg}.hmac"; echo "Eliminado cifrado obsoleto: $b"; }
+          done
+
+          # Comprobación final: ningún secreto conocido puede quedar en claro en la copia legible
+          if grep -rlE 'alldebrid=[A-Za-z0-9]{12,}|"api_key": *"[A-Za-z0-9]{20,}"|eyJ[A-Za-z0-9_-]{20,}\.' "$PUBLIC_DIR"/*.json; then
+            echo "::error::Quedan secretos sin ofuscar en los ficheros anteriores. No se hace commit."
+            exit 1
+          fi
+
+          rm -rf "$RAW" "$PASSFILE"
+          ls -la "$PUBLIC_DIR" "$ENC_DIR"
+
       - name: Commit y push si hay cambios
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$OUT_DIR"
+          git add "$PUBLIC_DIR"
           git diff --cached --quiet || { git commit -m "Backup Nuvio $(date -u +%F)"; git push; }

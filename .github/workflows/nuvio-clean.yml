@@ -1,0 +1,158 @@
+name: Limpiar configuración Nuvio
+
+# Limpia restos de addons y colecciones que ya no existen, trabajando sobre el estado
+# ACTUAL de la cuenta (no sobre el backup):
+#   - Pantalla de inicio: quita catálogos de addons desinstalados y colecciones borradas,
+#     añade las colecciones que falten, pone primero las colecciones "fijadas arriba"
+#     y renumera las posiciones (0, 1, 2...).
+#   - Ajustes por plataforma: quita del hero los catálogos que ya no existen y
+#     normaliza el idioma TMDB (es-Es -> es-ES).
+# Los filtros están en la carpeta cleanup/ del repo.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Solo mostrar los cambios, sin escribir en Nuvio"
+        type: boolean
+        default: true
+      confirm:
+        description: "Para aplicar de verdad escribe: LIMPIAR NUVIO"
+        type: string
+        default: ""
+      clean_home:
+        description: "Limpiar la pantalla de inicio"
+        type: boolean
+        default: true
+      clean_settings:
+        description: "Limpiar ajustes (hero de TV, idioma TMDB)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nuvio-write
+  cancel-in-progress: false
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NUVIO_URL: https://api.nuvio.tv
+      DRY_RUN: ${{ inputs.dry_run }}
+      CONFIRM: ${{ inputs.confirm }}
+      CLEAN_HOME: ${{ inputs.clean_home }}
+      CLEAN_SETTINGS: ${{ inputs.clean_settings }}
+      NUVIO_EMAIL: ${{ secrets.NUVIO_EMAIL }}
+      NUVIO_PASSWORD: ${{ secrets.NUVIO_PASSWORD }}
+      NUVIO_PUBLISHABLE_KEY: ${{ secrets.NUVIO_PUBLISHABLE_KEY }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Limpiar
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          if [[ "$DRY_RUN" != "true" && "$CONFIRM" != "LIMPIAR NUVIO" ]]; then
+            echo "::error::Para aplicar los cambios escribe confirm=LIMPIAR NUVIO (o deja dry_run activado)."
+            exit 1
+          fi
+
+          W="$RUNNER_TEMP/clean"; mkdir -p "$W/antes" "$W/despues"
+
+          # --- Login ---
+          TOKEN=$(jq -nc --arg e "$NUVIO_EMAIL" --arg p "$NUVIO_PASSWORD" '{email:$e,password:$p}' \
+            | curl -fsS "$NUVIO_URL/auth/v1/token?grant_type=password" \
+                -H "apikey: $NUVIO_PUBLISHABLE_KEY" -H "Content-Type: application/json" -d @- \
+            | jq -r .access_token)
+          [[ -n "$TOKEN" && "$TOKEN" != "null" ]] || { echo "::error::Login fallido"; exit 1; }
+          echo "::add-mask::$TOKEN"
+          HDR=(-H "apikey: $NUVIO_PUBLISHABLE_KEY" -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json")
+
+          get()  { curl -fsS "$NUVIO_URL/rest/v1/$1" "${HDR[@]}"; }
+          rpc_read() { curl -fsS -X POST "$NUVIO_URL/rest/v1/rpc/$1" "${HDR[@]}" -d "$2"; }
+          rpc_write() {
+            if [[ "$DRY_RUN" == "true" ]]; then echo "DRY RUN: no se escribe $1"; return 0; fi
+            local code; code=$(curl -sS -o "$W/resp" -w '%{http_code}' -X POST "$NUVIO_URL/rest/v1/rpc/$1" \
+              "${HDR[@]}" -H "Prefer: return=minimal" -d "$2")
+            [[ "$code" -ge 200 && "$code" -lt 300 ]] || { echo "::error::$1 -> HTTP $code: $(head -c 300 "$W/resp")"; exit 1; }
+            echo "OK: $1"
+          }
+
+          # --- Estado actual ---
+          get "addons?select=profile_id,url,enabled"                       > "$W/addons.json"
+          get "home_catalog_settings?select=*"                             > "$W/antes/home.json"
+          get "profile_settings_blobs?select=*"                            > "$W/antes/ajustes.json"
+          PROFILES=$(jq -r '[.[].profile_id] | unique | .[]' "$W/addons.json" "$W/antes/home.json" "$W/antes/ajustes.json" | sort -nu)
+
+          # --- Catálogos que existen de verdad (manifest de cada addon instalado) ---
+          : > "$W/catalogos.jsonl"
+          while IFS=$'\t' read -r P URL; do
+            M=$(curl -fsS --max-time 30 "$URL") || { echo "::error::No se pudo leer un manifest del perfil $P; se aborta para no borrar nada por error."; exit 1; }
+            jq -c --argjson p "$P" '{p:$p, id:.id, cats:[.catalogs[]? | {type, id}]}' <<<"$M" >> "$W/catalogos.jsonl"
+          done < <(jq -r '.[] | [.profile_id, .url] | @tsv' "$W/addons.json")
+
+          cp "$W/antes/home.json" "$W/despues/home.json"
+          cp "$W/antes/ajustes.json" "$W/despues/ajustes.json"
+
+          for P in $PROFILES; do
+            echo "===== Perfil $P ====="
+            VALIDOS=$(jq -sc --argjson p "$P" '[.[] | select(.p == $p) | .id as $a | .cats[] | "\($a):\(.type):\(.id)"] | unique' "$W/catalogos.jsonl")
+            VALIDOS_HERO=$(jq -sc --argjson p "$P" '[.[] | select(.p == $p) | .id as $a | .cats[] | "\($a)_\(.type)_\(.id)"] | unique' "$W/catalogos.jsonl")
+            COLS=$(rpc_read sync_pull_collections "{\"p_profile_id\":$P}" \
+              | jq -c '(.[0].collections_json // []) | map({id, pinToTop: (.pinToTop // false)})')
+            echo "Catálogos válidos: $(jq length <<<"$VALIDOS")  ·  Colecciones: $(jq length <<<"$COLS")"
+
+            if [[ "$CLEAN_HOME" == "true" ]]; then
+              while IFS= read -r ROW; do
+                PLAT=$(jq -r .platform <<<"$ROW")
+                NEW=$(jq -c --argjson validos "$VALIDOS" --argjson colecciones "$COLS" -f cleanup/limpiar_home.jq <<<"$ROW")
+                ANTES=$(jq '.settings_json.items | length' <<<"$ROW"); DESP=$(jq '.settings_json.items | length' <<<"$NEW")
+                echo "Inicio [$PLAT]: $ANTES -> $DESP entradas"
+                jq -r --argjson a "$ROW" '.settings_json.items as $n
+                  | ($a.settings_json.items | map(.key)) - ($n | map(.key)) | .[] | "  - quitado: \(.)"' <<<"$NEW"
+                jq -r --argjson a "$ROW" '($a.settings_json.items | map(.key)) as $old
+                  | .settings_json.items[] | select(.key as $k | $old | index($k) | not) | "  + añadido: \(.key)"' <<<"$NEW"
+                jq -r '.settings_json.items[] | "  \(.order)\t\(if .enabled then "visible" else "oculto " end)\t\(.key)"' <<<"$NEW"
+                jq --argjson n "$NEW" 'map(if .id == $n.id then $n else . end)' "$W/despues/home.json" > "$W/t" && mv "$W/t" "$W/despues/home.json"
+                if ! jq -e --argjson a "$ROW" '. == $a' <<<"$NEW" >/dev/null; then
+                  rpc_write sync_push_home_catalog_settings "$(jq -nc --argjson p "$P" --arg plat "$PLAT" --argjson n "$NEW" \
+                    '{p_profile_id:$p, p_platform:$plat, p_settings_json:$n.settings_json}')"
+                else
+                  echo "  (sin cambios)"
+                fi
+              done < <(jq -c --argjson p "$P" '.[] | select(.profile_id == $p)' "$W/antes/home.json")
+            fi
+
+            if [[ "$CLEAN_SETTINGS" == "true" ]]; then
+              while IFS= read -r ROW; do
+                PLAT=$(jq -r .platform <<<"$ROW")
+                NEW=$(jq -c --argjson validos "$VALIDOS_HERO" -f cleanup/limpiar_ajustes.jq <<<"$ROW")
+                if jq -e --argjson a "$ROW" '. == $a' <<<"$NEW" >/dev/null; then
+                  echo "Ajustes [$PLAT]: sin cambios"; continue
+                fi
+                echo "Ajustes [$PLAT]:"
+                diff <(jq -S '.settings_json.features | {layout_settings, tmdb_settings}' <<<"$ROW") \
+                     <(jq -S '.settings_json.features | {layout_settings, tmdb_settings}' <<<"$NEW") | grep '^[<>]' || true
+                jq --argjson n "$NEW" 'map(if .id == $n.id then $n else . end)' "$W/despues/ajustes.json" > "$W/t" && mv "$W/t" "$W/despues/ajustes.json"
+                rpc_write sync_push_profile_settings_blob "$(jq -nc --argjson p "$P" --arg plat "$PLAT" --argjson n "$NEW" \
+                  '{p_profile_id:$p, p_platform:$plat, p_settings_json:$n.settings_json}')"
+              done < <(jq -c --argjson p "$P" '.[] | select(.profile_id == $p)' "$W/antes/ajustes.json")
+            fi
+          done
+
+          rm -f "$W/addons.json" "$W/catalogos.jsonl" "$W/resp"
+          [[ "$DRY_RUN" == "true" ]] && echo "Simulación terminada: Nuvio no se ha modificado." || echo "Limpieza aplicada."
+
+      - name: Guardar antes/después para revisar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: limpieza-nuvio
+          path: ${{ runner.temp }}/clean/
+          retention-days: 7
