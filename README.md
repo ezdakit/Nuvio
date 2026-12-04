@@ -102,6 +102,7 @@ Sirve para que todos los perfiles se comporten igual que el principal sin config
 | `copy_home` | sí | Pantalla de inicio: catálogos, orden y títulos. |
 | `copy_collections` | sí | Colecciones (**sustituye** las del perfil de destino). |
 | `copy_accounts` | no | Si se marca, copia también las cuentas vinculadas (Trakt, debrid, MDBList, TMDB, AnimeSkip/IntroDB). Si no, cada perfil conserva las suyas. |
+| `copy_track_preferences` | no | Pistas de audio y subtítulos recordadas en cada título. Si no se marca, cada perfil conserva las suyas. |
 | `confirm` | | `COPIAR AJUSTES` |
 
 En modo prueba, el log lista por perfil y plataforma qué ajustes cambiarían, sin mostrar sus valores.
