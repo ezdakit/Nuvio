@@ -128,7 +128,7 @@ jobs:
 
     steps:
       - name: Checkout backup
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Decrypt sensitive files
         shell: bash
