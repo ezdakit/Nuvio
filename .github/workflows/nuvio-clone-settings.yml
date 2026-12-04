@@ -31,6 +31,15 @@ on:
         required: true
         default: true
         type: boolean
+      target_experience_mode:
+        description: "Modo de la interfaz en los perfiles de destino (solo app de TV): sencillo, avanzado o igual que el origen"
+        required: true
+        default: "sencillo"
+        type: choice
+        options:
+          - sencillo
+          - avanzado
+          - igual_que_origen
       copy_home:
         description: "Copiar la pantalla de inicio (catálogos, orden, títulos)"
         required: true
@@ -75,6 +84,7 @@ jobs:
       PLATFORMS: ${{ inputs.platforms }}
       COPY_SETTINGS: ${{ inputs.copy_settings }}
       COPY_HOME: ${{ inputs.copy_home }}
+      TARGET_EXPERIENCE_MODE: ${{ inputs.target_experience_mode }}
       COPY_COLLECTIONS: ${{ inputs.copy_collections }}
       COPY_ACCOUNTS: ${{ inputs.copy_accounts }}
       DRY_RUN: ${{ inputs.dry_run }}
@@ -200,7 +210,12 @@ jobs:
             fi
           done
           echo "Origen: $SOURCE  ->  Destino: $(echo $TARGET_LIST | tr ' ' ',')"
-          echo "Prueba (dry run): $DRY_RUN   Copiar cuentas: $COPY_ACCOUNTS"
+          case "$TARGET_EXPERIENCE_MODE" in
+            sencillo) EXPERIENCE_VALUE=ESSENTIAL ;;
+            avanzado) EXPERIENCE_VALUE=ADVANCED ;;
+            *)        EXPERIENCE_VALUE="" ;;
+          esac
+          echo "Prueba (dry run): $DRY_RUN   Copiar cuentas: $COPY_ACCOUNTS   Interfaz destino: $TARGET_EXPERIENCE_MODE"
 
           # --- Datos del origen ---
           get "profile_settings_blobs?select=profile_id,platform,settings_json&profile_id=eq.$SOURCE" "$WORK/src_settings.json"
@@ -226,6 +241,11 @@ jobs:
                 fi
                 jq --arg p "$P" '[.[] | select(.platform == $p)][0].settings_json // {}' "$WORK/dst_settings.json" > "$WORK/d.json"
                 merge_settings "$WORK/s.json" "$WORK/d.json" > "$WORK/new.json"
+                # Modo sencillo/avanzado: solo existe en la app de TV (experience_settings.mode)
+                if [[ "$P" == "tv" && -n "$EXPERIENCE_VALUE" ]]; then
+                  jq --arg m "$EXPERIENCE_VALUE" '.features.experience_settings.mode = {"type":"string","value":$m}' \
+                    "$WORK/new.json" > "$WORK/new2.json" && mv "$WORK/new2.json" "$WORK/new.json"
+                fi
                 echo "  Ajustes [$P]:"
                 jq '.features // {}' "$WORK/d.json" > "$WORK/df.json"; jq '.features // {}' "$WORK/new.json" > "$WORK/nf.json"
                 changed_keys "$WORK/df.json" "$WORK/nf.json"
