@@ -3,12 +3,12 @@
     "addons": 5,
     "collections": 1,
     "home_catalog_settings": 1,
-    "library_items": 9,
+    "library_items": 10,
     "plugins": 0,
-    "profile_settings_blobs": 2,
+    "profile_settings_blobs": 3,
     "profile_tracker_settings": 0,
     "profiles": 1,
-    "watch_progress": 19,
+    "watch_progress": 23,
     "watched_items": 125
   },
   "data": {
@@ -64,7 +64,7 @@
         "collections_json": [],
         "created_at": "2026-11-29T21:33:53.090669+00:00",
         "profile_id": 1,
-        "updated_at": "2026-12-04T00:04:47.491719+00:00"
+        "updated_at": "2026-12-04T12:33:32.092898+00:00"
       }
     ],
     "home_catalog_settings": [
@@ -223,7 +223,7 @@
               "catalog_id": "top",
               "collection_id": "",
               "custom_title": "",
-              "enabled": true,
+              "enabled": false,
               "is_collection": false,
               "key": "com.linvo.cinemeta:movie:top",
               "order": 4,
@@ -267,7 +267,7 @@
               "catalog_id": "top",
               "collection_id": "",
               "custom_title": "",
-              "enabled": true,
+              "enabled": false,
               "is_collection": false,
               "key": "com.linvo.cinemeta:series:top",
               "order": 5,
@@ -300,7 +300,7 @@
               "catalog_id": "imdbRating",
               "collection_id": "",
               "custom_title": "",
-              "enabled": true,
+              "enabled": false,
               "is_collection": false,
               "key": "com.linvo.cinemeta:movie:imdbRating",
               "order": 6,
@@ -333,7 +333,7 @@
               "catalog_id": "imdbRating",
               "collection_id": "",
               "custom_title": "",
-              "enabled": true,
+              "enabled": false,
               "is_collection": false,
               "key": "com.linvo.cinemeta:series:imdbRating",
               "order": 7,
@@ -892,10 +892,30 @@
           ],
           "show_catalog_type": true
         },
-        "updated_at": "2026-12-04T00:08:23.781895+00:00"
+        "updated_at": "2026-12-04T07:03:40.808996+00:00"
       }
     ],
     "library_items": [
+      {
+        "added_at": 1796387779863,
+        "addon_base_url": "https://pelis-addon.com/q83yP9PWaDBAqpXEXD4R4E2g",
+        "background": "https://image.tmdb.org/t/p/w1280/wxiBsKFEOOFK8eQStWOykNORlXY.jpg",
+        "content_id": "tt23148340",
+        "content_type": "series",
+        "created_at": "2026-12-04T12:36:20.199086+00:00",
+        "description": "Cuando dos desconocidos llegan a la puerta de Pam indagando en su pasado, se desencadenan inquietantes acontecimientos que lleva a los habitantes de Crystal Lake a preguntarse: ¿Quién es realmente Pam Voorhees?",
+        "genres": [
+          "Drama",
+          "Misterio"
+        ],
+        "imdb_rating": 7.8,
+        "name": "Crystal Lake",
+        "poster": "https://images.metahub.space/poster/small/tt23148340/img",
+        "poster_shape": "POSTER",
+        "profile_id": 1,
+        "release_info": "2026–",
+        "updated_at": "2026-12-04T12:36:20.199086+00:00"
+      },
       {
         "added_at": 1796346696234,
         "addon_base_url": null,
@@ -1082,6 +1102,35 @@
     "plugins": [],
     "profile_settings_blobs": [
       {
+        "created_at": "2026-12-04T13:26:20.997095+00:00",
+        "platform": "desktop",
+        "profile_id": 1,
+        "settings_json": {
+          "features": {
+            "card_depth_style_settings_payload": "",
+            "collection_mobile_settings_payload": "",
+            "continue_watching_settings_payload": "",
+            "custom_poster_enabled_screens": "",
+            "custom_poster_url_pattern": "",
+            "debrid_settings": {},
+            "mdblist_settings": {},
+            "meta_screen_settings_payload": "{\"items\":[{\"key\":\"ACTIONS\",\"enabled\":true,\"order\":0,\"tabGroup\":null},{\"key\":\"OVERVIEW\",\"enabled\":true,\"order\":1,\"tabGroup\":null},{\"key\":\"EPISODES\",\"enabled\":true,\"order\":2,\"tabGroup\":null},{\"key\":\"PRODUCTION\",\"enabled\":true,\"order\":3,\"tabGroup\":null},{\"key\":\"CAST\",\"enabled\":true,\"order\":4,\"tabGroup\":null},{\"key\":\"COMMENTS\",\"enabled\":true,\"order\":5,\"tabGroup\":null},{\"key\":\"TRAILERS\",\"enabled\":true,\"order\":6,\"tabGroup\":null},{\"key\":\"DETAILS\",\"enabled\":true,\"order\":7,\"tabGroup\":null},{\"key\":\"COLLECTION\",\"enabled\":true,\"order\":8,\"tabGroup\":null},{\"key\":\"MORE_LIKE_THIS\",\"enabled\":true,\"order\":9,\"tabGroup\":null}],\"background_mode\":\"dominant_color\",\"cinematicBackground\":true,\"hero_trailer_playback\":false,\"tvStyleLayout\":false,\"episodeCardStyle\":\"horizontal\",\"blur_unwatched_episodes\":false,\"poster_transition_enabled\":false,\"show_overall_ratings\":true,\"episode_ratings_visibility\":\"SHOW_ALL\"}",
+            "notifications_settings": {
+              "episode_release_alerts_enabled": false
+            },
+            "player_settings": {},
+            "poster_card_style_settings_payload": "",
+            "stream_badge_settings": {},
+            "theme_settings": {},
+            "tmdb_settings": {},
+            "trakt_comments_settings": {},
+            "trakt_settings_payload": ""
+          },
+          "version": 4
+        },
+        "updated_at": "2026-12-04T13:26:20.997095+00:00"
+      },
+      {
         "created_at": "2026-11-29T21:33:53.45648+00:00",
         "platform": "mobile",
         "profile_id": 1,
@@ -1135,7 +1184,20 @@
             },
             "poster_card_style_settings_payload": "",
             "stream_badge_settings": {},
-            "theme_settings": {},
+            "theme_settings": {
+              "nav_bar_glow_enabled": {
+                "type": "boolean",
+                "value": false
+              },
+              "nav_bar_style": {
+                "type": "string",
+                "value": "adaptive"
+              },
+              "selected_theme": {
+                "type": "string",
+                "value": "WHITE"
+              }
+            },
             "tmdb_settings": {
               "tmdb_enabled": {
                 "type": "boolean",
@@ -1151,7 +1213,7 @@
           },
           "version": 4
         },
-        "updated_at": "2026-12-04T00:48:52.806108+00:00"
+        "updated_at": "2026-12-04T07:02:34.234428+00:00"
       },
       {
         "created_at": "2026-11-29T21:20:29.482034+00:00",
@@ -1227,6 +1289,10 @@
               "preferred_audio_language": {
                 "type": "string",
                 "value": "es"
+              },
+              "stream_auto_play_mode": {
+                "type": "string",
+                "value": "FIRST_STREAM"
               },
               "subtitle_outline_color": {
                 "type": "int",
@@ -1367,7 +1433,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-04T04:04:55.882311+00:00"
+        "updated_at": "2026-12-04T12:01:12.321088+00:00"
       }
     ],
     "profile_tracker_settings": [],
@@ -1386,6 +1452,54 @@
       }
     ],
     "watch_progress": [
+      {
+        "content_id": "tt36413910",
+        "content_type": "movie",
+        "duration": 7730304,
+        "episode": null,
+        "last_watched": 1796390847266,
+        "position": 4542,
+        "profile_id": 1,
+        "progress_key": "tt36413910",
+        "season": null,
+        "video_id": "tt36413910"
+      },
+      {
+        "content_id": "tt23148340",
+        "content_type": "series",
+        "duration": 3350336,
+        "episode": 1,
+        "last_watched": 1796387766407,
+        "position": 58763,
+        "profile_id": 1,
+        "progress_key": "tt23148340_s1e1",
+        "season": 1,
+        "video_id": "tt23148340:1:1"
+      },
+      {
+        "content_id": "tt34691287",
+        "content_type": "movie",
+        "duration": 6424640,
+        "episode": null,
+        "last_watched": 1796385638009,
+        "position": 73841,
+        "profile_id": 1,
+        "progress_key": "tt34691287",
+        "season": null,
+        "video_id": "tt34691287"
+      },
+      {
+        "content_id": "tt0108872",
+        "content_type": "series",
+        "duration": 2772906,
+        "episode": 1,
+        "last_watched": 1796369772542,
+        "position": 51155,
+        "profile_id": 1,
+        "progress_key": "tt0108872_s1e1",
+        "season": 1,
+        "video_id": "tt0108872:1:1"
+      },
       {
         "content_id": "tt39394153",
         "content_type": "series",
@@ -2868,7 +2982,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-04T05:38:14.657835+00:00",
+  "exported_at": "2026-12-04T13:46:51.753795+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [

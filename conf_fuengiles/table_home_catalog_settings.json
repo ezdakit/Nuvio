@@ -155,7 +155,7 @@
           "catalog_id": "top",
           "collection_id": "",
           "custom_title": "",
-          "enabled": true,
+          "enabled": false,
           "is_collection": false,
           "key": "com.linvo.cinemeta:movie:top",
           "order": 4,
@@ -199,7 +199,7 @@
           "catalog_id": "top",
           "collection_id": "",
           "custom_title": "",
-          "enabled": true,
+          "enabled": false,
           "is_collection": false,
           "key": "com.linvo.cinemeta:series:top",
           "order": 5,
@@ -232,7 +232,7 @@
           "catalog_id": "imdbRating",
           "collection_id": "",
           "custom_title": "",
-          "enabled": true,
+          "enabled": false,
           "is_collection": false,
           "key": "com.linvo.cinemeta:movie:imdbRating",
           "order": 6,
@@ -265,7 +265,7 @@
           "catalog_id": "imdbRating",
           "collection_id": "",
           "custom_title": "",
-          "enabled": true,
+          "enabled": false,
           "is_collection": false,
           "key": "com.linvo.cinemeta:series:imdbRating",
           "order": 7,
@@ -824,7 +824,7 @@
       ],
       "show_catalog_type": true
     },
-    "updated_at": "2026-12-04T00:08:23.781895+00:00",
+    "updated_at": "2026-12-04T07:03:40.808996+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   }
 ]

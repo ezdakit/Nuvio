@@ -1,5 +1,36 @@
 [
   {
+    "created_at": "2026-12-04T13:26:20.997095+00:00",
+    "id": "a92e85b6-e7c9-42f6-8b9a-7398eeba3d71",
+    "platform": "desktop",
+    "profile_id": 1,
+    "settings_json": {
+      "features": {
+        "card_depth_style_settings_payload": "",
+        "collection_mobile_settings_payload": "",
+        "continue_watching_settings_payload": "",
+        "custom_poster_enabled_screens": "",
+        "custom_poster_url_pattern": "",
+        "debrid_settings": {},
+        "mdblist_settings": {},
+        "meta_screen_settings_payload": "{\"items\":[{\"key\":\"ACTIONS\",\"enabled\":true,\"order\":0,\"tabGroup\":null},{\"key\":\"OVERVIEW\",\"enabled\":true,\"order\":1,\"tabGroup\":null},{\"key\":\"EPISODES\",\"enabled\":true,\"order\":2,\"tabGroup\":null},{\"key\":\"PRODUCTION\",\"enabled\":true,\"order\":3,\"tabGroup\":null},{\"key\":\"CAST\",\"enabled\":true,\"order\":4,\"tabGroup\":null},{\"key\":\"COMMENTS\",\"enabled\":true,\"order\":5,\"tabGroup\":null},{\"key\":\"TRAILERS\",\"enabled\":true,\"order\":6,\"tabGroup\":null},{\"key\":\"DETAILS\",\"enabled\":true,\"order\":7,\"tabGroup\":null},{\"key\":\"COLLECTION\",\"enabled\":true,\"order\":8,\"tabGroup\":null},{\"key\":\"MORE_LIKE_THIS\",\"enabled\":true,\"order\":9,\"tabGroup\":null}],\"background_mode\":\"dominant_color\",\"cinematicBackground\":true,\"hero_trailer_playback\":false,\"tvStyleLayout\":false,\"episodeCardStyle\":\"horizontal\",\"blur_unwatched_episodes\":false,\"poster_transition_enabled\":false,\"show_overall_ratings\":true,\"episode_ratings_visibility\":\"SHOW_ALL\"}",
+        "notifications_settings": {
+          "episode_release_alerts_enabled": false
+        },
+        "player_settings": {},
+        "poster_card_style_settings_payload": "",
+        "stream_badge_settings": {},
+        "theme_settings": {},
+        "tmdb_settings": {},
+        "trakt_comments_settings": {},
+        "trakt_settings_payload": ""
+      },
+      "version": 4
+    },
+    "updated_at": "2026-12-04T13:26:20.997095+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
     "created_at": "2026-11-29T21:33:53.45648+00:00",
     "id": "09866226-cac7-4fa1-aa1b-c5f06eab4001",
     "platform": "mobile",
@@ -54,7 +85,20 @@
         },
         "poster_card_style_settings_payload": "",
         "stream_badge_settings": {},
-        "theme_settings": {},
+        "theme_settings": {
+          "nav_bar_glow_enabled": {
+            "type": "boolean",
+            "value": false
+          },
+          "nav_bar_style": {
+            "type": "string",
+            "value": "adaptive"
+          },
+          "selected_theme": {
+            "type": "string",
+            "value": "WHITE"
+          }
+        },
         "tmdb_settings": {
           "tmdb_enabled": {
             "type": "boolean",
@@ -70,7 +114,7 @@
       },
       "version": 4
     },
-    "updated_at": "2026-12-04T00:48:52.806108+00:00",
+    "updated_at": "2026-12-04T07:02:34.234428+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -148,6 +192,10 @@
           "preferred_audio_language": {
             "type": "string",
             "value": "es"
+          },
+          "stream_auto_play_mode": {
+            "type": "string",
+            "value": "FIRST_STREAM"
           },
           "subtitle_outline_color": {
             "type": "int",
@@ -288,7 +336,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-04T04:04:55.882311+00:00",
+    "updated_at": "2026-12-04T12:01:12.321088+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   }
 ]
