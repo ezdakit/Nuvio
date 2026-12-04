@@ -3,7 +3,8 @@
     "1": 5
   },
   "library_items": {
-    "1": 12
+    "1": 12,
+    "4": 10
   },
   "plugins": {},
   "profiles": {
@@ -29,7 +30,8 @@
     }
   },
   "watch_progress": {
-    "1": 6
+    "1": 6,
+    "4": 2
   },
   "watched_items": {
     "1": 14

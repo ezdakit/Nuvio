@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "content_id": "tt1981677",
+    "content_type": "movie",
+    "duration": 6727221,
+    "episode": null,
+    "id": "3b01349e-6d0a-4e91-8f8d-0a27afadc037",
+    "last_watched": 1796424916158,
+    "position": 1000811,
+    "profile_id": 4,
+    "progress_key": "tt1981677",
+    "season": null,
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "video_id": "tt1981677"
+  },
+  {
+    "content_id": "tt0113247",
+    "content_type": "movie",
+    "duration": 5881835,
+    "episode": null,
+    "id": "ef6b2a72-5f9e-4452-a7b5-3f9a5b5b80fb",
+    "last_watched": 1796423606875,
+    "position": 7038,
+    "profile_id": 4,
+    "progress_key": "tt0113247",
+    "season": null,
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "video_id": "tt0113247"
+  }
+]

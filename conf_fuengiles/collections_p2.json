@@ -1,1 +1,540 @@
-[]
+[
+  {
+    "collections_json": [
+      {
+        "focusGlowEnabled": true,
+        "folders": [
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://image.tmdb.org/t/p/original/rK1KljqmbvO9HQa1PBFLILWah72.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "3669799e-334b-5206-946e-2120539ed19d",
+            "sources": [
+              {
+                "filters": {
+                  "voteCountGte": 1,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "primary_release_date.desc",
+                "title": "Últimas películas añadidas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 1,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "first_air_date.desc",
+                "title": "Últimas series añadidas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Top 10 películas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Top 10 series",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 300,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "vote_average.desc",
+                "title": "Películas mejor valoradas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 150,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "vote_average.desc",
+                "title": "Series mejor valoradas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Netflix"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://image.tmdb.org/t/p/original/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "85b3531c-5147-5d0d-9f97-e63f3bcf3c8f",
+            "sources": [
+              {
+                "filters": {
+                  "voteCountGte": 1,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "primary_release_date.desc",
+                "title": "Últimas películas añadidas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 1,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "first_air_date.desc",
+                "title": "Últimas series añadidas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Top 10 películas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Top 10 series",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 300,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "vote_average.desc",
+                "title": "Películas mejor valoradas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 150,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "vote_average.desc",
+                "title": "Series mejor valoradas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Prime Video"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://image.tmdb.org/t/p/original/5eZ872CghnHFLB1j8grszbrx0dx.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "f01de70b-0c2a-5e53-907f-7b12197d5edc",
+            "sources": [
+              {
+                "filters": {
+                  "voteCountGte": 1,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "primary_release_date.desc",
+                "title": "Últimas películas añadidas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 1,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "first_air_date.desc",
+                "title": "Últimas series añadidas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Top 10 películas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Top 10 series",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 300,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "vote_average.desc",
+                "title": "Películas mejor valoradas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 150,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "vote_average.desc",
+                "title": "Series mejor valoradas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Disney+"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://image.tmdb.org/t/p/original/v9SnyvYt0U3KGgBH3Sbh3z4yODe.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "af8350a3-1b88-5602-8bb0-5efa3ffda27e",
+            "sources": [
+              {
+                "filters": {
+                  "voteCountGte": 1,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "primary_release_date.desc",
+                "title": "Últimas películas añadidas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 1,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "first_air_date.desc",
+                "title": "Últimas series añadidas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Top 10 películas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Top 10 series",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 300,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "vote_average.desc",
+                "title": "Películas mejor valoradas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 150,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "vote_average.desc",
+                "title": "Series mejor valoradas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Apple TV"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://image.tmdb.org/t/p/original/skypuy7SXuugIQeYg0IglmzoKaS.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "f41a89ea-bfa4-5df7-9d7e-3a42b9dfba64",
+            "sources": [
+              {
+                "filters": {
+                  "voteCountGte": 1,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "primary_release_date.desc",
+                "title": "Últimas películas añadidas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 1,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "first_air_date.desc",
+                "title": "Últimas series añadidas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Top 10 películas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Top 10 series",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 300,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "vote_average.desc",
+                "title": "Películas mejor valoradas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 150,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "vote_average.desc",
+                "title": "Series mejor valoradas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "HBO Max"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://image.tmdb.org/t/p/original/pQ3G3Ts5SWjy3Ds4Y6QZWoZFAKJ.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "98c68cd8-3a93-51fa-9849-84501031f38e",
+            "sources": [
+              {
+                "filters": {
+                  "voteCountGte": 1,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "primary_release_date.desc",
+                "title": "Últimas películas añadidas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 1,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "first_air_date.desc",
+                "title": "Últimas series añadidas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Top 10 películas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Top 10 series",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 300,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "vote_average.desc",
+                "title": "Películas mejor valoradas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 150,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "vote_average.desc",
+                "title": "Series mejor valoradas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Filmin"
+          }
+        ],
+        "id": "ca5a537c-0824-5184-9e71-965ebfe44469",
+        "pinToTop": true,
+        "showAllTab": false,
+        "title": "Plataformas",
+        "viewMode": "TABBED_GRID"
+      }
+    ],
+    "profile_id": 2,
+    "updated_at": "2026-12-04T22:15:33.955712+00:00"
+  }
+]
