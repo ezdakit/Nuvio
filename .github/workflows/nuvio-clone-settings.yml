@@ -1,0 +1,290 @@
+name: Copiar ajustes entre perfiles
+
+# Copia los ajustes del perfil de origen (por defecto el principal) a otros perfiles,
+# leyendo y escribiendo directamente en la nube de Nuvio (no usa el backup del repo).
+#
+# - Los addons NO se copian: activa "Usar addons principales" en cada perfil secundario.
+# - Las cuentas vinculadas (Trakt, debrid, MDBList, TMDB, claves de AnimeSkip/IntroDB)
+#   se mantienen las que ya tenga cada perfil de destino, salvo que marques copy_accounts.
+# - Los dispositivos aplican los cambios al reiniciar la app o al cambiar de perfil.
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_profile:
+        description: "Perfil de origen (número de perfil, 1 = principal)"
+        required: true
+        default: "1"
+        type: string
+      targets:
+        description: "Perfiles de destino: 'todos' = todos menos el de origen, o lista separada por comas (2,3,4)"
+        required: true
+        default: "todos"
+        type: string
+      platforms:
+        description: "Plataformas de ajustes: 'todas' o lista separada por comas (mobile,tv,desktop)"
+        required: true
+        default: "todas"
+        type: string
+      copy_settings:
+        description: "Copiar ajustes (reproductor, selección de fuentes, tema, idiomas...)"
+        required: true
+        default: true
+        type: boolean
+      target_experience_mode:
+        description: "Modo de la interfaz en los perfiles de destino (solo app de TV): sencillo, avanzado o igual que el origen"
+        required: true
+        default: "sencillo"
+        type: choice
+        options:
+          - sencillo
+          - avanzado
+          - igual_que_origen
+      copy_home:
+        description: "Copiar la pantalla de inicio (catálogos, orden, títulos)"
+        required: true
+        default: true
+        type: boolean
+      copy_collections:
+        description: "Copiar colecciones (SUSTITUYE las del perfil de destino)"
+        required: true
+        default: true
+        type: boolean
+      copy_accounts:
+        description: "SENSIBLE: copiar también las cuentas vinculadas (Trakt, debrid, MDBList, TMDB...)"
+        required: true
+        default: false
+        type: boolean
+      dry_run:
+        description: "Prueba: mostrar qué cambiaría sin modificar Nuvio"
+        required: true
+        default: true
+        type: boolean
+      confirm:
+        description: "Para aplicar de verdad escribe exactamente: COPIAR AJUSTES"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nuvio-write
+  cancel-in-progress: false
+
+jobs:
+  clone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NUVIO_URL: https://api.nuvio.tv
+      SOURCE: ${{ inputs.source_profile }}
+      TARGETS: ${{ inputs.targets }}
+      PLATFORMS: ${{ inputs.platforms }}
+      COPY_SETTINGS: ${{ inputs.copy_settings }}
+      COPY_HOME: ${{ inputs.copy_home }}
+      TARGET_EXPERIENCE_MODE: ${{ inputs.target_experience_mode }}
+      COPY_COLLECTIONS: ${{ inputs.copy_collections }}
+      COPY_ACCOUNTS: ${{ inputs.copy_accounts }}
+      DRY_RUN: ${{ inputs.dry_run }}
+      CONFIRM: ${{ inputs.confirm }}
+      NUVIO_EMAIL: ${{ secrets.NUVIO_EMAIL }}
+      NUVIO_PASSWORD: ${{ secrets.NUVIO_PASSWORD }}
+      NUVIO_PUBLISHABLE_KEY: ${{ secrets.NUVIO_PUBLISHABLE_KEY }}
+
+    steps:
+      - name: Validar parámetros
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          if [[ "$DRY_RUN" != "true" && "$CONFIRM" != "COPIAR AJUSTES" ]]; then
+            echo "::error::Para aplicar los cambios escribe confirm=COPIAR AJUSTES (o deja dry_run activado)."
+            exit 1
+          fi
+          [[ "$SOURCE" =~ ^[1-6]$ ]] || { echo "::error::source_profile debe ser un número de 1 a 6"; exit 1; }
+          case "$TARGETS" in
+            todos|TODOS|all) ;;
+            *) [[ "$TARGETS" =~ ^[1-6](,[1-6])*$ ]] || { echo "::error::targets debe ser 'todos' o números de 1 a 6 separados por comas"; exit 1; } ;;
+          esac
+          case "$PLATFORMS" in
+            todas|TODAS|all) ;;
+            *) [[ "$PLATFORMS" =~ ^[a-z_]+(,[a-z_]+)*$ ]] || { echo "::error::platforms debe ser 'todas' o una lista como mobile,tv"; exit 1; } ;;
+          esac
+
+      - name: Copiar ajustes
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          [[ -n "${NUVIO_PUBLISHABLE_KEY:-}" && -n "${NUVIO_EMAIL:-}" && -n "${NUVIO_PASSWORD:-}" ]] || {
+            echo "::error::Faltan los secrets NUVIO_EMAIL, NUVIO_PASSWORD o NUVIO_PUBLISHABLE_KEY."; exit 1; }
+
+          # --- Login ---
+          TOKEN=$(jq -nc --arg e "$NUVIO_EMAIL" --arg p "$NUVIO_PASSWORD" '{email:$e,password:$p}' \
+            | curl -fsS "$NUVIO_URL/auth/v1/token?grant_type=password" \
+                -H "apikey: $NUVIO_PUBLISHABLE_KEY" -H "Content-Type: application/json" -d @- \
+            | jq -r '.access_token // empty')
+          [[ -n "$TOKEN" ]] || { echo "::error::Login fallido."; exit 1; }
+          echo "::add-mask::$TOKEN"
+          HDR=(-H "apikey: $NUVIO_PUBLISHABLE_KEY" -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json")
+
+          WORK="$RUNNER_TEMP/clone"; mkdir -p "$WORK"; chmod 700 "$WORK"
+
+          # get <ruta rest/v1/...> <salida>
+          get() {
+            local code
+            code=$(curl -sS -o "$2" -w '%{http_code}' "$NUVIO_URL/rest/v1/$1" "${HDR[@]}")
+            [[ "$code" == 200 ]] || { echo "::error::GET $1 -> HTTP $code"; exit 1; }
+          }
+          # pull <función rpc> <cuerpo> <salida>
+          pull() {
+            local code
+            code=$(curl -sS -o "$3" -w '%{http_code}' -X POST "$NUVIO_URL/rest/v1/rpc/$1" "${HDR[@]}" -d "$2")
+            [[ "$code" == 200 ]] || { echo "::error::RPC $1 -> HTTP $code"; exit 1; }
+          }
+          # push <función rpc> <cuerpo>: en modo prueba no escribe nada
+          push() {
+            if [[ "$DRY_RUN" == "true" ]]; then echo "    PRUEBA: se llamaría a $1"; return 0; fi
+            local code body; body=$(mktemp)
+            code=$(curl -sS -o "$body" -w '%{http_code}' -X POST "$NUVIO_URL/rest/v1/rpc/$1" "${HDR[@]}" \
+              -H "Prefer: return=minimal" --data-binary @- <<<"$2")
+            if [[ "$code" -lt 200 || "$code" -ge 300 ]]; then
+              echo "::error::RPC $1 -> HTTP $code"; head -c 300 "$body"; echo; rm -f "$body"; exit 1
+            fi
+            rm -f "$body"; echo "    OK: $1"
+          }
+
+          # Secciones con cuentas vinculadas y claves con credenciales dentro de otras secciones.
+          # Si copy_accounts=false se conserva lo que ya tenga el perfil de destino.
+          ACCOUNT_SECTIONS='["debrid_settings","mdblist_settings","tmdb_settings","trakt_settings","trakt_settings_payload","trakt_comments_settings","animeskip_settings"]'
+          ACCOUNT_KEYS='{"player_settings":["animeskip_client_id","introdb_api_key"]}'
+
+          # merge_settings <origen.json> <destino.json>: features del origen, con las cuentas del destino
+          merge_settings() {
+            jq -n --slurpfile s "$1" --slurpfile t "$2" \
+                  --argjson secs "$ACCOUNT_SECTIONS" --argjson keys "$ACCOUNT_KEYS" --arg accounts "$COPY_ACCOUNTS" '
+              ($s[0]) as $src | ($t[0] // {}) as $dst |
+              if $accounts == "true" then $src else
+                $src
+                | .features = (
+                    ($src.features // {}) as $sf | ($dst.features // {}) as $df |
+                    reduce $secs[] as $k ($sf;
+                      if $df | has($k) then .[$k] = $df[$k] else del(.[$k]) end)
+                    | reduce ($keys | to_entries[]) as $e (.;
+                        .[$e.key] = (
+                          ((.[$e.key] // {}) | with_entries(select(.key as $x | $e.value | index($x) | not)))
+                          + (($df[$e.key] // {}) | with_entries(select(.key as $x | $e.value | index($x)))) ))
+                  )
+              end'
+          }
+
+          # changed_keys <antes.json> <después.json>: lista de secciones/claves que cambian (sin valores)
+          changed_keys() {
+            jq -rn --slurpfile a "$1" --slurpfile b "$2" '
+              ($a[0] // {}) as $a | ($b[0] // {}) as $b |
+              [ ($a + $b | keys[]) as $k | select($a[$k] != $b[$k]) |
+                if ($a[$k] | type) == "object" and ($b[$k] | type) == "object" then
+                  ( ($a[$k] + $b[$k]) | keys[] ) as $j | select($a[$k][$j] != $b[$k][$j]) | "\($k).\($j)"
+                else $k end ] |
+              if length == 0 then "      (sin cambios)" else map("      - " + .) | join("\n") end'
+          }
+
+          # --- Perfiles ---
+          pull sync_pull_profiles '{}' "$WORK/profiles.json"
+          echo "Perfiles en la cuenta:"
+          jq -r '.[] | "  \(.profile_index): \(.name)  (usar addons principales: \(.uses_primary_addons // false))"' "$WORK/profiles.json"
+          jq -e --argjson s "$SOURCE" 'any(.[]; .profile_index == $s)' "$WORK/profiles.json" >/dev/null \
+            || { echo "::error::El perfil de origen $SOURCE no existe."; exit 1; }
+
+          case "$TARGETS" in
+            todos|TODOS|all) TARGET_LIST=$(jq -r --argjson s "$SOURCE" '.[] | select(.profile_index != $s) | .profile_index' "$WORK/profiles.json" | sort -n) ;;
+            *) TARGET_LIST=$(tr ',' '\n' <<<"$TARGETS" | sort -nu) ;;
+          esac
+          TARGET_LIST=$(grep -vx "$SOURCE" <<<"$TARGET_LIST" || true)
+          [[ -n "$TARGET_LIST" ]] || { echo "::warning::No hay perfiles de destino. Crea primero los perfiles en la app."; exit 0; }
+          for t in $TARGET_LIST; do
+            jq -e --argjson t "$t" 'any(.[]; .profile_index == $t)' "$WORK/profiles.json" >/dev/null \
+              || { echo "::error::El perfil de destino $t no existe. Créalo antes en la app."; exit 1; }
+            if ! jq -e --argjson t "$t" 'any(.[]; .profile_index == $t and .uses_primary_addons == true)' "$WORK/profiles.json" >/dev/null; then
+              echo "::warning::El perfil $t no tiene activado 'Usar addons principales': sus addons no se copian y el inicio puede mostrar catálogos que no tiene."
+            fi
+          done
+          echo "Origen: $SOURCE  ->  Destino: $(echo $TARGET_LIST | tr ' ' ',')"
+          case "$TARGET_EXPERIENCE_MODE" in
+            sencillo) EXPERIENCE_VALUE=ESSENTIAL ;;
+            avanzado) EXPERIENCE_VALUE=ADVANCED ;;
+            *)        EXPERIENCE_VALUE="" ;;
+          esac
+          echo "Prueba (dry run): $DRY_RUN   Copiar cuentas: $COPY_ACCOUNTS   Interfaz destino: $TARGET_EXPERIENCE_MODE"
+
+          # --- Datos del origen ---
+          get "profile_settings_blobs?select=profile_id,platform,settings_json&profile_id=eq.$SOURCE" "$WORK/src_settings.json"
+          get "home_catalog_settings?select=profile_id,platform,settings_json&profile_id=eq.$SOURCE" "$WORK/src_home.json"
+          pull sync_pull_collections "{\"p_profile_id\":$SOURCE}" "$WORK/src_collections.json"
+
+          case "$PLATFORMS" in
+            todas|TODAS|all) PLATFORM_LIST=$(jq -r '.[].platform' "$WORK/src_settings.json" | sort -u) ;;
+            *) PLATFORM_LIST=$(tr ',' '\n' <<<"$PLATFORMS" | sort -u) ;;
+          esac
+
+          for T in $TARGET_LIST; do
+            echo
+            echo "===== Perfil $T ====="
+
+            if [[ "$COPY_SETTINGS" == "true" ]]; then
+              get "profile_settings_blobs?select=profile_id,platform,settings_json&profile_id=eq.$T" "$WORK/dst_settings.json"
+              for P in $PLATFORM_LIST; do
+                jq --arg p "$P" '[.[] | select(.platform == $p)][0].settings_json // empty' "$WORK/src_settings.json" > "$WORK/s.json"
+                if [[ ! -s "$WORK/s.json" ]]; then
+                  echo "  Ajustes [$P]: el perfil de origen no tiene ajustes para esta plataforma, se omite."
+                  continue
+                fi
+                jq --arg p "$P" '[.[] | select(.platform == $p)][0].settings_json // {}' "$WORK/dst_settings.json" > "$WORK/d.json"
+                merge_settings "$WORK/s.json" "$WORK/d.json" > "$WORK/new.json"
+                # Modo sencillo/avanzado: solo existe en la app de TV (experience_settings.mode)
+                if [[ "$P" == "tv" && -n "$EXPERIENCE_VALUE" ]]; then
+                  jq --arg m "$EXPERIENCE_VALUE" '.features.experience_settings.mode = {"type":"string","value":$m}' \
+                    "$WORK/new.json" > "$WORK/new2.json" && mv "$WORK/new2.json" "$WORK/new.json"
+                fi
+                echo "  Ajustes [$P]:"
+                jq '.features // {}' "$WORK/d.json" > "$WORK/df.json"; jq '.features // {}' "$WORK/new.json" > "$WORK/nf.json"
+                changed_keys "$WORK/df.json" "$WORK/nf.json"
+                if cmp -s <(jq -S . "$WORK/d.json") <(jq -S . "$WORK/new.json"); then continue; fi
+                push sync_push_profile_settings_blob "$(jq -nc --argjson p "$T" --arg pl "$P" --slurpfile s "$WORK/new.json" \
+                  '{p_profile_id:$p,p_platform:$pl,p_settings_json:$s[0]}')"
+              done
+            fi
+
+            if [[ "$COPY_HOME" == "true" ]]; then
+              get "home_catalog_settings?select=profile_id,platform,settings_json&profile_id=eq.$T" "$WORK/dst_home.json"
+              while IFS= read -r ROW; do
+                P=$(jq -r '.platform' <<<"$ROW")
+                jq '.settings_json' <<<"$ROW" > "$WORK/s.json"
+                jq --arg p "$P" '[.[] | select(.platform == $p)][0].settings_json // {}' "$WORK/dst_home.json" > "$WORK/d.json"
+                echo "  Inicio [$P]:"
+                changed_keys "$WORK/d.json" "$WORK/s.json"
+                if cmp -s <(jq -S . "$WORK/d.json") <(jq -S . "$WORK/s.json"); then continue; fi
+                push sync_push_home_catalog_settings "$(jq -nc --argjson p "$T" --arg pl "$P" --slurpfile s "$WORK/s.json" \
+                  '{p_profile_id:$p,p_platform:$pl,p_settings_json:$s[0]}')"
+              done < <(jq -c '.[]' "$WORK/src_home.json")
+            fi
+
+            if [[ "$COPY_COLLECTIONS" == "true" ]]; then
+              pull sync_pull_collections "{\"p_profile_id\":$T}" "$WORK/dst_collections.json"
+              SRC_C=$(jq -c 'if type == "array" then (if length == 0 then [] else (.[0].collections_json // []) end) else (.collections_json // []) end' "$WORK/src_collections.json")
+              DST_C=$(jq -c 'if type == "array" then (if length == 0 then [] else (.[0].collections_json // []) end) else (.collections_json // []) end' "$WORK/dst_collections.json")
+              echo "  Colecciones: $(jq length <<<"$DST_C") -> $(jq length <<<"$SRC_C")"
+              if [[ "$(jq -S . <<<"$SRC_C")" == "$(jq -S . <<<"$DST_C")" ]]; then
+                echo "      (sin cambios)"
+              else
+                push sync_push_collections "$(jq -nc --argjson p "$T" --argjson c "$SRC_C" '{p_profile_id:$p,p_collections_json:$c}')"
+              fi
+            fi
+          done
+
+          echo
+          if [[ "$DRY_RUN" == "true" ]]; then
+            echo "Prueba terminada: no se ha modificado nada en Nuvio."
+          else
+            echo "Copia terminada. Reinicia la app (o cambia de perfil) en cada dispositivo para ver los cambios."
+          fi
