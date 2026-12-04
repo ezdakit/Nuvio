@@ -1,5 +1,74 @@
 [
   {
+    "added_at": 1796346696234,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/w1280/3zmB6PLnjf7rNNC2lnvinQtlJMx.jpg",
+    "content_id": "tt39394153",
+    "content_type": "series",
+    "created_at": "2026-12-04T01:11:37.114063+00:00",
+    "description": "En la era Meiji, Satoko Kirigaya, una joven aristócrata con una esperanza de vida limitada, sueña con casarse con un noble y convertirse en el orgullo de su familia. Cuando una conspiración la pone al borde de la muerte, se ve obligada a aceptar la ayuda de Shinpei Goto, un asesino que acaba obsesionándose con ella.",
+    "genres": [
+      "Animación",
+      "Drama"
+    ],
+    "id": "0489fe66-bc1c-46e7-aa41-7c3428926558",
+    "imdb_rating": 8.8,
+    "logo": "https://image.tmdb.org/t/p/w500/jF0Y73x1pWq6noava9Cp900i8Tm.png",
+    "name": "Firefly Wedding",
+    "poster": "https://image.tmdb.org/t/p/w500/1RXEvHmis1oKTAWtKOrzJqenpb6.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 1,
+    "release_info": "2026–",
+    "updated_at": "2026-12-04T01:11:37.114063+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1796345529827,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/w1280/wXTaGcqX3jvdXSKCJAkl5jZyrKp.jpg",
+    "content_id": "tt37510326",
+    "content_type": "movie",
+    "created_at": "2026-12-04T00:52:10.714165+00:00",
+    "description": "Explora las prácticas internas de Facebook, la difusión de información falsa, el impacto en la salud mental de los adolescentes y la conexión con los eventos del 6 de enero en el Capitolio.",
+    "genres": [
+      "Drama",
+      "Suspense"
+    ],
+    "id": "4777b47f-ba6d-4e93-85a6-50adbb7c1ced",
+    "imdb_rating": 6.8,
+    "logo": "https://image.tmdb.org/t/p/w500/5K6RAExNcMbA4aNsOxxadEWHa5I.png",
+    "name": "El precio de la red",
+    "poster": "https://image.tmdb.org/t/p/w500/6OOJvaYJnXNEVnbZAJBHcMqbY3q.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 1,
+    "release_info": "2026",
+    "updated_at": "2026-12-04T00:52:10.714165+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1796345481074,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/w1280/7ojpD6ARKYhRxnsjzMIrorOfj4T.jpg",
+    "content_id": "tt38336631",
+    "content_type": "series",
+    "created_at": "2026-12-04T00:51:21.971144+00:00",
+    "description": "Dos inspectores colaboran tras una oleada de asesinatos brutales y mensajes en clave que trascienden fronteras. La verdad, sin embargo, acecha peligrosamente cerca.",
+    "genres": [
+      "Crimen",
+      "Misterio"
+    ],
+    "id": "4690c9d0-879e-49d7-a083-60de9ce7faf0",
+    "imdb_rating": 7.9,
+    "logo": "https://image.tmdb.org/t/p/w500/jjVu38OY11pNEHQrFNWp2kH6TX5.png",
+    "name": "El camino azul",
+    "poster": "https://image.tmdb.org/t/p/w500/knb9JmYjCpBfMxFRfGhslV8fzxV.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 1,
+    "release_info": "2026–",
+    "updated_at": "2026-12-04T00:51:21.971144+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
     "added_at": 1796145414170,
     "addon_base_url": null,
     "background": "https://image.tmdb.org/t/p/original/jIArNHIekrCSVgdMbKPAXpPY03Y.jpg",

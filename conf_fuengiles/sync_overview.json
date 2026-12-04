@@ -1,9 +1,9 @@
 {
   "addons": {
-    "1": 4
+    "1": 5
   },
   "library_items": {
-    "1": 6
+    "1": 9
   },
   "plugins": {},
   "profiles": {
@@ -13,9 +13,9 @@
     }
   },
   "watch_progress": {
-    "1": 7
+    "1": 15
   },
   "watched_items": {
-    "1": 7
+    "1": 13
   }
 }

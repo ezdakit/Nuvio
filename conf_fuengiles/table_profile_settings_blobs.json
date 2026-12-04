@@ -6,20 +6,71 @@
     "profile_id": 1,
     "settings_json": {
       "features": {
-        "tmdb_settings": {
-          "tmdb_api_key": {
-            "type": "string",
-            "value": "887aa74ccf8ba5e59c75f51d444fe1ea"
+        "card_depth_style_settings_payload": "",
+        "collection_mobile_settings_payload": "",
+        "continue_watching_settings_payload": "",
+        "custom_poster_enabled_screens": "",
+        "custom_poster_url_pattern": "",
+        "debrid_settings": {},
+        "mdblist_settings": {
+          "mdblist_enabled": {
+            "type": "boolean",
+            "value": true
           },
-          "tmdb_enabled": {
+          "mdblist_show_on_hero": {
             "type": "boolean",
             "value": true
           }
-        }
+        },
+        "meta_screen_settings_payload": "{\"items\":[{\"key\":\"ACTIONS\",\"enabled\":true,\"order\":0,\"tabGroup\":null},{\"key\":\"OVERVIEW\",\"enabled\":true,\"order\":1,\"tabGroup\":null},{\"key\":\"PRODUCTION\",\"enabled\":true,\"order\":2,\"tabGroup\":null},{\"key\":\"CAST\",\"enabled\":true,\"order\":3,\"tabGroup\":null},{\"key\":\"COMMENTS\",\"enabled\":true,\"order\":4,\"tabGroup\":null},{\"key\":\"TRAILERS\",\"enabled\":true,\"order\":5,\"tabGroup\":null},{\"key\":\"EPISODES\",\"enabled\":true,\"order\":6,\"tabGroup\":null},{\"key\":\"DETAILS\",\"enabled\":true,\"order\":7,\"tabGroup\":null},{\"key\":\"COLLECTION\",\"enabled\":true,\"order\":8,\"tabGroup\":null},{\"key\":\"MORE_LIKE_THIS\",\"enabled\":true,\"order\":9,\"tabGroup\":null}],\"background_mode\":\"normal\",\"cinematicBackground\":false,\"hero_trailer_playback\":false,\"tvStyleLayout\":false,\"episodeCardStyle\":\"horizontal\",\"blur_unwatched_episodes\":false,\"poster_transition_enabled\":false,\"show_overall_ratings\":true,\"episode_ratings_visibility\":\"SHOW_ALL\"}",
+        "notifications_settings": {
+          "episode_release_alerts_enabled": true
+        },
+        "player_settings": {
+          "preferred_audio_language": {
+            "type": "string",
+            "value": "es"
+          },
+          "preferred_subtitle_language": {
+            "type": "string",
+            "value": "es"
+          },
+          "secondary_preferred_audio_language": {
+            "type": "string",
+            "value": "en"
+          },
+          "secondary_preferred_subtitle_language": {
+            "type": "string",
+            "value": "en"
+          },
+          "stream_auto_play_mode": {
+            "type": "string",
+            "value": "FIRST_STREAM"
+          },
+          "stream_reuse_last_link_enabled": {
+            "type": "boolean",
+            "value": true
+          }
+        },
+        "poster_card_style_settings_payload": "",
+        "stream_badge_settings": {},
+        "theme_settings": {},
+        "tmdb_settings": {
+          "tmdb_enabled": {
+            "type": "boolean",
+            "value": true
+          },
+          "tmdb_language": {
+            "type": "string",
+            "value": "es-Es"
+          }
+        },
+        "trakt_comments_settings": {},
+        "trakt_settings_payload": "{\"watchProgressSource\":\"NUVIO_SYNC\",\"continueWatchingDaysCap\":60,\"librarySourceMode\":\"LOCAL\",\"moreLikeThisSource\":\"TRAKT\",\"simklAnimeIdPreference\":\"IMDB\",\"ratingSource\":null}"
       },
-      "version": 3
+      "version": 4
     },
-    "updated_at": "2026-12-01T19:17:54.862294+00:00",
+    "updated_at": "2026-12-04T00:48:52.806108+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -30,7 +81,16 @@
     "settings_json": {
       "features": {
         "animeskip_settings": {},
-        "debrid_settings": {},
+        "debrid_settings": {
+          "debrid_enabled": {
+            "type": "boolean",
+            "value": false
+          },
+          "preferred_resolver_provider_id": {
+            "type": "string",
+            "value": ""
+          }
+        },
         "experience_settings": {
           "mode": {
             "type": "string",
@@ -41,6 +101,10 @@
           "discover_location": {
             "type": "string",
             "value": "IN_SEARCH"
+          },
+          "fast_horizontal_navigation_enabled": {
+            "type": "boolean",
+            "value": true
           },
           "focused_poster_backdrop_trailer_playback_target": {
             "type": "string",
@@ -113,6 +177,10 @@
           }
         },
         "track_preference": {
+          "audio_lang|tt0248654": {
+            "type": "string",
+            "value": "en"
+          },
           "audio_lang|tt27419420": {
             "type": "string",
             "value": "es"
@@ -124,6 +192,10 @@
           "audio_lang|tt50389959": {
             "type": "string",
             "value": "es"
+          },
+          "audio_name|tt0248654": {
+            "type": "string",
+            "value": "English (E-AC-3 5.1)"
           },
           "audio_name|tt27419420": {
             "type": "string",
@@ -137,6 +209,10 @@
             "type": "string",
             "value": "Spanish (E-AC-3 5.1)"
           },
+          "audio_track_id|tt0248654": {
+            "type": "string",
+            "value": "2"
+          },
           "audio_track_id|tt27419420": {
             "type": "string",
             "value": "2"
@@ -149,9 +225,25 @@
             "type": "string",
             "value": "3"
           },
+          "sub_addon_id|tt0248654": {
+            "type": "string",
+            "value": "subsense-srt-opensubtitles-spa-0"
+          },
+          "sub_addon_name|tt0248654": {
+            "type": "string",
+            "value": "SubSense"
+          },
+          "sub_addon_url|tt0248654": {
+            "type": "string",
+            "value": "https://dl.opensubtitles.org/en/download/src-api/vrf-19c80c52/file/1951969100.srt"
+          },
           "sub_is_forced|tt26598805": {
             "type": "string",
             "value": "false"
+          },
+          "sub_lang|tt0248654": {
+            "type": "string",
+            "value": "es"
           },
           "sub_lang|tt26598805": {
             "type": "string",
@@ -164,6 +256,10 @@
           "sub_track_id|tt26598805": {
             "type": "string",
             "value": "5"
+          },
+          "sub_type|tt0248654": {
+            "type": "string",
+            "value": "ADDON"
           },
           "sub_type|tt26598805": {
             "type": "string",
@@ -192,7 +288,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-01T18:10:40.527191+00:00",
+    "updated_at": "2026-12-04T04:04:55.882311+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   }
 ]

@@ -1,46 +1,57 @@
 [
   {
-    "created_at": "2026-12-01T19:39:30.920573+00:00",
+    "created_at": "2026-12-03T23:51:35.13324+00:00",
     "enabled": true,
-    "id": "fec5f5a5-cdb3-4b17-8b1d-206cd89c9d40",
-    "name": "Sports Streams",
-    "profile_id": 1,
-    "sort_order": 3,
-    "updated_at": "2026-12-02T10:01:58.8876+00:00",
-    "url": "https://sports.highfly.to/a829563a-440d-4a65-9941-592369c8b64e.348cbde618df9429/manifest.json",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
-  },
-  {
-    "created_at": "2026-12-01T19:17:54.488545+00:00",
-    "enabled": true,
-    "id": "d6e8a0e4-f446-4b23-8ebd-3537bb6644c1",
-    "name": "SELection",
-    "profile_id": 1,
-    "sort_order": 2,
-    "updated_at": "2026-12-02T10:01:58.825877+00:00",
-    "url": "https://aiostreamsfortheweebs.midnightignite.me/stremio/75b1f1d5-7d24-4306-a68e-ebcd2db9a507/eyJpIjoiakVpNE5HdDU4K282RzVOR3Q0bExndz09IiwiZSI6Ikh0QWdML2kxdWtoUnFEVlEydWFybjhEd0gxbVpFcHF4S0RiSEh5V0VBUFE9IiwidCI6ImEifQ/manifest.json",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
-  },
-  {
-    "created_at": "2026-12-02T10:01:11.814723+00:00",
-    "enabled": true,
-    "id": "be7f537f-1135-4c7b-bc1f-5dd0cbc35179",
-    "name": "Torrentio AD",
-    "profile_id": 1,
-    "sort_order": 1,
-    "updated_at": "2026-12-02T10:01:58.822922+00:00",
-    "url": "https://torrentio.strem.fun/language=spanish|qualityfilter=scr,cam,threed|alldebrid=YE7YLAXZ5MQ8CLZZDH74/manifest.json",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
-  },
-  {
-    "created_at": "2026-12-02T10:01:32.169937+00:00",
-    "enabled": true,
-    "id": "344562bb-501d-4ebc-96a7-251a0dd16596",
-    "name": "Xperience",
+    "id": "7d6e89f1-cb19-49b4-a0b3-03d838069f31",
+    "name": "Cinemeta",
     "profile_id": 1,
     "sort_order": 0,
-    "updated_at": "2026-12-02T10:01:58.822313+00:00",
-    "url": "https://xperience-app.com/manifest/04ab6994-3457-4022-8d12-a1846eca275e/eyJhbGciOiJIUzI1NiJ9.eyJwaWQiOiIwNGFiNjk5NC0zNDU3LTQwMjItOGQxMi1hMTg0NmVjYTI3NWUiLCJraWQiOiIzYmY1MzRhZi0xYmZjLTRhZjktYTY0My1iNzZiNjAwMjA3MDYiLCJzY29wZSI6Im1hbmlmZXN0Iiwic3ViIjoiMWFhZGMyOWItNjlhNy00NTE2LTg4MzgtODg3ZWQxYzE4Yzc4IiwiaWF0IjowfQ.SrFMQxowUME6xdGQUmCZ9XYcwlqjeS9MpOBPrX0RHyo/manifest.json",
+    "updated_at": "2026-12-03T23:57:10.753244+00:00",
+    "url": "https://v3-cinemeta.strem.io/manifest.json",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "created_at": "2026-12-03T23:51:35.13324+00:00",
+    "enabled": true,
+    "id": "5be7e50f-fee7-405f-bf71-3ff632ffe08d",
+    "name": "OpenSubtitles v3",
+    "profile_id": 1,
+    "sort_order": 4,
+    "updated_at": "2026-12-04T00:33:18.547471+00:00",
+    "url": "https://opensubtitles-v3.strem.io/manifest.json",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "created_at": "2026-12-04T00:32:43.435966+00:00",
+    "enabled": true,
+    "id": "04837637-9043-4ed2-b0d1-f7a662b6d7ec",
+    "name": "Peerflix AD",
+    "profile_id": 1,
+    "sort_order": 2,
+    "updated_at": "2026-12-04T00:33:22.6395+00:00",
+    "url": "https://addon.peerflix.mov/enc_BIPysVmMhlUqMi7vxuMr_rW7kjn81uE3WewyljzHoWsCQjES_1qEvyBo1s5mWMAxOaospqTN69Mz7SXW28euUbWLWLpmaLXy2eN11FXD4vTCi8jjXlBbY45_nXiCmG99GTyk0kDfFt4vGG2r0fNJcc1APC9er-4EiZ-4nxgqCyEf4E2jzGS1P3uIKdUF3z8fA3yJMaIkybvrympkx5bNyw9FV5104ZXHPYkRBTlV0BrgDK1OLpnnTRehC-n1qUomIx59N9CX2btGKe3on3bjhSq1r7ceUugAnfn7sDymxYb30qwzMqt_-xcXlqbgxguo5a1xFP0pOfZdWXL3hKEk/manifest.json",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "created_at": "2026-12-03T23:51:35.13324+00:00",
+    "enabled": true,
+    "id": "48bbc320-55ba-4487-bf61-b51f8bc395d2",
+    "name": "Public Domain Movies",
+    "profile_id": 1,
+    "sort_order": 3,
+    "updated_at": "2026-12-04T00:33:22.6395+00:00",
+    "url": "https://caching.stremio.net/publicdomainmovies.now.sh/manifest.json",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "created_at": "2026-12-03T23:56:49.257266+00:00",
+    "enabled": true,
+    "id": "462e7aa6-2b62-4bf7-94dd-a7c83c44e3b5",
+    "name": "PeLis",
+    "profile_id": 1,
+    "sort_order": 1,
+    "updated_at": "2026-12-03T23:57:10.757473+00:00",
+    "url": "https://pelis-addon.com/q83yP9PWaDBAqpXEXD4R4E2g/manifest.json",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   }
 ]
