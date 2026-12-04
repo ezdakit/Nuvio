@@ -1,1 +1,121 @@
 # Nuvio
+
+Copia de seguridad y mantenimiento de la configuración de una cuenta de [Nuvio](https://nuvio.tv) mediante GitHub Actions y la API de la nube de Nuvio (`https://api.nuvio.tv`).
+
+## Qué incluye
+
+| Ruta | Qué es |
+|---|---|
+| `.github/workflows/nuvio-backup.yml` | **Backup Nuvio**: descarga toda la configuración de la cuenta al repo. Se ejecuta cada día a las 05:00 UTC y también a mano. |
+| `.github/workflows/nuvio-restore.yml` | **Nuvio restore**: vuelve a subir a Nuvio un backup del repo. |
+| `.github/workflows/nuvio-clean.yml` | **Limpiar configuración Nuvio**: quita restos de addons y colecciones que ya no existen. |
+| `.github/workflows/nuvio-clone-settings.yml` | **Copiar ajustes entre perfiles**: copia los ajustes del perfil principal a los demás perfiles. |
+| `cleanup/` | Filtros `jq` que usa el workflow de limpieza. |
+| `conf_fuengiles/` | El backup: ficheros JSON legibles, con los secretos ofuscados. |
+| `conf_fuengiles/encrypted/` | Copias completas de los ficheros con secretos, cifradas con GPG (AES‑256). Son las que se usan para restaurar. |
+
+### Contenido del backup (`conf_fuengiles/`)
+
+- **Cuenta y perfiles**: `account.json`, `profiles.json`, `table_profiles.json`, `profile_locks.json`.
+- **Configuración**: addons (`table_addons.json`), plugins (`table_plugins.json`), ajustes por perfil y plataforma (`table_profile_settings_blobs.json`), pantalla de inicio (`table_home_catalog_settings.json`), colecciones (`collections_pN.json`).
+- **Uso**: biblioteca (`library_pN.json`), progreso (`watch_progress_pN.json`), historial (`watched_items_pN.json`), calendario (`calendar_series_pN.json`).
+- **Credenciales**: proveedores (`provider_credentials_pN.json`), trackers (`table_user_tracker_tokens.json`, `table_profile_tracker_settings.json`), servidores multimedia (`media_servers_pN.json`).
+- `sync_overview.json`: resumen de cuántos elementos hay por perfil.
+
+`pN` es el número de perfil (`p1` = perfil principal).
+
+### Cómo se protegen los secretos
+
+- Los ficheros legibles del repo tienen las claves, tokens, contraseñas y segmentos de URL con credenciales ofuscados (`abcd…[oculto 32]`). Sirven para consultar, **no para restaurar**.
+- Los ficheros que tienen secretos se guardan además completos y cifrados en `encrypted/`. Junto a cada uno hay una huella HMAC (`.hmac`), de modo que solo se vuelven a cifrar, y a hacer commit, cuando el contenido cambia.
+- Antes de cada commit, el backup comprueba que no queda ningún secreto sin ofuscar. Si queda alguno, no se guarda nada.
+
+## Puesta en marcha
+
+En **Settings → Secrets and variables → Actions** del repositorio, crea estos secrets:
+
+| Secret | Para qué |
+|---|---|
+| `NUVIO_EMAIL` | Email de la cuenta de Nuvio. |
+| `NUVIO_PASSWORD` | Contraseña de la cuenta de Nuvio. |
+| `NUVIO_PUBLISHABLE_KEY` | Clave pública (`apikey`) de la API de Nuvio. |
+| `BACKUP_PASSPHRASE` | Contraseña para cifrar y descifrar los backups. **Guárdala aparte**: sin ella no se pueden restaurar los ficheros cifrados. |
+
+## Guía de uso
+
+Todos los workflows se lanzan desde **Actions → (nombre del workflow) → Run workflow**.
+
+Los que escriben en Nuvio (restaurar, limpiar y copiar ajustes) siguen las mismas reglas de seguridad:
+
+- Arrancan en **modo prueba** (`dry_run` activado): muestran en el log lo que harían, sin cambiar nada.
+- Para aplicar los cambios de verdad hay que desmarcar `dry_run` y escribir una frase de confirmación en `confirm`.
+- Nunca se ejecutan dos a la vez (comparten el grupo de concurrencia `nuvio-write`).
+
+Recomendación: lanza **Backup Nuvio** a mano antes de cualquier cambio importante, para tener un punto al que volver.
+
+### 1. Backup Nuvio
+
+Se ejecuta solo cada día. Para lanzarlo a mano no hace falta rellenar nada. La opción `discover` lista en el log las funciones y tablas que expone la API, y solo sirve para investigar.
+
+Si algo ha cambiado, el resultado es un commit en `conf_fuengiles/`.
+
+### 2. Nuvio restore
+
+Sube a Nuvio el contenido de una carpeta de backup.
+
+| Parámetro | Uso |
+|---|---|
+| `backup_dir` | Carpeta del backup (por defecto `conf_fuengiles`). |
+| `mode` | `configuracion`: perfiles, addons, ajustes, inicio y colecciones. `uso`: biblioteca, progreso e historial. `completo`: las dos cosas. `personalizado`: según las casillas. |
+| `profile_filter` | `all` o números de perfil (`1,2`). Para restaurar los perfiles en sí hace falta `all`. |
+| Casillas `restore_*` | Qué restaurar en modo `personalizado`. Las marcadas como INTERNAL o SENSITIVE (plugins, credenciales, trackers…) están desactivadas por defecto. |
+| `confirm` | `RESTORE NUVIO` |
+
+Ojo: perfiles, addons y colecciones se **sustituyen** por completo. Biblioteca, progreso e historial se añaden sin borrar lo que ya haya.
+
+### 3. Limpiar configuración Nuvio
+
+Trabaja sobre el estado **actual** de la cuenta, no sobre el backup:
+
+- **`clean_home`**, en la pantalla de inicio:
+  - quita los catálogos de addons desinstalados y las colecciones borradas;
+  - añade las colecciones que falten;
+  - pone primero las que están fijadas arriba;
+  - renumera las posiciones.
+- **`clean_settings`**, en los ajustes: quita del hero de TV los catálogos que ya no existen y normaliza el idioma de TMDB (`es-Es` → `es-ES`).
+
+Frase de confirmación: `LIMPIAR NUVIO`.
+
+### 4. Copiar ajustes entre perfiles
+
+Sirve para que todos los perfiles se comporten igual que el principal sin configurarlos uno a uno en cada dispositivo. Lee y escribe directamente en la nube, sin pasar por el backup.
+
+**Antes de usarlo:** crea los perfiles en la app y activa en cada uno **"Usar addons principales"**. Los addons no se copian: con esa opción, cada perfil usa siempre los del perfil principal, y un cambio en un addon del principal vale para todos. El workflow avisa si algún perfil no tiene la opción activada.
+
+| Parámetro | Por defecto | Uso |
+|---|---|---|
+| `source_profile` | `1` | Perfil del que se copian los ajustes. |
+| `targets` | `todos` | `todos` = todos los perfiles menos el de origen, o una lista (`2,3`). |
+| `platforms` | `todas` | Plataformas de ajustes a copiar (`mobile`, `tv`, `desktop`). |
+| `copy_settings` | sí | Reproductor, selección de fuentes, idiomas, tema, etc. |
+| `target_experience_mode` | `sencillo` | Interfaz de los perfiles de destino en la app de TV: `sencillo`, `avanzado` o `igual_que_origen`. |
+| `copy_home` | sí | Pantalla de inicio: catálogos, orden y títulos. |
+| `copy_collections` | sí | Colecciones (**sustituye** las del perfil de destino). |
+| `copy_accounts` | no | Si se marca, copia también las cuentas vinculadas (Trakt, debrid, MDBList, TMDB, AnimeSkip/IntroDB). Si no, cada perfil conserva las suyas. |
+| `confirm` | | `COPIAR AJUSTES` |
+
+En modo prueba, el log lista por perfil y plataforma qué ajustes cambiarían, sin mostrar sus valores.
+
+**Después de aplicarlo**, reinicia la app (o cambia de perfil) en cada dispositivo: Nuvio descarga los ajustes de la nube al arrancar.
+
+Relánzalo cada vez que cambies algo en el perfil principal que quieras llevar al resto. Si alguien cambia un ajuste en un perfil secundario, ese cambio se mantiene hasta la siguiente copia.
+
+## Cómo guarda Nuvio la configuración
+
+Esto es útil para saber qué se comparte y qué no:
+
+- **Addons**: por perfil, salvo que el perfil tenga activado "Usar addons principales".
+- **Ajustes** (reproductor, selección de fuentes, interfaz…): por perfil **y** por tipo de plataforma (`mobile`, `tv`, `desktop`). Un cambio en el móvil no afecta a la tele.
+- **Pantalla de inicio**: por perfil, común a todas las plataformas (`home_catalog_shared`). En la app de TV, un perfil con "Usar addons principales" usa además el orden y los catálogos del perfil principal.
+- **Biblioteca, progreso, historial y colecciones**: por perfil.
+- **Modo sencillo/avanzado**: solo en la app de TV, por perfil.
