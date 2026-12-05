@@ -2898,24 +2898,12 @@
           "hide_unreleased_content": true,
           "items": [
             {
-              "addon_id": "aio-metadata",
-              "catalog_id": "calendar-videos",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:calendar-videos",
-              "order": 0,
-              "type": "series"
-            },
-            {
               "addon_id": "",
               "catalog_id": "",
-              "collection_id": "6f4f2550-96c4-4b6a-8c15-3645289d2590",
+              "collection_id": "ca5a537c-0824-5184-9e71-965ebfe44469",
               "custom_title": "",
               "enabled": true,
               "is_collection": true,
-              "key": "collection_6f4f2550-96c4-4b6a-8c15-3645289d2590",
               "order": 0,
               "type": ""
             },
@@ -2926,20 +2914,8 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "key": "community.pelis.spanish.4d38acc56b1d:movie:new-movies",
-              "order": 0,
-              "type": "movie"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "369baa67-0798-4c2c-bd5b-eab0ddf41cba",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_369baa67-0798-4c2c-bd5b-eab0ddf41cba",
               "order": 1,
-              "type": ""
+              "type": "movie"
             },
             {
               "addon_id": "community.pelis.spanish.4d38acc56b1d",
@@ -2948,18 +2924,6 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "key": "community.pelis.spanish.4d38acc56b1d:movie:added-movies",
-              "order": 1,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "tmdb_new_releases_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:tmdb_new_releases_movies",
               "order": 2,
               "type": "movie"
             },
@@ -2970,40 +2934,6 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "key": "community.pelis.spanish.4d38acc56b1d:series:new-series",
-              "order": 2,
-              "type": "series"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "71f33e25-20ec-4457-8615-223bdc17cd54",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_71f33e25-20ec-4457-8615-223bdc17cd54",
-              "order": 3,
-              "type": ""
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "tmdb.discover.movie.latest_movies.mltmmzhu",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:tmdb.discover.movie.latest_movies.mltmmzhu",
-              "order": 3,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "tmdb_new_releases_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:tmdb_new_releases_series",
               "order": 3,
               "type": "series"
             },
@@ -3014,74 +2944,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "key": "community.pelis.spanish.4d38acc56b1d:series:added-series",
-              "order": 3,
-              "type": "series"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "tmdb.discover.tv.latest_shows.mltmnwjd",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:tmdb.discover.tv.latest_shows.mltmnwjd",
               "order": 4,
-              "type": "series"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "trending_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:trending_movies",
-              "order": 4,
-              "type": "movie"
-            },
-            {
-              "addon_id": "com.linvo.cinemeta",
-              "catalog_id": "top",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "com.linvo.cinemeta:movie:top",
-              "order": 4,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aiostreamsfortheweebs.midnightignite.me.41b8f09a-dbc",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "aiostreamsfortheweebs.midnightignite.me.41b8f09a-dbc:library:ae7c7bf.aiostreams::library.alldebrid",
-              "order": 5,
-              "type": "library"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "tmdb.trending",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:tmdb.trending",
-              "order": 5,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "trending_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:trending_series",
-              "order": 5,
               "type": "series"
             },
             {
@@ -3091,31 +2954,18 @@
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
-              "key": "com.linvo.cinemeta:series:top",
               "order": 5,
-              "type": "series"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "tmdb.trending",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:tmdb.trending",
-              "order": 6,
-              "type": "series"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "new_latest_digital_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:new_latest_digital_movies",
-              "order": 6,
               "type": "movie"
+            },
+            {
+              "addon_id": "com.linvo.cinemeta",
+              "catalog_id": "top",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "order": 6,
+              "type": "series"
             },
             {
               "addon_id": "com.linvo.cinemeta",
@@ -3124,29 +2974,6 @@
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
-              "key": "com.linvo.cinemeta:movie:imdbRating",
-              "order": 6,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aiostreamsfortheweebs.midnightignite.me.dc8a557f-e80",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aiostreamsfortheweebs.midnightignite.me.dc8a557f-e80:library:ae7c7bf.aiostreams::library.alldebrid",
-              "order": 7,
-              "type": "library"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "now_playing_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:now_playing_movies",
               "order": 7,
               "type": "movie"
             },
@@ -3157,564 +2984,53 @@
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
-              "key": "com.linvo.cinemeta:series:imdbRating",
-              "order": 7,
-              "type": "series"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "on_the_air_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:on_the_air_series",
               "order": 8,
               "type": "series"
             },
             {
-              "addon_id": "org.stremio.pubdomainmovies",
-              "catalog_id": "publicdomainmovies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "org.stremio.pubdomainmovies:movie:publicdomainmovies",
-              "order": 8,
-              "type": "movie"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "n5s37lqi",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_n5s37lqi",
-              "order": 9,
-              "type": ""
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "5f2dbc54-e497-4d9c-ae81-ce317aee36d2",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_5f2dbc54-e497-4d9c-ae81-ce317aee36d2",
-              "order": 9,
-              "type": ""
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "airing_today_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:airing_today_series",
-              "order": 10,
-              "type": "series"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "f0a74cc5-19bd-46c0-a200-e778a565e08e",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_f0a74cc5-19bd-46c0-a200-e778a565e08e",
-              "order": 10,
-              "type": ""
-            },
-            {
-              "addon_id": "aiostreamsfortheweebs.midnightignite.me.a634ab6f-885",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
+              "addon_id": "com.linvo.cinemeta",
+              "catalog_id": "year",
               "collection_id": "",
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
-              "key": "aiostreamsfortheweebs.midnightignite.me.a634ab6f-885:library:ae7c7bf.aiostreams::library.alldebrid",
+              "order": 9,
+              "type": "movie"
+            },
+            {
+              "addon_id": "com.linvo.cinemeta",
+              "catalog_id": "year",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "order": 10,
+              "type": "series"
+            },
+            {
+              "addon_id": "com.linvo.cinemeta",
+              "catalog_id": "last-videos",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
               "order": 11,
-              "type": "library"
+              "type": "series"
             },
             {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "ai_movies_for_you",
+              "addon_id": "com.linvo.cinemeta",
+              "catalog_id": "calendar-videos",
               "collection_id": "",
               "custom_title": "",
-              "enabled": true,
+              "enabled": false,
               "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:ai_movies_for_you",
               "order": 12,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "ai_series_for_you",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:ai_series_for_you",
-              "order": 13,
-              "type": "series"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "61865393-b018-4831-9c67-0516f7267706",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_61865393-b018-4831-9c67-0516f7267706",
-              "order": 14,
-              "type": ""
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "recs_movies_for_you",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:recs_movies_for_you",
-              "order": 14,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "snoak_top100_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:snoak_top100_movies",
-              "order": 15,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "recs_series_for_you",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:recs_series_for_you",
-              "order": 15,
-              "type": "series"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "snoak_top100_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:snoak_top100_series",
-              "order": 16,
-              "type": "series"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "hf-13839799",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_hf-13839799",
-              "order": 16,
-              "type": ""
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "hf-ea6922d1",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_hf-ea6922d1",
-              "order": 17,
-              "type": ""
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_live",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_live",
-              "order": 18,
-              "type": "sport"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "streaming_netflix_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:streaming_netflix_movies",
-              "order": 19,
-              "type": "movie"
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_channels",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_channels",
-              "order": 19,
-              "type": "sport"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "streaming_netflix_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:streaming_netflix_series",
-              "order": 20,
-              "type": "series"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "b8a44bed-5b24-49ca-803d-c83ad663d50a",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_b8a44bed-5b24-49ca-803d-c83ad663d50a",
-              "order": 20,
-              "type": ""
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "6b7ptff5",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": true,
-              "key": "collection_6b7ptff5",
-              "order": 22,
-              "type": ""
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "f64f868f-4135-4748-8192-67c2e0c0aa2c",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_f64f868f-4135-4748-8192-67c2e0c0aa2c",
-              "order": 26,
-              "type": ""
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "68f39220-862c-4ef0-96e6-162510222eb5",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": true,
-              "key": "collection_68f39220-862c-4ef0-96e6-162510222eb5",
-              "order": 30,
-              "type": ""
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.atp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.atp",
-              "order": 32,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aiostreamsfortheweebs.midnightignite.me.fcef5a80-21a",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "aiostreamsfortheweebs.midnightignite.me.fcef5a80-21a:library:ae7c7bf.aiostreams::library.alldebrid",
-              "order": 34,
-              "type": "library"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.atp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.atp",
-              "order": 36,
-              "type": "series"
-            },
-            {
-              "addon_id": "aiostreams-nightly.viren070.com.5639cc49-347",
-              "catalog_id": "ea9c7bf.peerflix-alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aiostreams-nightly.viren070.com.5639cc49-347:other:ea9c7bf.peerflix-alldebrid",
-              "order": 37,
-              "type": "other"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.nfx",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.nfx",
-              "order": 38,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.nfx",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.nfx",
-              "order": 40,
-              "type": "series"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.dnp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.dnp",
-              "order": 42,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.dnp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.dnp",
-              "order": 43,
-              "type": "series"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.amp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.amp",
-              "order": 44,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.amp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.amp",
-              "order": 45,
-              "type": "series"
-            },
-            {
-              "addon_id": "aiostreams-nightly.viren070.com.5639cc49-347",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aiostreams-nightly.viren070.com.5639cc49-347:library:ae7c7bf.aiostreams::library.alldebrid",
-              "order": 46,
-              "type": "library"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.hbm",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.hbm",
-              "order": 47,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.hbm",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.hbm",
-              "order": 48,
-              "type": "series"
-            },
-            {
-              "addon_id": "aiostreamsfortheweebs.midnightignite.me.75b1f1d5-7d2",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "aiostreamsfortheweebs.midnightignite.me.75b1f1d5-7d2:library:ae7c7bf.aiostreams::library.alldebrid",
-              "order": 49,
-              "type": "library"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.pmp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.pmp",
-              "order": 50,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.pmp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.pmp",
-              "order": 52,
-              "type": "series"
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_today",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_today",
-              "order": 53,
-              "type": "sport"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.hlu",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.hlu",
-              "order": 54,
-              "type": "movie"
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_football",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_football",
-              "order": 55,
-              "type": "sport"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.hlu",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.hlu",
-              "order": 56,
-              "type": "series"
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_basketball",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_basketball",
-              "order": 57,
-              "type": "sport"
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_rugby",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_rugby",
-              "order": 58,
-              "type": "sport"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "trakt.watchlist.movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:Pelis:trakt.watchlist.movies",
-              "order": 61,
-              "type": "Pelis"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "trakt.watchlist.series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:Series:trakt.watchlist.series",
-              "order": 62,
-              "type": "Series"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "trakt.recommendations.movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:trakt.recommendations.movies",
-              "order": 63,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "trakt.recommendations.shows",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:trakt.recommendations.shows",
-              "order": 64,
               "type": "series"
             }
           ],
           "show_catalog_type": true
         },
-        "updated_at": "2026-12-04T22:15:33.251051+00:00"
+        "updated_at": "2026-12-05T01:25:25.178919+00:00"
       },
       {
         "platform": "home_catalog_shared",
@@ -3724,24 +3040,12 @@
           "hide_unreleased_content": true,
           "items": [
             {
-              "addon_id": "aio-metadata",
-              "catalog_id": "calendar-videos",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:calendar-videos",
-              "order": 0,
-              "type": "series"
-            },
-            {
               "addon_id": "",
               "catalog_id": "",
-              "collection_id": "6f4f2550-96c4-4b6a-8c15-3645289d2590",
+              "collection_id": "ca5a537c-0824-5184-9e71-965ebfe44469",
               "custom_title": "",
               "enabled": true,
               "is_collection": true,
-              "key": "collection_6f4f2550-96c4-4b6a-8c15-3645289d2590",
               "order": 0,
               "type": ""
             },
@@ -3752,20 +3056,8 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "key": "community.pelis.spanish.4d38acc56b1d:movie:new-movies",
-              "order": 0,
-              "type": "movie"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "369baa67-0798-4c2c-bd5b-eab0ddf41cba",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_369baa67-0798-4c2c-bd5b-eab0ddf41cba",
               "order": 1,
-              "type": ""
+              "type": "movie"
             },
             {
               "addon_id": "community.pelis.spanish.4d38acc56b1d",
@@ -3774,18 +3066,6 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "key": "community.pelis.spanish.4d38acc56b1d:movie:added-movies",
-              "order": 1,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "tmdb_new_releases_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:tmdb_new_releases_movies",
               "order": 2,
               "type": "movie"
             },
@@ -3796,40 +3076,6 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "key": "community.pelis.spanish.4d38acc56b1d:series:new-series",
-              "order": 2,
-              "type": "series"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "71f33e25-20ec-4457-8615-223bdc17cd54",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_71f33e25-20ec-4457-8615-223bdc17cd54",
-              "order": 3,
-              "type": ""
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "tmdb.discover.movie.latest_movies.mltmmzhu",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:tmdb.discover.movie.latest_movies.mltmmzhu",
-              "order": 3,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "tmdb_new_releases_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:tmdb_new_releases_series",
               "order": 3,
               "type": "series"
             },
@@ -3840,74 +3086,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "key": "community.pelis.spanish.4d38acc56b1d:series:added-series",
-              "order": 3,
-              "type": "series"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "tmdb.discover.tv.latest_shows.mltmnwjd",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:tmdb.discover.tv.latest_shows.mltmnwjd",
               "order": 4,
-              "type": "series"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "trending_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:trending_movies",
-              "order": 4,
-              "type": "movie"
-            },
-            {
-              "addon_id": "com.linvo.cinemeta",
-              "catalog_id": "top",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "com.linvo.cinemeta:movie:top",
-              "order": 4,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aiostreamsfortheweebs.midnightignite.me.41b8f09a-dbc",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "aiostreamsfortheweebs.midnightignite.me.41b8f09a-dbc:library:ae7c7bf.aiostreams::library.alldebrid",
-              "order": 5,
-              "type": "library"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "tmdb.trending",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:tmdb.trending",
-              "order": 5,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "trending_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:trending_series",
-              "order": 5,
               "type": "series"
             },
             {
@@ -3917,31 +3096,18 @@
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
-              "key": "com.linvo.cinemeta:series:top",
               "order": 5,
-              "type": "series"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "tmdb.trending",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:tmdb.trending",
-              "order": 6,
-              "type": "series"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "new_latest_digital_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:new_latest_digital_movies",
-              "order": 6,
               "type": "movie"
+            },
+            {
+              "addon_id": "com.linvo.cinemeta",
+              "catalog_id": "top",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "order": 6,
+              "type": "series"
             },
             {
               "addon_id": "com.linvo.cinemeta",
@@ -3950,29 +3116,6 @@
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
-              "key": "com.linvo.cinemeta:movie:imdbRating",
-              "order": 6,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aiostreamsfortheweebs.midnightignite.me.dc8a557f-e80",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aiostreamsfortheweebs.midnightignite.me.dc8a557f-e80:library:ae7c7bf.aiostreams::library.alldebrid",
-              "order": 7,
-              "type": "library"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "now_playing_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:now_playing_movies",
               "order": 7,
               "type": "movie"
             },
@@ -3983,564 +3126,53 @@
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
-              "key": "com.linvo.cinemeta:series:imdbRating",
-              "order": 7,
-              "type": "series"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "on_the_air_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:on_the_air_series",
               "order": 8,
               "type": "series"
             },
             {
-              "addon_id": "org.stremio.pubdomainmovies",
-              "catalog_id": "publicdomainmovies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "org.stremio.pubdomainmovies:movie:publicdomainmovies",
-              "order": 8,
-              "type": "movie"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "n5s37lqi",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_n5s37lqi",
-              "order": 9,
-              "type": ""
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "5f2dbc54-e497-4d9c-ae81-ce317aee36d2",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_5f2dbc54-e497-4d9c-ae81-ce317aee36d2",
-              "order": 9,
-              "type": ""
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "airing_today_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:airing_today_series",
-              "order": 10,
-              "type": "series"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "f0a74cc5-19bd-46c0-a200-e778a565e08e",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_f0a74cc5-19bd-46c0-a200-e778a565e08e",
-              "order": 10,
-              "type": ""
-            },
-            {
-              "addon_id": "aiostreamsfortheweebs.midnightignite.me.a634ab6f-885",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
+              "addon_id": "com.linvo.cinemeta",
+              "catalog_id": "year",
               "collection_id": "",
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
-              "key": "aiostreamsfortheweebs.midnightignite.me.a634ab6f-885:library:ae7c7bf.aiostreams::library.alldebrid",
+              "order": 9,
+              "type": "movie"
+            },
+            {
+              "addon_id": "com.linvo.cinemeta",
+              "catalog_id": "year",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "order": 10,
+              "type": "series"
+            },
+            {
+              "addon_id": "com.linvo.cinemeta",
+              "catalog_id": "last-videos",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
               "order": 11,
-              "type": "library"
+              "type": "series"
             },
             {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "ai_movies_for_you",
+              "addon_id": "com.linvo.cinemeta",
+              "catalog_id": "calendar-videos",
               "collection_id": "",
               "custom_title": "",
-              "enabled": true,
+              "enabled": false,
               "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:ai_movies_for_you",
               "order": 12,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "ai_series_for_you",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:ai_series_for_you",
-              "order": 13,
-              "type": "series"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "61865393-b018-4831-9c67-0516f7267706",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_61865393-b018-4831-9c67-0516f7267706",
-              "order": 14,
-              "type": ""
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "recs_movies_for_you",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:recs_movies_for_you",
-              "order": 14,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "snoak_top100_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:snoak_top100_movies",
-              "order": 15,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "recs_series_for_you",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:recs_series_for_you",
-              "order": 15,
-              "type": "series"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "snoak_top100_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:snoak_top100_series",
-              "order": 16,
-              "type": "series"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "hf-13839799",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_hf-13839799",
-              "order": 16,
-              "type": ""
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "hf-ea6922d1",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_hf-ea6922d1",
-              "order": 17,
-              "type": ""
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_live",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_live",
-              "order": 18,
-              "type": "sport"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "streaming_netflix_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:streaming_netflix_movies",
-              "order": 19,
-              "type": "movie"
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_channels",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_channels",
-              "order": 19,
-              "type": "sport"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "streaming_netflix_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:streaming_netflix_series",
-              "order": 20,
-              "type": "series"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "b8a44bed-5b24-49ca-803d-c83ad663d50a",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_b8a44bed-5b24-49ca-803d-c83ad663d50a",
-              "order": 20,
-              "type": ""
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "6b7ptff5",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": true,
-              "key": "collection_6b7ptff5",
-              "order": 22,
-              "type": ""
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "f64f868f-4135-4748-8192-67c2e0c0aa2c",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_f64f868f-4135-4748-8192-67c2e0c0aa2c",
-              "order": 26,
-              "type": ""
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "68f39220-862c-4ef0-96e6-162510222eb5",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": true,
-              "key": "collection_68f39220-862c-4ef0-96e6-162510222eb5",
-              "order": 30,
-              "type": ""
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.atp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.atp",
-              "order": 32,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aiostreamsfortheweebs.midnightignite.me.fcef5a80-21a",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "aiostreamsfortheweebs.midnightignite.me.fcef5a80-21a:library:ae7c7bf.aiostreams::library.alldebrid",
-              "order": 34,
-              "type": "library"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.atp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.atp",
-              "order": 36,
-              "type": "series"
-            },
-            {
-              "addon_id": "aiostreams-nightly.viren070.com.5639cc49-347",
-              "catalog_id": "ea9c7bf.peerflix-alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aiostreams-nightly.viren070.com.5639cc49-347:other:ea9c7bf.peerflix-alldebrid",
-              "order": 37,
-              "type": "other"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.nfx",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.nfx",
-              "order": 38,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.nfx",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.nfx",
-              "order": 40,
-              "type": "series"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.dnp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.dnp",
-              "order": 42,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.dnp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.dnp",
-              "order": 43,
-              "type": "series"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.amp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.amp",
-              "order": 44,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.amp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.amp",
-              "order": 45,
-              "type": "series"
-            },
-            {
-              "addon_id": "aiostreams-nightly.viren070.com.5639cc49-347",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aiostreams-nightly.viren070.com.5639cc49-347:library:ae7c7bf.aiostreams::library.alldebrid",
-              "order": 46,
-              "type": "library"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.hbm",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.hbm",
-              "order": 47,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.hbm",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.hbm",
-              "order": 48,
-              "type": "series"
-            },
-            {
-              "addon_id": "aiostreamsfortheweebs.midnightignite.me.75b1f1d5-7d2",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "aiostreamsfortheweebs.midnightignite.me.75b1f1d5-7d2:library:ae7c7bf.aiostreams::library.alldebrid",
-              "order": 49,
-              "type": "library"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.pmp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.pmp",
-              "order": 50,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.pmp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.pmp",
-              "order": 52,
-              "type": "series"
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_today",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_today",
-              "order": 53,
-              "type": "sport"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.hlu",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.hlu",
-              "order": 54,
-              "type": "movie"
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_football",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_football",
-              "order": 55,
-              "type": "sport"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.hlu",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.hlu",
-              "order": 56,
-              "type": "series"
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_basketball",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_basketball",
-              "order": 57,
-              "type": "sport"
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_rugby",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_rugby",
-              "order": 58,
-              "type": "sport"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "trakt.watchlist.movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:Pelis:trakt.watchlist.movies",
-              "order": 61,
-              "type": "Pelis"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "trakt.watchlist.series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:Series:trakt.watchlist.series",
-              "order": 62,
-              "type": "Series"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "trakt.recommendations.movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:trakt.recommendations.movies",
-              "order": 63,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "trakt.recommendations.shows",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:trakt.recommendations.shows",
-              "order": 64,
               "type": "series"
             }
           ],
           "show_catalog_type": true
         },
-        "updated_at": "2026-12-04T22:15:35.104595+00:00"
+        "updated_at": "2026-12-05T01:25:26.579023+00:00"
       },
       {
         "platform": "home_catalog_shared",
@@ -4550,24 +3182,12 @@
           "hide_unreleased_content": true,
           "items": [
             {
-              "addon_id": "aio-metadata",
-              "catalog_id": "calendar-videos",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:calendar-videos",
-              "order": 0,
-              "type": "series"
-            },
-            {
               "addon_id": "",
               "catalog_id": "",
-              "collection_id": "6f4f2550-96c4-4b6a-8c15-3645289d2590",
+              "collection_id": "ca5a537c-0824-5184-9e71-965ebfe44469",
               "custom_title": "",
               "enabled": true,
               "is_collection": true,
-              "key": "collection_6f4f2550-96c4-4b6a-8c15-3645289d2590",
               "order": 0,
               "type": ""
             },
@@ -4578,20 +3198,8 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "key": "community.pelis.spanish.4d38acc56b1d:movie:new-movies",
-              "order": 0,
-              "type": "movie"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "369baa67-0798-4c2c-bd5b-eab0ddf41cba",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_369baa67-0798-4c2c-bd5b-eab0ddf41cba",
               "order": 1,
-              "type": ""
+              "type": "movie"
             },
             {
               "addon_id": "community.pelis.spanish.4d38acc56b1d",
@@ -4600,18 +3208,6 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "key": "community.pelis.spanish.4d38acc56b1d:movie:added-movies",
-              "order": 1,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "tmdb_new_releases_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:tmdb_new_releases_movies",
               "order": 2,
               "type": "movie"
             },
@@ -4622,40 +3218,6 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "key": "community.pelis.spanish.4d38acc56b1d:series:new-series",
-              "order": 2,
-              "type": "series"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "71f33e25-20ec-4457-8615-223bdc17cd54",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_71f33e25-20ec-4457-8615-223bdc17cd54",
-              "order": 3,
-              "type": ""
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "tmdb.discover.movie.latest_movies.mltmmzhu",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:tmdb.discover.movie.latest_movies.mltmmzhu",
-              "order": 3,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "tmdb_new_releases_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:tmdb_new_releases_series",
               "order": 3,
               "type": "series"
             },
@@ -4666,74 +3228,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "key": "community.pelis.spanish.4d38acc56b1d:series:added-series",
-              "order": 3,
-              "type": "series"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "tmdb.discover.tv.latest_shows.mltmnwjd",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:tmdb.discover.tv.latest_shows.mltmnwjd",
               "order": 4,
-              "type": "series"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "trending_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:trending_movies",
-              "order": 4,
-              "type": "movie"
-            },
-            {
-              "addon_id": "com.linvo.cinemeta",
-              "catalog_id": "top",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "com.linvo.cinemeta:movie:top",
-              "order": 4,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aiostreamsfortheweebs.midnightignite.me.41b8f09a-dbc",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "aiostreamsfortheweebs.midnightignite.me.41b8f09a-dbc:library:ae7c7bf.aiostreams::library.alldebrid",
-              "order": 5,
-              "type": "library"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "tmdb.trending",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:tmdb.trending",
-              "order": 5,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "trending_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:trending_series",
-              "order": 5,
               "type": "series"
             },
             {
@@ -4743,31 +3238,18 @@
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
-              "key": "com.linvo.cinemeta:series:top",
               "order": 5,
-              "type": "series"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "tmdb.trending",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:tmdb.trending",
-              "order": 6,
-              "type": "series"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "new_latest_digital_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:new_latest_digital_movies",
-              "order": 6,
               "type": "movie"
+            },
+            {
+              "addon_id": "com.linvo.cinemeta",
+              "catalog_id": "top",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "order": 6,
+              "type": "series"
             },
             {
               "addon_id": "com.linvo.cinemeta",
@@ -4776,29 +3258,6 @@
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
-              "key": "com.linvo.cinemeta:movie:imdbRating",
-              "order": 6,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aiostreamsfortheweebs.midnightignite.me.dc8a557f-e80",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aiostreamsfortheweebs.midnightignite.me.dc8a557f-e80:library:ae7c7bf.aiostreams::library.alldebrid",
-              "order": 7,
-              "type": "library"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "now_playing_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:now_playing_movies",
               "order": 7,
               "type": "movie"
             },
@@ -4809,564 +3268,53 @@
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
-              "key": "com.linvo.cinemeta:series:imdbRating",
-              "order": 7,
-              "type": "series"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "on_the_air_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:on_the_air_series",
               "order": 8,
               "type": "series"
             },
             {
-              "addon_id": "org.stremio.pubdomainmovies",
-              "catalog_id": "publicdomainmovies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "org.stremio.pubdomainmovies:movie:publicdomainmovies",
-              "order": 8,
-              "type": "movie"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "n5s37lqi",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_n5s37lqi",
-              "order": 9,
-              "type": ""
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "5f2dbc54-e497-4d9c-ae81-ce317aee36d2",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_5f2dbc54-e497-4d9c-ae81-ce317aee36d2",
-              "order": 9,
-              "type": ""
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "airing_today_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:airing_today_series",
-              "order": 10,
-              "type": "series"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "f0a74cc5-19bd-46c0-a200-e778a565e08e",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_f0a74cc5-19bd-46c0-a200-e778a565e08e",
-              "order": 10,
-              "type": ""
-            },
-            {
-              "addon_id": "aiostreamsfortheweebs.midnightignite.me.a634ab6f-885",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
+              "addon_id": "com.linvo.cinemeta",
+              "catalog_id": "year",
               "collection_id": "",
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
-              "key": "aiostreamsfortheweebs.midnightignite.me.a634ab6f-885:library:ae7c7bf.aiostreams::library.alldebrid",
+              "order": 9,
+              "type": "movie"
+            },
+            {
+              "addon_id": "com.linvo.cinemeta",
+              "catalog_id": "year",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "order": 10,
+              "type": "series"
+            },
+            {
+              "addon_id": "com.linvo.cinemeta",
+              "catalog_id": "last-videos",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
               "order": 11,
-              "type": "library"
+              "type": "series"
             },
             {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "ai_movies_for_you",
+              "addon_id": "com.linvo.cinemeta",
+              "catalog_id": "calendar-videos",
               "collection_id": "",
               "custom_title": "",
-              "enabled": true,
+              "enabled": false,
               "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:ai_movies_for_you",
               "order": 12,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "ai_series_for_you",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:ai_series_for_you",
-              "order": 13,
-              "type": "series"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "61865393-b018-4831-9c67-0516f7267706",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_61865393-b018-4831-9c67-0516f7267706",
-              "order": 14,
-              "type": ""
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "recs_movies_for_you",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:recs_movies_for_you",
-              "order": 14,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "snoak_top100_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:snoak_top100_movies",
-              "order": 15,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "recs_series_for_you",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:recs_series_for_you",
-              "order": 15,
-              "type": "series"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "snoak_top100_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:snoak_top100_series",
-              "order": 16,
-              "type": "series"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "hf-13839799",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_hf-13839799",
-              "order": 16,
-              "type": ""
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "hf-ea6922d1",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_hf-ea6922d1",
-              "order": 17,
-              "type": ""
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_live",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_live",
-              "order": 18,
-              "type": "sport"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "streaming_netflix_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:streaming_netflix_movies",
-              "order": 19,
-              "type": "movie"
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_channels",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_channels",
-              "order": 19,
-              "type": "sport"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "streaming_netflix_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:streaming_netflix_series",
-              "order": 20,
-              "type": "series"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "b8a44bed-5b24-49ca-803d-c83ad663d50a",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_b8a44bed-5b24-49ca-803d-c83ad663d50a",
-              "order": 20,
-              "type": ""
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "6b7ptff5",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": true,
-              "key": "collection_6b7ptff5",
-              "order": 22,
-              "type": ""
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "f64f868f-4135-4748-8192-67c2e0c0aa2c",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_f64f868f-4135-4748-8192-67c2e0c0aa2c",
-              "order": 26,
-              "type": ""
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "68f39220-862c-4ef0-96e6-162510222eb5",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": true,
-              "key": "collection_68f39220-862c-4ef0-96e6-162510222eb5",
-              "order": 30,
-              "type": ""
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.atp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.atp",
-              "order": 32,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aiostreamsfortheweebs.midnightignite.me.fcef5a80-21a",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "aiostreamsfortheweebs.midnightignite.me.fcef5a80-21a:library:ae7c7bf.aiostreams::library.alldebrid",
-              "order": 34,
-              "type": "library"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.atp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.atp",
-              "order": 36,
-              "type": "series"
-            },
-            {
-              "addon_id": "aiostreams-nightly.viren070.com.5639cc49-347",
-              "catalog_id": "ea9c7bf.peerflix-alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aiostreams-nightly.viren070.com.5639cc49-347:other:ea9c7bf.peerflix-alldebrid",
-              "order": 37,
-              "type": "other"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.nfx",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.nfx",
-              "order": 38,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.nfx",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.nfx",
-              "order": 40,
-              "type": "series"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.dnp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.dnp",
-              "order": 42,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.dnp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.dnp",
-              "order": 43,
-              "type": "series"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.amp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.amp",
-              "order": 44,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.amp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.amp",
-              "order": 45,
-              "type": "series"
-            },
-            {
-              "addon_id": "aiostreams-nightly.viren070.com.5639cc49-347",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aiostreams-nightly.viren070.com.5639cc49-347:library:ae7c7bf.aiostreams::library.alldebrid",
-              "order": 46,
-              "type": "library"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.hbm",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.hbm",
-              "order": 47,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.hbm",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.hbm",
-              "order": 48,
-              "type": "series"
-            },
-            {
-              "addon_id": "aiostreamsfortheweebs.midnightignite.me.75b1f1d5-7d2",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "aiostreamsfortheweebs.midnightignite.me.75b1f1d5-7d2:library:ae7c7bf.aiostreams::library.alldebrid",
-              "order": 49,
-              "type": "library"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.pmp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.pmp",
-              "order": 50,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.pmp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.pmp",
-              "order": 52,
-              "type": "series"
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_today",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_today",
-              "order": 53,
-              "type": "sport"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.hlu",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.hlu",
-              "order": 54,
-              "type": "movie"
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_football",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_football",
-              "order": 55,
-              "type": "sport"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.hlu",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.hlu",
-              "order": 56,
-              "type": "series"
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_basketball",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_basketball",
-              "order": 57,
-              "type": "sport"
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_rugby",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_rugby",
-              "order": 58,
-              "type": "sport"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "trakt.watchlist.movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:Pelis:trakt.watchlist.movies",
-              "order": 61,
-              "type": "Pelis"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "trakt.watchlist.series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:Series:trakt.watchlist.series",
-              "order": 62,
-              "type": "Series"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "trakt.recommendations.movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:trakt.recommendations.movies",
-              "order": 63,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "trakt.recommendations.shows",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:trakt.recommendations.shows",
-              "order": 64,
               "type": "series"
             }
           ],
           "show_catalog_type": true
         },
-        "updated_at": "2026-12-04T22:15:36.975257+00:00"
+        "updated_at": "2026-12-05T01:25:27.946156+00:00"
       },
       {
         "platform": "home_catalog_shared",
@@ -5376,24 +3324,12 @@
           "hide_unreleased_content": true,
           "items": [
             {
-              "addon_id": "aio-metadata",
-              "catalog_id": "calendar-videos",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:calendar-videos",
-              "order": 0,
-              "type": "series"
-            },
-            {
               "addon_id": "",
               "catalog_id": "",
-              "collection_id": "6f4f2550-96c4-4b6a-8c15-3645289d2590",
+              "collection_id": "ca5a537c-0824-5184-9e71-965ebfe44469",
               "custom_title": "",
               "enabled": true,
               "is_collection": true,
-              "key": "collection_6f4f2550-96c4-4b6a-8c15-3645289d2590",
               "order": 0,
               "type": ""
             },
@@ -5404,20 +3340,8 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "key": "community.pelis.spanish.4d38acc56b1d:movie:new-movies",
-              "order": 0,
-              "type": "movie"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "369baa67-0798-4c2c-bd5b-eab0ddf41cba",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_369baa67-0798-4c2c-bd5b-eab0ddf41cba",
               "order": 1,
-              "type": ""
+              "type": "movie"
             },
             {
               "addon_id": "community.pelis.spanish.4d38acc56b1d",
@@ -5426,18 +3350,6 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "key": "community.pelis.spanish.4d38acc56b1d:movie:added-movies",
-              "order": 1,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "tmdb_new_releases_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:tmdb_new_releases_movies",
               "order": 2,
               "type": "movie"
             },
@@ -5448,40 +3360,6 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "key": "community.pelis.spanish.4d38acc56b1d:series:new-series",
-              "order": 2,
-              "type": "series"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "71f33e25-20ec-4457-8615-223bdc17cd54",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_71f33e25-20ec-4457-8615-223bdc17cd54",
-              "order": 3,
-              "type": ""
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "tmdb.discover.movie.latest_movies.mltmmzhu",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:tmdb.discover.movie.latest_movies.mltmmzhu",
-              "order": 3,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "tmdb_new_releases_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:tmdb_new_releases_series",
               "order": 3,
               "type": "series"
             },
@@ -5492,74 +3370,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "key": "community.pelis.spanish.4d38acc56b1d:series:added-series",
-              "order": 3,
-              "type": "series"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "tmdb.discover.tv.latest_shows.mltmnwjd",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:tmdb.discover.tv.latest_shows.mltmnwjd",
               "order": 4,
-              "type": "series"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "trending_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:trending_movies",
-              "order": 4,
-              "type": "movie"
-            },
-            {
-              "addon_id": "com.linvo.cinemeta",
-              "catalog_id": "top",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "com.linvo.cinemeta:movie:top",
-              "order": 4,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aiostreamsfortheweebs.midnightignite.me.41b8f09a-dbc",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "aiostreamsfortheweebs.midnightignite.me.41b8f09a-dbc:library:ae7c7bf.aiostreams::library.alldebrid",
-              "order": 5,
-              "type": "library"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "tmdb.trending",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:tmdb.trending",
-              "order": 5,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "trending_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:trending_series",
-              "order": 5,
               "type": "series"
             },
             {
@@ -5569,31 +3380,18 @@
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
-              "key": "com.linvo.cinemeta:series:top",
               "order": 5,
-              "type": "series"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "tmdb.trending",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:tmdb.trending",
-              "order": 6,
-              "type": "series"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "new_latest_digital_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:new_latest_digital_movies",
-              "order": 6,
               "type": "movie"
+            },
+            {
+              "addon_id": "com.linvo.cinemeta",
+              "catalog_id": "top",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "order": 6,
+              "type": "series"
             },
             {
               "addon_id": "com.linvo.cinemeta",
@@ -5602,29 +3400,6 @@
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
-              "key": "com.linvo.cinemeta:movie:imdbRating",
-              "order": 6,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aiostreamsfortheweebs.midnightignite.me.dc8a557f-e80",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aiostreamsfortheweebs.midnightignite.me.dc8a557f-e80:library:ae7c7bf.aiostreams::library.alldebrid",
-              "order": 7,
-              "type": "library"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "now_playing_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:now_playing_movies",
               "order": 7,
               "type": "movie"
             },
@@ -5635,564 +3410,53 @@
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
-              "key": "com.linvo.cinemeta:series:imdbRating",
-              "order": 7,
-              "type": "series"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "on_the_air_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:on_the_air_series",
               "order": 8,
               "type": "series"
             },
             {
-              "addon_id": "org.stremio.pubdomainmovies",
-              "catalog_id": "publicdomainmovies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "org.stremio.pubdomainmovies:movie:publicdomainmovies",
-              "order": 8,
-              "type": "movie"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "n5s37lqi",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_n5s37lqi",
-              "order": 9,
-              "type": ""
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "5f2dbc54-e497-4d9c-ae81-ce317aee36d2",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_5f2dbc54-e497-4d9c-ae81-ce317aee36d2",
-              "order": 9,
-              "type": ""
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "airing_today_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:airing_today_series",
-              "order": 10,
-              "type": "series"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "f0a74cc5-19bd-46c0-a200-e778a565e08e",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_f0a74cc5-19bd-46c0-a200-e778a565e08e",
-              "order": 10,
-              "type": ""
-            },
-            {
-              "addon_id": "aiostreamsfortheweebs.midnightignite.me.a634ab6f-885",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
+              "addon_id": "com.linvo.cinemeta",
+              "catalog_id": "year",
               "collection_id": "",
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
-              "key": "aiostreamsfortheweebs.midnightignite.me.a634ab6f-885:library:ae7c7bf.aiostreams::library.alldebrid",
+              "order": 9,
+              "type": "movie"
+            },
+            {
+              "addon_id": "com.linvo.cinemeta",
+              "catalog_id": "year",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "order": 10,
+              "type": "series"
+            },
+            {
+              "addon_id": "com.linvo.cinemeta",
+              "catalog_id": "last-videos",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
               "order": 11,
-              "type": "library"
+              "type": "series"
             },
             {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "ai_movies_for_you",
+              "addon_id": "com.linvo.cinemeta",
+              "catalog_id": "calendar-videos",
               "collection_id": "",
               "custom_title": "",
-              "enabled": true,
+              "enabled": false,
               "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:ai_movies_for_you",
               "order": 12,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "ai_series_for_you",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:ai_series_for_you",
-              "order": 13,
-              "type": "series"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "61865393-b018-4831-9c67-0516f7267706",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_61865393-b018-4831-9c67-0516f7267706",
-              "order": 14,
-              "type": ""
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "recs_movies_for_you",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:recs_movies_for_you",
-              "order": 14,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "snoak_top100_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:snoak_top100_movies",
-              "order": 15,
-              "type": "movie"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "recs_series_for_you",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:recs_series_for_you",
-              "order": 15,
-              "type": "series"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "snoak_top100_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:snoak_top100_series",
-              "order": 16,
-              "type": "series"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "hf-13839799",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_hf-13839799",
-              "order": 16,
-              "type": ""
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "hf-ea6922d1",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_hf-ea6922d1",
-              "order": 17,
-              "type": ""
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_live",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_live",
-              "order": 18,
-              "type": "sport"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "streaming_netflix_movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:movie:streaming_netflix_movies",
-              "order": 19,
-              "type": "movie"
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_channels",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_channels",
-              "order": 19,
-              "type": "sport"
-            },
-            {
-              "addon_id": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e",
-              "catalog_id": "streaming_netflix_series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "app.xperience.04ab6994-3457-4022-8d12-a1846eca275e:series:streaming_netflix_series",
-              "order": 20,
-              "type": "series"
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "b8a44bed-5b24-49ca-803d-c83ad663d50a",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_b8a44bed-5b24-49ca-803d-c83ad663d50a",
-              "order": 20,
-              "type": ""
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "6b7ptff5",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": true,
-              "key": "collection_6b7ptff5",
-              "order": 22,
-              "type": ""
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "f64f868f-4135-4748-8192-67c2e0c0aa2c",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "key": "collection_f64f868f-4135-4748-8192-67c2e0c0aa2c",
-              "order": 26,
-              "type": ""
-            },
-            {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "68f39220-862c-4ef0-96e6-162510222eb5",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": true,
-              "key": "collection_68f39220-862c-4ef0-96e6-162510222eb5",
-              "order": 30,
-              "type": ""
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.atp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.atp",
-              "order": 32,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aiostreamsfortheweebs.midnightignite.me.fcef5a80-21a",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "aiostreamsfortheweebs.midnightignite.me.fcef5a80-21a:library:ae7c7bf.aiostreams::library.alldebrid",
-              "order": 34,
-              "type": "library"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.atp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.atp",
-              "order": 36,
-              "type": "series"
-            },
-            {
-              "addon_id": "aiostreams-nightly.viren070.com.5639cc49-347",
-              "catalog_id": "ea9c7bf.peerflix-alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aiostreams-nightly.viren070.com.5639cc49-347:other:ea9c7bf.peerflix-alldebrid",
-              "order": 37,
-              "type": "other"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.nfx",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.nfx",
-              "order": 38,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.nfx",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.nfx",
-              "order": 40,
-              "type": "series"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.dnp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.dnp",
-              "order": 42,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.dnp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.dnp",
-              "order": 43,
-              "type": "series"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.amp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.amp",
-              "order": 44,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.amp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.amp",
-              "order": 45,
-              "type": "series"
-            },
-            {
-              "addon_id": "aiostreams-nightly.viren070.com.5639cc49-347",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aiostreams-nightly.viren070.com.5639cc49-347:library:ae7c7bf.aiostreams::library.alldebrid",
-              "order": 46,
-              "type": "library"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.hbm",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.hbm",
-              "order": 47,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.hbm",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.hbm",
-              "order": 48,
-              "type": "series"
-            },
-            {
-              "addon_id": "aiostreamsfortheweebs.midnightignite.me.75b1f1d5-7d2",
-              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "aiostreamsfortheweebs.midnightignite.me.75b1f1d5-7d2:library:ae7c7bf.aiostreams::library.alldebrid",
-              "order": 49,
-              "type": "library"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.pmp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.pmp",
-              "order": 50,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.pmp",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.pmp",
-              "order": 52,
-              "type": "series"
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_today",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_today",
-              "order": 53,
-              "type": "sport"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.hlu",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:streaming.hlu",
-              "order": 54,
-              "type": "movie"
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_football",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_football",
-              "order": 55,
-              "type": "sport"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "streaming.hlu",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:streaming.hlu",
-              "order": 56,
-              "type": "series"
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_basketball",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_basketball",
-              "order": 57,
-              "type": "sport"
-            },
-            {
-              "addon_id": "community.sports.fly",
-              "catalog_id": "sports_rugby",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "community.sports.fly:sport:sports_rugby",
-              "order": 58,
-              "type": "sport"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "trakt.watchlist.movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:Pelis:trakt.watchlist.movies",
-              "order": 61,
-              "type": "Pelis"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "trakt.watchlist.series",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:Series:trakt.watchlist.series",
-              "order": 62,
-              "type": "Series"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "trakt.recommendations.movies",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:movie:trakt.recommendations.movies",
-              "order": 63,
-              "type": "movie"
-            },
-            {
-              "addon_id": "aio-metadata",
-              "catalog_id": "trakt.recommendations.shows",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "aio-metadata:series:trakt.recommendations.shows",
-              "order": 64,
               "type": "series"
             }
           ],
           "show_catalog_type": true
         },
-        "updated_at": "2026-12-04T22:15:38.857998+00:00"
+        "updated_at": "2026-12-05T01:25:29.355883+00:00"
       }
     ],
     "library_items": [
@@ -7073,7 +4337,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-05T01:14:44.490049+00:00"
+        "updated_at": "2026-12-05T01:34:14.518671+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:32.444865+00:00",
@@ -7143,7 +4407,7 @@
               },
               "secondary_preferred_audio_language": {
                 "type": "string",
-                "value": "en"
+                "value": "original"
               },
               "secondary_preferred_subtitle_language": {
                 "type": "string",
@@ -7199,13 +4463,13 @@
               },
               "tmdb_language": {
                 "type": "string",
-                "value": "es-Es"
+                "value": "es-ES"
               }
             }
           },
           "version": 4
         },
-        "updated_at": "2026-12-04T22:15:32.645768+00:00"
+        "updated_at": "2026-12-05T01:25:24.500555+00:00"
       },
       {
         "created_at": "2026-12-04T21:06:03.427661+00:00",
@@ -7239,6 +4503,18 @@
                 "type": "boolean",
                 "value": true
               },
+              "focused_poster_backdrop_expand_enabled": {
+                "type": "boolean",
+                "value": true
+              },
+              "focused_poster_backdrop_trailer_enabled": {
+                "type": "boolean",
+                "value": false
+              },
+              "focused_poster_backdrop_trailer_muted": {
+                "type": "boolean",
+                "value": true
+              },
               "focused_poster_backdrop_trailer_playback_target": {
                 "type": "string",
                 "value": "HERO_MEDIA"
@@ -7249,15 +4525,19 @@
               },
               "hero_catalog_key": {
                 "type": "string",
-                "value": "aio-metadata_movie_tmdb.discover.movie.latest_movies.mltmmzhu"
+                "value": "community.pelis.spanish.4d38acc56b1d_movie_new-movies"
               },
               "hero_catalog_keys": {
                 "type": "string",
-                "value": "[\"aio-metadata_movie_tmdb.discover.movie.latest_movies.mltmmzhu\",\"aio-metadata_series_tmdb.discover.tv.latest_shows.mltmnwjd\"]"
+                "value": "[\"community.pelis.spanish.4d38acc56b1d_movie_new-movies\",\"community.pelis.spanish.4d38acc56b1d_series_new-series\"]"
               },
               "hero_description_auto_scroll_enabled": {
                 "type": "boolean",
                 "value": true
+              },
+              "hero_section_enabled": {
+                "type": "boolean",
+                "value": false
               },
               "hide_unreleased_content": {
                 "type": "boolean",
@@ -7265,11 +4545,19 @@
               },
               "modern_hero_full_screen_backdrop": {
                 "type": "boolean",
-                "value": false
+                "value": true
               },
               "modern_sidebar_enabled": {
                 "type": "boolean",
                 "value": true
+              },
+              "poster_card_height_dp": {
+                "type": "int",
+                "value": 189
+              },
+              "poster_card_width_dp": {
+                "type": "int",
+                "value": 126
               },
               "selected_layout": {
                 "type": "string",
@@ -7282,9 +4570,17 @@
                 "type": "string",
                 "value": "es"
               },
+              "secondary_preferred_audio_language": {
+                "type": "string",
+                "value": "original"
+              },
               "stream_auto_play_mode": {
                 "type": "string",
                 "value": "FIRST_STREAM"
+              },
+              "stream_auto_play_reuse_binge_group": {
+                "type": "boolean",
+                "value": true
               },
               "stream_auto_play_selected_addons": {
                 "type": "string_set",
@@ -7300,14 +4596,30 @@
                 "type": "int",
                 "value": 6
               },
+              "stream_reuse_last_link_enabled": {
+                "type": "boolean",
+                "value": true
+              },
               "subtitle_outline_color": {
                 "type": "int",
                 "value": -16777216
+              },
+              "subtitle_preferred_language": {
+                "type": "string",
+                "value": "es"
+              },
+              "subtitle_secondary_language": {
+                "type": "string",
+                "value": "en"
               }
             },
             "plugin_settings": {},
             "stream_badge_settings": {},
             "theme_settings": {
+              "selected_theme": {
+                "type": "string",
+                "value": "AMBER"
+              },
               "settings_ui_style": {
                 "type": "string",
                 "value": "CLASSIC"
@@ -7328,12 +4640,17 @@
               }
             },
             "track_preference": {},
-            "trailer_settings": {},
+            "trailer_settings": {
+              "trailer_play_in_background": {
+                "type": "boolean",
+                "value": true
+              }
+            },
             "trakt_settings": {}
           },
           "version": 1
         },
-        "updated_at": "2026-12-04T22:15:32.851044+00:00"
+        "updated_at": "2026-12-05T01:29:05.328693+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:34.317292+00:00",
@@ -7403,7 +4720,7 @@
               },
               "secondary_preferred_audio_language": {
                 "type": "string",
-                "value": "en"
+                "value": "original"
               },
               "secondary_preferred_subtitle_language": {
                 "type": "string",
@@ -7459,13 +4776,13 @@
               },
               "tmdb_language": {
                 "type": "string",
-                "value": "es-Es"
+                "value": "es-ES"
               }
             }
           },
           "version": 4
         },
-        "updated_at": "2026-12-04T22:15:34.531089+00:00"
+        "updated_at": "2026-12-05T01:25:25.910722+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:34.729269+00:00",
@@ -7499,6 +4816,18 @@
                 "type": "boolean",
                 "value": true
               },
+              "focused_poster_backdrop_expand_enabled": {
+                "type": "boolean",
+                "value": true
+              },
+              "focused_poster_backdrop_trailer_enabled": {
+                "type": "boolean",
+                "value": false
+              },
+              "focused_poster_backdrop_trailer_muted": {
+                "type": "boolean",
+                "value": true
+              },
               "focused_poster_backdrop_trailer_playback_target": {
                 "type": "string",
                 "value": "HERO_MEDIA"
@@ -7509,15 +4838,19 @@
               },
               "hero_catalog_key": {
                 "type": "string",
-                "value": "aio-metadata_movie_tmdb.discover.movie.latest_movies.mltmmzhu"
+                "value": "community.pelis.spanish.4d38acc56b1d_movie_new-movies"
               },
               "hero_catalog_keys": {
                 "type": "string",
-                "value": "[\"aio-metadata_movie_tmdb.discover.movie.latest_movies.mltmmzhu\",\"aio-metadata_series_tmdb.discover.tv.latest_shows.mltmnwjd\"]"
+                "value": "[\"community.pelis.spanish.4d38acc56b1d_movie_new-movies\",\"community.pelis.spanish.4d38acc56b1d_series_new-series\"]"
               },
               "hero_description_auto_scroll_enabled": {
                 "type": "boolean",
                 "value": true
+              },
+              "hero_section_enabled": {
+                "type": "boolean",
+                "value": false
               },
               "hide_unreleased_content": {
                 "type": "boolean",
@@ -7525,11 +4858,19 @@
               },
               "modern_hero_full_screen_backdrop": {
                 "type": "boolean",
-                "value": false
+                "value": true
               },
               "modern_sidebar_enabled": {
                 "type": "boolean",
                 "value": true
+              },
+              "poster_card_height_dp": {
+                "type": "int",
+                "value": 189
+              },
+              "poster_card_width_dp": {
+                "type": "int",
+                "value": 126
               },
               "selected_layout": {
                 "type": "string",
@@ -7542,9 +4883,17 @@
                 "type": "string",
                 "value": "es"
               },
+              "secondary_preferred_audio_language": {
+                "type": "string",
+                "value": "original"
+              },
               "stream_auto_play_mode": {
                 "type": "string",
                 "value": "FIRST_STREAM"
+              },
+              "stream_auto_play_reuse_binge_group": {
+                "type": "boolean",
+                "value": true
               },
               "stream_auto_play_selected_addons": {
                 "type": "string_set",
@@ -7560,14 +4909,30 @@
                 "type": "int",
                 "value": 6
               },
+              "stream_reuse_last_link_enabled": {
+                "type": "boolean",
+                "value": true
+              },
               "subtitle_outline_color": {
                 "type": "int",
                 "value": -16777216
+              },
+              "subtitle_preferred_language": {
+                "type": "string",
+                "value": "es"
+              },
+              "subtitle_secondary_language": {
+                "type": "string",
+                "value": "en"
               }
             },
             "plugin_settings": {},
             "stream_badge_settings": {},
             "theme_settings": {
+              "selected_theme": {
+                "type": "string",
+                "value": "EMERALD"
+              },
               "settings_ui_style": {
                 "type": "string",
                 "value": "CLASSIC"
@@ -7587,11 +4952,18 @@
                 "value": true
               }
             },
-            "trailer_settings": {}
+            "track_preference": {},
+            "trailer_settings": {
+              "trailer_play_in_background": {
+                "type": "boolean",
+                "value": true
+              }
+            },
+            "trakt_settings": {}
           },
           "version": 1
         },
-        "updated_at": "2026-12-04T22:15:34.729269+00:00"
+        "updated_at": "2026-12-05T01:28:20.220174+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:36.190066+00:00",
@@ -7661,7 +5033,7 @@
               },
               "secondary_preferred_audio_language": {
                 "type": "string",
-                "value": "en"
+                "value": "original"
               },
               "secondary_preferred_subtitle_language": {
                 "type": "string",
@@ -7717,13 +5089,13 @@
               },
               "tmdb_language": {
                 "type": "string",
-                "value": "es-Es"
+                "value": "es-ES"
               }
             }
           },
           "version": 4
         },
-        "updated_at": "2026-12-04T22:15:36.37927+00:00"
+        "updated_at": "2026-12-05T01:25:27.299906+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:36.582156+00:00",
@@ -7757,6 +5129,18 @@
                 "type": "boolean",
                 "value": true
               },
+              "focused_poster_backdrop_expand_enabled": {
+                "type": "boolean",
+                "value": true
+              },
+              "focused_poster_backdrop_trailer_enabled": {
+                "type": "boolean",
+                "value": false
+              },
+              "focused_poster_backdrop_trailer_muted": {
+                "type": "boolean",
+                "value": true
+              },
               "focused_poster_backdrop_trailer_playback_target": {
                 "type": "string",
                 "value": "HERO_MEDIA"
@@ -7767,15 +5151,19 @@
               },
               "hero_catalog_key": {
                 "type": "string",
-                "value": "aio-metadata_movie_tmdb.discover.movie.latest_movies.mltmmzhu"
+                "value": "community.pelis.spanish.4d38acc56b1d_movie_new-movies"
               },
               "hero_catalog_keys": {
                 "type": "string",
-                "value": "[\"aio-metadata_movie_tmdb.discover.movie.latest_movies.mltmmzhu\",\"aio-metadata_series_tmdb.discover.tv.latest_shows.mltmnwjd\"]"
+                "value": "[\"community.pelis.spanish.4d38acc56b1d_movie_new-movies\",\"community.pelis.spanish.4d38acc56b1d_series_new-series\"]"
               },
               "hero_description_auto_scroll_enabled": {
                 "type": "boolean",
                 "value": true
+              },
+              "hero_section_enabled": {
+                "type": "boolean",
+                "value": false
               },
               "hide_unreleased_content": {
                 "type": "boolean",
@@ -7783,11 +5171,19 @@
               },
               "modern_hero_full_screen_backdrop": {
                 "type": "boolean",
-                "value": false
+                "value": true
               },
               "modern_sidebar_enabled": {
                 "type": "boolean",
                 "value": true
+              },
+              "poster_card_height_dp": {
+                "type": "int",
+                "value": 189
+              },
+              "poster_card_width_dp": {
+                "type": "int",
+                "value": 126
               },
               "selected_layout": {
                 "type": "string",
@@ -7800,9 +5196,17 @@
                 "type": "string",
                 "value": "es"
               },
+              "secondary_preferred_audio_language": {
+                "type": "string",
+                "value": "original"
+              },
               "stream_auto_play_mode": {
                 "type": "string",
                 "value": "FIRST_STREAM"
+              },
+              "stream_auto_play_reuse_binge_group": {
+                "type": "boolean",
+                "value": true
               },
               "stream_auto_play_selected_addons": {
                 "type": "string_set",
@@ -7818,9 +5222,21 @@
                 "type": "int",
                 "value": 6
               },
+              "stream_reuse_last_link_enabled": {
+                "type": "boolean",
+                "value": true
+              },
               "subtitle_outline_color": {
                 "type": "int",
                 "value": -16777216
+              },
+              "subtitle_preferred_language": {
+                "type": "string",
+                "value": "es"
+              },
+              "subtitle_secondary_language": {
+                "type": "string",
+                "value": "en"
               }
             },
             "plugin_settings": {},
@@ -7850,12 +5266,34 @@
               }
             },
             "track_preference": {},
-            "trailer_settings": {},
-            "trakt_settings": {}
+            "trailer_settings": {
+              "trailer_play_in_background": {
+                "type": "boolean",
+                "value": true
+              }
+            },
+            "trakt_settings": {
+              "library_source_mode": {
+                "type": "string",
+                "value": "LOCAL"
+              },
+              "remembered_library_source_mode": {
+                "type": "string",
+                "value": "TRAKT"
+              },
+              "remembered_watch_progress_source": {
+                "type": "string",
+                "value": "TRAKT"
+              },
+              "watch_progress_source": {
+                "type": "string",
+                "value": "NUVIO_SYNC"
+              }
+            }
           },
           "version": 1
         },
-        "updated_at": "2026-12-04T22:27:05.623256+00:00"
+        "updated_at": "2026-12-05T01:27:14.414935+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:38.075698+00:00",
@@ -7925,7 +5363,7 @@
               },
               "secondary_preferred_audio_language": {
                 "type": "string",
-                "value": "en"
+                "value": "original"
               },
               "secondary_preferred_subtitle_language": {
                 "type": "string",
@@ -7981,13 +5419,13 @@
               },
               "tmdb_language": {
                 "type": "string",
-                "value": "es-Es"
+                "value": "es-ES"
               }
             }
           },
           "version": 4
         },
-        "updated_at": "2026-12-04T22:15:38.266039+00:00"
+        "updated_at": "2026-12-05T01:25:28.698741+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:38.469903+00:00",
@@ -8021,6 +5459,18 @@
                 "type": "boolean",
                 "value": true
               },
+              "focused_poster_backdrop_expand_enabled": {
+                "type": "boolean",
+                "value": true
+              },
+              "focused_poster_backdrop_trailer_enabled": {
+                "type": "boolean",
+                "value": false
+              },
+              "focused_poster_backdrop_trailer_muted": {
+                "type": "boolean",
+                "value": true
+              },
               "focused_poster_backdrop_trailer_playback_target": {
                 "type": "string",
                 "value": "HERO_MEDIA"
@@ -8031,15 +5481,19 @@
               },
               "hero_catalog_key": {
                 "type": "string",
-                "value": "aio-metadata_movie_tmdb.discover.movie.latest_movies.mltmmzhu"
+                "value": "community.pelis.spanish.4d38acc56b1d_movie_new-movies"
               },
               "hero_catalog_keys": {
                 "type": "string",
-                "value": "[\"aio-metadata_movie_tmdb.discover.movie.latest_movies.mltmmzhu\",\"aio-metadata_series_tmdb.discover.tv.latest_shows.mltmnwjd\"]"
+                "value": "[\"community.pelis.spanish.4d38acc56b1d_movie_new-movies\",\"community.pelis.spanish.4d38acc56b1d_series_new-series\"]"
               },
               "hero_description_auto_scroll_enabled": {
                 "type": "boolean",
                 "value": true
+              },
+              "hero_section_enabled": {
+                "type": "boolean",
+                "value": false
               },
               "hide_unreleased_content": {
                 "type": "boolean",
@@ -8047,11 +5501,19 @@
               },
               "modern_hero_full_screen_backdrop": {
                 "type": "boolean",
-                "value": false
+                "value": true
               },
               "modern_sidebar_enabled": {
                 "type": "boolean",
                 "value": true
+              },
+              "poster_card_height_dp": {
+                "type": "int",
+                "value": 189
+              },
+              "poster_card_width_dp": {
+                "type": "int",
+                "value": 126
               },
               "selected_layout": {
                 "type": "string",
@@ -8064,9 +5526,17 @@
                 "type": "string",
                 "value": "es"
               },
+              "secondary_preferred_audio_language": {
+                "type": "string",
+                "value": "original"
+              },
               "stream_auto_play_mode": {
                 "type": "string",
                 "value": "FIRST_STREAM"
+              },
+              "stream_auto_play_reuse_binge_group": {
+                "type": "boolean",
+                "value": true
               },
               "stream_auto_play_selected_addons": {
                 "type": "string_set",
@@ -8082,14 +5552,30 @@
                 "type": "int",
                 "value": 6
               },
+              "stream_reuse_last_link_enabled": {
+                "type": "boolean",
+                "value": true
+              },
               "subtitle_outline_color": {
                 "type": "int",
                 "value": -16777216
+              },
+              "subtitle_preferred_language": {
+                "type": "string",
+                "value": "es"
+              },
+              "subtitle_secondary_language": {
+                "type": "string",
+                "value": "en"
               }
             },
             "plugin_settings": {},
             "stream_badge_settings": {},
             "theme_settings": {
+              "selected_theme": {
+                "type": "string",
+                "value": "OCEAN"
+              },
               "settings_ui_style": {
                 "type": "string",
                 "value": "CLASSIC"
@@ -8109,11 +5595,18 @@
                 "value": true
               }
             },
-            "trailer_settings": {}
+            "track_preference": {},
+            "trailer_settings": {
+              "trailer_play_in_background": {
+                "type": "boolean",
+                "value": true
+              }
+            },
+            "trakt_settings": {}
           },
           "version": 1
         },
-        "updated_at": "2026-12-04T22:15:38.469903+00:00"
+        "updated_at": "2026-12-05T01:29:44.318895+00:00"
       }
     ],
     "profile_tracker_settings": [],
@@ -9784,7 +7277,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-05T01:15:19.580499+00:00",
+  "exported_at": "2026-12-05T01:38:01.450985+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [
