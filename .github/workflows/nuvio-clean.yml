@@ -151,13 +151,13 @@ jobs:
                 NEW=$(jq -c --argjson validos "$VALIDOS" --argjson colecciones "$COLS" -f cleanup/limpiar_home.jq <<<"$ROW")
                 ANTES=$(jq '.settings_json.items | length' <<<"$ROW"); DESP=$(jq '.settings_json.items | length' <<<"$NEW")
                 echo "Inicio [$PLAT]: $ANTES -> $DESP entradas"
-                jq -r --argjson a "$ROW" '.settings_json.items as $n
-                  | ($a.settings_json.items | map(.key)) - ($n | map(.key)) | .[] | "  - quitado: \(.)"' <<<"$NEW"
-                jq -r --argjson a "$ROW" '($a.settings_json.items | map(.key)) as $old
-                  | .settings_json.items[] | select(.key as $k | $old | index($k) | not) | "  + añadido: \(.key)"' <<<"$NEW"
-                jq -r '.settings_json.items[] | "  \(.order)\t\(if .enabled then "visible" else "oculto " end)\t\(.key)"' <<<"$NEW"
+                jq -r --argjson a "$ROW" 'def ckey: if (.key // "") != "" then .key elif .is_collection then "collection_" + (.collection_id // "") else "\(.addon_id // ""):\(.type // ""):\(.catalog_id // "")" end; .settings_json.items as $n
+                  | ($a.settings_json.items | map(ckey)) - ($n | map(ckey)) | .[] | "  - quitado: \(.)"' <<<"$NEW"
+                jq -r --argjson a "$ROW" 'def ckey: if (.key // "") != "" then .key elif .is_collection then "collection_" + (.collection_id // "") else "\(.addon_id // ""):\(.type // ""):\(.catalog_id // "")" end; ($a.settings_json.items | map(ckey)) as $old
+                  | .settings_json.items[] | select(ckey as $k | $old | index($k) | not) | "  + añadido: \(ckey)"' <<<"$NEW"
+                jq -r 'def ckey: if (.key // "") != "" then .key elif .is_collection then "collection_" + (.collection_id // "") else "\(.addon_id // ""):\(.type // ""):\(.catalog_id // "")" end; .settings_json.items[] | "  \(.order)\t\(if .enabled then "visible" else "oculto " end)\t\(ckey)"' <<<"$NEW"
                 # Catálogos de los addons que no están en la lista: la app los añade como visibles
-                jq -r --argjson validos "$VALIDOS" '(.settings_json.items | map(.key)) as $k
+                jq -r --argjson validos "$VALIDOS" 'def ckey: if (.key // "") != "" then .key elif .is_collection then "collection_" + (.collection_id // "") else "\(.addon_id // ""):\(.type // ""):\(.catalog_id // "")" end; (.settings_json.items | map(ckey)) as $k
                   | $validos[] | select(. as $v | $k | index($v) | not) | "  ! no está en la lista (la app lo mostrará como visible): \(.)"' <<<"$NEW"
                 jq --argjson n "$NEW" 'map(if .id == $n.id then $n else . end)' "$W/despues/home.json" > "$W/t" && mv "$W/t" "$W/despues/home.json"
                 if ! jq -e --argjson a "$ROW" '. == $a' <<<"$NEW" >/dev/null; then
