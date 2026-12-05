@@ -9,6 +9,8 @@ name: Copiar ajustes entre perfiles
 #   Los debrid configurados dentro de la URL de un addon (p. ej. AllDebrid en Peerflix)
 #   ya se comparten con "Usar addons principales".
 # - Trakt: es una cuenta personal; por defecto cada perfil conserva la suya (copy_trakt).
+# - Colores de tema: cada perfil conserva el suyo (theme_settings.selected_theme) salvo que
+#   se active copy_theme_color.
 # - Los dispositivos aplican los cambios al reiniciar la app o al cambiar de perfil.
 
 on:
@@ -43,6 +45,11 @@ on:
           - sencillo
           - avanzado
           - igual_que_origen
+      copy_theme_color:
+        description: "Copiar también el color de tema (por defecto cada perfil conserva el suyo)"
+        required: true
+        default: false
+        type: boolean
       copy_home:
         description: "Copiar la pantalla de inicio (catálogos, orden, títulos)"
         required: true
@@ -97,6 +104,7 @@ jobs:
       PLATFORMS: ${{ inputs.platforms }}
       COPY_SETTINGS: ${{ inputs.copy_settings }}
       COPY_HOME: ${{ inputs.copy_home }}
+      COPY_THEME_COLOR: ${{ inputs.copy_theme_color }}
       TARGET_EXPERIENCE_MODE: ${{ inputs.target_experience_mode }}
       COPY_COLLECTIONS: ${{ inputs.copy_collections }}
       COPY_SHARED: ${{ inputs.copy_shared_services }}
@@ -178,11 +186,18 @@ jobs:
           TRAKT_SECTIONS='["trakt_settings","trakt_settings_payload","trakt_comments_settings"]'
           # Pistas de audio/subtítulos recordadas por título: personales de cada perfil.
           TRACK_SECTIONS='["track_preference"]'
+          # Color de tema de cada perfil (AMBER, EMERALD, ROSE...): se conserva el del destino
+          THEME_KEYS='{"theme_settings":["selected_theme"]}'
 
           # Secciones que se conservan del destino en lugar de copiarlas
           KEEP_SECTIONS='[]'; KEEP_KEYS='{}'
           add_keep() { KEEP_SECTIONS=$(jq -nc --argjson a "$KEEP_SECTIONS" --argjson b "$1" '$a + $b'); }
-          if [[ "$COPY_SHARED" != "true" ]]; then add_keep "$SHARED_SECTIONS"; KEEP_KEYS="$SHARED_KEYS"; fi
+          add_keep_keys() {
+            KEEP_KEYS=$(jq -nc --argjson a "$KEEP_KEYS" --argjson b "$1" \
+              'reduce ($b | to_entries[]) as $e ($a; .[$e.key] = ((.[$e.key] // []) + $e.value | unique))')
+          }
+          if [[ "$COPY_SHARED" != "true" ]]; then add_keep "$SHARED_SECTIONS"; add_keep_keys "$SHARED_KEYS"; fi
+          if [[ "$COPY_THEME_COLOR" != "true" ]]; then add_keep_keys "$THEME_KEYS"; fi
           if [[ "$COPY_TRAKT" != "true" ]]; then add_keep "$TRAKT_SECTIONS"; fi
           if [[ "$COPY_TRACKS" != "true" ]]; then add_keep "$TRACK_SECTIONS"; fi
 
@@ -248,7 +263,7 @@ jobs:
             avanzado) EXPERIENCE_VALUE=ADVANCED ;;
             *)        EXPERIENCE_VALUE="" ;;
           esac
-          echo "Prueba (dry run): $DRY_RUN   Servicios compartidos: $COPY_SHARED   Trakt: $COPY_TRAKT   Pistas: $COPY_TRACKS   Interfaz destino: $TARGET_EXPERIENCE_MODE"
+          echo "Prueba (dry run): $DRY_RUN   Servicios compartidos: $COPY_SHARED   Trakt: $COPY_TRAKT   Pistas: $COPY_TRACKS   Color de tema: $COPY_THEME_COLOR   Interfaz destino: $TARGET_EXPERIENCE_MODE"
 
           # --- Datos del origen ---
           get "profile_settings_blobs?select=profile_id,platform,settings_json&profile_id=eq.$SOURCE" "$WORK/src_settings.json"
