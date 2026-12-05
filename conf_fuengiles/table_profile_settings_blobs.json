@@ -222,11 +222,11 @@
           },
           "poster_card_height_dp": {
             "type": "int",
-            "value": 210
+            "value": 189
           },
           "poster_card_width_dp": {
             "type": "int",
-            "value": 140
+            "value": 126
           },
           "selected_layout": {
             "type": "string",
@@ -439,7 +439,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-05T01:12:24.614674+00:00",
+    "updated_at": "2026-12-05T01:14:44.490049+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {

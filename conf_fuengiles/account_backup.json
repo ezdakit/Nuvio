@@ -6856,11 +6856,11 @@
               },
               "poster_card_height_dp": {
                 "type": "int",
-                "value": 210
+                "value": 189
               },
               "poster_card_width_dp": {
                 "type": "int",
-                "value": 140
+                "value": 126
               },
               "selected_layout": {
                 "type": "string",
@@ -7073,7 +7073,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-05T01:12:24.614674+00:00"
+        "updated_at": "2026-12-05T01:14:44.490049+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:32.444865+00:00",
@@ -9784,7 +9784,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-05T01:13:10.911865+00:00",
+  "exported_at": "2026-12-05T01:15:19.580499+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [
