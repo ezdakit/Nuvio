@@ -164,11 +164,11 @@
           }
         },
         "trakt_comments_settings": {},
-        "trakt_settings_payload": "{\"watchProgressSource\":\"NUVIO_SYNC\",\"continueWatchingDaysCap\":60,\"librarySourceMode\":\"LOCAL\",\"moreLikeThisSource\":\"TRAKT\",\"simklAnimeIdPreference\":\"IMDB\",\"ratingSource\":null}"
+        "trakt_settings_payload": "{\"watchProgressSource\":\"NUVIO_SYNC\",\"continueWatchingDaysCap\":60,\"librarySourceMode\":\"LOCAL\",\"moreLikeThisSource\":\"TMDB\",\"simklAnimeIdPreference\":\"IMDB\",\"ratingSource\":null}"
       },
       "version": 4
     },
-    "updated_at": "2026-12-05T02:12:40.390829+00:00",
+    "updated_at": "2026-12-05T02:24:13.42642+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -198,7 +198,7 @@
         "layout_settings": {
           "discover_location": {
             "type": "string",
-            "value": "IN_SEARCH"
+            "value": "OFF"
           },
           "fast_horizontal_navigation_enabled": {
             "type": "boolean",
@@ -480,7 +480,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-05T02:01:15.135169+00:00",
+    "updated_at": "2026-12-05T02:31:03.589174+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {

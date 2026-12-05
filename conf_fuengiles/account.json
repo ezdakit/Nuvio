@@ -30,11 +30,11 @@
     }
   ],
   "is_anonymous": false,
-  "last_sign_in_at": "2026-12-05T02:14:45.026017Z",
+  "last_sign_in_at": "2026-12-05T02:41:54.141644Z",
   "phone": "",
-  "recovery_sent_at": "2026-12-04T13:26:18.510085Z",
+  "recovery_sent_at": "2026-12-05T02:35:07.727026Z",
   "role": "authenticated",
-  "updated_at": "2026-12-05T02:14:45.027348Z",
+  "updated_at": "2026-12-05T02:41:54.142683Z",
   "user_metadata": {
     "email": "fuen…[oculto 26]",
     "email_verified": true,
