@@ -140,7 +140,7 @@ No copia biblioteca, progreso, historial, Trakt, pistas recordadas, ni tus clave
 | `dest_email`, `dest_password` | Cuenta de Nuvio de destino. |
 | `alldebrid_key` | Clave de AllDebrid del destino. Vacío = Peerflix sin debrid. |
 | `tmdb_key`, `mdblist_key` | Claves de API del destino. Vacío = se conserva la que tenga. |
-| `pelis_url` | URL de PeLis del destino (opcional, ver abajo). Vacío = se copia la tuya. |
+| `pelis_url` | URL de PeLis del destino (obligatoria, ver abajo). |
 | `confirm` | `COPIAR A OTRA CUENTA` |
 
 **Los datos no se guardan.** El workflow los lee del evento de la ejecución y los enmascara antes de escribir nada en el log, que es público. No se escriben en el repo. Aun así, el formulario de GitHub los muestra en claro mientras se escriben.
@@ -148,7 +148,7 @@ No copia biblioteca, progreso, historial, Trakt, pistas recordadas, ni tus clave
 **Addons con credenciales:**
 
 - **Peerflix**: tu URL está cifrada (`enc_…`), así que se rehace en claro con `PEERFLIX_OPTIONS` (definido en el workflow) y la clave de AllDebrid del destino. `PEERFLIX_OPTIONS` copia tu configuración actual: audio en español de España e inglés; sin Screener, VHS ni calidad desconocida; sin catálogo ni enlaces de descarga; orden por idioma; máximo 20 enlaces por calidad e idioma y 10 por idioma. Si cambias tu Peerflix, actualízalo (el configurador de Peerflix muestra estos mismos parámetros en la dirección de la página).
-- **PeLis**: su configurador pide un captcha, así que la URL no se puede generar desde el workflow. Para cada amigo, entra en [pelis-addon.com/configure](https://pelis-addon.com/configure), añade AllDebrid con su clave (lo demás por defecto: todas las resoluciones, enlaces no cacheados y los 4 catálogos), pulsa **Generar addon** y pega la URL en `pelis_url`. El workflow cambia también el id del addon (`community.pelis.spanish.<código>`) en el inicio, el destacado de TV y las colecciones, para que los catálogos sigan apareciendo. Si lo dejas vacío, se copia tu URL de PeLis y el amigo usará tu código.
+- **PeLis**: su configurador pide un captcha, así que la URL no se puede generar desde el workflow. Para cada amigo, entra en [pelis-addon.com/configure](https://pelis-addon.com/configure), añade AllDebrid con su clave (lo demás por defecto: todas las resoluciones, enlaces no cacheados y los 4 catálogos), pulsa **Generar addon** y pega la URL en `pelis_url`. El workflow cambia también el id del addon (`community.pelis.spanish.<código>`) en el inicio, el destacado de TV y las colecciones, para que los catálogos sigan apareciendo. Es obligatoria: así nunca se copia tu código de PeLis.
 - **Otras URL con `alldebrid=`** en claro: se cambia la clave por la del destino.
 - **El resto** se copia tal cual. Si alguna URL lleva un token propio, el log lo avisa.
 

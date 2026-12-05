@@ -16,9 +16,9 @@ name: Copiar perfil principal a otra cuenta
 # - Peerflix: la URL de origen está cifrada (enc_...), así que se reconstruye en claro con
 #   PEERFLIX_OPTIONS y la clave de AllDebrid del destino. Sin clave, Peerflix queda sin debrid.
 # - PeLis: su configurador pide un captcha, así que la URL no se puede generar aquí. Si se indica
-#   pelis_url (generada a mano en pelis-addon.com con la clave del destino), sustituye a la tuya y
-#   el id del addon (community.pelis.spanish.<hash>) se cambia también en el inicio, los ajustes
-#   (destacado de TV) y las colecciones. Si se deja vacío, se copia tu URL de PeLis tal cual.
+#   pelis_url (obligatoria, generada a mano en pelis-addon.com con la clave del destino), que
+#   sustituye a la tuya; el id del addon (community.pelis.spanish.<hash>) se cambia también en el
+#   inicio, los ajustes (destacado de TV) y las colecciones.
 # - Cualquier otra URL con "alldebrid=..." en claro: se sustituye la clave por la del destino.
 # - El resto de addons se copian tal cual (el log avisa de los que llevan un token en la URL).
 
@@ -49,9 +49,8 @@ on:
         default: ""
         type: string
       pelis_url:
-        description: "URL de PeLis del destino (generada en pelis-addon.com). Vacío = copiar la tuya"
-        required: false
-        default: ""
+        description: "URL de PeLis del destino (generada en pelis-addon.com con su clave de AllDebrid)"
+        required: true
         type: string
       dry_run:
         description: "Prueba: mostrar qué cambiaría sin modificar la cuenta de destino"
@@ -120,7 +119,8 @@ jobs:
           if [[ "${DEST_EMAIL,,}" == "${NUVIO_EMAIL,,}" ]]; then
             echo "::error::La cuenta de destino es la misma que la de origen. Para copiar entre perfiles usa 'Copiar ajustes entre perfiles'."; exit 1
           fi
-          if [[ -n "$PELIS_URL" && ! "$PELIS_URL" =~ ^https://pelis-addon\.com/[A-Za-z0-9_-]+$ ]]; then
+          [[ -n "$PELIS_URL" ]] || { echo "::error::Falta pelis_url: genera el addon de PeLis del destino en pelis-addon.com/configure."; exit 1; }
+          if [[ ! "$PELIS_URL" =~ ^https://pelis-addon\.com/[A-Za-z0-9_-]+$ ]]; then
             echo "::error::pelis_url debe ser la URL del addon de PeLis (https://pelis-addon.com/<código>/manifest.json)."; exit 1
           fi
           for k in "$AD_KEY" "$TMDB_KEY" "$MDBLIST_KEY"; do
@@ -224,10 +224,8 @@ jobs:
                   "$WORK/$f.json" > "$WORK/$f.tmp" && mv "$WORK/$f.tmp" "$WORK/$f.json"
               done
             fi
-          elif [[ -n "$PELIS_URL" ]]; then
+          else
             echo "::warning::El perfil de origen no tiene PeLis instalado: se ignora pelis_url."
-          elif [[ -n "$SRC_PELIS" ]]; then
-            echo "::warning::Sin pelis_url: se copia tu URL de PeLis, así que el destino usará tu código y tus servicios."
           fi
 
           # --- 1. Addons (sustituyen a los del destino) ---
