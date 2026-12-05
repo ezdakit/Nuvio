@@ -2,6 +2,20 @@
   {
     "content_id": "tt23148340",
     "content_type": "series",
+    "duration": 2950080,
+    "episode": 5,
+    "id": "cfe4d2c2-0a92-441b-93cf-1ebaa9576113",
+    "last_watched": 1796427667144,
+    "position": 2950080,
+    "profile_id": 1,
+    "progress_key": "tt23148340_s1e5",
+    "season": 1,
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "video_id": "tt23148340:1:5"
+  },
+  {
+    "content_id": "tt23148340",
+    "content_type": "series",
     "duration": 3224192,
     "episode": 4,
     "id": "d74f08ce-64dd-4e38-af8b-397e1215b97a",

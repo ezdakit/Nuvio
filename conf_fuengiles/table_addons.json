@@ -1,57 +1,46 @@
 [
   {
-    "created_at": "2026-12-03T23:51:35.13324+00:00",
+    "created_at": "2026-12-05T00:23:45.697657+00:00",
     "enabled": true,
-    "id": "7d6e89f1-cb19-49b4-a0b3-03d838069f31",
+    "id": "ce544ffa-d761-4e66-bf36-5684794a017f",
     "name": "Cinemeta",
     "profile_id": 1,
     "sort_order": 0,
-    "updated_at": "2026-12-03T23:57:10.753244+00:00",
-    "url": "https://v3-cinemeta.strem.io/manifest.json",
+    "updated_at": "2026-12-05T00:23:45.697657+00:00",
+    "url": "https://v3-cinemeta.strem.io",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
-    "created_at": "2026-12-03T23:51:35.13324+00:00",
+    "created_at": "2026-12-05T00:23:45.697657+00:00",
     "enabled": true,
-    "id": "5be7e50f-fee7-405f-bf71-3ff632ffe08d",
-    "name": "OpenSubtitles v3",
-    "profile_id": 1,
-    "sort_order": 4,
-    "updated_at": "2026-12-04T00:33:18.547471+00:00",
-    "url": "https://opensubtitles-v3.strem.io/manifest.json",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
-  },
-  {
-    "created_at": "2026-12-04T00:32:43.435966+00:00",
-    "enabled": true,
-    "id": "04837637-9043-4ed2-b0d1-f7a662b6d7ec",
-    "name": "Peerflix AD",
-    "profile_id": 1,
-    "sort_order": 2,
-    "updated_at": "2026-12-04T00:33:22.6395+00:00",
-    "url": "https://addon.peerflix.mov/enc_…[oculto 344]/manifest.json",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
-  },
-  {
-    "created_at": "2026-12-03T23:51:35.13324+00:00",
-    "enabled": true,
-    "id": "48bbc320-55ba-4487-bf61-b51f8bc395d2",
-    "name": "Public Domain Movies",
-    "profile_id": 1,
-    "sort_order": 3,
-    "updated_at": "2026-12-04T00:33:22.6395+00:00",
-    "url": "https://caching.stremio.net/publicdomainmovies.now.sh/manifest.json",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
-  },
-  {
-    "created_at": "2026-12-03T23:56:49.257266+00:00",
-    "enabled": true,
-    "id": "462e7aa6-2b62-4bf7-94dd-a7c83c44e3b5",
+    "id": "49da6848-0560-4210-b17c-96799b2290fd",
     "name": "PeLis",
     "profile_id": 1,
     "sort_order": 1,
-    "updated_at": "2026-12-03T23:57:10.757473+00:00",
-    "url": "https://pelis-addon.com/q83y…[oculto 24]/manifest.json",
+    "updated_at": "2026-12-05T00:23:45.697657+00:00",
+    "url": "https://pelis-addon.com/q83y…[oculto 24]",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "created_at": "2026-12-05T00:23:45.697657+00:00",
+    "enabled": true,
+    "id": "8bb84a98-9c55-419f-9186-2056a08bff7b",
+    "name": "Peerflix AD",
+    "profile_id": 1,
+    "sort_order": 2,
+    "updated_at": "2026-12-05T00:23:45.697657+00:00",
+    "url": "https://addon.peerflix.mov/enc_…[oculto 344]",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "created_at": "2026-12-05T00:23:45.697657+00:00",
+    "enabled": true,
+    "id": "09e0e5ae-fdab-4f64-afcc-e9f3f7f6ad61",
+    "name": "OpenSubtitles v3",
+    "profile_id": 1,
+    "sort_order": 3,
+    "updated_at": "2026-12-05T00:52:40.02526+00:00",
+    "url": "https://opensubtitles-v3.strem.io",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   }
 ]

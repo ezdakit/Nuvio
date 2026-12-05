@@ -128,7 +128,7 @@
           },
           "tmdb_language": {
             "type": "string",
-            "value": "es-Es"
+            "value": "es-ES"
           }
         },
         "trakt_comments_settings": {},
@@ -136,7 +136,7 @@
       },
       "version": 4
     },
-    "updated_at": "2026-12-04T19:43:52.263894+00:00",
+    "updated_at": "2026-12-05T00:20:51.322103+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -172,6 +172,18 @@
             "type": "boolean",
             "value": true
           },
+          "focused_poster_backdrop_expand_enabled": {
+            "type": "boolean",
+            "value": true
+          },
+          "focused_poster_backdrop_trailer_enabled": {
+            "type": "boolean",
+            "value": false
+          },
+          "focused_poster_backdrop_trailer_muted": {
+            "type": "boolean",
+            "value": true
+          },
           "focused_poster_backdrop_trailer_playback_target": {
             "type": "string",
             "value": "HERO_MEDIA"
@@ -182,15 +194,19 @@
           },
           "hero_catalog_key": {
             "type": "string",
-            "value": "aio-metadata_movie_tmdb.discover.movie.latest_movies.mltmmzhu"
+            "value": "community.pelis.spanish.4d38acc56b1d_movie_new-movies"
           },
           "hero_catalog_keys": {
             "type": "string",
-            "value": "[\"aio-metadata_movie_tmdb.discover.movie.latest_movies.mltmmzhu\",\"aio-metadata_series_tmdb.discover.tv.latest_shows.mltmnwjd\"]"
+            "value": "[\"community.pelis.spanish.4d38acc56b1d_movie_new-movies\",\"community.pelis.spanish.4d38acc56b1d_series_new-series\"]"
           },
           "hero_description_auto_scroll_enabled": {
             "type": "boolean",
             "value": true
+          },
+          "hero_section_enabled": {
+            "type": "boolean",
+            "value": false
           },
           "hide_unreleased_content": {
             "type": "boolean",
@@ -198,11 +214,19 @@
           },
           "modern_hero_full_screen_backdrop": {
             "type": "boolean",
-            "value": false
+            "value": true
           },
           "modern_sidebar_enabled": {
             "type": "boolean",
             "value": true
+          },
+          "poster_card_height_dp": {
+            "type": "int",
+            "value": 210
+          },
+          "poster_card_width_dp": {
+            "type": "int",
+            "value": 140
           },
           "selected_layout": {
             "type": "string",
@@ -215,9 +239,17 @@
             "type": "string",
             "value": "es"
           },
+          "secondary_preferred_audio_language": {
+            "type": "string",
+            "value": "original"
+          },
           "stream_auto_play_mode": {
             "type": "string",
             "value": "FIRST_STREAM"
+          },
+          "stream_auto_play_reuse_binge_group": {
+            "type": "boolean",
+            "value": true
           },
           "stream_auto_play_selected_addons": {
             "type": "string_set",
@@ -232,6 +264,10 @@
           "stream_auto_play_timeout_seconds": {
             "type": "int",
             "value": 6
+          },
+          "stream_reuse_last_link_enabled": {
+            "type": "boolean",
+            "value": true
           },
           "subtitle_outline_color": {
             "type": "int",
@@ -350,19 +386,42 @@
             "value": "INTERNAL"
           }
         },
-        "trailer_settings": {},
+        "trailer_settings": {
+          "trailer_play_in_background": {
+            "type": "boolean",
+            "value": true
+          }
+        },
         "trakt_settings": {
+          "dismissed_next_up_keys": {
+            "type": "string_set",
+            "value": [
+              "tt0108757",
+              "tt0203259",
+              "tt0922037",
+              "tt11041332",
+              "tt1196946",
+              "tt1327801",
+              "tt21952924",
+              "tt26598805",
+              "tt27792190",
+              "tt27995113",
+              "tt31262522",
+              "tt31510819",
+              "tt32474482",
+              "tt5866074",
+              "tt6601950",
+              "tt6905756",
+              "tt7631058"
+            ]
+          },
           "library_source_mode": {
             "type": "string",
             "value": "LOCAL"
           },
-          "remembered_library_source_mode": {
+          "more_like_this_source": {
             "type": "string",
-            "value": "TRAKT"
-          },
-          "remembered_watch_progress_source": {
-            "type": "string",
-            "value": "TRAKT"
+            "value": "TMDB"
           },
           "watch_progress_source": {
             "type": "string",
@@ -372,7 +431,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-04T21:10:56.874562+00:00",
+    "updated_at": "2026-12-05T00:50:00.103453+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {

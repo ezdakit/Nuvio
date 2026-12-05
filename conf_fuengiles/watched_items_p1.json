@@ -1,5 +1,29 @@
 [
   {
+    "content_id": "tt1327801",
+    "content_type": "series",
+    "created_at": "2026-12-05T00:39:11.829001+00:00",
+    "episode": 1,
+    "id": "6db3834b-b5df-4b5d-8c71-c00d9684027b",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Glee",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796431146021
+  },
+  {
+    "content_id": "tt23148340",
+    "content_type": "series",
+    "created_at": "2026-12-04T23:41:12.225988+00:00",
+    "episode": 5,
+    "id": "853757ef-a3e9-4c26-9a9f-ae104a94bf15",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Crystal Lake",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796427667144
+  },
+  {
     "content_id": "tt23148340",
     "content_type": "series",
     "created_at": "2026-12-04T22:08:10.582935+00:00",

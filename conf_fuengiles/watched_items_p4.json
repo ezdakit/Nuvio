@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "content_id": "tt0121955",
+    "content_type": "series",
+    "created_at": "2026-12-05T00:57:55.705867+00:00",
+    "episode": 1,
+    "id": "39039c6e-4248-4d01-bfd2-09bcb74807e7",
+    "profile_id": 4,
+    "season": 29,
+    "title": "South Park",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796432275522
+  },
+  {
+    "content_id": "tt1981677",
+    "content_type": "movie",
+    "created_at": "2026-12-05T00:23:27.258877+00:00",
+    "episode": null,
+    "id": "60007354-a91b-493c-9f0b-6d066795282b",
+    "profile_id": 4,
+    "season": null,
+    "title": "Dando la nota",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796430207081
+  }
+]
