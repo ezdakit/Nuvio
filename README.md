@@ -11,6 +11,7 @@ Copia de seguridad y mantenimiento de la configuración de una cuenta de [Nuvio]
 | `.github/workflows/nuvio-clean.yml` | **Limpiar configuración Nuvio**: quita restos de addons y colecciones que ya no existen. |
 | `.github/workflows/nuvio-clone-settings.yml` | **Copiar ajustes entre perfiles**: copia los ajustes del perfil principal a los demás perfiles. |
 | `cleanup/` | Filtros `jq` que usa el workflow de limpieza. |
+| `portadas/generos/` | Imágenes de portada de las colecciones por género. Las colecciones de Nuvio las enlazan por su URL pública (`raw.githubusercontent.com/.../portadas/generos/<género>.png`), por eso el repo es público. Si se renombra o borra una, la colección se queda sin portada. |
 | `conf_fuengiles/` | El backup: ficheros JSON legibles, con los secretos ofuscados. |
 | `conf_fuengiles/encrypted/` | Copias completas de los ficheros con secretos, cifradas con GPG (AES‑256). Son las que se usan para restaurar. |
 
@@ -106,8 +107,9 @@ Los debrid que van configurados dentro de la URL de un addon (por ejemplo AllDeb
 | `source_profile` | `1` | Perfil del que se copian los ajustes. |
 | `targets` | `todos` | `todos` = todos los perfiles menos el de origen, o una lista (`2,3`). |
 | `platforms` | `todas` | Plataformas de ajustes a copiar (`mobile`, `tv`, `desktop`). |
-| `copy_settings` | sí | Reproductor, selección de fuentes, idiomas, tema, etc. |
+| `copy_settings` | sí | Reproductor, selección de fuentes, idiomas, estilo de la interfaz, etc. |
 | `target_experience_mode` | `sencillo` | Interfaz de los perfiles de destino en la app de TV: `sencillo`, `avanzado` o `igual_que_origen`. |
+| `copy_theme_color` | no | Color de tema (`theme_settings.selected_theme`: AMBER, EMERALD, ROSE…). Si no se marca, cada perfil conserva su color, y el resto del tema sí se copia. |
 | `copy_home` | sí | Pantalla de inicio: catálogos, orden y títulos. |
 | `copy_collections` | sí | Colecciones (**sustituye** las del perfil de destino). |
 | `copy_shared_services` | sí | Servicios compartidos: copia los ajustes **y las claves de API** de TMDB, MDBList, debrid integrado (Real-Debrid, Premiumize, TorBox), AnimeSkip e IntroDB. Así no hay que meterlas a mano en cada perfil. |
@@ -130,3 +132,5 @@ Esto es útil para saber qué se comparte y qué no:
 - **Pantalla de inicio**: por perfil, común a todas las plataformas (`home_catalog_shared`). En la app de TV, un perfil con "Usar addons principales" usa además el orden y los catálogos del perfil principal.
 - **Biblioteca, progreso, historial y colecciones**: por perfil.
 - **Modo sencillo/avanzado**: solo en la app de TV, por perfil.
+- **Color de tema**: por perfil y plataforma, dentro de los ajustes. En la TV cada perfil suele tener uno distinto para reconocerlo de un vistazo.
+- **Color y avatar del perfil**: en la tabla de perfiles; el workflow de copiar ajustes no los toca.
