@@ -82,9 +82,16 @@ Trabaja sobre el estado **actual** de la cuenta, no sobre el backup:
   - añade las colecciones que falten;
   - pone primero las que están fijadas arriba;
   - renumera las posiciones.
-- **`clean_settings`**, en los ajustes: quita del hero de TV los catálogos que ya no existen y normaliza el idioma de TMDB (`es-Es` → `es-ES`).
+- **`clean_settings`**, en los ajustes: quita del destacado (hero) de TV los catálogos que ya no existen y normaliza el idioma de TMDB (`es-Es` → `es-ES`). Si el destacado se queda sin ningún catálogo válido, se borra la selección y la TV vuelve a usar automáticamente los catálogos visibles.
+- **`profiles`**: perfiles a limpiar. Por defecto solo el principal (`1`); también `todos` o una lista (`2,3`).
+
+Los perfiles con "Usar addons principales" se limpian con los catálogos de los addons del perfil principal. Si un perfil no tiene addons propios y tampoco usa los principales, se omite (con un aviso) para no vaciarle el inicio.
+
+En el log se ve, por perfil, cómo queda el inicio (visible u oculto) y qué catálogos de los addons no están en la lista: la app los añadiría como visibles.
 
 Frase de confirmación: `LIMPIAR NUVIO`.
+
+**Destacado en la TV con el diseño Moderno:** en ese diseño la app no muestra la opción de elegir los catálogos del destacado. Para elegirlos, cambia a Clásico o Cuadrícula, márcalos y vuelve a Moderno. La elección se mantiene y se comparte con las demás TV del mismo perfil. El destacado del móvil se guarda solo en el teléfono, así que no se sincroniza ni se puede copiar entre perfiles.
 
 ### 4. Copiar ajustes entre perfiles
 

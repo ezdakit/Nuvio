@@ -18,6 +18,11 @@ def lang_norm:
       | if $primero then .layout_settings.hero_catalog_key.value = $primero
         else del(.layout_settings.hero_catalog_key) end
     else . end
+  # Sin ningún catálogo válido: quitar la selección (igual que hace la app), y la TV
+  # vuelve a usar automáticamente los catálogos visibles del inicio
+  | if (.layout_settings.hero_catalog_keys.value? // null) == "[]" then
+      del(.layout_settings.hero_catalog_keys) | del(.layout_settings.hero_catalog_key)
+    else . end
   # 2. Idioma TMDB con mayúsculas/minúsculas normalizadas (es-Es -> es-ES)
   | if (.tmdb_settings.tmdb_language.value? // null) != null then
       .tmdb_settings.tmdb_language.value |= lang_norm
