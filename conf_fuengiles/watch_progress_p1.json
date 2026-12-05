@@ -1,5 +1,19 @@
 [
   {
+    "content_id": "tt4481414",
+    "content_type": "movie",
+    "duration": 6071008,
+    "episode": null,
+    "id": "fb359cfb-f472-401b-95d9-ee7ab7e4d4bd",
+    "last_watched": 1796469782680,
+    "position": 58999,
+    "profile_id": 1,
+    "progress_key": "tt4481414",
+    "season": null,
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "video_id": "tt4481414"
+  },
+  {
     "content_id": "tt28535715",
     "content_type": "movie",
     "duration": 6376480,

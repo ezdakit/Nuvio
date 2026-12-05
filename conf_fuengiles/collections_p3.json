@@ -20,7 +20,8 @@
                 "mediaType": "MOVIE",
                 "provider": "tmdb",
                 "sortBy": "primary_release_date.desc",
-                "title": "Últimas películas añadidas",
+                "title": "Estrenos recientes de películas",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -32,7 +33,8 @@
                 "mediaType": "TV",
                 "provider": "tmdb",
                 "sortBy": "first_air_date.desc",
-                "title": "Últimas series añadidas",
+                "title": "Estrenos recientes de series",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -43,7 +45,8 @@
                 "mediaType": "MOVIE",
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
-                "title": "Top 10 películas",
+                "title": "Películas más populares",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -54,7 +57,8 @@
                 "mediaType": "TV",
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
-                "title": "Top 10 series",
+                "title": "Series más populares",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -67,6 +71,7 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Películas mejor valoradas",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -79,6 +84,7 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Series mejor valoradas",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               }
             ],
@@ -101,7 +107,8 @@
                 "mediaType": "MOVIE",
                 "provider": "tmdb",
                 "sortBy": "primary_release_date.desc",
-                "title": "Últimas películas añadidas",
+                "title": "Estrenos recientes de películas",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -113,7 +120,8 @@
                 "mediaType": "TV",
                 "provider": "tmdb",
                 "sortBy": "first_air_date.desc",
-                "title": "Últimas series añadidas",
+                "title": "Estrenos recientes de series",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -124,7 +132,8 @@
                 "mediaType": "MOVIE",
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
-                "title": "Top 10 películas",
+                "title": "Películas más populares",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -135,7 +144,8 @@
                 "mediaType": "TV",
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
-                "title": "Top 10 series",
+                "title": "Series más populares",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -148,6 +158,7 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Películas mejor valoradas",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -160,6 +171,7 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Series mejor valoradas",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               }
             ],
@@ -182,7 +194,8 @@
                 "mediaType": "MOVIE",
                 "provider": "tmdb",
                 "sortBy": "primary_release_date.desc",
-                "title": "Últimas películas añadidas",
+                "title": "Estrenos recientes de películas",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -194,7 +207,8 @@
                 "mediaType": "TV",
                 "provider": "tmdb",
                 "sortBy": "first_air_date.desc",
-                "title": "Últimas series añadidas",
+                "title": "Estrenos recientes de series",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -205,7 +219,8 @@
                 "mediaType": "MOVIE",
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
-                "title": "Top 10 películas",
+                "title": "Películas más populares",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -216,7 +231,8 @@
                 "mediaType": "TV",
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
-                "title": "Top 10 series",
+                "title": "Series más populares",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -229,6 +245,7 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Películas mejor valoradas",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -241,6 +258,7 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Series mejor valoradas",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               }
             ],
@@ -263,7 +281,8 @@
                 "mediaType": "MOVIE",
                 "provider": "tmdb",
                 "sortBy": "primary_release_date.desc",
-                "title": "Últimas películas añadidas",
+                "title": "Estrenos recientes de películas",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -275,7 +294,8 @@
                 "mediaType": "TV",
                 "provider": "tmdb",
                 "sortBy": "first_air_date.desc",
-                "title": "Últimas series añadidas",
+                "title": "Estrenos recientes de series",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -286,7 +306,8 @@
                 "mediaType": "MOVIE",
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
-                "title": "Top 10 películas",
+                "title": "Películas más populares",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -297,7 +318,8 @@
                 "mediaType": "TV",
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
-                "title": "Top 10 series",
+                "title": "Series más populares",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -310,6 +332,7 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Películas mejor valoradas",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -322,6 +345,7 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Series mejor valoradas",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               }
             ],
@@ -344,7 +368,8 @@
                 "mediaType": "MOVIE",
                 "provider": "tmdb",
                 "sortBy": "primary_release_date.desc",
-                "title": "Últimas películas añadidas",
+                "title": "Estrenos recientes de películas",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -356,7 +381,8 @@
                 "mediaType": "TV",
                 "provider": "tmdb",
                 "sortBy": "first_air_date.desc",
-                "title": "Últimas series añadidas",
+                "title": "Estrenos recientes de series",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -367,7 +393,8 @@
                 "mediaType": "MOVIE",
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
-                "title": "Top 10 películas",
+                "title": "Películas más populares",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -378,7 +405,8 @@
                 "mediaType": "TV",
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
-                "title": "Top 10 series",
+                "title": "Series más populares",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -391,6 +419,7 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Películas mejor valoradas",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -403,6 +432,7 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Series mejor valoradas",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               }
             ],
@@ -425,7 +455,8 @@
                 "mediaType": "MOVIE",
                 "provider": "tmdb",
                 "sortBy": "primary_release_date.desc",
-                "title": "Últimas películas añadidas",
+                "title": "Estrenos recientes de películas",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -437,7 +468,8 @@
                 "mediaType": "TV",
                 "provider": "tmdb",
                 "sortBy": "first_air_date.desc",
-                "title": "Últimas series añadidas",
+                "title": "Estrenos recientes de series",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -448,7 +480,8 @@
                 "mediaType": "MOVIE",
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
-                "title": "Top 10 películas",
+                "title": "Películas más populares",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -459,7 +492,8 @@
                 "mediaType": "TV",
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
-                "title": "Top 10 series",
+                "title": "Series más populares",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -472,6 +506,7 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Películas mejor valoradas",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -484,11 +519,99 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Series mejor valoradas",
+                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               }
             ],
             "tileShape": "SQUARE",
             "title": "Filmin"
+          },
+          {
+            "catalogSources": [],
+            "coverEmoji": "🛒",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "704e4ace-b741-529b-b18f-4bb9c454addf",
+            "sources": [
+              {
+                "filters": {
+                  "voteCountGte": 1,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "primary_release_date.desc",
+                "title": "Estrenos recientes de películas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 1,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "first_air_date.desc",
+                "title": "Estrenos recientes de series",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Películas más populares",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Series más populares",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 300,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "vote_average.desc",
+                "title": "Películas mejor valoradas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 150,
+                  "watchRegion": "ES",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "vote_average.desc",
+                "title": "Series mejor valoradas",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Alquiler/Compra"
           }
         ],
         "id": "ca5a537c-0824-5184-9e71-965ebfe44469",
@@ -496,9 +619,2465 @@
         "showAllTab": true,
         "title": "Plataformas",
         "viewMode": "TABBED_GRID"
+      },
+      {
+        "focusGlowEnabled": true,
+        "folders": [
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/accion-aventura.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "8e0d4a2c-ec01-5a5f-a07e-53035c01cf36",
+            "sources": [
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "28|12",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Netflix",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "28|12",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Prime Video",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "28|12",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Disney+",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "28|12",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Apple TV",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "28|12",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "HBO Max",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "28|12",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Filmin",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "28|12",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Alquiler/Compra",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "28|12",
+                  "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
+                  "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Otras",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Acción y aventura"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/comedia.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "4100bf4f-f05e-5713-90b6-596e9776819f",
+            "sources": [
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "35",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Netflix",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "35",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Prime Video",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "35",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Disney+",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "35",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Apple TV",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "35",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "HBO Max",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "35",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Filmin",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "35",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Alquiler/Compra",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "35",
+                  "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
+                  "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Otras",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Comedia"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/drama.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "217188dd-048e-5182-ace6-6233d28193af",
+            "sources": [
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "18",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Netflix",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "18",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Prime Video",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "18",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Disney+",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "18",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Apple TV",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "18",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "HBO Max",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "18",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Filmin",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "18",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Alquiler/Compra",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "18",
+                  "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
+                  "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Otras",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Drama"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/romance.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "e2097c5b-9328-5825-96f5-2373786da82b",
+            "sources": [
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10749",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Netflix",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10749",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Prime Video",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10749",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Disney+",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10749",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Apple TV",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10749",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "HBO Max",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10749",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Filmin",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10749",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Alquiler/Compra",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10749",
+                  "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
+                  "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Otras",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Romance"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/thriller-crimen.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "f78071b0-06a0-5cfd-a169-d6dd43ff0bb1",
+            "sources": [
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "53|80|9648",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Netflix",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "53|80|9648",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Prime Video",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "53|80|9648",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Disney+",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "53|80|9648",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Apple TV",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "53|80|9648",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "HBO Max",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "53|80|9648",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Filmin",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "53|80|9648",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Alquiler/Compra",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "53|80|9648",
+                  "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
+                  "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Otras",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Thriller y crimen"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/terror.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "8b9322c4-f8bc-5d26-9860-0720eb55f5c7",
+            "sources": [
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "27",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Netflix",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "27",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Prime Video",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "27",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Disney+",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "27",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Apple TV",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "27",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "HBO Max",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "27",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Filmin",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "27",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Alquiler/Compra",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "27",
+                  "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
+                  "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Otras",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Terror"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/ciencia-ficcion-fantasia.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "b1010484-4278-512f-a527-7afb05f80e0e",
+            "sources": [
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "878|14",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Netflix",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "878|14",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Prime Video",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "878|14",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Disney+",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "878|14",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Apple TV",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "878|14",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "HBO Max",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "878|14",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Filmin",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "878|14",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Alquiler/Compra",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "878|14",
+                  "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
+                  "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Otras",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Ciencia ficción y fantasía"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/animacion.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "616b0df9-15ec-5ce6-b61b-fda3f0e80d93",
+            "sources": [
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "16",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Netflix",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "16",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Prime Video",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "16",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Disney+",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "16",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Apple TV",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "16",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "HBO Max",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "16",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Filmin",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "16",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Alquiler/Compra",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "16",
+                  "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
+                  "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Otras",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Animación"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/familia.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "fc0b4e07-9834-5433-9761-007cf4d506a6",
+            "sources": [
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10751",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Netflix",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10751",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Prime Video",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10751",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Disney+",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10751",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Apple TV",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10751",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "HBO Max",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10751",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Filmin",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10751",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Alquiler/Compra",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10751",
+                  "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
+                  "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Otras",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Familia"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/documental.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "91932516-4d92-5029-ac48-d6b418ebae2d",
+            "sources": [
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "99",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Netflix",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "99",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Prime Video",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "99",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Disney+",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "99",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Apple TV",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "99",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "HBO Max",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "99",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Filmin",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "99",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Alquiler/Compra",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "99",
+                  "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
+                  "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Otras",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Documental"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/historia-belica.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "a934e3af-17cc-59b4-85f6-8e48e8a2a50b",
+            "sources": [
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "36|10752|37",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Netflix",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "36|10752|37",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Prime Video",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "36|10752|37",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Disney+",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "36|10752|37",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Apple TV",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "36|10752|37",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "HBO Max",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "36|10752|37",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Filmin",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "36|10752|37",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Alquiler/Compra",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "36|10752|37",
+                  "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
+                  "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Otras",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Historia y bélica"
+          }
+        ],
+        "id": "6741d482-6a99-5c60-93a9-48515967431e",
+        "pinToTop": false,
+        "showAllTab": true,
+        "title": "Géneros películas",
+        "viewMode": "TABBED_GRID"
+      },
+      {
+        "focusGlowEnabled": true,
+        "folders": [
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/accion-aventura.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "d7983ccf-2469-5846-b56f-d5f329e78b6e",
+            "sources": [
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10759",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Netflix",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10759",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Prime Video",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10759",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Disney+",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10759",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Apple TV",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10759",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "HBO Max",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10759",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Filmin",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10759",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Alquiler/Compra",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10759",
+                  "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
+                  "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Otras",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Acción y aventura"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/comedia.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "eb39f780-41b9-5a97-a72a-70a45b13097f",
+            "sources": [
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "35",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Netflix",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "35",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Prime Video",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "35",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Disney+",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "35",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Apple TV",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "35",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "HBO Max",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "35",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Filmin",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "35",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Alquiler/Compra",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "35",
+                  "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
+                  "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Otras",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Comedia"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/drama.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "2ebd5270-7949-5ec7-bb39-c9c4f4a1ca9c",
+            "sources": [
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "18",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Netflix",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "18",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Prime Video",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "18",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Disney+",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "18",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Apple TV",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "18",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "HBO Max",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "18",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Filmin",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "18",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Alquiler/Compra",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "18",
+                  "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
+                  "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Otras",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Drama"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/thriller-crimen.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "d2e83741-e55e-58b4-aa9b-11e89eb76ddd",
+            "sources": [
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "80|9648",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Netflix",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "80|9648",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Prime Video",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "80|9648",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Disney+",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "80|9648",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Apple TV",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "80|9648",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "HBO Max",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "80|9648",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Filmin",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "80|9648",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Alquiler/Compra",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "80|9648",
+                  "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
+                  "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Otras",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Crimen y misterio"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/ciencia-ficcion-fantasia.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "0080c0a3-62fd-5e13-8b21-c2ca85081f1a",
+            "sources": [
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10765",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Netflix",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10765",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Prime Video",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10765",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Disney+",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10765",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Apple TV",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10765",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "HBO Max",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10765",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Filmin",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10765",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Alquiler/Compra",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10765",
+                  "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
+                  "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Otras",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Ciencia ficción y fantasía"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/animacion.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "5f948f0b-7374-580a-a81e-c1be40882d53",
+            "sources": [
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "16",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Netflix",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "16",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Prime Video",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "16",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Disney+",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "16",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Apple TV",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "16",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "HBO Max",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "16",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Filmin",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "16",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Alquiler/Compra",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "16",
+                  "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
+                  "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Otras",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Animación"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/familia.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "7780aba9-887a-5599-843e-a530cf288de1",
+            "sources": [
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10751|10762",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Netflix",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10751|10762",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Prime Video",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10751|10762",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Disney+",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10751|10762",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Apple TV",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10751|10762",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "HBO Max",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10751|10762",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Filmin",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10751|10762",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Alquiler/Compra",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10751|10762",
+                  "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
+                  "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Otras",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Familia e infantil"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/documental.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "90e931de-4956-58db-a49f-0cd432b444d8",
+            "sources": [
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "99",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Netflix",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "99",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Prime Video",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "99",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Disney+",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "99",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Apple TV",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "99",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "HBO Max",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "99",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Filmin",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "99",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Alquiler/Compra",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "99",
+                  "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
+                  "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Otras",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Documental"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/reality.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "ef0d8d0d-35d5-5875-a063-aa6fda81dc71",
+            "sources": [
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10764",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Netflix",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10764",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Prime Video",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10764",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Disney+",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10764",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Apple TV",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10764",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "HBO Max",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10764",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Filmin",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10764",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Alquiler/Compra",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10764",
+                  "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
+                  "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Otras",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Reality"
+          },
+          {
+            "catalogSources": [],
+            "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/historia-belica.png",
+            "focusGifEnabled": false,
+            "hideTitle": false,
+            "id": "911a50a2-42c4-5496-979d-c2a1246cdd51",
+            "sources": [
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10768",
+                  "withWatchProviders": "8|1796"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Netflix",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10768",
+                  "withWatchProviders": "119|2100"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Prime Video",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10768",
+                  "withWatchProviders": "337"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Disney+",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10768",
+                  "withWatchProviders": "350"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Apple TV",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10768",
+                  "withWatchProviders": "1899"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "HBO Max",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10768",
+                  "withWatchProviders": "63|64"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Filmin",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10768",
+                  "withWatchProviders": "2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Alquiler/Compra",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "watchRegion": "ES",
+                  "withGenres": "10768",
+                  "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
+                  "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Otras",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              }
+            ],
+            "tileShape": "SQUARE",
+            "title": "Bélica y política"
+          }
+        ],
+        "id": "e709d4a4-89d5-5b75-85be-9f9f09b74842",
+        "pinToTop": false,
+        "showAllTab": true,
+        "title": "Géneros series",
+        "viewMode": "TABBED_GRID"
       }
     ],
     "profile_id": 3,
-    "updated_at": "2026-12-05T02:47:07.193844+00:00"
+    "updated_at": "2026-12-05T04:28:36.584373+00:00"
   }
 ]
