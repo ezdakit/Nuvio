@@ -2,6 +2,14 @@
 # Entrada: fila de home_catalog_settings ({settings_json:{items:[...]}, ...})
 # --argjson validos  ["addonId:tipo:catalogId", ...]  catálogos que existen en los addons instalados
 # --argjson colecciones [{id, pinToTop}, ...]          colecciones que existen, en su orden
+#
+# La clave de cada entrada se calcula si no viene en "key": la app de TV guarda las entradas
+# sin ese campo (igual que hace la app móvil: colección -> collection_<id>, catálogo -> addon:tipo:id).
+def ckey:
+  if (.key // "") != "" then .key
+  elif .is_collection then "collection_" + (.collection_id // "")
+  else "\(.addon_id // ""):\(.type // ""):\(.catalog_id // "")" end;
+
 ($colecciones | map(select(.pinToTop == true) | .id)) as $fijadas
 | .settings_json.items |= (
     (map(.collection_id // "") | map(select(. != ""))) as $presentes
@@ -11,7 +19,7 @@
     | to_entries | map(.value + {_i: .key})
     | map(select(
         if .is_collection then (.collection_id as $c | $colecciones | any(.id == $c))
-        else (.key as $k | $validos | index($k) != null) end))
+        else (ckey as $k | $validos | index($k) != null) end))
     | sort_by(
         (.collection_id // "") as $c
         | ($fijadas | index($c)) as $f
