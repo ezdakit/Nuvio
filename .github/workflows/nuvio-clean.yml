@@ -8,6 +8,9 @@ name: Limpiar configuración Nuvio
 #   - Ajustes por plataforma: quita del hero los catálogos que ya no existen y
 #     normaliza el idioma TMDB (es-Es -> es-ES).
 # Los filtros están en la carpeta cleanup/ del repo.
+#
+# Perfiles con "Usar addons principales": sus catálogos válidos se calculan con los addons
+# del perfil principal (1). Un perfil sin addons propios que no use los principales se omite.
 
 on:
   workflow_dispatch:
@@ -20,6 +23,10 @@ on:
         description: "Para aplicar de verdad escribe: LIMPIAR NUVIO"
         type: string
         default: ""
+      profiles:
+        description: "Perfiles a limpiar: 'todos' o lista separada por comas (por defecto solo el principal)"
+        type: string
+        default: "1"
       clean_home:
         description: "Limpiar la pantalla de inicio"
         type: boolean
@@ -46,6 +53,7 @@ jobs:
       CONFIRM: ${{ inputs.confirm }}
       CLEAN_HOME: ${{ inputs.clean_home }}
       CLEAN_SETTINGS: ${{ inputs.clean_settings }}
+      PROFILE_FILTER: ${{ inputs.profiles }}
       NUVIO_EMAIL: ${{ secrets.NUVIO_EMAIL }}
       NUVIO_PASSWORD: ${{ secrets.NUVIO_PASSWORD }}
       NUVIO_PUBLISHABLE_KEY: ${{ secrets.NUVIO_PUBLISHABLE_KEY }}
@@ -62,6 +70,11 @@ jobs:
             echo "::error::Para aplicar los cambios escribe confirm=LIMPIAR NUVIO (o deja dry_run activado)."
             exit 1
           fi
+
+          case "$PROFILE_FILTER" in
+            todos|TODOS|all) ;;
+            *) [[ "$PROFILE_FILTER" =~ ^[1-6](,[1-6])*$ ]] || { echo "::error::profiles debe ser 'todos' o números de 1 a 6 separados por comas"; exit 1; } ;;
+          esac
 
           W="$RUNNER_TEMP/clean"; mkdir -p "$W/antes" "$W/despues"
 
@@ -88,22 +101,46 @@ jobs:
           get "addons?select=profile_id,url,enabled"                       > "$W/addons.json"
           get "home_catalog_settings?select=*"                             > "$W/antes/home.json"
           get "profile_settings_blobs?select=*"                            > "$W/antes/ajustes.json"
-          PROFILES=$(jq -r '[.[].profile_id] | unique | .[]' "$W/addons.json" "$W/antes/home.json" "$W/antes/ajustes.json" | sort -nu)
+          rpc_read sync_pull_profiles '{}'                                 > "$W/perfiles.json"
+          PROFILES=$(jq -r '.[].profile_index' "$W/perfiles.json" | sort -nu)
+          case "$PROFILE_FILTER" in
+            todos|TODOS|all) ;;
+            *) PROFILES=$(comm -12 <(echo "$PROFILES") <(tr ',' '\n' <<<"$PROFILE_FILTER" | sort -u) | sort -n) ;;
+          esac
+          [[ -n "$PROFILES" ]] || { echo "::error::Ninguno de los perfiles indicados existe."; exit 1; }
+          echo "Perfiles a limpiar: $(echo $PROFILES | tr ' ' ',')"
+
+          # addon_source <perfil>: perfil cuyos addons usa (1 si tiene "Usar addons principales")
+          addon_source() {
+            jq -r --argjson p "$1" '[.[] | select(.profile_index == $p)][0]
+              | if .uses_primary_addons == true and .profile_index != 1 then 1 else .profile_index end' "$W/perfiles.json"
+          }
 
           # --- Catálogos que existen de verdad (manifest de cada addon instalado) ---
           : > "$W/catalogos.jsonl"
           while IFS=$'\t' read -r P URL; do
             M=$(curl -fsS --max-time 30 "$URL") || { echo "::error::No se pudo leer un manifest del perfil $P; se aborta para no borrar nada por error."; exit 1; }
             jq -c --argjson p "$P" '{p:$p, id:.id, cats:[.catalogs[]? | {type, id}]}' <<<"$M" >> "$W/catalogos.jsonl"
-          done < <(jq -r '.[] | [.profile_id, .url] | @tsv' "$W/addons.json")
+          done < <(jq -r --argjson need "$(for P in $PROFILES; do addon_source "$P"; done | sort -nu | jq -sc .)" \
+                     '.[] | select(.profile_id as $p | $need | index($p)) | [.profile_id, .url] | @tsv' "$W/addons.json")
 
           cp "$W/antes/home.json" "$W/despues/home.json"
           cp "$W/antes/ajustes.json" "$W/despues/ajustes.json"
 
           for P in $PROFILES; do
             echo "===== Perfil $P ====="
-            VALIDOS=$(jq -sc --argjson p "$P" '[.[] | select(.p == $p) | .id as $a | .cats[] | "\($a):\(.type):\(.id)"] | unique' "$W/catalogos.jsonl")
-            VALIDOS_HERO=$(jq -sc --argjson p "$P" '[.[] | select(.p == $p) | .id as $a | .cats[] | "\($a)_\(.type)_\(.id)"] | unique' "$W/catalogos.jsonl")
+            SRC=$(addon_source "$P")
+            if ! jq -e --argjson s "$SRC" 'any(.[]; .profile_id == $s)' "$W/addons.json" >/dev/null; then
+              echo "::warning::El perfil $P no tiene addons (ni usa los del principal): se omite para no borrarle todo."
+              continue
+            fi
+            if [[ "$SRC" != "$P" ]]; then echo "Usa los addons del perfil principal ($SRC)"; fi
+            VALIDOS=$(jq -sc --argjson p "$SRC" '[.[] | select(.p == $p) | .id as $a | .cats[] | "\($a):\(.type):\(.id)"] | unique' "$W/catalogos.jsonl")
+            VALIDOS_HERO=$(jq -sc --argjson p "$SRC" '[.[] | select(.p == $p) | .id as $a | .cats[] | "\($a)_\(.type)_\(.id)"] | unique' "$W/catalogos.jsonl")
+            if [[ "$(jq length <<<"$VALIDOS")" == 0 ]]; then
+              echo "::warning::Perfil $P: los addons no declaran ningún catálogo; se omite para no vaciar el inicio."
+              continue
+            fi
             COLS=$(rpc_read sync_pull_collections "{\"p_profile_id\":$P}" \
               | jq -c '(.[0].collections_json // []) | map({id, pinToTop: (.pinToTop // false)})')
             echo "Catálogos válidos: $(jq length <<<"$VALIDOS")  ·  Colecciones: $(jq length <<<"$COLS")"
@@ -119,6 +156,9 @@ jobs:
                 jq -r --argjson a "$ROW" '($a.settings_json.items | map(.key)) as $old
                   | .settings_json.items[] | select(.key as $k | $old | index($k) | not) | "  + añadido: \(.key)"' <<<"$NEW"
                 jq -r '.settings_json.items[] | "  \(.order)\t\(if .enabled then "visible" else "oculto " end)\t\(.key)"' <<<"$NEW"
+                # Catálogos de los addons que no están en la lista: la app los añade como visibles
+                jq -r --argjson validos "$VALIDOS" '(.settings_json.items | map(.key)) as $k
+                  | $validos[] | select(. as $v | $k | index($v) | not) | "  ! no está en la lista (la app lo mostrará como visible): \(.)"' <<<"$NEW"
                 jq --argjson n "$NEW" 'map(if .id == $n.id then $n else . end)' "$W/despues/home.json" > "$W/t" && mv "$W/t" "$W/despues/home.json"
                 if ! jq -e --argjson a "$ROW" '. == $a' <<<"$NEW" >/dev/null; then
                   rpc_write sync_push_home_catalog_settings "$(jq -nc --argjson p "$P" --arg plat "$PLAT" --argjson n "$NEW" \
@@ -146,7 +186,7 @@ jobs:
             fi
           done
 
-          rm -f "$W/addons.json" "$W/catalogos.jsonl" "$W/resp"
+          rm -f "$W/addons.json" "$W/catalogos.jsonl" "$W/resp" "$W/perfiles.json"
           [[ "$DRY_RUN" == "true" ]] && echo "Simulación terminada: Nuvio no se ha modificado." || echo "Limpieza aplicada."
 
       - name: Guardar antes/después para revisar
