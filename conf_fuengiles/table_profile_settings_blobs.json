@@ -533,6 +533,38 @@
           "mdblist_show_on_hero": {
             "type": "boolean",
             "value": true
+          },
+          "mdblist_use_audience": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_imdb": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_letterboxd": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_mal": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_metacritic": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_tmdb": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_tomatoes": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_trakt": {
+            "type": "boolean",
+            "value": true
           }
         },
         "meta_screen_settings_payload": "{\"items\":[{\"key\":\"ACTIONS\",\"enabled\":true,\"order\":0,\"tabGroup\":null},{\"key\":\"OVERVIEW\",\"enabled\":true,\"order\":1,\"tabGroup\":null},{\"key\":\"PRODUCTION\",\"enabled\":true,\"order\":2,\"tabGroup\":null},{\"key\":\"CAST\",\"enabled\":true,\"order\":3,\"tabGroup\":null},{\"key\":\"COMMENTS\",\"enabled\":true,\"order\":4,\"tabGroup\":null},{\"key\":\"TRAILERS\",\"enabled\":true,\"order\":5,\"tabGroup\":null},{\"key\":\"EPISODES\",\"enabled\":true,\"order\":6,\"tabGroup\":null},{\"key\":\"DETAILS\",\"enabled\":true,\"order\":7,\"tabGroup\":null},{\"key\":\"COLLECTION\",\"enabled\":true,\"order\":8,\"tabGroup\":null},{\"key\":\"MORE_LIKE_THIS\",\"enabled\":true,\"order\":9,\"tabGroup\":null}],\"background_mode\":\"normal\",\"cinematicBackground\":false,\"hero_trailer_playback\":false,\"tvStyleLayout\":false,\"episodeCardStyle\":\"horizontal\",\"blur_unwatched_episodes\":false,\"poster_transition_enabled\":false,\"show_overall_ratings\":true,\"episode_ratings_visibility\":\"SHOW_ALL\"}",
@@ -616,7 +648,7 @@
       },
       "version": 4
     },
-    "updated_at": "2026-12-05T01:25:24.500555+00:00",
+    "updated_at": "2026-12-05T02:47:04.371234+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -646,7 +678,7 @@
         "layout_settings": {
           "discover_location": {
             "type": "string",
-            "value": "IN_SEARCH"
+            "value": "OFF"
           },
           "fast_horizontal_navigation_enabled": {
             "type": "boolean",
@@ -667,6 +699,10 @@
           "focused_poster_backdrop_trailer_playback_target": {
             "type": "string",
             "value": "HERO_MEDIA"
+          },
+          "follow_addons_order": {
+            "type": "boolean",
+            "value": false
           },
           "has_chosen_layout": {
             "type": "boolean",
@@ -713,7 +749,12 @@
             "value": "MODERN"
           }
         },
-        "mdblist_settings": {},
+        "mdblist_settings": {
+          "mdblist_enabled": {
+            "type": "boolean",
+            "value": true
+          }
+        },
         "player_settings": {
           "preferred_audio_language": {
             "type": "string",
@@ -799,7 +840,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-05T01:29:05.328693+00:00",
+    "updated_at": "2026-12-05T02:48:49.611972+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -850,6 +891,38 @@
             "value": true
           },
           "mdblist_show_on_hero": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_audience": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_imdb": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_letterboxd": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_mal": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_metacritic": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_tmdb": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_tomatoes": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_trakt": {
             "type": "boolean",
             "value": true
           }
@@ -935,7 +1008,7 @@
       },
       "version": 4
     },
-    "updated_at": "2026-12-05T01:25:25.910722+00:00",
+    "updated_at": "2026-12-05T02:47:05.986422+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -965,7 +1038,7 @@
         "layout_settings": {
           "discover_location": {
             "type": "string",
-            "value": "IN_SEARCH"
+            "value": "OFF"
           },
           "fast_horizontal_navigation_enabled": {
             "type": "boolean",
@@ -986,6 +1059,10 @@
           "focused_poster_backdrop_trailer_playback_target": {
             "type": "string",
             "value": "HERO_MEDIA"
+          },
+          "follow_addons_order": {
+            "type": "boolean",
+            "value": false
           },
           "has_chosen_layout": {
             "type": "boolean",
@@ -1032,7 +1109,12 @@
             "value": "MODERN"
           }
         },
-        "mdblist_settings": {},
+        "mdblist_settings": {
+          "mdblist_enabled": {
+            "type": "boolean",
+            "value": true
+          }
+        },
         "player_settings": {
           "preferred_audio_language": {
             "type": "string",
@@ -1118,7 +1200,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-05T01:28:20.220174+00:00",
+    "updated_at": "2026-12-05T02:49:09.278059+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -1169,6 +1251,38 @@
             "value": true
           },
           "mdblist_show_on_hero": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_audience": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_imdb": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_letterboxd": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_mal": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_metacritic": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_tmdb": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_tomatoes": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_trakt": {
             "type": "boolean",
             "value": true
           }
@@ -1254,7 +1368,7 @@
       },
       "version": 4
     },
-    "updated_at": "2026-12-05T01:25:27.299906+00:00",
+    "updated_at": "2026-12-05T02:47:07.661155+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -1284,7 +1398,7 @@
         "layout_settings": {
           "discover_location": {
             "type": "string",
-            "value": "IN_SEARCH"
+            "value": "OFF"
           },
           "fast_horizontal_navigation_enabled": {
             "type": "boolean",
@@ -1305,6 +1419,10 @@
           "focused_poster_backdrop_trailer_playback_target": {
             "type": "string",
             "value": "HERO_MEDIA"
+          },
+          "follow_addons_order": {
+            "type": "boolean",
+            "value": false
           },
           "has_chosen_layout": {
             "type": "boolean",
@@ -1351,7 +1469,12 @@
             "value": "MODERN"
           }
         },
-        "mdblist_settings": {},
+        "mdblist_settings": {
+          "mdblist_enabled": {
+            "type": "boolean",
+            "value": true
+          }
+        },
         "player_settings": {
           "preferred_audio_language": {
             "type": "string",
@@ -1454,7 +1577,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-05T01:27:14.414935+00:00",
+    "updated_at": "2026-12-05T02:49:27.123443+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -1505,6 +1628,38 @@
             "value": true
           },
           "mdblist_show_on_hero": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_audience": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_imdb": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_letterboxd": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_mal": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_metacritic": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_tmdb": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_tomatoes": {
+            "type": "boolean",
+            "value": true
+          },
+          "mdblist_use_trakt": {
             "type": "boolean",
             "value": true
           }
@@ -1590,7 +1745,7 @@
       },
       "version": 4
     },
-    "updated_at": "2026-12-05T01:25:28.698741+00:00",
+    "updated_at": "2026-12-05T02:47:09.259973+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -1620,7 +1775,7 @@
         "layout_settings": {
           "discover_location": {
             "type": "string",
-            "value": "IN_SEARCH"
+            "value": "OFF"
           },
           "fast_horizontal_navigation_enabled": {
             "type": "boolean",
@@ -1641,6 +1796,10 @@
           "focused_poster_backdrop_trailer_playback_target": {
             "type": "string",
             "value": "HERO_MEDIA"
+          },
+          "follow_addons_order": {
+            "type": "boolean",
+            "value": false
           },
           "has_chosen_layout": {
             "type": "boolean",
@@ -1687,7 +1846,12 @@
             "value": "MODERN"
           }
         },
-        "mdblist_settings": {},
+        "mdblist_settings": {
+          "mdblist_enabled": {
+            "type": "boolean",
+            "value": true
+          }
+        },
         "player_settings": {
           "preferred_audio_language": {
             "type": "string",
@@ -1773,7 +1937,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-05T01:29:44.318895+00:00",
+    "updated_at": "2026-12-05T02:49:47.877099+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   }
 ]

@@ -152,23 +152,13 @@
       "hide_unreleased_content": true,
       "items": [
         {
-          "addon_id": "",
-          "catalog_id": "",
-          "collection_id": "ca5a537c-0824-5184-9e71-965ebfe44469",
-          "custom_title": "",
-          "enabled": true,
-          "is_collection": true,
-          "order": 0,
-          "type": ""
-        },
-        {
           "addon_id": "community.pelis.spanish.4d38acc56b1d",
           "catalog_id": "new-movies",
           "collection_id": "",
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
-          "order": 1,
+          "order": 0,
           "type": "movie"
         },
         {
@@ -178,7 +168,7 @@
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
-          "order": 2,
+          "order": 1,
           "type": "movie"
         },
         {
@@ -188,7 +178,7 @@
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
-          "order": 3,
+          "order": 2,
           "type": "series"
         },
         {
@@ -198,8 +188,18 @@
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
-          "order": 4,
+          "order": 3,
           "type": "series"
+        },
+        {
+          "addon_id": "",
+          "catalog_id": "",
+          "collection_id": "ca5a537c-0824-5184-9e71-965ebfe44469",
+          "custom_title": "",
+          "enabled": true,
+          "is_collection": true,
+          "order": 4,
+          "type": ""
         },
         {
           "addon_id": "com.linvo.cinemeta",
@@ -223,7 +223,7 @@
         },
         {
           "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "imdbRating",
+          "catalog_id": "year",
           "collection_id": "",
           "custom_title": "",
           "enabled": false,
@@ -233,7 +233,7 @@
         },
         {
           "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "imdbRating",
+          "catalog_id": "year",
           "collection_id": "",
           "custom_title": "",
           "enabled": false,
@@ -243,7 +243,7 @@
         },
         {
           "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "year",
+          "catalog_id": "imdbRating",
           "collection_id": "",
           "custom_title": "",
           "enabled": false,
@@ -253,7 +253,7 @@
         },
         {
           "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "year",
+          "catalog_id": "imdbRating",
           "collection_id": "",
           "custom_title": "",
           "enabled": false,
@@ -284,7 +284,7 @@
       ],
       "show_catalog_type": true
     },
-    "updated_at": "2026-12-05T01:25:25.178919+00:00",
+    "updated_at": "2026-12-05T02:47:04.997628+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -296,23 +296,13 @@
       "hide_unreleased_content": true,
       "items": [
         {
-          "addon_id": "",
-          "catalog_id": "",
-          "collection_id": "ca5a537c-0824-5184-9e71-965ebfe44469",
-          "custom_title": "",
-          "enabled": true,
-          "is_collection": true,
-          "order": 0,
-          "type": ""
-        },
-        {
           "addon_id": "community.pelis.spanish.4d38acc56b1d",
           "catalog_id": "new-movies",
           "collection_id": "",
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
-          "order": 1,
+          "order": 0,
           "type": "movie"
         },
         {
@@ -322,7 +312,7 @@
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
-          "order": 2,
+          "order": 1,
           "type": "movie"
         },
         {
@@ -332,7 +322,7 @@
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
-          "order": 3,
+          "order": 2,
           "type": "series"
         },
         {
@@ -342,8 +332,18 @@
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
-          "order": 4,
+          "order": 3,
           "type": "series"
+        },
+        {
+          "addon_id": "",
+          "catalog_id": "",
+          "collection_id": "ca5a537c-0824-5184-9e71-965ebfe44469",
+          "custom_title": "",
+          "enabled": true,
+          "is_collection": true,
+          "order": 4,
+          "type": ""
         },
         {
           "addon_id": "com.linvo.cinemeta",
@@ -367,7 +367,7 @@
         },
         {
           "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "imdbRating",
+          "catalog_id": "year",
           "collection_id": "",
           "custom_title": "",
           "enabled": false,
@@ -377,7 +377,7 @@
         },
         {
           "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "imdbRating",
+          "catalog_id": "year",
           "collection_id": "",
           "custom_title": "",
           "enabled": false,
@@ -387,7 +387,7 @@
         },
         {
           "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "year",
+          "catalog_id": "imdbRating",
           "collection_id": "",
           "custom_title": "",
           "enabled": false,
@@ -397,7 +397,7 @@
         },
         {
           "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "year",
+          "catalog_id": "imdbRating",
           "collection_id": "",
           "custom_title": "",
           "enabled": false,
@@ -428,7 +428,7 @@
       ],
       "show_catalog_type": true
     },
-    "updated_at": "2026-12-05T01:25:26.579023+00:00",
+    "updated_at": "2026-12-05T02:47:06.601285+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -440,23 +440,13 @@
       "hide_unreleased_content": true,
       "items": [
         {
-          "addon_id": "",
-          "catalog_id": "",
-          "collection_id": "ca5a537c-0824-5184-9e71-965ebfe44469",
-          "custom_title": "",
-          "enabled": true,
-          "is_collection": true,
-          "order": 0,
-          "type": ""
-        },
-        {
           "addon_id": "community.pelis.spanish.4d38acc56b1d",
           "catalog_id": "new-movies",
           "collection_id": "",
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
-          "order": 1,
+          "order": 0,
           "type": "movie"
         },
         {
@@ -466,7 +456,7 @@
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
-          "order": 2,
+          "order": 1,
           "type": "movie"
         },
         {
@@ -476,7 +466,7 @@
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
-          "order": 3,
+          "order": 2,
           "type": "series"
         },
         {
@@ -486,8 +476,18 @@
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
-          "order": 4,
+          "order": 3,
           "type": "series"
+        },
+        {
+          "addon_id": "",
+          "catalog_id": "",
+          "collection_id": "ca5a537c-0824-5184-9e71-965ebfe44469",
+          "custom_title": "",
+          "enabled": true,
+          "is_collection": true,
+          "order": 4,
+          "type": ""
         },
         {
           "addon_id": "com.linvo.cinemeta",
@@ -511,7 +511,7 @@
         },
         {
           "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "imdbRating",
+          "catalog_id": "year",
           "collection_id": "",
           "custom_title": "",
           "enabled": false,
@@ -521,7 +521,7 @@
         },
         {
           "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "imdbRating",
+          "catalog_id": "year",
           "collection_id": "",
           "custom_title": "",
           "enabled": false,
@@ -531,7 +531,7 @@
         },
         {
           "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "year",
+          "catalog_id": "imdbRating",
           "collection_id": "",
           "custom_title": "",
           "enabled": false,
@@ -541,7 +541,7 @@
         },
         {
           "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "year",
+          "catalog_id": "imdbRating",
           "collection_id": "",
           "custom_title": "",
           "enabled": false,
@@ -572,7 +572,7 @@
       ],
       "show_catalog_type": true
     },
-    "updated_at": "2026-12-05T01:25:27.946156+00:00",
+    "updated_at": "2026-12-05T02:47:08.256943+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -584,23 +584,13 @@
       "hide_unreleased_content": true,
       "items": [
         {
-          "addon_id": "",
-          "catalog_id": "",
-          "collection_id": "ca5a537c-0824-5184-9e71-965ebfe44469",
-          "custom_title": "",
-          "enabled": true,
-          "is_collection": true,
-          "order": 0,
-          "type": ""
-        },
-        {
           "addon_id": "community.pelis.spanish.4d38acc56b1d",
           "catalog_id": "new-movies",
           "collection_id": "",
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
-          "order": 1,
+          "order": 0,
           "type": "movie"
         },
         {
@@ -610,7 +600,7 @@
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
-          "order": 2,
+          "order": 1,
           "type": "movie"
         },
         {
@@ -620,7 +610,7 @@
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
-          "order": 3,
+          "order": 2,
           "type": "series"
         },
         {
@@ -630,8 +620,18 @@
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
-          "order": 4,
+          "order": 3,
           "type": "series"
+        },
+        {
+          "addon_id": "",
+          "catalog_id": "",
+          "collection_id": "ca5a537c-0824-5184-9e71-965ebfe44469",
+          "custom_title": "",
+          "enabled": true,
+          "is_collection": true,
+          "order": 4,
+          "type": ""
         },
         {
           "addon_id": "com.linvo.cinemeta",
@@ -655,7 +655,7 @@
         },
         {
           "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "imdbRating",
+          "catalog_id": "year",
           "collection_id": "",
           "custom_title": "",
           "enabled": false,
@@ -665,7 +665,7 @@
         },
         {
           "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "imdbRating",
+          "catalog_id": "year",
           "collection_id": "",
           "custom_title": "",
           "enabled": false,
@@ -675,7 +675,7 @@
         },
         {
           "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "year",
+          "catalog_id": "imdbRating",
           "collection_id": "",
           "custom_title": "",
           "enabled": false,
@@ -685,7 +685,7 @@
         },
         {
           "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "year",
+          "catalog_id": "imdbRating",
           "collection_id": "",
           "custom_title": "",
           "enabled": false,
@@ -716,7 +716,7 @@
       ],
       "show_catalog_type": true
     },
-    "updated_at": "2026-12-05T01:25:29.355883+00:00",
+    "updated_at": "2026-12-05T02:47:09.814057+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   }
 ]

@@ -21,7 +21,6 @@
                 "provider": "tmdb",
                 "sortBy": "primary_release_date.desc",
                 "title": "Últimas películas añadidas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -34,7 +33,6 @@
                 "provider": "tmdb",
                 "sortBy": "first_air_date.desc",
                 "title": "Últimas series añadidas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -46,7 +44,6 @@
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
                 "title": "Top 10 películas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -58,7 +55,6 @@
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
                 "title": "Top 10 series",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -71,7 +67,6 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Películas mejor valoradas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -84,7 +79,6 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Series mejor valoradas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               }
             ],
@@ -108,7 +102,6 @@
                 "provider": "tmdb",
                 "sortBy": "primary_release_date.desc",
                 "title": "Últimas películas añadidas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -121,7 +114,6 @@
                 "provider": "tmdb",
                 "sortBy": "first_air_date.desc",
                 "title": "Últimas series añadidas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -133,7 +125,6 @@
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
                 "title": "Top 10 películas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -145,7 +136,6 @@
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
                 "title": "Top 10 series",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -158,7 +148,6 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Películas mejor valoradas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -171,7 +160,6 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Series mejor valoradas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               }
             ],
@@ -195,7 +183,6 @@
                 "provider": "tmdb",
                 "sortBy": "primary_release_date.desc",
                 "title": "Últimas películas añadidas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -208,7 +195,6 @@
                 "provider": "tmdb",
                 "sortBy": "first_air_date.desc",
                 "title": "Últimas series añadidas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -220,7 +206,6 @@
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
                 "title": "Top 10 películas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -232,7 +217,6 @@
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
                 "title": "Top 10 series",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -245,7 +229,6 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Películas mejor valoradas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -258,7 +241,6 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Series mejor valoradas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               }
             ],
@@ -282,7 +264,6 @@
                 "provider": "tmdb",
                 "sortBy": "primary_release_date.desc",
                 "title": "Últimas películas añadidas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -295,7 +276,6 @@
                 "provider": "tmdb",
                 "sortBy": "first_air_date.desc",
                 "title": "Últimas series añadidas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -307,7 +287,6 @@
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
                 "title": "Top 10 películas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -319,7 +298,6 @@
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
                 "title": "Top 10 series",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -332,7 +310,6 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Películas mejor valoradas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -345,7 +322,6 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Series mejor valoradas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               }
             ],
@@ -369,7 +345,6 @@
                 "provider": "tmdb",
                 "sortBy": "primary_release_date.desc",
                 "title": "Últimas películas añadidas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -382,7 +357,6 @@
                 "provider": "tmdb",
                 "sortBy": "first_air_date.desc",
                 "title": "Últimas series añadidas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -394,7 +368,6 @@
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
                 "title": "Top 10 películas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -406,7 +379,6 @@
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
                 "title": "Top 10 series",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -419,7 +391,6 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Películas mejor valoradas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -432,7 +403,6 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Series mejor valoradas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               }
             ],
@@ -456,7 +426,6 @@
                 "provider": "tmdb",
                 "sortBy": "primary_release_date.desc",
                 "title": "Últimas películas añadidas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -469,7 +438,6 @@
                 "provider": "tmdb",
                 "sortBy": "first_air_date.desc",
                 "title": "Últimas series añadidas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -481,7 +449,6 @@
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
                 "title": "Top 10 películas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -493,7 +460,6 @@
                 "provider": "tmdb",
                 "sortBy": "popularity.desc",
                 "title": "Top 10 series",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -506,7 +472,6 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Películas mejor valoradas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               },
               {
@@ -519,7 +484,6 @@
                 "provider": "tmdb",
                 "sortBy": "vote_average.desc",
                 "title": "Series mejor valoradas",
-                "tmdbId": null,
                 "tmdbSourceType": "DISCOVER"
               }
             ],
@@ -528,13 +492,13 @@
           }
         ],
         "id": "ca5a537c-0824-5184-9e71-965ebfe44469",
-        "pinToTop": true,
-        "showAllTab": false,
+        "pinToTop": false,
+        "showAllTab": true,
         "title": "Plataformas",
         "viewMode": "TABBED_GRID"
       }
     ],
     "profile_id": 5,
-    "updated_at": "2026-12-04T22:15:40.081606+00:00"
+    "updated_at": "2026-12-05T02:47:10.341007+00:00"
   }
 ]
