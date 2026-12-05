@@ -6708,7 +6708,7 @@
               },
               "secondary_preferred_audio_language": {
                 "type": "string",
-                "value": "en"
+                "value": "original"
               },
               "secondary_preferred_subtitle_language": {
                 "type": "string",
@@ -6772,7 +6772,7 @@
           },
           "version": 4
         },
-        "updated_at": "2026-12-05T00:20:51.322103+00:00"
+        "updated_at": "2026-12-05T01:10:00.048019+00:00"
       },
       {
         "created_at": "2026-11-29T21:20:29.482034+00:00",
@@ -6906,6 +6906,14 @@
               "subtitle_outline_color": {
                 "type": "int",
                 "value": -16777216
+              },
+              "subtitle_preferred_language": {
+                "type": "string",
+                "value": "es"
+              },
+              "subtitle_secondary_language": {
+                "type": "string",
+                "value": "en"
               }
             },
             "plugin_settings": {},
@@ -7065,7 +7073,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-05T00:50:00.103453+00:00"
+        "updated_at": "2026-12-05T01:12:24.614674+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:32.444865+00:00",
@@ -9776,7 +9784,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-05T00:59:29.91725+00:00",
+  "exported_at": "2026-12-05T01:13:10.911865+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [
