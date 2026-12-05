@@ -8,23 +8,14 @@
       "hide_unreleased_content": true,
       "items": [
         {
-          "addon_id": "",
-          "catalog_id": "",
-          "collection_id": "ca5a537c-0824-5184-9e71-965ebfe44469",
-          "custom_title": "",
-          "enabled": true,
-          "is_collection": true,
-          "order": 0,
-          "type": ""
-        },
-        {
           "addon_id": "community.pelis.spanish.4d38acc56b1d",
           "catalog_id": "new-movies",
           "collection_id": "",
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
-          "order": 1,
+          "key": "community.pelis.spanish.4d38acc56b1d:movie:new-movies",
+          "order": 0,
           "type": "movie"
         },
         {
@@ -34,7 +25,8 @@
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
-          "order": 2,
+          "key": "community.pelis.spanish.4d38acc56b1d:movie:added-movies",
+          "order": 1,
           "type": "movie"
         },
         {
@@ -44,7 +36,8 @@
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
-          "order": 3,
+          "key": "community.pelis.spanish.4d38acc56b1d:series:new-series",
+          "order": 2,
           "type": "series"
         },
         {
@@ -54,93 +47,91 @@
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
+          "key": "community.pelis.spanish.4d38acc56b1d:series:added-series",
+          "order": 3,
+          "type": "series"
+        },
+        {
+          "addon_id": "",
+          "catalog_id": "",
+          "collection_id": "ca5a537c-0824-5184-9e71-965ebfe44469",
+          "custom_title": "",
+          "enabled": true,
+          "is_collection": true,
+          "key": "collection_ca5a537c-0824-5184-9e71-965ebfe44469",
           "order": 4,
-          "type": "series"
+          "type": ""
         },
         {
-          "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "top",
+          "addon_id": "aiostreamsfortheweebs.midnightignite.me.41b8f09a-dbc",
+          "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
           "collection_id": "",
           "custom_title": "",
           "enabled": false,
           "is_collection": false,
+          "key": "aiostreamsfortheweebs.midnightignite.me.41b8f09a-dbc:library:ae7c7bf.aiostreams::library.alldebrid",
           "order": 5,
-          "type": "movie"
+          "type": "library"
         },
         {
-          "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "top",
+          "addon_id": "aiostreamsfortheweebs.midnightignite.me.dc8a557f-e80",
+          "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
           "collection_id": "",
           "custom_title": "",
-          "enabled": false,
+          "enabled": true,
           "is_collection": false,
-          "order": 6,
-          "type": "series"
-        },
-        {
-          "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "imdbRating",
-          "collection_id": "",
-          "custom_title": "",
-          "enabled": false,
-          "is_collection": false,
+          "key": "aiostreamsfortheweebs.midnightignite.me.dc8a557f-e80:library:ae7c7bf.aiostreams::library.alldebrid",
           "order": 7,
-          "type": "movie"
+          "type": "library"
         },
         {
-          "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "imdbRating",
+          "addon_id": "aiostreamsfortheweebs.midnightignite.me.a634ab6f-885",
+          "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
           "collection_id": "",
           "custom_title": "",
           "enabled": false,
           "is_collection": false,
-          "order": 8,
-          "type": "series"
-        },
-        {
-          "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "year",
-          "collection_id": "",
-          "custom_title": "",
-          "enabled": false,
-          "is_collection": false,
-          "order": 9,
-          "type": "movie"
-        },
-        {
-          "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "year",
-          "collection_id": "",
-          "custom_title": "",
-          "enabled": false,
-          "is_collection": false,
-          "order": 10,
-          "type": "series"
-        },
-        {
-          "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "last-videos",
-          "collection_id": "",
-          "custom_title": "",
-          "enabled": false,
-          "is_collection": false,
+          "key": "aiostreamsfortheweebs.midnightignite.me.a634ab6f-885:library:ae7c7bf.aiostreams::library.alldebrid",
           "order": 11,
-          "type": "series"
+          "type": "library"
         },
         {
-          "addon_id": "com.linvo.cinemeta",
-          "catalog_id": "calendar-videos",
+          "addon_id": "aiostreamsfortheweebs.midnightignite.me.fcef5a80-21a",
+          "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
           "collection_id": "",
           "custom_title": "",
           "enabled": false,
           "is_collection": false,
-          "order": 12,
-          "type": "series"
+          "key": "aiostreamsfortheweebs.midnightignite.me.fcef5a80-21a:library:ae7c7bf.aiostreams::library.alldebrid",
+          "order": 34,
+          "type": "library"
+        },
+        {
+          "addon_id": "aiostreams-nightly.viren070.com.5639cc49-347",
+          "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
+          "collection_id": "",
+          "custom_title": "",
+          "enabled": true,
+          "is_collection": false,
+          "key": "aiostreams-nightly.viren070.com.5639cc49-347:library:ae7c7bf.aiostreams::library.alldebrid",
+          "order": 46,
+          "type": "library"
+        },
+        {
+          "addon_id": "aiostreamsfortheweebs.midnightignite.me.75b1f1d5-7d2",
+          "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
+          "collection_id": "",
+          "custom_title": "",
+          "enabled": false,
+          "is_collection": false,
+          "key": "aiostreamsfortheweebs.midnightignite.me.75b1f1d5-7d2:library:ae7c7bf.aiostreams::library.alldebrid",
+          "order": 49,
+          "type": "library"
         }
       ],
       "show_catalog_type": true
     },
-    "updated_at": "2026-12-05T00:22:51.849554+00:00",
+    "updated_at": "2026-12-05T02:08:32.907113+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {

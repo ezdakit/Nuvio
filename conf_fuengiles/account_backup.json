@@ -14,573 +14,1372 @@
   "data": {
     "addons": [
       {
-        "created_at": "2026-12-05T00:23:45.697657+00:00",
-        "enabled": true,
+        "created_at": "2026-12-05T01:44:20.057538+00:00",
+        "enabled": false,
         "name": "Cinemeta",
         "profile_id": 1,
         "sort_order": 0,
-        "updated_at": "2026-12-05T00:23:45.697657+00:00",
-        "url": "https://v3-cinemeta.strem.io"
+        "updated_at": "2026-12-05T01:44:20.057538+00:00",
+        "url": "https://v3-cinemeta.strem.io/manifest.json"
       },
       {
-        "created_at": "2026-12-05T00:23:45.697657+00:00",
+        "created_at": "2026-12-05T01:44:20.057538+00:00",
         "enabled": true,
         "name": "PeLis",
         "profile_id": 1,
         "sort_order": 1,
-        "updated_at": "2026-12-05T00:23:45.697657+00:00",
-        "url": "https://pelis-addon.com/q83y…[oculto 24]"
+        "updated_at": "2026-12-05T01:44:20.057538+00:00",
+        "url": "https://pelis-addon.com/q83y…[oculto 24]/manifest.json"
       },
       {
-        "created_at": "2026-12-05T00:23:45.697657+00:00",
+        "created_at": "2026-12-05T01:44:20.057538+00:00",
         "enabled": true,
         "name": "Peerflix AD",
         "profile_id": 1,
         "sort_order": 2,
-        "updated_at": "2026-12-05T00:23:45.697657+00:00",
-        "url": "https://addon.peerflix.mov/enc_…[oculto 344]"
+        "updated_at": "2026-12-05T01:44:20.057538+00:00",
+        "url": "https://addon.peerflix.mov/enc_…[oculto 344]/manifest.json"
       },
       {
-        "created_at": "2026-12-05T00:23:45.697657+00:00",
+        "created_at": "2026-12-05T01:44:20.057538+00:00",
         "enabled": true,
         "name": "OpenSubtitles v3",
         "profile_id": 1,
         "sort_order": 3,
-        "updated_at": "2026-12-05T00:52:40.02526+00:00",
-        "url": "https://opensubtitles-v3.strem.io"
+        "updated_at": "2026-12-05T01:44:20.057538+00:00",
+        "url": "https://opensubtitles-v3.strem.io/manifest.json"
       }
     ],
     "collections": [
       {
         "collections_json": [
           {
+            "backdropImageUrl": null,
             "focusGlowEnabled": true,
             "folders": [
               {
                 "catalogSources": [],
+                "coverEmoji": null,
                 "coverImageUrl": "https://image.tmdb.org/t/p/original/rK1KljqmbvO9HQa1PBFLILWah72.png",
                 "focusGifEnabled": false,
+                "focusGifUrl": null,
+                "heroBackdropUrl": null,
+                "heroVideoUrl": null,
                 "hideTitle": false,
                 "id": "3669799e-334b-5206-946e-2120539ed19d",
                 "sources": [
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 1,
                       "watchRegion": "ES",
-                      "withWatchProviders": "8|1796"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "8|1796",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "MOVIE",
                     "provider": "tmdb",
                     "sortBy": "primary_release_date.desc",
+                    "sortHow": null,
                     "title": "Últimas películas añadidas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 1,
                       "watchRegion": "ES",
-                      "withWatchProviders": "8|1796"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "8|1796",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "TV",
                     "provider": "tmdb",
                     "sortBy": "first_air_date.desc",
+                    "sortHow": null,
                     "title": "Últimas series añadidas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
+                      "voteCountGte": null,
                       "watchRegion": "ES",
-                      "withWatchProviders": "8|1796"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "8|1796",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "MOVIE",
                     "provider": "tmdb",
                     "sortBy": "popularity.desc",
+                    "sortHow": null,
                     "title": "Top 10 películas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
+                      "voteCountGte": null,
                       "watchRegion": "ES",
-                      "withWatchProviders": "8|1796"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "8|1796",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "TV",
                     "provider": "tmdb",
                     "sortBy": "popularity.desc",
+                    "sortHow": null,
                     "title": "Top 10 series",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 300,
                       "watchRegion": "ES",
-                      "withWatchProviders": "8|1796"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "8|1796",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "MOVIE",
                     "provider": "tmdb",
                     "sortBy": "vote_average.desc",
+                    "sortHow": null,
                     "title": "Películas mejor valoradas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 150,
                       "watchRegion": "ES",
-                      "withWatchProviders": "8|1796"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "8|1796",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "TV",
                     "provider": "tmdb",
                     "sortBy": "vote_average.desc",
+                    "sortHow": null,
                     "title": "Series mejor valoradas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Netflix"
+                "title": "Netflix",
+                "titleLogoUrl": null
               },
               {
                 "catalogSources": [],
+                "coverEmoji": null,
                 "coverImageUrl": "https://image.tmdb.org/t/p/original/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
                 "focusGifEnabled": false,
+                "focusGifUrl": null,
+                "heroBackdropUrl": null,
+                "heroVideoUrl": null,
                 "hideTitle": false,
                 "id": "85b3531c-5147-5d0d-9f97-e63f3bcf3c8f",
                 "sources": [
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 1,
                       "watchRegion": "ES",
-                      "withWatchProviders": "119|2100"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "119|2100",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "MOVIE",
                     "provider": "tmdb",
                     "sortBy": "primary_release_date.desc",
+                    "sortHow": null,
                     "title": "Últimas películas añadidas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 1,
                       "watchRegion": "ES",
-                      "withWatchProviders": "119|2100"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "119|2100",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "TV",
                     "provider": "tmdb",
                     "sortBy": "first_air_date.desc",
+                    "sortHow": null,
                     "title": "Últimas series añadidas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
+                      "voteCountGte": null,
                       "watchRegion": "ES",
-                      "withWatchProviders": "119|2100"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "119|2100",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "MOVIE",
                     "provider": "tmdb",
                     "sortBy": "popularity.desc",
+                    "sortHow": null,
                     "title": "Top 10 películas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
+                      "voteCountGte": null,
                       "watchRegion": "ES",
-                      "withWatchProviders": "119|2100"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "119|2100",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "TV",
                     "provider": "tmdb",
                     "sortBy": "popularity.desc",
+                    "sortHow": null,
                     "title": "Top 10 series",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 300,
                       "watchRegion": "ES",
-                      "withWatchProviders": "119|2100"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "119|2100",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "MOVIE",
                     "provider": "tmdb",
                     "sortBy": "vote_average.desc",
+                    "sortHow": null,
                     "title": "Películas mejor valoradas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 150,
                       "watchRegion": "ES",
-                      "withWatchProviders": "119|2100"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "119|2100",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "TV",
                     "provider": "tmdb",
                     "sortBy": "vote_average.desc",
+                    "sortHow": null,
                     "title": "Series mejor valoradas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Prime Video"
+                "title": "Prime Video",
+                "titleLogoUrl": null
               },
               {
                 "catalogSources": [],
+                "coverEmoji": null,
                 "coverImageUrl": "https://image.tmdb.org/t/p/original/5eZ872CghnHFLB1j8grszbrx0dx.png",
                 "focusGifEnabled": false,
+                "focusGifUrl": null,
+                "heroBackdropUrl": null,
+                "heroVideoUrl": null,
                 "hideTitle": false,
                 "id": "f01de70b-0c2a-5e53-907f-7b12197d5edc",
                 "sources": [
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 1,
                       "watchRegion": "ES",
-                      "withWatchProviders": "337"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "337",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "MOVIE",
                     "provider": "tmdb",
                     "sortBy": "primary_release_date.desc",
+                    "sortHow": null,
                     "title": "Últimas películas añadidas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 1,
                       "watchRegion": "ES",
-                      "withWatchProviders": "337"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "337",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "TV",
                     "provider": "tmdb",
                     "sortBy": "first_air_date.desc",
+                    "sortHow": null,
                     "title": "Últimas series añadidas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
+                      "voteCountGte": null,
                       "watchRegion": "ES",
-                      "withWatchProviders": "337"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "337",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "MOVIE",
                     "provider": "tmdb",
                     "sortBy": "popularity.desc",
+                    "sortHow": null,
                     "title": "Top 10 películas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
+                      "voteCountGte": null,
                       "watchRegion": "ES",
-                      "withWatchProviders": "337"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "337",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "TV",
                     "provider": "tmdb",
                     "sortBy": "popularity.desc",
+                    "sortHow": null,
                     "title": "Top 10 series",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 300,
                       "watchRegion": "ES",
-                      "withWatchProviders": "337"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "337",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "MOVIE",
                     "provider": "tmdb",
                     "sortBy": "vote_average.desc",
+                    "sortHow": null,
                     "title": "Películas mejor valoradas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 150,
                       "watchRegion": "ES",
-                      "withWatchProviders": "337"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "337",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "TV",
                     "provider": "tmdb",
                     "sortBy": "vote_average.desc",
+                    "sortHow": null,
                     "title": "Series mejor valoradas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Disney+"
+                "title": "Disney+",
+                "titleLogoUrl": null
               },
               {
                 "catalogSources": [],
+                "coverEmoji": null,
                 "coverImageUrl": "https://image.tmdb.org/t/p/original/v9SnyvYt0U3KGgBH3Sbh3z4yODe.png",
                 "focusGifEnabled": false,
+                "focusGifUrl": null,
+                "heroBackdropUrl": null,
+                "heroVideoUrl": null,
                 "hideTitle": false,
                 "id": "af8350a3-1b88-5602-8bb0-5efa3ffda27e",
                 "sources": [
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 1,
                       "watchRegion": "ES",
-                      "withWatchProviders": "350"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "350",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "MOVIE",
                     "provider": "tmdb",
                     "sortBy": "primary_release_date.desc",
+                    "sortHow": null,
                     "title": "Últimas películas añadidas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 1,
                       "watchRegion": "ES",
-                      "withWatchProviders": "350"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "350",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "TV",
                     "provider": "tmdb",
                     "sortBy": "first_air_date.desc",
+                    "sortHow": null,
                     "title": "Últimas series añadidas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
+                      "voteCountGte": null,
                       "watchRegion": "ES",
-                      "withWatchProviders": "350"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "350",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "MOVIE",
                     "provider": "tmdb",
                     "sortBy": "popularity.desc",
+                    "sortHow": null,
                     "title": "Top 10 películas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
+                      "voteCountGte": null,
                       "watchRegion": "ES",
-                      "withWatchProviders": "350"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "350",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "TV",
                     "provider": "tmdb",
                     "sortBy": "popularity.desc",
+                    "sortHow": null,
                     "title": "Top 10 series",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 300,
                       "watchRegion": "ES",
-                      "withWatchProviders": "350"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "350",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "MOVIE",
                     "provider": "tmdb",
                     "sortBy": "vote_average.desc",
+                    "sortHow": null,
                     "title": "Películas mejor valoradas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 150,
                       "watchRegion": "ES",
-                      "withWatchProviders": "350"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "350",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "TV",
                     "provider": "tmdb",
                     "sortBy": "vote_average.desc",
+                    "sortHow": null,
                     "title": "Series mejor valoradas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Apple TV"
+                "title": "Apple TV",
+                "titleLogoUrl": null
               },
               {
                 "catalogSources": [],
+                "coverEmoji": null,
                 "coverImageUrl": "https://image.tmdb.org/t/p/original/skypuy7SXuugIQeYg0IglmzoKaS.png",
                 "focusGifEnabled": false,
+                "focusGifUrl": null,
+                "heroBackdropUrl": null,
+                "heroVideoUrl": null,
                 "hideTitle": false,
                 "id": "f41a89ea-bfa4-5df7-9d7e-3a42b9dfba64",
                 "sources": [
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 1,
                       "watchRegion": "ES",
-                      "withWatchProviders": "1899"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "1899",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "MOVIE",
                     "provider": "tmdb",
                     "sortBy": "primary_release_date.desc",
+                    "sortHow": null,
                     "title": "Últimas películas añadidas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 1,
                       "watchRegion": "ES",
-                      "withWatchProviders": "1899"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "1899",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "TV",
                     "provider": "tmdb",
                     "sortBy": "first_air_date.desc",
+                    "sortHow": null,
                     "title": "Últimas series añadidas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
+                      "voteCountGte": null,
                       "watchRegion": "ES",
-                      "withWatchProviders": "1899"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "1899",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "MOVIE",
                     "provider": "tmdb",
                     "sortBy": "popularity.desc",
+                    "sortHow": null,
                     "title": "Top 10 películas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
+                      "voteCountGte": null,
                       "watchRegion": "ES",
-                      "withWatchProviders": "1899"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "1899",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "TV",
                     "provider": "tmdb",
                     "sortBy": "popularity.desc",
+                    "sortHow": null,
                     "title": "Top 10 series",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 300,
                       "watchRegion": "ES",
-                      "withWatchProviders": "1899"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "1899",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "MOVIE",
                     "provider": "tmdb",
                     "sortBy": "vote_average.desc",
+                    "sortHow": null,
                     "title": "Películas mejor valoradas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 150,
                       "watchRegion": "ES",
-                      "withWatchProviders": "1899"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "1899",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "TV",
                     "provider": "tmdb",
                     "sortBy": "vote_average.desc",
+                    "sortHow": null,
                     "title": "Series mejor valoradas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "HBO Max"
+                "title": "HBO Max",
+                "titleLogoUrl": null
               },
               {
                 "catalogSources": [],
+                "coverEmoji": null,
                 "coverImageUrl": "https://image.tmdb.org/t/p/original/pQ3G3Ts5SWjy3Ds4Y6QZWoZFAKJ.png",
                 "focusGifEnabled": false,
+                "focusGifUrl": null,
+                "heroBackdropUrl": null,
+                "heroVideoUrl": null,
                 "hideTitle": false,
                 "id": "98c68cd8-3a93-51fa-9849-84501031f38e",
                 "sources": [
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 1,
                       "watchRegion": "ES",
-                      "withWatchProviders": "63|64"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "63|64",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "MOVIE",
                     "provider": "tmdb",
                     "sortBy": "primary_release_date.desc",
+                    "sortHow": null,
                     "title": "Últimas películas añadidas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 1,
                       "watchRegion": "ES",
-                      "withWatchProviders": "63|64"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "63|64",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "TV",
                     "provider": "tmdb",
                     "sortBy": "first_air_date.desc",
+                    "sortHow": null,
                     "title": "Últimas series añadidas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
+                      "voteCountGte": null,
                       "watchRegion": "ES",
-                      "withWatchProviders": "63|64"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "63|64",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "MOVIE",
                     "provider": "tmdb",
                     "sortBy": "popularity.desc",
+                    "sortHow": null,
                     "title": "Top 10 películas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
+                      "voteCountGte": null,
                       "watchRegion": "ES",
-                      "withWatchProviders": "63|64"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "63|64",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "TV",
                     "provider": "tmdb",
                     "sortBy": "popularity.desc",
+                    "sortHow": null,
                     "title": "Top 10 series",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 300,
                       "watchRegion": "ES",
-                      "withWatchProviders": "63|64"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "63|64",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "MOVIE",
                     "provider": "tmdb",
                     "sortBy": "vote_average.desc",
+                    "sortHow": null,
                     "title": "Películas mejor valoradas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   },
                   {
+                    "addonId": null,
+                    "catalogId": null,
                     "filters": {
+                      "releaseDateGte": null,
+                      "releaseDateLte": null,
+                      "voteAverageGte": null,
+                      "voteAverageLte": null,
                       "voteCountGte": 150,
                       "watchRegion": "ES",
-                      "withWatchProviders": "63|64"
+                      "withCompanies": null,
+                      "withGenres": null,
+                      "withKeywords": null,
+                      "withNetworks": null,
+                      "withOriginCountry": null,
+                      "withOriginalLanguage": null,
+                      "withWatchProviders": "63|64",
+                      "withoutCompanies": null,
+                      "withoutGenres": null,
+                      "withoutKeywords": null,
+                      "withoutWatchProviders": null,
+                      "year": null
                     },
+                    "genre": null,
                     "mediaType": "TV",
                     "provider": "tmdb",
                     "sortBy": "vote_average.desc",
+                    "sortHow": null,
                     "title": "Series mejor valoradas",
                     "tmdbId": null,
-                    "tmdbSourceType": "DISCOVER"
+                    "tmdbSourceType": "DISCOVER",
+                    "traktListId": null,
+                    "type": null
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Filmin"
+                "title": "Filmin",
+                "titleLogoUrl": null
               }
             ],
             "id": "ca5a537c-0824-5184-9e71-965ebfe44469",
-            "pinToTop": true,
+            "pinToTop": false,
             "showAllTab": false,
             "title": "Plataformas",
             "viewMode": "TABBED_GRID"
@@ -588,7 +1387,7 @@
         ],
         "created_at": "2026-11-29T21:33:53.090669+00:00",
         "profile_id": 1,
-        "updated_at": "2026-12-04T14:27:30.476829+00:00"
+        "updated_at": "2026-12-05T02:08:14.787678+00:00"
       },
       {
         "collections_json": [
@@ -2756,23 +3555,14 @@
           "hide_unreleased_content": true,
           "items": [
             {
-              "addon_id": "",
-              "catalog_id": "",
-              "collection_id": "ca5a537c-0824-5184-9e71-965ebfe44469",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": true,
-              "order": 0,
-              "type": ""
-            },
-            {
               "addon_id": "community.pelis.spanish.4d38acc56b1d",
               "catalog_id": "new-movies",
               "collection_id": "",
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "order": 1,
+              "key": "community.pelis.spanish.4d38acc56b1d:movie:new-movies",
+              "order": 0,
               "type": "movie"
             },
             {
@@ -2782,7 +3572,8 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "order": 2,
+              "key": "community.pelis.spanish.4d38acc56b1d:movie:added-movies",
+              "order": 1,
               "type": "movie"
             },
             {
@@ -2792,7 +3583,8 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "order": 3,
+              "key": "community.pelis.spanish.4d38acc56b1d:series:new-series",
+              "order": 2,
               "type": "series"
             },
             {
@@ -2802,93 +3594,91 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "community.pelis.spanish.4d38acc56b1d:series:added-series",
+              "order": 3,
+              "type": "series"
+            },
+            {
+              "addon_id": "",
+              "catalog_id": "",
+              "collection_id": "ca5a537c-0824-5184-9e71-965ebfe44469",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": true,
+              "key": "collection_ca5a537c-0824-5184-9e71-965ebfe44469",
               "order": 4,
-              "type": "series"
+              "type": ""
             },
             {
-              "addon_id": "com.linvo.cinemeta",
-              "catalog_id": "top",
+              "addon_id": "aiostreamsfortheweebs.midnightignite.me.41b8f09a-dbc",
+              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
               "collection_id": "",
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
+              "key": "aiostreamsfortheweebs.midnightignite.me.41b8f09a-dbc:library:ae7c7bf.aiostreams::library.alldebrid",
               "order": 5,
-              "type": "movie"
+              "type": "library"
             },
             {
-              "addon_id": "com.linvo.cinemeta",
-              "catalog_id": "top",
+              "addon_id": "aiostreamsfortheweebs.midnightignite.me.dc8a557f-e80",
+              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
               "collection_id": "",
               "custom_title": "",
-              "enabled": false,
+              "enabled": true,
               "is_collection": false,
-              "order": 6,
-              "type": "series"
-            },
-            {
-              "addon_id": "com.linvo.cinemeta",
-              "catalog_id": "imdbRating",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
+              "key": "aiostreamsfortheweebs.midnightignite.me.dc8a557f-e80:library:ae7c7bf.aiostreams::library.alldebrid",
               "order": 7,
-              "type": "movie"
+              "type": "library"
             },
             {
-              "addon_id": "com.linvo.cinemeta",
-              "catalog_id": "imdbRating",
+              "addon_id": "aiostreamsfortheweebs.midnightignite.me.a634ab6f-885",
+              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
               "collection_id": "",
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
-              "order": 8,
-              "type": "series"
-            },
-            {
-              "addon_id": "com.linvo.cinemeta",
-              "catalog_id": "year",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "order": 9,
-              "type": "movie"
-            },
-            {
-              "addon_id": "com.linvo.cinemeta",
-              "catalog_id": "year",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "order": 10,
-              "type": "series"
-            },
-            {
-              "addon_id": "com.linvo.cinemeta",
-              "catalog_id": "last-videos",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
+              "key": "aiostreamsfortheweebs.midnightignite.me.a634ab6f-885:library:ae7c7bf.aiostreams::library.alldebrid",
               "order": 11,
-              "type": "series"
+              "type": "library"
             },
             {
-              "addon_id": "com.linvo.cinemeta",
-              "catalog_id": "calendar-videos",
+              "addon_id": "aiostreamsfortheweebs.midnightignite.me.fcef5a80-21a",
+              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
               "collection_id": "",
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
-              "order": 12,
-              "type": "series"
+              "key": "aiostreamsfortheweebs.midnightignite.me.fcef5a80-21a:library:ae7c7bf.aiostreams::library.alldebrid",
+              "order": 34,
+              "type": "library"
+            },
+            {
+              "addon_id": "aiostreams-nightly.viren070.com.5639cc49-347",
+              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "key": "aiostreams-nightly.viren070.com.5639cc49-347:library:ae7c7bf.aiostreams::library.alldebrid",
+              "order": 46,
+              "type": "library"
+            },
+            {
+              "addon_id": "aiostreamsfortheweebs.midnightignite.me.75b1f1d5-7d2",
+              "catalog_id": "ae7c7bf.aiostreams::library.alldebrid",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "aiostreamsfortheweebs.midnightignite.me.75b1f1d5-7d2:library:ae7c7bf.aiostreams::library.alldebrid",
+              "order": 49,
+              "type": "library"
             }
           ],
           "show_catalog_type": true
         },
-        "updated_at": "2026-12-05T00:22:51.849554+00:00"
+        "updated_at": "2026-12-05T02:08:32.907113+00:00"
       },
       {
         "platform": "home_catalog_shared",
@@ -3951,6 +4741,38 @@
               "mdblist_show_on_hero": {
                 "type": "boolean",
                 "value": true
+              },
+              "mdblist_use_audience": {
+                "type": "boolean",
+                "value": true
+              },
+              "mdblist_use_imdb": {
+                "type": "boolean",
+                "value": true
+              },
+              "mdblist_use_letterboxd": {
+                "type": "boolean",
+                "value": true
+              },
+              "mdblist_use_mal": {
+                "type": "boolean",
+                "value": true
+              },
+              "mdblist_use_metacritic": {
+                "type": "boolean",
+                "value": true
+              },
+              "mdblist_use_tmdb": {
+                "type": "boolean",
+                "value": true
+              },
+              "mdblist_use_tomatoes": {
+                "type": "boolean",
+                "value": true
+              },
+              "mdblist_use_trakt": {
+                "type": "boolean",
+                "value": true
               }
             },
             "meta_screen_settings_payload": "{\"items\":[{\"key\":\"ACTIONS\",\"enabled\":true,\"order\":0,\"tabGroup\":null},{\"key\":\"OVERVIEW\",\"enabled\":true,\"order\":1,\"tabGroup\":null},{\"key\":\"PRODUCTION\",\"enabled\":true,\"order\":2,\"tabGroup\":null},{\"key\":\"CAST\",\"enabled\":true,\"order\":3,\"tabGroup\":null},{\"key\":\"COMMENTS\",\"enabled\":true,\"order\":4,\"tabGroup\":null},{\"key\":\"TRAILERS\",\"enabled\":true,\"order\":5,\"tabGroup\":null},{\"key\":\"EPISODES\",\"enabled\":true,\"order\":6,\"tabGroup\":null},{\"key\":\"DETAILS\",\"enabled\":true,\"order\":7,\"tabGroup\":null},{\"key\":\"COLLECTION\",\"enabled\":true,\"order\":8,\"tabGroup\":null},{\"key\":\"MORE_LIKE_THIS\",\"enabled\":true,\"order\":9,\"tabGroup\":null}],\"background_mode\":\"normal\",\"cinematicBackground\":false,\"hero_trailer_playback\":false,\"tvStyleLayout\":false,\"episodeCardStyle\":\"horizontal\",\"blur_unwatched_episodes\":false,\"poster_transition_enabled\":false,\"show_overall_ratings\":true,\"episode_ratings_visibility\":\"SHOW_ALL\"}",
@@ -4036,7 +4858,7 @@
           },
           "version": 4
         },
-        "updated_at": "2026-12-05T01:10:00.048019+00:00"
+        "updated_at": "2026-12-05T02:12:40.390829+00:00"
       },
       {
         "created_at": "2026-11-29T21:20:29.482034+00:00",
@@ -4086,6 +4908,10 @@
                 "type": "string",
                 "value": "HERO_MEDIA"
               },
+              "follow_addons_order": {
+                "type": "boolean",
+                "value": false
+              },
               "has_chosen_layout": {
                 "type": "boolean",
                 "value": true
@@ -4131,7 +4957,12 @@
                 "value": "MODERN"
               }
             },
-            "mdblist_settings": {},
+            "mdblist_settings": {
+              "mdblist_enabled": {
+                "type": "boolean",
+                "value": true
+              }
+            },
             "player_settings": {
               "preferred_audio_language": {
                 "type": "string",
@@ -4337,7 +5168,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-05T01:34:14.518671+00:00"
+        "updated_at": "2026-12-05T02:01:15.135169+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:32.444865+00:00",
@@ -7277,7 +8108,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-05T01:38:01.450985+00:00",
+  "exported_at": "2026-12-05T02:14:55.312337+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [
