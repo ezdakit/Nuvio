@@ -1,0 +1,304 @@
+name: Copiar perfil principal a otra cuenta
+
+# Copia el perfil principal (1) de esta cuenta al perfil principal (1) de OTRA cuenta de Nuvio:
+# addons, ajustes de todas las plataformas, pantalla de inicio y colecciones.
+#
+# Los 5 datos de la cuenta de destino (email, contraseña y claves de AllDebrid, TMDB y MDBList)
+# se piden al lanzar el workflow, se usan durante la ejecución y no se guardan en ningún sitio:
+# - Se leen del fichero del evento ($GITHUB_EVENT_PATH) y se enmascaran antes de cualquier salida.
+#   Nunca se usan como ${{ inputs.* }}, porque GitHub escribiría su valor en el log (el repo es público).
+# - No se escriben en el repo ni en artefactos.
+#
+# Qué NO se copia: biblioteca, progreso, historial, Trakt, pistas recordadas por título, y las
+# claves propias de esta cuenta (AnimeSkip, IntroDB, debrid integrado): el destino conserva las suyas.
+#
+# Addons con credenciales:
+# - Peerflix: la URL de origen está cifrada (enc_...), así que se reconstruye en claro con
+#   PEERFLIX_OPTIONS y la clave de AllDebrid del destino. Sin clave, Peerflix queda sin debrid.
+# - Cualquier otra URL con "alldebrid=..." en claro: se sustituye la clave por la del destino.
+# - El resto de addons se copian tal cual (el log avisa de los que llevan un token en la URL).
+
+on:
+  workflow_dispatch:
+    inputs:
+      dest_email:
+        description: "Email de la cuenta de Nuvio de destino"
+        required: true
+        type: string
+      dest_password:
+        description: "Contraseña de la cuenta de destino (no se guarda ni sale en el log)"
+        required: true
+        type: string
+      alldebrid_key:
+        description: "Clave de API de AllDebrid del destino (vacío = Peerflix sin debrid)"
+        required: false
+        default: ""
+        type: string
+      tmdb_key:
+        description: "Clave de API de TMDB del destino (vacío = conservar la que tenga)"
+        required: false
+        default: ""
+        type: string
+      mdblist_key:
+        description: "Clave de API de MDBList del destino (vacío = conservar la que tenga)"
+        required: false
+        default: ""
+        type: string
+      dry_run:
+        description: "Prueba: mostrar qué cambiaría sin modificar la cuenta de destino"
+        required: true
+        default: true
+        type: boolean
+      confirm:
+        description: "Para aplicar de verdad escribe exactamente: COPIAR A OTRA CUENTA"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nuvio-write
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NUVIO_URL: https://api.nuvio.tv
+      # Opciones de Peerflix (formato de config.peerflix.mov, separadas por |). La clave de AllDebrid
+      # se añade al final. Cámbialas si en tu Peerflix usas otro idioma, calidades u orden.
+      PEERFLIX_BASE: https://addon.peerflix.mov
+      PEERFLIX_OPTIONS: "language=es|debridoptions=nodownloadlinks,nocatalog"
+      # Modo de la interfaz de TV en el destino: ESSENTIAL (sencillo), ADVANCED o vacío (igual que el origen)
+      EXPERIENCE_MODE: ESSENTIAL
+      DRY_RUN: ${{ inputs.dry_run }}
+      CONFIRM: ${{ inputs.confirm }}
+      NUVIO_EMAIL: ${{ secrets.NUVIO_EMAIL }}
+      NUVIO_PASSWORD: ${{ secrets.NUVIO_PASSWORD }}
+      NUVIO_PUBLISHABLE_KEY: ${{ secrets.NUVIO_PUBLISHABLE_KEY }}
+
+    steps:
+      - name: Copiar perfil principal a la cuenta de destino
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          # --- Datos del destino: del fichero del evento, enmascarados antes de nada ---
+          inp() { jq -r --arg k "$1" '.inputs[$k] // "" | gsub("^\\s+|\\s+$"; "")' "$GITHUB_EVENT_PATH"; }
+          DEST_EMAIL=$(inp dest_email); DEST_PASSWORD=$(inp dest_password)
+          AD_KEY=$(inp alldebrid_key); TMDB_KEY=$(inp tmdb_key); MDBLIST_KEY=$(inp mdblist_key)
+          for v in "$DEST_EMAIL" "$DEST_PASSWORD" "$AD_KEY" "$TMDB_KEY" "$MDBLIST_KEY"; do
+            if [[ -n "$v" ]]; then echo "::add-mask::$v"; fi
+          done
+
+          if [[ "$DRY_RUN" != "true" && "$CONFIRM" != "COPIAR A OTRA CUENTA" ]]; then
+            echo "::error::Para aplicar los cambios escribe confirm=COPIAR A OTRA CUENTA (o deja dry_run activado)."; exit 1
+          fi
+          [[ -n "$DEST_EMAIL" && -n "$DEST_PASSWORD" ]] || { echo "::error::Faltan el email o la contraseña de destino."; exit 1; }
+          [[ -n "${NUVIO_PUBLISHABLE_KEY:-}" && -n "${NUVIO_EMAIL:-}" && -n "${NUVIO_PASSWORD:-}" ]] || {
+            echo "::error::Faltan los secrets NUVIO_EMAIL, NUVIO_PASSWORD o NUVIO_PUBLISHABLE_KEY."; exit 1; }
+          if [[ "${DEST_EMAIL,,}" == "${NUVIO_EMAIL,,}" ]]; then
+            echo "::error::La cuenta de destino es la misma que la de origen. Para copiar entre perfiles usa 'Copiar ajustes entre perfiles'."; exit 1
+          fi
+          for k in "$AD_KEY" "$TMDB_KEY" "$MDBLIST_KEY"; do
+            [[ "$k" =~ ^[A-Za-z0-9._-]*$ ]] || { echo "::error::Alguna clave de API tiene caracteres no válidos (espacios, barras...). Revísala."; exit 1; }
+          done
+
+          # --- Login en las dos cuentas ---
+          login() {
+            jq -nc --arg e "$1" --arg p "$2" '{email:$e,password:$p}' \
+              | curl -sS "$NUVIO_URL/auth/v1/token?grant_type=password" \
+                  -H "apikey: $NUVIO_PUBLISHABLE_KEY" -H "Content-Type: application/json" -d @- \
+              | jq -r '.access_token // empty'
+          }
+          SRC_TOKEN=$(login "$NUVIO_EMAIL" "$NUVIO_PASSWORD")
+          [[ -n "$SRC_TOKEN" ]] || { echo "::error::Login fallido en la cuenta de origen."; exit 1; }
+          echo "::add-mask::$SRC_TOKEN"
+          DST_TOKEN=$(login "$DEST_EMAIL" "$DEST_PASSWORD")
+          [[ -n "$DST_TOKEN" ]] || { echo "::error::Login fallido en la cuenta de destino: revisa el email y la contraseña."; exit 1; }
+          echo "::add-mask::$DST_TOKEN"
+          unset DEST_PASSWORD
+
+          WORK="$RUNNER_TEMP/copy"; mkdir -p "$WORK"; chmod 700 "$WORK"
+          trap 'rm -rf "$WORK"' EXIT
+
+          # call <token> <GET|POST> <ruta rest/v1/...> <salida> [cuerpo]
+          call() {
+            local code args=(-sS -o "$4" -w '%{http_code}' -H "apikey: $NUVIO_PUBLISHABLE_KEY"
+                             -H "Authorization: Bearer $1" -H "Content-Type: application/json")
+            if [[ "$2" == POST ]]; then args+=(-X POST --data-binary @-); fi
+            code=$(curl "${args[@]}" "$NUVIO_URL/rest/v1/$3" <<<"${5:-}")
+            [[ "$code" == 200 ]] || { echo "::error::$2 $3 -> HTTP $code"; exit 1; }
+          }
+          src_get()  { call "$SRC_TOKEN" GET "$1" "$2"; }
+          src_pull() { call "$SRC_TOKEN" POST "rpc/$1" "$2" "$3"; }
+          dst_get()  { call "$DST_TOKEN" GET "$1" "$2"; }
+          dst_pull() { call "$DST_TOKEN" POST "rpc/$1" "$2" "$3"; }
+          # push <función rpc> <cuerpo>: escribe en el destino; en modo prueba no hace nada
+          push() {
+            if [[ "$DRY_RUN" == "true" ]]; then echo "    PRUEBA: se llamaría a $1"; return 0; fi
+            local code body; body=$(mktemp)
+            code=$(curl -sS -o "$body" -w '%{http_code}' -X POST "$NUVIO_URL/rest/v1/rpc/$1" \
+              -H "apikey: $NUVIO_PUBLISHABLE_KEY" -H "Authorization: Bearer $DST_TOKEN" \
+              -H "Content-Type: application/json" -H "Prefer: return=minimal" --data-binary @- <<<"$2")
+            if [[ "$code" -lt 200 || "$code" -ge 300 ]]; then
+              echo "::error::RPC $1 -> HTTP $code"; head -c 300 "$body"; echo; rm -f "$body"; exit 1
+            fi
+            rm -f "$body"; echo "    OK: $1"
+          }
+          same_json() { jq -en --slurpfile a "$1" --slurpfile b "$2" '$a[0] == $b[0]' >/dev/null; }
+          # changed_keys <antes.json> <después.json>: secciones/claves que cambian (sin valores)
+          changed_keys() {
+            jq -rn --slurpfile a "$1" --slurpfile b "$2" '
+              ($a[0] // {}) as $a | ($b[0] // {}) as $b |
+              [ ($a + $b | keys[]) as $k | select($a[$k] != $b[$k]) |
+                if ($a[$k] | type) == "object" and ($b[$k] | type) == "object" then
+                  ( ($a[$k] + $b[$k]) | keys[] ) as $j | select($a[$k][$j] != $b[$k][$j]) | "\($k).\($j)"
+                else $k end ] |
+              if length == 0 then "      (sin cambios)" else map("      - " + .) | join("\n") end'
+          }
+
+          echo "Prueba (dry run): $DRY_RUN"
+          echo "Claves recibidas: AllDebrid=$([[ -n $AD_KEY ]] && echo sí || echo no)  TMDB=$([[ -n $TMDB_KEY ]] && echo sí || echo no)  MDBList=$([[ -n $MDBLIST_KEY ]] && echo sí || echo no)"
+
+          # --- Perfiles ---
+          src_pull sync_pull_profiles "$WORK/src_profiles.json" '{}'
+          jq -e 'any(.[]; .profile_index == 1)' "$WORK/src_profiles.json" >/dev/null \
+            || { echo "::error::La cuenta de origen no tiene perfil principal."; exit 1; }
+          dst_pull sync_pull_profiles "$WORK/dst_profiles.json" '{}'
+          if jq -e 'any(.[]?; .profile_index == 1)' "$WORK/dst_profiles.json" >/dev/null; then
+            echo "Destino: perfil principal '$(jq -r '.[] | select(.profile_index == 1) | .name' "$WORK/dst_profiles.json")' (se conservan su nombre, avatar y color)"
+          elif [[ "$(jq 'length' "$WORK/dst_profiles.json")" == 0 ]]; then
+            echo "Destino: la cuenta no tiene perfiles; se crea el perfil principal."
+            push sync_push_profiles '{"p_client_max_profiles":6,"p_profiles":[{"profile_index":1,"name":"Principal","avatar_color_hex":"#6F8EAA"}]}'
+          else
+            echo "::error::La cuenta de destino tiene perfiles pero no el principal (1). Revísala en la app."; exit 1
+          fi
+
+          # --- Datos del origen (perfil 1) ---
+          src_get "addons?select=url,name,enabled,sort_order&profile_id=eq.1&order=sort_order.asc" "$WORK/src_addons.json"
+          src_get "profile_settings_blobs?select=platform,settings_json&profile_id=eq.1" "$WORK/src_settings.json"
+          src_get "home_catalog_settings?select=platform,settings_json&profile_id=eq.1" "$WORK/src_home.json"
+          src_pull sync_pull_collections "$WORK/src_collections.json" '{"p_profile_id":1}'
+          # Las URLs de los addons de origen llevan credenciales: se enmascaran sus partes
+          jq -r '.[].url | split("/")[3:][] | select(length > 8 and . != "manifest.json")' "$WORK/src_addons.json" | while IFS= read -r v; do echo "::add-mask::$v"; done
+
+          # --- 1. Addons (sustituyen a los del destino) ---
+          echo; echo "===== Addons ====="
+          jq --arg base "$PEERFLIX_BASE" --arg opts "$PEERFLIX_OPTIONS" --arg ad "$AD_KEY" '
+            ($opts | gsub("\\|"; "%7C")) as $o |
+            [ .[] | {url, name, enabled, sort_order} |
+              if (.url | startswith($base)) then
+                .url = $base + "/" + $o + (if $ad == "" then "" else "%7Calldebrid=" + $ad end)
+              elif (.url | test("alldebrid=")) then
+                (if $ad == "" then .url |= sub("(%7C|\\|)?alldebrid=[^|%/]+"; "")
+                 else .url |= sub("alldebrid=[^|%/]+"; "alldebrid=" + $ad) end)
+              else . end
+              | with_entries(select(.value != null)) ]' "$WORK/src_addons.json" > "$WORK/new_addons.json"
+          jq -r --arg base "$PEERFLIX_BASE" '.[] |
+            "  \(.sort_order // "-"). \(.name // .url | tostring)" +
+            ( if (.url | startswith($base)) then "  -> URL rehecha con la clave de AllDebrid del destino"
+              elif (.url | test("alldebrid=")) then "  -> clave de AllDebrid sustituida"
+              elif (.url | split("/")[3:] | any(length > 8 and . != "manifest.json")) then "  -> AVISO: la URL lleva un token o configuración propia y se copia tal cual"
+              else "" end )' "$WORK/new_addons.json"
+          if [[ -z "$AD_KEY" ]] && jq -e --arg base "$PEERFLIX_BASE" 'any(.[]; .url | startswith($base))' "$WORK/new_addons.json" >/dev/null; then
+            echo "::warning::Sin clave de AllDebrid: Peerflix se instala sin debrid."
+          fi
+          dst_get "addons?select=url,name,enabled,sort_order&profile_id=eq.1&order=sort_order.asc" "$WORK/dst_addons.json"
+          echo "  Addons en el destino: $(jq length "$WORK/dst_addons.json") -> $(jq length "$WORK/new_addons.json")"
+          push sync_push_addons "$(jq -nc --slurpfile a "$WORK/new_addons.json" '{p_profile_id:1,p_addons:$a[0]}')"
+
+          # --- 2. Ajustes por plataforma ---
+          # Del destino se conservan: Trakt, pistas recordadas y las claves de AnimeSkip/IntroDB
+          KEEP_SECTIONS='["trakt_settings","trakt_settings_payload","trakt_comments_settings","track_preference","animeskip_settings"]'
+          KEEP_KEYS='{"player_settings":["animeskip_client_id","introdb_api_key"]}'
+          echo; echo "===== Ajustes ====="
+          dst_get "profile_settings_blobs?select=platform,settings_json&profile_id=eq.1" "$WORK/dst_settings.json"
+          for P in $(jq -r '.[].platform' "$WORK/src_settings.json" | sort -u); do
+            jq --arg p "$P" '[.[] | select(.platform == $p)][0].settings_json' "$WORK/src_settings.json" > "$WORK/s.json"
+            jq --arg p "$P" '[.[] | select(.platform == $p)][0].settings_json // {}' "$WORK/dst_settings.json" > "$WORK/d.json"
+            jq -n --slurpfile s "$WORK/s.json" --slurpfile t "$WORK/d.json" \
+                  --argjson secs "$KEEP_SECTIONS" --argjson keys "$KEEP_KEYS" '
+              ($s[0]) as $src | ($t[0] // {}) as $dst |
+              $src
+              | .features = (
+                  ($src.features // {}) as $sf | ($dst.features // {}) as $df |
+                  reduce $secs[] as $k ($sf;
+                    if $df | has($k) then .[$k] = $df[$k] else del(.[$k]) end)
+                  | reduce ($keys | to_entries[]) as $e (.;
+                      if has($e.key) or ($df | has($e.key)) then
+                        .[$e.key] = (
+                          ((.[$e.key] // {}) | with_entries(select(.key as $x | $e.value | index($x) | not)))
+                          + (($df[$e.key] // {}) | with_entries(select(.key as $x | $e.value | index($x)))) )
+                      else . end)
+                )' > "$WORK/new.json"
+            if [[ "$P" == "tv" && -n "$EXPERIENCE_MODE" ]]; then
+              jq --arg m "$EXPERIENCE_MODE" '.features.experience_settings.mode = {"type":"string","value":$m}' \
+                "$WORK/new.json" > "$WORK/new2.json" && mv "$WORK/new2.json" "$WORK/new.json"
+            fi
+            echo "  Ajustes [$P]:"
+            jq '.features // {}' "$WORK/d.json" > "$WORK/df.json"; jq '.features // {}' "$WORK/new.json" > "$WORK/nf.json"
+            changed_keys "$WORK/df.json" "$WORK/nf.json"
+            if same_json "$WORK/d.json" "$WORK/new.json"; then continue; fi
+            push sync_push_profile_settings_blob "$(jq -nc --arg pl "$P" --slurpfile s "$WORK/new.json" \
+              '{p_profile_id:1,p_platform:$pl,p_settings_json:$s[0]}')"
+          done
+
+          # --- 3. Pantalla de inicio ---
+          echo; echo "===== Inicio ====="
+          dst_get "home_catalog_settings?select=platform,settings_json&profile_id=eq.1" "$WORK/dst_home.json"
+          while IFS= read -r ROW; do
+            P=$(jq -r '.platform' <<<"$ROW")
+            jq '.settings_json' <<<"$ROW" > "$WORK/s.json"
+            jq --arg p "$P" '[.[] | select(.platform == $p)][0].settings_json // {}' "$WORK/dst_home.json" > "$WORK/d.json"
+            echo "  Inicio [$P]:"
+            changed_keys "$WORK/d.json" "$WORK/s.json"
+            if same_json "$WORK/d.json" "$WORK/s.json"; then continue; fi
+            push sync_push_home_catalog_settings "$(jq -nc --arg pl "$P" --slurpfile s "$WORK/s.json" \
+              '{p_profile_id:1,p_platform:$pl,p_settings_json:$s[0]}')"
+          done < <(jq -c '.[]' "$WORK/src_home.json")
+
+          # --- 4. Colecciones (sustituyen a las del destino) ---
+          echo; echo "===== Colecciones ====="
+          dst_pull sync_pull_collections "$WORK/dst_collections.json" '{"p_profile_id":1}'
+          ext() { jq -c 'if type == "array" then (if length == 0 then [] else (.[0].collections_json // []) end) else (.collections_json // []) end' "$1"; }
+          SRC_C=$(ext "$WORK/src_collections.json"); DST_C=$(ext "$WORK/dst_collections.json")
+          echo "  Colecciones: $(jq length <<<"$DST_C") -> $(jq length <<<"$SRC_C")"
+          if [[ "$(jq -S . <<<"$SRC_C")" == "$(jq -S . <<<"$DST_C")" ]]; then
+            echo "      (sin cambios)"
+          else
+            push sync_push_collections "$(jq -nc --argjson c "$SRC_C" '{p_profile_id:1,p_collections_json:$c}')"
+          fi
+
+          # --- 5. Claves de API de TMDB y MDBList (solo las que se han indicado) ---
+          echo; echo "===== Claves de API ====="
+          dst_pull sync_pull_provider_credentials "$WORK/dst_creds.json" '{"p_profile_id":1}'
+          jq --arg tmdb "$TMDB_KEY" --arg mdb "$MDBLIST_KEY" '
+            ((. // []) | map({provider, credential_json})) as $old |
+            ([ if $tmdb != "" then {provider:"tmdb", credential_json:{api_key:$tmdb}} else empty end,
+               if $mdb  != "" then {provider:"mdblist", credential_json:{api_key:$mdb}} else empty end ]) as $new |
+            ($new | map(.provider)) as $names |
+            ($old | map(select(.provider as $p | $names | index($p) | not))) + $new | sort_by(.provider)' \
+            "$WORK/dst_creds.json" > "$WORK/new_creds.json"
+          jq '(. // []) | map({provider, credential_json}) | sort_by(.provider)' "$WORK/dst_creds.json" > "$WORK/old_creds.json"
+          for prov in tmdb mdblist; do
+            HAS=$(jq -r --arg p "$prov" 'any(.[]; .provider == $p and ((.credential_json.api_key // "") != ""))' "$WORK/new_creds.json")
+            [[ "$HAS" == true ]] || echo "::warning::El destino se queda sin clave de $prov: la app la pedirá o esa función no irá."
+          done
+          if same_json "$WORK/old_creds.json" "$WORK/new_creds.json"; then
+            echo "  (sin cambios)"
+          else
+            echo "  Se actualizan: $([[ -n $TMDB_KEY ]] && echo -n 'tmdb ')$([[ -n $MDBLIST_KEY ]] && echo -n 'mdblist')"
+            push sync_push_provider_credentials "$(jq -nc --slurpfile c "$WORK/new_creds.json" \
+              '{p_profile_id:1,p_credentials:$c[0],p_origin_client_id:"github-nuvio-copy-account"}')"
+          fi
+
+          echo
+          if [[ "$DRY_RUN" == "true" ]]; then
+            echo "Prueba terminada: no se ha modificado nada en la cuenta de destino."
+          else
+            echo "Copia terminada. En los dispositivos del destino, reinicia la app para ver los cambios."
+          fi
