@@ -3,8 +3,8 @@
 # --argjson validos  ["addonId:tipo:catalogId", ...]  catálogos que existen en los addons instalados
 # --argjson colecciones [{id, pinToTop}, ...]          colecciones que existen, en su orden
 #
-# La clave de cada entrada se calcula si no viene en "key": la app de TV guarda las entradas
-# sin ese campo (igual que hace la app móvil: colección -> collection_<id>, catálogo -> addon:tipo:id).
+# Todas las entradas salen con su "key", como las guarda la app móvil (colección -> collection_<id>,
+# catálogo -> addon:tipo:id). Si no viene (la app de TV guarda las entradas sin ese campo) se calcula.
 def ckey:
   if (.key // "") != "" then .key
   elif .is_collection then "collection_" + (.collection_id // "")
@@ -26,5 +26,5 @@ def ckey:
         | [ (if .is_collection and $f != null then 0 else 1 end),
             (if $f != null then $f else (.order // 999999) end),
             ._i ])
-    | to_entries | map(.key as $n | .value | del(._i) | .order = $n)
+    | to_entries | map(.key as $n | .value | del(._i) | .order = $n | .key = ckey)
   )
