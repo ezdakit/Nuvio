@@ -1,7 +1,15 @@
 name: Copiar perfil principal a otra cuenta
 
-# Copia el perfil principal (1) de esta cuenta al perfil principal (1) de OTRA cuenta de Nuvio:
-# addons, ajustes de todas las plataformas, pantalla de inicio y colecciones.
+# Copia el perfil principal (1) de esta cuenta al perfil principal (1) de OTRA cuenta de Nuvio.
+# Se elige qué partes copiar; cada una SUSTITUYE a la del destino:
+#   copy_addons       addons                          obligatorio: pelis_url, alldebrid_key
+#   copy_settings     ajustes de todas las plataformas
+#   copy_home         pantalla de inicio
+#   copy_collections  colecciones
+#   copy_keys         claves de TMDB / MDBList          obligatorio: al menos una de las dos
+# Siempre obligatorios: dest_email y dest_password.
+# Ajustes, inicio y colecciones usan el id del PeLis del destino: se saca de pelis_url o, si no se
+# indica, del PeLis que ya tenga instalado el destino.
 #
 # Los 5 datos de la cuenta de destino (email, contraseña y claves de AllDebrid, TMDB y MDBList)
 # se piden al lanzar el workflow, se usan durante la ejecución y no se guardan en ningún sitio:
@@ -15,10 +23,10 @@ name: Copiar perfil principal a otra cuenta
 # Addons con credenciales:
 # - Peerflix: la URL de origen está cifrada (enc_...), así que se reconstruye en claro con
 #   PEERFLIX_OPTIONS y la clave de AllDebrid del destino. Sin clave, Peerflix queda sin debrid.
-# - PeLis: su configurador pide un captcha, así que la URL no se puede generar aquí. Si se indica
-#   pelis_url (obligatoria, generada a mano en pelis-addon.com con la clave del destino), que
-#   sustituye a la tuya; el id del addon (community.pelis.spanish.<hash>) se cambia también en el
-#   inicio, los ajustes (destacado de TV) y las colecciones.
+# - PeLis: su configurador pide un captcha, así que la URL no se puede generar aquí. pelis_url
+#   (generada a mano en pelis-addon.com con la clave del destino) sustituye a la tuya; el id del
+#   addon (community.pelis.spanish.<hash>) se cambia también en el inicio, los ajustes (destacado
+#   de TV) y las colecciones.
 # - Cualquier otra URL con "alldebrid=..." en claro: se sustituye la clave por la del destino.
 # - El resto de addons se copian tal cual (el log avisa de los que llevan un token en la URL).
 
@@ -33,8 +41,28 @@ on:
         description: "Contraseña de la cuenta de destino (no se guarda ni sale en el log)"
         required: true
         type: string
+      copy_addons:
+        description: "Copiar addons (necesita pelis_url y alldebrid_key)"
+        type: boolean
+        default: true
+      copy_settings:
+        description: "Copiar ajustes de todas las plataformas"
+        type: boolean
+        default: true
+      copy_home:
+        description: "Copiar pantalla de inicio"
+        type: boolean
+        default: true
+      copy_collections:
+        description: "Copiar colecciones"
+        type: boolean
+        default: true
+      copy_keys:
+        description: "Copiar claves de API (necesita tmdb_key y/o mdblist_key)"
+        type: boolean
+        default: true
       alldebrid_key:
-        description: "Clave de API de AllDebrid del destino (vacío = Peerflix sin debrid)"
+        description: "Clave de API de AllDebrid del destino (obligatoria si se copian addons)"
         required: false
         default: ""
         type: string
@@ -49,8 +77,9 @@ on:
         default: ""
         type: string
       pelis_url:
-        description: "URL de PeLis del destino (generada en pelis-addon.com con su clave de AllDebrid)"
-        required: true
+        description: "URL de PeLis del destino (obligatoria si se copian addons; si no, se usa la que tenga instalada)"
+        required: false
+        default: ""
         type: string
       dry_run:
         description: "Prueba: mostrar qué cambiaría sin modificar la cuenta de destino"
@@ -88,6 +117,11 @@ jobs:
       EXPERIENCE_MODE: ESSENTIAL
       DRY_RUN: ${{ inputs.dry_run }}
       CONFIRM: ${{ inputs.confirm }}
+      COPY_ADDONS: ${{ inputs.copy_addons }}
+      COPY_SETTINGS: ${{ inputs.copy_settings }}
+      COPY_HOME: ${{ inputs.copy_home }}
+      COPY_COLLECTIONS: ${{ inputs.copy_collections }}
+      COPY_KEYS: ${{ inputs.copy_keys }}
       NUVIO_EMAIL: ${{ secrets.NUVIO_EMAIL }}
       NUVIO_PASSWORD: ${{ secrets.NUVIO_PASSWORD }}
       NUVIO_PUBLISHABLE_KEY: ${{ secrets.NUVIO_PUBLISHABLE_KEY }}
@@ -119,8 +153,22 @@ jobs:
           if [[ "${DEST_EMAIL,,}" == "${NUVIO_EMAIL,,}" ]]; then
             echo "::error::La cuenta de destino es la misma que la de origen. Para copiar entre perfiles usa 'Copiar ajustes entre perfiles'."; exit 1
           fi
-          [[ -n "$PELIS_URL" ]] || { echo "::error::Falta pelis_url: genera el addon de PeLis del destino en pelis-addon.com/configure."; exit 1; }
-          if [[ ! "$PELIS_URL" =~ ^https://pelis-addon\.com/[A-Za-z0-9_-]+$ ]]; then
+          # --- Partes a copiar y parámetros obligatorios de cada una ---
+          on() { [[ "$1" == "true" ]]; }
+          on "$COPY_ADDONS" || on "$COPY_SETTINGS" || on "$COPY_HOME" || on "$COPY_COLLECTIONS" || on "$COPY_KEYS" \
+            || { echo "::error::No has elegido ninguna parte que copiar."; exit 1; }
+          FALTA=()
+          if on "$COPY_ADDONS"; then
+            [[ -n "$PELIS_URL" ]] || FALTA+=("pelis_url (copiar addons): genera el PeLis del destino en pelis-addon.com/configure")
+            [[ -n "$AD_KEY" ]]    || FALTA+=("alldebrid_key (copiar addons)")
+          fi
+          if on "$COPY_KEYS" && [[ -z "$TMDB_KEY" && -z "$MDBLIST_KEY" ]]; then
+            FALTA+=("tmdb_key y/o mdblist_key (copiar claves de API)")
+          fi
+          if (( ${#FALTA[@]} )); then
+            for f in "${FALTA[@]}"; do echo "::error::Falta $f"; done; exit 1
+          fi
+          if [[ -n "$PELIS_URL" && ! "$PELIS_URL" =~ ^https://pelis-addon\.com/[A-Za-z0-9_-]+$ ]]; then
             echo "::error::pelis_url debe ser la URL del addon de PeLis (https://pelis-addon.com/<código>/manifest.json)."; exit 1
           fi
           for k in "$AD_KEY" "$TMDB_KEY" "$MDBLIST_KEY"; do
@@ -182,6 +230,7 @@ jobs:
           }
 
           echo "Prueba (dry run): $DRY_RUN"
+          echo "Partes: addons=$COPY_ADDONS  ajustes=$COPY_SETTINGS  inicio=$COPY_HOME  colecciones=$COPY_COLLECTIONS  claves=$COPY_KEYS"
           echo "Claves recibidas: PeLis=$([[ -n $PELIS_URL ]] && echo sí || echo no)  AllDebrid=$([[ -n $AD_KEY ]] && echo sí || echo no)  TMDB=$([[ -n $TMDB_KEY ]] && echo sí || echo no)  MDBList=$([[ -n $MDBLIST_KEY ]] && echo sí || echo no)"
 
           # --- Perfiles ---
@@ -212,10 +261,21 @@ jobs:
             curl -fsS --max-time 30 "$1/manifest.json" | jq -er '.id' \
               || { echo "::error::No se pudo leer el manifest de PeLis ($2)." >&2; exit 1; }
           }
-          if [[ -n "$PELIS_URL" && -n "$SRC_PELIS" ]]; then
+          # PeLis del destino: el de pelis_url o, si no se indica, el que ya tenga instalado
+          DST_PELIS="$PELIS_URL"; DST_PELIS_ORIGEN="pelis_url"
+          if [[ -z "$DST_PELIS" ]] && { on "$COPY_SETTINGS" || on "$COPY_HOME" || on "$COPY_COLLECTIONS"; }; then
+            dst_get "addons?select=url&profile_id=eq.1" "$WORK/dst_pelis.json"
+            DST_PELIS=$(jq -r --arg b "$PELIS_BASE/" '[.[].url | select(startswith($b))][0] // empty' "$WORK/dst_pelis.json" | sed -E 's#/+(manifest\.json)?/*$##')
+            DST_PELIS_ORIGEN="PeLis instalado en el destino"
+            if [[ -n "$DST_PELIS" ]]; then echo "::add-mask::${DST_PELIS#"$PELIS_BASE"/}"; fi
+            if [[ -z "$DST_PELIS" && -n "$SRC_PELIS" ]]; then
+              echo "::error::El destino no tiene PeLis instalado y no has indicado pelis_url: el inicio, los ajustes y las colecciones quedarían apuntando a tu PeLis. Indica pelis_url."; exit 1
+            fi
+          fi
+          if [[ -n "$DST_PELIS" && -n "$SRC_PELIS" ]]; then
             OLD_PELIS_ID=$(manifest_id "$SRC_PELIS" "origen")
-            NEW_PELIS_ID=$(manifest_id "$PELIS_URL" "destino: revisa pelis_url")
-            echo "PeLis: id del addon $OLD_PELIS_ID -> $NEW_PELIS_ID"
+            NEW_PELIS_ID=$(manifest_id "$DST_PELIS" "destino: revisa $DST_PELIS_ORIGEN")
+            echo "PeLis: id del addon $OLD_PELIS_ID -> $NEW_PELIS_ID ($DST_PELIS_ORIGEN)"
             if [[ "$OLD_PELIS_ID" != "$NEW_PELIS_ID" ]]; then
               # Sustitución literal (no regex) en todos los textos de inicio, ajustes y colecciones
               for f in src_settings src_home src_collections; do
@@ -224,122 +284,142 @@ jobs:
                   "$WORK/$f.json" > "$WORK/$f.tmp" && mv "$WORK/$f.tmp" "$WORK/$f.json"
               done
             fi
-          else
+          elif [[ -z "$SRC_PELIS" && -n "$PELIS_URL" ]]; then
             echo "::warning::El perfil de origen no tiene PeLis instalado: se ignora pelis_url."
           fi
 
           # --- 1. Addons (sustituyen a los del destino) ---
-          echo; echo "===== Addons ====="
-          jq --arg base "$PEERFLIX_BASE" --arg opts "$PEERFLIX_OPTIONS" --arg ad "$AD_KEY" \
-             --arg pb "$PELIS_BASE/" --arg pelis "$PELIS_URL" '
-            ($opts | gsub("\\|"; "%7C")) as $o |
-            [ .[] | {url, name, enabled, sort_order} |
-              if $pelis != "" and (.url | startswith($pb)) then
-                .url = $pelis
-              elif (.url | startswith($base)) then
-                .url = $base + "/" + $o + (if $ad == "" then "" else "%7Calldebrid=" + $ad end)
-              elif (.url | test("alldebrid=")) then
-                (if $ad == "" then .url |= sub("(%7C|\\|)?alldebrid=[^|%/]+"; "")
-                 else .url |= sub("alldebrid=[^|%/]+"; "alldebrid=" + $ad) end)
-              else . end
-              | with_entries(select(.value != null)) ]' "$WORK/src_addons.json" > "$WORK/new_addons.json"
-          jq -r --arg base "$PEERFLIX_BASE" --arg pelis "$PELIS_URL" '.[] |
-            "  \(.sort_order // "-"). \(.name // .url | tostring)" +
-            ( if $pelis != "" and .url == $pelis then "  -> URL de PeLis del destino"
-              elif (.url | startswith($base)) then "  -> URL rehecha con la clave de AllDebrid del destino"
-              elif (.url | test("alldebrid=")) then "  -> clave de AllDebrid sustituida"
-              elif (.url | split("/")[3:] | any(length > 8 and . != "manifest.json")) then "  -> AVISO: la URL lleva un token o configuración propia y se copia tal cual"
-              else "" end )' "$WORK/new_addons.json"
-          if [[ -z "$AD_KEY" ]] && jq -e --arg base "$PEERFLIX_BASE" 'any(.[]; .url | startswith($base))' "$WORK/new_addons.json" >/dev/null; then
-            echo "::warning::Sin clave de AllDebrid: Peerflix se instala sin debrid."
+          if on "$COPY_ADDONS"; then
+            echo; echo "===== Addons ====="
+            jq --arg base "$PEERFLIX_BASE" --arg opts "$PEERFLIX_OPTIONS" --arg ad "$AD_KEY" \
+               --arg pb "$PELIS_BASE/" --arg pelis "$PELIS_URL" '
+              ($opts | gsub("\\|"; "%7C")) as $o |
+              [ .[] | {url, name, enabled, sort_order} |
+                if $pelis != "" and (.url | startswith($pb)) then
+                  .url = $pelis
+                elif (.url | startswith($base)) then
+                  .url = $base + "/" + $o + (if $ad == "" then "" else "%7Calldebrid=" + $ad end)
+                elif (.url | test("alldebrid=")) then
+                  (if $ad == "" then .url |= sub("(%7C|\\|)?alldebrid=[^|%/]+"; "")
+                   else .url |= sub("alldebrid=[^|%/]+"; "alldebrid=" + $ad) end)
+                else . end
+                | with_entries(select(.value != null)) ]' "$WORK/src_addons.json" > "$WORK/new_addons.json"
+            jq -r --arg base "$PEERFLIX_BASE" --arg pelis "$PELIS_URL" '.[] |
+              "  \(.sort_order // "-"). \(.name // .url | tostring)" +
+              ( if $pelis != "" and .url == $pelis then "  -> URL de PeLis del destino"
+                elif (.url | startswith($base)) then "  -> URL rehecha con la clave de AllDebrid del destino"
+                elif (.url | test("alldebrid=")) then "  -> clave de AllDebrid sustituida"
+                elif (.url | split("/")[3:] | any(length > 8 and . != "manifest.json")) then "  -> AVISO: la URL lleva un token o configuración propia y se copia tal cual"
+                else "" end )' "$WORK/new_addons.json"
+            if [[ -z "$AD_KEY" ]] && jq -e --arg base "$PEERFLIX_BASE" 'any(.[]; .url | startswith($base))' "$WORK/new_addons.json" >/dev/null; then
+              echo "::warning::Sin clave de AllDebrid: Peerflix se instala sin debrid."
+            fi
+            dst_get "addons?select=url,name,enabled,sort_order&profile_id=eq.1&order=sort_order.asc" "$WORK/dst_addons.json"
+            echo "  Addons en el destino: $(jq length "$WORK/dst_addons.json") -> $(jq length "$WORK/new_addons.json")"
+            push sync_push_addons "$(jq -nc --slurpfile a "$WORK/new_addons.json" '{p_profile_id:1,p_addons:$a[0]}')"
+          else
+            echo; echo "===== Addons ====="; echo "  (no se copia: se conserva lo del destino)"
           fi
-          dst_get "addons?select=url,name,enabled,sort_order&profile_id=eq.1&order=sort_order.asc" "$WORK/dst_addons.json"
-          echo "  Addons en el destino: $(jq length "$WORK/dst_addons.json") -> $(jq length "$WORK/new_addons.json")"
-          push sync_push_addons "$(jq -nc --slurpfile a "$WORK/new_addons.json" '{p_profile_id:1,p_addons:$a[0]}')"
 
           # --- 2. Ajustes por plataforma ---
-          # Del destino se conservan: Trakt, pistas recordadas y las claves de AnimeSkip/IntroDB
-          KEEP_SECTIONS='["trakt_settings","trakt_settings_payload","trakt_comments_settings","track_preference","animeskip_settings"]'
-          KEEP_KEYS='{"player_settings":["animeskip_client_id","introdb_api_key"]}'
-          echo; echo "===== Ajustes ====="
-          dst_get "profile_settings_blobs?select=platform,settings_json&profile_id=eq.1" "$WORK/dst_settings.json"
-          for P in $(jq -r '.[].platform' "$WORK/src_settings.json" | sort -u); do
-            jq --arg p "$P" '[.[] | select(.platform == $p)][0].settings_json' "$WORK/src_settings.json" > "$WORK/s.json"
-            jq --arg p "$P" '[.[] | select(.platform == $p)][0].settings_json // {}' "$WORK/dst_settings.json" > "$WORK/d.json"
-            jq -n --slurpfile s "$WORK/s.json" --slurpfile t "$WORK/d.json" \
-                  --argjson secs "$KEEP_SECTIONS" --argjson keys "$KEEP_KEYS" '
-              ($s[0]) as $src | ($t[0] // {}) as $dst |
-              $src
-              | .features = (
-                  ($src.features // {}) as $sf | ($dst.features // {}) as $df |
-                  reduce $secs[] as $k ($sf;
-                    if $df | has($k) then .[$k] = $df[$k] else del(.[$k]) end)
-                  | reduce ($keys | to_entries[]) as $e (.;
-                      if has($e.key) or ($df | has($e.key)) then
-                        .[$e.key] = (
-                          ((.[$e.key] // {}) | with_entries(select(.key as $x | $e.value | index($x) | not)))
-                          + (($df[$e.key] // {}) | with_entries(select(.key as $x | $e.value | index($x)))) )
-                      else . end)
-                )' > "$WORK/new.json"
-            if [[ "$P" == "tv" && -n "$EXPERIENCE_MODE" ]]; then
-              jq --arg m "$EXPERIENCE_MODE" '.features.experience_settings.mode = {"type":"string","value":$m}' \
-                "$WORK/new.json" > "$WORK/new2.json" && mv "$WORK/new2.json" "$WORK/new.json"
-            fi
-            echo "  Ajustes [$P]:"
-            jq '.features // {}' "$WORK/d.json" > "$WORK/df.json"; jq '.features // {}' "$WORK/new.json" > "$WORK/nf.json"
-            changed_keys "$WORK/df.json" "$WORK/nf.json"
-            if same_json "$WORK/d.json" "$WORK/new.json"; then continue; fi
-            push sync_push_profile_settings_blob "$(jq -nc --arg pl "$P" --slurpfile s "$WORK/new.json" \
-              '{p_profile_id:1,p_platform:$pl,p_settings_json:$s[0]}')"
-          done
+          if on "$COPY_SETTINGS"; then
+            # Del destino se conservan: Trakt, pistas recordadas y las claves de AnimeSkip/IntroDB
+            KEEP_SECTIONS='["trakt_settings","trakt_settings_payload","trakt_comments_settings","track_preference","animeskip_settings"]'
+            KEEP_KEYS='{"player_settings":["animeskip_client_id","introdb_api_key"]}'
+            echo; echo "===== Ajustes ====="
+            dst_get "profile_settings_blobs?select=platform,settings_json&profile_id=eq.1" "$WORK/dst_settings.json"
+            for P in $(jq -r '.[].platform' "$WORK/src_settings.json" | sort -u); do
+              jq --arg p "$P" '[.[] | select(.platform == $p)][0].settings_json' "$WORK/src_settings.json" > "$WORK/s.json"
+              jq --arg p "$P" '[.[] | select(.platform == $p)][0].settings_json // {}' "$WORK/dst_settings.json" > "$WORK/d.json"
+              jq -n --slurpfile s "$WORK/s.json" --slurpfile t "$WORK/d.json" \
+                    --argjson secs "$KEEP_SECTIONS" --argjson keys "$KEEP_KEYS" '
+                ($s[0]) as $src | ($t[0] // {}) as $dst |
+                $src
+                | .features = (
+                    ($src.features // {}) as $sf | ($dst.features // {}) as $df |
+                    reduce $secs[] as $k ($sf;
+                      if $df | has($k) then .[$k] = $df[$k] else del(.[$k]) end)
+                    | reduce ($keys | to_entries[]) as $e (.;
+                        if has($e.key) or ($df | has($e.key)) then
+                          .[$e.key] = (
+                            ((.[$e.key] // {}) | with_entries(select(.key as $x | $e.value | index($x) | not)))
+                            + (($df[$e.key] // {}) | with_entries(select(.key as $x | $e.value | index($x)))) )
+                        else . end)
+                  )' > "$WORK/new.json"
+              if [[ "$P" == "tv" && -n "$EXPERIENCE_MODE" ]]; then
+                jq --arg m "$EXPERIENCE_MODE" '.features.experience_settings.mode = {"type":"string","value":$m}' \
+                  "$WORK/new.json" > "$WORK/new2.json" && mv "$WORK/new2.json" "$WORK/new.json"
+              fi
+              echo "  Ajustes [$P]:"
+              jq '.features // {}' "$WORK/d.json" > "$WORK/df.json"; jq '.features // {}' "$WORK/new.json" > "$WORK/nf.json"
+              changed_keys "$WORK/df.json" "$WORK/nf.json"
+              if same_json "$WORK/d.json" "$WORK/new.json"; then continue; fi
+              push sync_push_profile_settings_blob "$(jq -nc --arg pl "$P" --slurpfile s "$WORK/new.json" \
+                '{p_profile_id:1,p_platform:$pl,p_settings_json:$s[0]}')"
+            done
+          else
+            echo; echo "===== Ajustes ====="; echo "  (no se copia: se conserva lo del destino)"
+          fi
 
           # --- 3. Pantalla de inicio ---
-          echo; echo "===== Inicio ====="
-          dst_get "home_catalog_settings?select=platform,settings_json&profile_id=eq.1" "$WORK/dst_home.json"
-          while IFS= read -r ROW; do
-            P=$(jq -r '.platform' <<<"$ROW")
-            jq '.settings_json' <<<"$ROW" > "$WORK/s.json"
-            jq --arg p "$P" '[.[] | select(.platform == $p)][0].settings_json // {}' "$WORK/dst_home.json" > "$WORK/d.json"
-            echo "  Inicio [$P]:"
-            changed_keys "$WORK/d.json" "$WORK/s.json"
-            if same_json "$WORK/d.json" "$WORK/s.json"; then continue; fi
-            push sync_push_home_catalog_settings "$(jq -nc --arg pl "$P" --slurpfile s "$WORK/s.json" \
-              '{p_profile_id:1,p_platform:$pl,p_settings_json:$s[0]}')"
-          done < <(jq -c '.[]' "$WORK/src_home.json")
+          if on "$COPY_HOME"; then
+            echo; echo "===== Inicio ====="
+            dst_get "home_catalog_settings?select=platform,settings_json&profile_id=eq.1" "$WORK/dst_home.json"
+            while IFS= read -r ROW; do
+              P=$(jq -r '.platform' <<<"$ROW")
+              jq '.settings_json' <<<"$ROW" > "$WORK/s.json"
+              jq --arg p "$P" '[.[] | select(.platform == $p)][0].settings_json // {}' "$WORK/dst_home.json" > "$WORK/d.json"
+              echo "  Inicio [$P]:"
+              changed_keys "$WORK/d.json" "$WORK/s.json"
+              if same_json "$WORK/d.json" "$WORK/s.json"; then continue; fi
+              push sync_push_home_catalog_settings "$(jq -nc --arg pl "$P" --slurpfile s "$WORK/s.json" \
+                '{p_profile_id:1,p_platform:$pl,p_settings_json:$s[0]}')"
+            done < <(jq -c '.[]' "$WORK/src_home.json")
+          else
+            echo; echo "===== Inicio ====="; echo "  (no se copia: se conserva lo del destino)"
+          fi
 
           # --- 4. Colecciones (sustituyen a las del destino) ---
-          echo; echo "===== Colecciones ====="
-          dst_pull sync_pull_collections "$WORK/dst_collections.json" '{"p_profile_id":1}'
-          ext() { jq -c 'if type == "array" then (if length == 0 then [] else (.[0].collections_json // []) end) else (.collections_json // []) end' "$1"; }
-          SRC_C=$(ext "$WORK/src_collections.json"); DST_C=$(ext "$WORK/dst_collections.json")
-          echo "  Colecciones: $(jq length <<<"$DST_C") -> $(jq length <<<"$SRC_C")"
-          if [[ "$(jq -S . <<<"$SRC_C")" == "$(jq -S . <<<"$DST_C")" ]]; then
-            echo "      (sin cambios)"
+          if on "$COPY_COLLECTIONS"; then
+            echo; echo "===== Colecciones ====="
+            dst_pull sync_pull_collections "$WORK/dst_collections.json" '{"p_profile_id":1}'
+            ext() { jq -c 'if type == "array" then (if length == 0 then [] else (.[0].collections_json // []) end) else (.collections_json // []) end' "$1"; }
+            SRC_C=$(ext "$WORK/src_collections.json"); DST_C=$(ext "$WORK/dst_collections.json")
+            echo "  Colecciones: $(jq length <<<"$DST_C") -> $(jq length <<<"$SRC_C")"
+            if [[ "$(jq -S . <<<"$SRC_C")" == "$(jq -S . <<<"$DST_C")" ]]; then
+              echo "      (sin cambios)"
+            else
+              push sync_push_collections "$(jq -nc --argjson c "$SRC_C" '{p_profile_id:1,p_collections_json:$c}')"
+            fi
           else
-            push sync_push_collections "$(jq -nc --argjson c "$SRC_C" '{p_profile_id:1,p_collections_json:$c}')"
+            echo; echo "===== Colecciones ====="; echo "  (no se copia: se conserva lo del destino)"
           fi
 
           # --- 5. Claves de API de TMDB y MDBList (solo las que se han indicado) ---
-          echo; echo "===== Claves de API ====="
-          dst_pull sync_pull_provider_credentials "$WORK/dst_creds.json" '{"p_profile_id":1}'
-          jq --arg tmdb "$TMDB_KEY" --arg mdb "$MDBLIST_KEY" '
-            ((. // []) | map({provider, credential_json})) as $old |
-            ([ if $tmdb != "" then {provider:"tmdb", credential_json:{api_key:$tmdb}} else empty end,
-               if $mdb  != "" then {provider:"mdblist", credential_json:{api_key:$mdb}} else empty end ]) as $new |
-            ($new | map(.provider)) as $names |
-            ($old | map(select(.provider as $p | $names | index($p) | not))) + $new | sort_by(.provider)' \
-            "$WORK/dst_creds.json" > "$WORK/new_creds.json"
-          jq '(. // []) | map({provider, credential_json}) | sort_by(.provider)' "$WORK/dst_creds.json" > "$WORK/old_creds.json"
-          for prov in tmdb mdblist; do
-            HAS=$(jq -r --arg p "$prov" 'any(.[]; .provider == $p and ((.credential_json.api_key // "") != ""))' "$WORK/new_creds.json")
-            [[ "$HAS" == true ]] || echo "::warning::El destino se queda sin clave de $prov: la app la pedirá o esa función no irá."
-          done
-          if same_json "$WORK/old_creds.json" "$WORK/new_creds.json"; then
-            echo "  (sin cambios)"
+          if on "$COPY_KEYS"; then
+            echo; echo "===== Claves de API ====="
+            dst_pull sync_pull_provider_credentials "$WORK/dst_creds.json" '{"p_profile_id":1}'
+            jq --arg tmdb "$TMDB_KEY" --arg mdb "$MDBLIST_KEY" '
+              ((. // []) | map({provider, credential_json})) as $old |
+              ([ if $tmdb != "" then {provider:"tmdb", credential_json:{api_key:$tmdb}} else empty end,
+                 if $mdb  != "" then {provider:"mdblist", credential_json:{api_key:$mdb}} else empty end ]) as $new |
+              ($new | map(.provider)) as $names |
+              ($old | map(select(.provider as $p | $names | index($p) | not))) + $new | sort_by(.provider)' \
+              "$WORK/dst_creds.json" > "$WORK/new_creds.json"
+            jq '(. // []) | map({provider, credential_json}) | sort_by(.provider)' "$WORK/dst_creds.json" > "$WORK/old_creds.json"
+            for prov in tmdb mdblist; do
+              HAS=$(jq -r --arg p "$prov" 'any(.[]; .provider == $p and ((.credential_json.api_key // "") != ""))' "$WORK/new_creds.json")
+              [[ "$HAS" == true ]] || echo "::warning::El destino se queda sin clave de $prov: la app la pedirá o esa función no irá."
+            done
+            if same_json "$WORK/old_creds.json" "$WORK/new_creds.json"; then
+              echo "  (sin cambios)"
+            else
+              echo "  Se actualizan: $([[ -n $TMDB_KEY ]] && echo -n 'tmdb ')$([[ -n $MDBLIST_KEY ]] && echo -n 'mdblist')"
+              push sync_push_provider_credentials "$(jq -nc --slurpfile c "$WORK/new_creds.json" \
+                '{p_profile_id:1,p_credentials:$c[0],p_origin_client_id:"github-nuvio-copy-account"}')"
+            fi
           else
-            echo "  Se actualizan: $([[ -n $TMDB_KEY ]] && echo -n 'tmdb ')$([[ -n $MDBLIST_KEY ]] && echo -n 'mdblist')"
-            push sync_push_provider_credentials "$(jq -nc --slurpfile c "$WORK/new_creds.json" \
-              '{p_profile_id:1,p_credentials:$c[0],p_origin_client_id:"github-nuvio-copy-account"}')"
+            echo; echo "===== Claves de API ====="; echo "  (no se copia: se conserva lo del destino)"
           fi
 
           echo
