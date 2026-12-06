@@ -1,5 +1,33 @@
 [
   {
+    "content_id": "tt1800864",
+    "content_type": "series",
+    "duration": 2639424,
+    "episode": 1,
+    "id": "131e6426-6476-4652-bcbd-1f75acbe9c07",
+    "last_watched": 1796516417826,
+    "position": 34465,
+    "profile_id": 1,
+    "progress_key": "tt1800864_s1e1",
+    "season": 1,
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "video_id": "tt1800864:1:1"
+  },
+  {
+    "content_id": "tt5013056",
+    "content_type": "movie",
+    "duration": 6398784,
+    "episode": null,
+    "id": "4947f6fa-c249-4e20-9ef6-7c9413451f70",
+    "last_watched": 1796516295680,
+    "position": 16908,
+    "profile_id": 1,
+    "progress_key": "tt5013056",
+    "season": null,
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "video_id": "tt5013056"
+  },
+  {
     "content_id": "tt0047478",
     "content_type": "movie",
     "duration": 12418656,
