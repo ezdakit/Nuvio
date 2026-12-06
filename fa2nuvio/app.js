@@ -8,6 +8,8 @@
 // ---------------------------------------------------------------------------
 
 const NUVIO = 'https://api.nuvio.tv';
+// Clave pública (rol anon) de Nuvio: es la misma que lleva su web/app y solo sirve junto a un login.
+const NUVIO_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzgxNTIxMzQ2LCJleHAiOjE5MzkyMDEzNDZ9.tmQaj682pwzehpqlgCDMnySOqiUvpgRbrE43T4VJpDI';
 const CLIENT_ID = 'fa2nuvio-pwa';
 const STORE_KEY = 'fa2nuvio';
 const IMG = 'https://image.tmdb.org/t/p/';
@@ -40,7 +42,7 @@ function extractFaId(...texts) {
 
 // ---------- Nuvio (Supabase) ----------
 function nuvioHeaders(token) {
-  const h = { apikey: store.get('pubKey'), 'Content-Type': 'application/json' };
+  const h = { apikey: NUVIO_ANON_KEY, 'Content-Type': 'application/json' };
   if (token) h.Authorization = 'Bearer ' + token;
   return h;
 }
@@ -56,7 +58,7 @@ async function login(email, password) {
     method: 'POST', headers: nuvioHeaders(), body: JSON.stringify({ email, password }),
   });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok || !j.access_token) throw new Error('Login fallido: revisa email, contraseña y clave pública de Nuvio.');
+  if (!r.ok || !j.access_token) throw new Error('Login fallido: revisa email y contraseña de Nuvio.');
   saveSession(j);
   store.set('email', email);
 }
@@ -180,7 +182,7 @@ async function addToLibrary(profile, item) {
 // ---------- Pantallas ----------
 let current = { faId: null };
 
-function needsSetup() { return !store.get('pubKey') || !store.get('tmdbKey') || !store.get('session'); }
+function needsSetup() { return !store.get('tmdbKey') || !store.get('session'); }
 
 function viewSettings(note) {
   const profiles = store.get('profiles') || [];
@@ -188,8 +190,6 @@ function viewSettings(note) {
   render(`
     <div class="card">
       ${note ? `<p class="muted">${esc(note)}</p>` : ''}
-      <label>Clave pública de Nuvio (publishable key)</label>
-      <input id="pubKey" autocomplete="off" value="${esc(store.get('pubKey') || '')}">
       <label>Clave de TMDB (API key v3 o token v4)</label>
       <input id="tmdbKey" autocomplete="off" value="${esc(store.get('tmdbKey') || '')}">
       <label>Email de Nuvio</label>
@@ -209,12 +209,11 @@ function viewSettings(note) {
 
   document.getElementById('save').onclick = async () => {
     showMsg('');
-    const pubKey = document.getElementById('pubKey').value.trim();
     const tmdbKey = document.getElementById('tmdbKey').value.trim();
     const email = document.getElementById('email').value.trim();
     const password = document.getElementById('password').value;
-    if (!pubKey || !tmdbKey) return showMsg('Faltan las claves.');
-    store.set('pubKey', pubKey); store.set('tmdbKey', tmdbKey);
+    if (!tmdbKey) return showMsg('Falta la clave de TMDB.');
+    store.set('tmdbKey', tmdbKey);
     try {
       if (password || !store.get('session')) {
         if (!email || !password) return showMsg('Escribe email y contraseña de Nuvio.');
@@ -378,7 +377,7 @@ function onError(e) {
 
 // ---------- Arranque ----------
 function start(sharedFaId) {
-  if (needsSetup()) return viewSettings('Configura la app una vez: claves e inicio de sesión en Nuvio.');
+  if (needsSetup()) return viewSettings('Configura la app una vez: clave de TMDB e inicio de sesión en Nuvio.');
   if (sharedFaId) return handleFa(sharedFaId);
   viewHome();
 }
