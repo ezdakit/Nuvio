@@ -1,6 +1,6 @@
 // Service worker mínimo: guarda la interfaz para que abra rápido.
 // Solo gestiona archivos de la propia app; las llamadas a Nuvio, TMDB y Wikidata van siempre a la red.
-const CACHE = 'fa2nuvio-v3';
+const CACHE = 'fa2nuvio-v4';
 const SHELL = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -16,7 +16,8 @@ self.addEventListener('fetch', e => {
   // Red primero (para recibir siempre la última versión); caché si no hay conexión.
   const key = url.pathname.endsWith('/') ? new Request(url.origin + url.pathname) : e.request;
   e.respondWith(
-    fetch(e.request).then(r => {
+    // no-cache: revalida siempre con GitHub Pages en vez de usar la caché HTTP del navegador.
+    fetch(url.href, { cache: 'no-cache', credentials: 'same-origin' }).then(r => {
       if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(key, copy)); }
       return r;
     }).catch(() => caches.match(key, { ignoreSearch: true }))
