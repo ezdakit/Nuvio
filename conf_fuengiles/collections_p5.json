@@ -2,12 +2,17 @@
   {
     "collections_json": [
       {
+        "backdropImageUrl": "",
         "focusGlowEnabled": true,
         "folders": [
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://image.tmdb.org/t/p/original/rK1KljqmbvO9HQa1PBFLILWah72.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "3669799e-334b-5206-946e-2120539ed19d",
             "sources": [
@@ -89,12 +94,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Netflix"
+            "title": "Netflix",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://image.tmdb.org/t/p/original/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "85b3531c-5147-5d0d-9f97-e63f3bcf3c8f",
             "sources": [
@@ -176,12 +186,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Prime Video"
+            "title": "Prime Video",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://image.tmdb.org/t/p/original/5eZ872CghnHFLB1j8grszbrx0dx.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "f01de70b-0c2a-5e53-907f-7b12197d5edc",
             "sources": [
@@ -263,12 +278,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Disney+"
+            "title": "Disney+",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://image.tmdb.org/t/p/original/v9SnyvYt0U3KGgBH3Sbh3z4yODe.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "af8350a3-1b88-5602-8bb0-5efa3ffda27e",
             "sources": [
@@ -350,12 +370,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Apple TV"
+            "title": "Apple TV",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://image.tmdb.org/t/p/original/skypuy7SXuugIQeYg0IglmzoKaS.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "f41a89ea-bfa4-5df7-9d7e-3a42b9dfba64",
             "sources": [
@@ -437,12 +462,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "HBO Max"
+            "title": "HBO Max",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://image.tmdb.org/t/p/original/pQ3G3Ts5SWjy3Ds4Y6QZWoZFAKJ.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "98c68cd8-3a93-51fa-9849-84501031f38e",
             "sources": [
@@ -524,12 +554,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Filmin"
+            "title": "Filmin",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
             "coverEmoji": "🛒",
+            "coverImageUrl": "",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "704e4ace-b741-529b-b18f-4bb9c454addf",
             "sources": [
@@ -611,22 +646,28 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Alquiler/Compra"
+            "title": "Alquiler/Compra",
+            "titleLogoUrl": ""
           }
         ],
         "id": "ca5a537c-0824-5184-9e71-965ebfe44469",
         "pinToTop": false,
         "showAllTab": true,
         "title": "Plataformas",
-        "viewMode": "TABBED_GRID"
+        "viewMode": "FOLLOW_LAYOUT"
       },
       {
+        "backdropImageUrl": "",
         "focusGlowEnabled": true,
         "folders": [
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/accion-aventura.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "8e0d4a2c-ec01-5a5f-a07e-53035c01cf36",
             "sources": [
@@ -737,12 +778,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Acción y aventura"
+            "title": "Acción y aventura",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/comedia.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "4100bf4f-f05e-5713-90b6-596e9776819f",
             "sources": [
@@ -853,12 +899,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Comedia"
+            "title": "Comedia",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/drama.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "217188dd-048e-5182-ace6-6233d28193af",
             "sources": [
@@ -969,12 +1020,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Drama"
+            "title": "Drama",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/romance.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "e2097c5b-9328-5825-96f5-2373786da82b",
             "sources": [
@@ -1085,12 +1141,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Romance"
+            "title": "Romance",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/thriller-crimen.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "f78071b0-06a0-5cfd-a169-d6dd43ff0bb1",
             "sources": [
@@ -1201,12 +1262,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Thriller y crimen"
+            "title": "Thriller y crimen",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/terror.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "8b9322c4-f8bc-5d26-9860-0720eb55f5c7",
             "sources": [
@@ -1317,12 +1383,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Terror"
+            "title": "Terror",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/ciencia-ficcion-fantasia.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "b1010484-4278-512f-a527-7afb05f80e0e",
             "sources": [
@@ -1433,12 +1504,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Ciencia ficción y fantasía"
+            "title": "Ciencia ficción y fantasía",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/animacion.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "616b0df9-15ec-5ce6-b61b-fda3f0e80d93",
             "sources": [
@@ -1549,12 +1625,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Animación"
+            "title": "Animación",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/familia.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "fc0b4e07-9834-5433-9761-007cf4d506a6",
             "sources": [
@@ -1665,12 +1746,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Familia"
+            "title": "Familia",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/documental.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "91932516-4d92-5029-ac48-d6b418ebae2d",
             "sources": [
@@ -1781,12 +1867,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Documental"
+            "title": "Documental",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/historia-belica.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "a934e3af-17cc-59b4-85f6-8e48e8a2a50b",
             "sources": [
@@ -1897,22 +1988,28 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Historia y bélica"
+            "title": "Historia y bélica",
+            "titleLogoUrl": ""
           }
         ],
         "id": "6741d482-6a99-5c60-93a9-48515967431e",
         "pinToTop": false,
         "showAllTab": true,
         "title": "Géneros películas",
-        "viewMode": "TABBED_GRID"
+        "viewMode": "FOLLOW_LAYOUT"
       },
       {
+        "backdropImageUrl": "",
         "focusGlowEnabled": true,
         "folders": [
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/accion-aventura.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "d7983ccf-2469-5846-b56f-d5f329e78b6e",
             "sources": [
@@ -2023,12 +2120,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Acción y aventura"
+            "title": "Acción y aventura",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/comedia.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "eb39f780-41b9-5a97-a72a-70a45b13097f",
             "sources": [
@@ -2139,12 +2241,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Comedia"
+            "title": "Comedia",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/drama.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "2ebd5270-7949-5ec7-bb39-c9c4f4a1ca9c",
             "sources": [
@@ -2255,12 +2362,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Drama"
+            "title": "Drama",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/thriller-crimen.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "d2e83741-e55e-58b4-aa9b-11e89eb76ddd",
             "sources": [
@@ -2371,12 +2483,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Crimen y misterio"
+            "title": "Crimen y misterio",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/ciencia-ficcion-fantasia.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "0080c0a3-62fd-5e13-8b21-c2ca85081f1a",
             "sources": [
@@ -2487,12 +2604,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Ciencia ficción y fantasía"
+            "title": "Ciencia ficción y fantasía",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/animacion.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "5f948f0b-7374-580a-a81e-c1be40882d53",
             "sources": [
@@ -2603,12 +2725,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Animación"
+            "title": "Animación",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/familia.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "7780aba9-887a-5599-843e-a530cf288de1",
             "sources": [
@@ -2719,12 +2846,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Familia e infantil"
+            "title": "Familia e infantil",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/documental.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "90e931de-4956-58db-a49f-0cd432b444d8",
             "sources": [
@@ -2835,12 +2967,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Documental"
+            "title": "Documental",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/reality.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "ef0d8d0d-35d5-5875-a063-aa6fda81dc71",
             "sources": [
@@ -2951,12 +3088,17 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Reality"
+            "title": "Reality",
+            "titleLogoUrl": ""
           },
           {
             "catalogSources": [],
+            "coverEmoji": "",
             "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/historia-belica.png",
             "focusGifEnabled": false,
+            "focusGifUrl": "",
+            "heroBackdropUrl": "",
+            "heroVideoUrl": "",
             "hideTitle": false,
             "id": "911a50a2-42c4-5496-979d-c2a1246cdd51",
             "sources": [
@@ -3067,17 +3209,18 @@
               }
             ],
             "tileShape": "SQUARE",
-            "title": "Bélica y política"
+            "title": "Bélica y política",
+            "titleLogoUrl": ""
           }
         ],
         "id": "e709d4a4-89d5-5b75-85be-9f9f09b74842",
         "pinToTop": false,
         "showAllTab": true,
         "title": "Géneros series",
-        "viewMode": "TABBED_GRID"
+        "viewMode": "FOLLOW_LAYOUT"
       }
     ],
     "profile_id": 5,
-    "updated_at": "2026-12-05T04:28:40.541096+00:00"
+    "updated_at": "2026-12-06T00:37:33.929916+00:00"
   }
 ]
