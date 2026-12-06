@@ -1,5 +1,53 @@
 [
   {
+    "content_id": "tt23148340",
+    "content_type": "series",
+    "created_at": "2026-12-05T21:01:38.349982+00:00",
+    "episode": 8,
+    "id": "6172b592-ac4c-47af-bf68-a749815824f9",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Crystal Lake",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796504497882
+  },
+  {
+    "content_id": "tt23148340",
+    "content_type": "series",
+    "created_at": "2026-12-05T18:12:14.442639+00:00",
+    "episode": 7,
+    "id": "58d43c14-2737-4857-b1ec-e75fe9d0a253",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Crystal Lake",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796494334120
+  },
+  {
+    "content_id": "tt23148340",
+    "content_type": "series",
+    "created_at": "2026-12-05T17:03:51.869337+00:00",
+    "episode": 6,
+    "id": "8271c55a-9290-4464-98fd-485591345834",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Crystal Lake",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796490231533
+  },
+  {
+    "content_id": "tt0412142",
+    "content_type": "series",
+    "created_at": "2026-12-05T16:08:16.985135+00:00",
+    "episode": 1,
+    "id": "d2f8e731-bacc-44fc-be86-74def20ec34b",
+    "profile_id": 1,
+    "season": 1,
+    "title": "House",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796486891427
+  },
+  {
     "content_id": "tt1327801",
     "content_type": "series",
     "created_at": "2026-12-05T00:39:11.829001+00:00",
