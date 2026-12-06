@@ -13,6 +13,8 @@ const NUVIO_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiI
 const CLIENT_ID = 'fa2nuvio-pwa';
 const STORE_KEY = 'fa2nuvio';
 const IMG = 'https://image.tmdb.org/t/p/';
+// Clave v3 de TMDB (cuenta dedicada a esta app; solo lectura).
+const TMDB_KEY = 'fdf822aeb789f3611029caa0ef184493';
 
 // ---------- Estado guardado en el móvil ----------
 const store = {
@@ -97,14 +99,14 @@ const pullLibrary = profile => rpc('sync_pull_library', { p_profile_id: profile 
 
 // ---------- TMDB ----------
 async function tmdb(path, params = {}) {
-  const key = (store.get('tmdbKey') || '').trim();
+  const key = TMDB_KEY;
   const u = new URL(`https://api.themoviedb.org/3/${path}`);
   u.searchParams.set('language', 'es-ES');
   for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
   const headers = {};
   if (key.startsWith('eyJ')) headers.Authorization = 'Bearer ' + key; else u.searchParams.set('api_key', key);
   const r = await fetch(u, { headers });
-  if (r.status === 401) throw new Error('La clave de TMDB no es válida (revisa Ajustes).');
+  if (r.status === 401) throw new Error('TMDB ha rechazado la clave de la app.');
   if (!r.ok) throw new Error(`TMDB respondió ${r.status}.`);
   return r.json();
 }
@@ -182,7 +184,7 @@ async function addToLibrary(profile, item) {
 // ---------- Pantallas ----------
 let current = { faId: null };
 
-function needsSetup() { return !store.get('tmdbKey') || !store.get('session'); }
+function needsSetup() { return !store.get('session'); }
 
 function viewSettings(note) {
   const profiles = store.get('profiles') || [];
@@ -190,8 +192,6 @@ function viewSettings(note) {
   render(`
     <div class="card">
       ${note ? `<p class="muted">${esc(note)}</p>` : ''}
-      <label>Clave de TMDB (API key v3 o token v4)</label>
-      <input id="tmdbKey" autocomplete="off" value="${esc(store.get('tmdbKey') || '')}">
       <label>Email de Nuvio</label>
       <input id="email" type="email" autocomplete="username" value="${esc(store.get('email') || '')}">
       <label>Contraseña ${logged ? '(solo para volver a entrar)' : ''}</label>
@@ -209,11 +209,8 @@ function viewSettings(note) {
 
   document.getElementById('save').onclick = async () => {
     showMsg('');
-    const tmdbKey = document.getElementById('tmdbKey').value.trim();
     const email = document.getElementById('email').value.trim();
     const password = document.getElementById('password').value;
-    if (!tmdbKey) return showMsg('Falta la clave de TMDB.');
-    store.set('tmdbKey', tmdbKey);
     try {
       if (password || !store.get('session')) {
         if (!email || !password) return showMsg('Escribe email y contraseña de Nuvio.');
@@ -377,7 +374,7 @@ function onError(e) {
 
 // ---------- Arranque ----------
 function start(sharedFaId) {
-  if (needsSetup()) return viewSettings('Configura la app una vez: clave de TMDB e inicio de sesión en Nuvio.');
+  if (needsSetup()) return viewSettings('Inicia sesión en Nuvio (solo la primera vez).');
   if (sharedFaId) return handleFa(sharedFaId);
   viewHome();
 }
