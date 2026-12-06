@@ -136,11 +136,33 @@
           "is_collection": false,
           "order": 12,
           "type": "series"
+        },
+        {
+          "addon_id": "",
+          "catalog_id": "",
+          "collection_id": "6741d482-6a99-5c60-93a9-48515967431e",
+          "custom_title": "",
+          "enabled": true,
+          "is_collection": true,
+          "key": "collection_6741d482-6a99-5c60-93a9-48515967431e",
+          "order": 13,
+          "type": ""
+        },
+        {
+          "addon_id": "",
+          "catalog_id": "",
+          "collection_id": "e709d4a4-89d5-5b75-85be-9f9f09b74842",
+          "custom_title": "",
+          "enabled": true,
+          "is_collection": true,
+          "key": "collection_e709d4a4-89d5-5b75-85be-9f9f09b74842",
+          "order": 14,
+          "type": ""
         }
       ],
       "show_catalog_type": true
     },
-    "updated_at": "2026-12-05T02:29:00.414118+00:00",
+    "updated_at": "2026-12-06T00:43:53.517067+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -280,11 +302,33 @@
           "is_collection": false,
           "order": 12,
           "type": "series"
+        },
+        {
+          "addon_id": "",
+          "catalog_id": "",
+          "collection_id": "6741d482-6a99-5c60-93a9-48515967431e",
+          "custom_title": "",
+          "enabled": true,
+          "is_collection": true,
+          "key": "collection_6741d482-6a99-5c60-93a9-48515967431e",
+          "order": 13,
+          "type": ""
+        },
+        {
+          "addon_id": "",
+          "catalog_id": "",
+          "collection_id": "e709d4a4-89d5-5b75-85be-9f9f09b74842",
+          "custom_title": "",
+          "enabled": true,
+          "is_collection": true,
+          "key": "collection_e709d4a4-89d5-5b75-85be-9f9f09b74842",
+          "order": 14,
+          "type": ""
         }
       ],
       "show_catalog_type": true
     },
-    "updated_at": "2026-12-05T02:47:04.997628+00:00",
+    "updated_at": "2026-12-06T00:43:54.334656+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -424,11 +468,33 @@
           "is_collection": false,
           "order": 12,
           "type": "series"
+        },
+        {
+          "addon_id": "",
+          "catalog_id": "",
+          "collection_id": "6741d482-6a99-5c60-93a9-48515967431e",
+          "custom_title": "",
+          "enabled": true,
+          "is_collection": true,
+          "key": "collection_6741d482-6a99-5c60-93a9-48515967431e",
+          "order": 13,
+          "type": ""
+        },
+        {
+          "addon_id": "",
+          "catalog_id": "",
+          "collection_id": "e709d4a4-89d5-5b75-85be-9f9f09b74842",
+          "custom_title": "",
+          "enabled": true,
+          "is_collection": true,
+          "key": "collection_e709d4a4-89d5-5b75-85be-9f9f09b74842",
+          "order": 14,
+          "type": ""
         }
       ],
       "show_catalog_type": true
     },
-    "updated_at": "2026-12-05T02:47:06.601285+00:00",
+    "updated_at": "2026-12-06T00:43:55.026304+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -568,11 +634,33 @@
           "is_collection": false,
           "order": 12,
           "type": "series"
+        },
+        {
+          "addon_id": "",
+          "catalog_id": "",
+          "collection_id": "6741d482-6a99-5c60-93a9-48515967431e",
+          "custom_title": "",
+          "enabled": true,
+          "is_collection": true,
+          "key": "collection_6741d482-6a99-5c60-93a9-48515967431e",
+          "order": 13,
+          "type": ""
+        },
+        {
+          "addon_id": "",
+          "catalog_id": "",
+          "collection_id": "e709d4a4-89d5-5b75-85be-9f9f09b74842",
+          "custom_title": "",
+          "enabled": true,
+          "is_collection": true,
+          "key": "collection_e709d4a4-89d5-5b75-85be-9f9f09b74842",
+          "order": 14,
+          "type": ""
         }
       ],
       "show_catalog_type": true
     },
-    "updated_at": "2026-12-05T02:47:08.256943+00:00",
+    "updated_at": "2026-12-06T00:43:55.868161+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -712,11 +800,33 @@
           "is_collection": false,
           "order": 12,
           "type": "series"
+        },
+        {
+          "addon_id": "",
+          "catalog_id": "",
+          "collection_id": "6741d482-6a99-5c60-93a9-48515967431e",
+          "custom_title": "",
+          "enabled": true,
+          "is_collection": true,
+          "key": "collection_6741d482-6a99-5c60-93a9-48515967431e",
+          "order": 13,
+          "type": ""
+        },
+        {
+          "addon_id": "",
+          "catalog_id": "",
+          "collection_id": "e709d4a4-89d5-5b75-85be-9f9f09b74842",
+          "custom_title": "",
+          "enabled": true,
+          "is_collection": true,
+          "key": "collection_e709d4a4-89d5-5b75-85be-9f9f09b74842",
+          "order": 14,
+          "type": ""
         }
       ],
       "show_catalog_type": true
     },
-    "updated_at": "2026-12-05T02:47:09.814057+00:00",
+    "updated_at": "2026-12-06T00:43:56.70484+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   }
 ]
