@@ -1,7 +1,7 @@
 {
-  "name": "FilmAffinity → Nuvio",
-  "short_name": "FA → Nuvio",
-  "description": "Añade a la biblioteca de Nuvio las fichas que compartes desde FilmAffinity.",
+  "name": "IMDB2nuvio",
+  "short_name": "IMDB2nuvio",
+  "description": "Añade a la biblioteca de Nuvio las fichas que compartes desde IMDb.",
   "lang": "es",
   "id": "./",
   "start_url": "./",

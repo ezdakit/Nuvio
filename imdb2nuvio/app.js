@@ -1,17 +1,20 @@
 'use strict';
 
 // ---------------------------------------------------------------------------
-// FilmAffinity → Nuvio
-// Recibe una ficha de FilmAffinity compartida desde Android, la identifica
-// (Wikidata y, si no, búsqueda en TMDB) y la añade a la biblioteca de un
-// perfil de Nuvio. Todo corre en el móvil: no hay servidor propio.
+// IMDB2nuvio
+// Recibe una ficha de IMDb compartida desde Android (el ID tt… va en la URL),
+// la completa con TMDB y la añade a la biblioteca de un perfil de Nuvio.
+// También acepta fichas de FilmAffinity (vía Wikidata o búsqueda en TMDB).
+// Todo corre en el móvil: no hay servidor propio.
 // ---------------------------------------------------------------------------
 
 const NUVIO = 'https://api.nuvio.tv';
 // Clave pública (rol anon) de Nuvio: es la misma que lleva su web/app y solo sirve junto a un login.
 const NUVIO_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzgxNTIxMzQ2LCJleHAiOjE5MzkyMDEzNDZ9.tmQaj682pwzehpqlgCDMnySOqiUvpgRbrE43T4VJpDI';
-const CLIENT_ID = 'fa2nuvio-pwa';
-const STORE_KEY = 'fa2nuvio';
+const CLIENT_ID = 'imdb2nuvio-pwa';
+const STORE_KEY = 'imdb2nuvio';
+// Conserva la sesión de la versión anterior (FA → Nuvio).
+try { if (!localStorage.getItem(STORE_KEY) && localStorage.getItem('fa2nuvio')) localStorage.setItem(STORE_KEY, localStorage.getItem('fa2nuvio')); } catch {}
 const IMG = 'https://image.tmdb.org/t/p/';
 // Clave v3 de TMDB (cuenta dedicada a esta app; solo lectura).
 const TMDB_KEY = 'fdf822aeb789f3611029caa0ef184493';
@@ -34,6 +37,13 @@ function loading(text) { render(`<div class="spinner"></div><p class="center mut
 const typeLabel = t => (t === 'movie' ? 'Película' : 'Serie');
 
 // ---------- Lectura de lo compartido ----------
+function extractImdbId(...texts) {
+  for (const t of texts) {
+    const m = String(t || '').match(/imdb\.com\/\S*?\b(tt\d{6,10})/i) || String(t || '').match(/^\s*(tt\d{6,10})\s*$/i);
+    if (m) return m[1].toLowerCase();
+  }
+  return null;
+}
 function extractFaId(...texts) {
   for (const t of texts) {
     const m = String(t || '').match(/filmaffinity\.com\/[a-z]{2}\/film(\d+)\.html/i);
@@ -234,18 +244,34 @@ function viewSettings(note) {
 function viewHome() {
   render(`
     <div class="card">
-      <p style="margin-top:0">En FilmAffinity pulsa <b>Compartir</b> y elige <b>FA → Nuvio</b>.</p>
-      <p class="muted">También puedes pegar aquí el enlace de una ficha:</p>
-      <input id="paste" placeholder="https://m.filmaffinity.com/es/film…" inputmode="url">
+      <p style="margin-top:0">En la ficha de IMDb pulsa <b>Compartir</b> y elige <b>IMDB2nuvio</b>.</p>
+      <p class="muted">También puedes pegar aquí un enlace de IMDb (o de FilmAffinity):</p>
+      <input id="paste" placeholder="https://www.imdb.com/title/tt…" inputmode="url">
       <button class="primary" id="go">Buscar ficha</button>
       <button class="secondary" id="manual">Buscar por título en TMDB</button>
     </div>`);
   document.getElementById('go').onclick = () => {
-    const id = extractFaId(document.getElementById('paste').value);
-    if (!id) return showMsg('Ese enlace no parece una ficha de FilmAffinity.');
-    showMsg(''); handleFa(id);
+    const v = document.getElementById('paste').value;
+    const imdb = extractImdbId(v), fa = extractFaId(v);
+    if (!imdb && !fa) return showMsg('Ese enlace no parece una ficha de IMDb ni de FilmAffinity.');
+    showMsg(''); imdb ? handleImdb(imdb) : handleFa(fa);
   };
   document.getElementById('manual').onclick = () => { current.faId = null; viewSearch(''); };
+}
+
+async function handleImdb(imdbId) {
+  current.faId = null;
+  loading('Buscando la ficha…');
+  try {
+    const f = await tmdb(`find/${imdbId}`, { external_source: 'imdb_id' });
+    if (f.movie_results?.[0]) return viewConfirm({ type: 'movie', id: String(f.movie_results[0].id) });
+    if (f.tv_results?.[0]) return viewConfirm({ type: 'tv', id: String(f.tv_results[0].id) });
+    // Enlace a un episodio: se añade la serie a la que pertenece.
+    const ep = f.tv_episode_results?.[0] || f.tv_season_results?.[0];
+    if (ep?.show_id) return viewConfirm({ type: 'tv', id: String(ep.show_id) });
+    showMsg(`TMDB no conoce ${imdbId}. Búscalo por título:`, 'info');
+    viewSearch('');
+  } catch (e) { onError(e); }
 }
 
 async function handleFa(faId) {
@@ -373,9 +399,11 @@ function onError(e) {
 }
 
 // ---------- Arranque ----------
-function start(sharedFaId) {
+// shared: 'tt…' (IMDb) o 'fa:NNNN' (FilmAffinity)
+function start(shared) {
   if (needsSetup()) return viewSettings('Inicia sesión en Nuvio (solo la primera vez).');
-  if (sharedFaId) return handleFa(sharedFaId);
+  if (shared?.startsWith('tt')) return handleImdb(shared);
+  if (shared?.startsWith('fa:')) return handleFa(shared.slice(3));
   viewHome();
 }
 
@@ -384,11 +412,13 @@ document.getElementById('btnSettings').onclick = () => { showMsg(''); viewSettin
 (function boot() {
   const p = new URLSearchParams(location.search);
   const shared = [p.get('url'), p.get('text'), p.get('title')];
-  const faId = extractFaId(...shared);
+  const imdb = extractImdbId(...shared);
+  const fa = extractFaId(...shared);
+  const got = imdb || (fa ? 'fa:' + fa : null);
   if (shared.some(Boolean)) history.replaceState(null, '', location.pathname);
-  if (shared.some(Boolean) && !faId) showMsg('Lo compartido no es una ficha de FilmAffinity.');
-  if (faId && needsSetup()) store.set('pendingFa', faId);
-  const pending = faId || (!needsSetup() && store.get('pendingFa'));
+  if (shared.some(Boolean) && !got) showMsg('Lo compartido no es una ficha de IMDb ni de FilmAffinity.');
+  if (got && needsSetup()) store.set('pendingFa', got);
+  const pending = got || (!needsSetup() && store.get('pendingFa'));
   if (pending && !needsSetup()) store.set('pendingFa', null);
   start(pending || null);
 })();

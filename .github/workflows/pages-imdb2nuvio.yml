@@ -1,10 +1,10 @@
-name: Publicar PWA FA → Nuvio
+name: Publicar PWA IMDB2nuvio
 
-# Publica en GitHub Pages solo la carpeta fa2nuvio/ (nada más del repo).
+# Publica en GitHub Pages solo la carpeta imdb2nuvio/ (nada más del repo).
 on:
   push:
     branches: [main]
-    paths: ["fa2nuvio/**", ".github/workflows/pages-fa2nuvio.yml"]
+    paths: ["imdb2nuvio/**", ".github/workflows/pages-imdb2nuvio.yml"]
   workflow_dispatch:
 
 permissions:
@@ -27,6 +27,6 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: fa2nuvio
+          path: imdb2nuvio
       - id: deployment
         uses: actions/deploy-pages@v4
