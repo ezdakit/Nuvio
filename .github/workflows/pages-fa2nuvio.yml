@@ -1,0 +1,32 @@
+name: Publicar PWA FA → Nuvio
+
+# Publica en GitHub Pages solo la carpeta fa2nuvio/ (nada más del repo).
+on:
+  push:
+    branches: [main]
+    paths: ["fa2nuvio/**", ".github/workflows/pages-fa2nuvio.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: fa2nuvio
+      - id: deployment
+        uses: actions/deploy-pages@v4
