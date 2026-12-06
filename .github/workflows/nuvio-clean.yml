@@ -119,7 +119,10 @@ jobs:
           # --- Catálogos que existen de verdad (manifest de cada addon instalado) ---
           : > "$W/catalogos.jsonl"
           while IFS=$'\t' read -r P URL; do
-            M=$(curl -fsS --max-time 30 "$URL") || { echo "::error::No se pudo leer un manifest del perfil $P; se aborta para no borrar nada por error."; exit 1; }
+            # Nuvio guarda la URL base del addon (sin /manifest.json); se normaliza por si acaso
+            MURL="${URL%/}"; MURL="${MURL%/manifest.json}/manifest.json"
+            M=$(curl -fsS --max-time 30 "$MURL") && jq -e 'type == "object" and has("id")' <<<"$M" >/dev/null 2>&1 \
+              || { echo "::error::No se pudo leer el manifest de un addon del perfil $P ($(cut -d/ -f3 <<<"$URL")); se aborta para no borrar nada por error."; exit 1; }
             jq -c --argjson p "$P" '{p:$p, id:.id, cats:[.catalogs[]? | {type, id}]}' <<<"$M" >> "$W/catalogos.jsonl"
           done < <(jq -r --argjson need "$(for P in $PROFILES; do addon_source "$P"; done | sort -nu | jq -sc .)" \
                      '.[] | select(.profile_id as $p | $need | index($p)) | [.profile_id, .url] | @tsv' "$W/addons.json")
