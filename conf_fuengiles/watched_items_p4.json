@@ -1,5 +1,77 @@
 [
   {
+    "content_id": "tt1327801",
+    "content_type": "series",
+    "created_at": "2026-12-06T13:53:38.04505+00:00",
+    "episode": 6,
+    "id": "a737e9c0-6316-46ba-a93a-10516179dfe1",
+    "profile_id": 4,
+    "season": 1,
+    "title": "Glee",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796565217643
+  },
+  {
+    "content_id": "tt1327801",
+    "content_type": "series",
+    "created_at": "2026-12-06T12:49:35.094176+00:00",
+    "episode": 5,
+    "id": "2425510b-ed8a-4ae6-8137-bb8e9848c867",
+    "profile_id": 4,
+    "season": 1,
+    "title": "Glee",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796561374753
+  },
+  {
+    "content_id": "tt1327801",
+    "content_type": "series",
+    "created_at": "2026-12-06T12:16:30.669302+00:00",
+    "episode": 4,
+    "id": "65bfc744-88bb-405c-95f7-992f210927e0",
+    "profile_id": 4,
+    "season": 1,
+    "title": "Glee",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796559390327
+  },
+  {
+    "content_id": "tt1327801",
+    "content_type": "series",
+    "created_at": "2026-12-06T11:12:58.445326+00:00",
+    "episode": 3,
+    "id": "2656794c-1494-4336-a728-609dd9974301",
+    "profile_id": 4,
+    "season": 1,
+    "title": "Glee",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796555578087
+  },
+  {
+    "content_id": "tt1327801",
+    "content_type": "series",
+    "created_at": "2026-12-06T10:12:25.204137+00:00",
+    "episode": 2,
+    "id": "b4c6e13d-b077-4e4a-8f99-e3b8232e851e",
+    "profile_id": 4,
+    "season": 1,
+    "title": "Glee",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796551944897
+  },
+  {
+    "content_id": "tt1327801",
+    "content_type": "series",
+    "created_at": "2026-12-06T09:13:40.395529+00:00",
+    "episode": 1,
+    "id": "e1770183-83e6-4c83-be34-000ed6d11411",
+    "profile_id": 4,
+    "season": 1,
+    "title": "Glee",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796548420092
+  },
+  {
     "content_id": "tt0121955",
     "content_type": "series",
     "created_at": "2026-12-05T00:57:55.705867+00:00",
