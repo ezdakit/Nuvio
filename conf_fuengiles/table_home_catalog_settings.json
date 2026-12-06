@@ -14,6 +14,7 @@
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
+          "key": "community.pelis.spanish.4d38acc56b1d:movie:new-movies",
           "order": 0,
           "type": "movie"
         },
@@ -24,6 +25,7 @@
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
+          "key": "community.pelis.spanish.4d38acc56b1d:movie:added-movies",
           "order": 1,
           "type": "movie"
         },
@@ -34,6 +36,7 @@
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
+          "key": "community.pelis.spanish.4d38acc56b1d:series:new-series",
           "order": 2,
           "type": "series"
         },
@@ -44,6 +47,7 @@
           "custom_title": "",
           "enabled": true,
           "is_collection": false,
+          "key": "community.pelis.spanish.4d38acc56b1d:series:added-series",
           "order": 3,
           "type": "series"
         },
@@ -54,6 +58,7 @@
           "custom_title": "",
           "enabled": true,
           "is_collection": true,
+          "key": "collection_ca5a537c-0824-5184-9e71-965ebfe44469",
           "order": 4,
           "type": ""
         },
@@ -64,6 +69,7 @@
           "custom_title": "",
           "enabled": false,
           "is_collection": false,
+          "key": "com.linvo.cinemeta:movie:top",
           "order": 5,
           "type": "movie"
         },
@@ -74,6 +80,7 @@
           "custom_title": "",
           "enabled": false,
           "is_collection": false,
+          "key": "com.linvo.cinemeta:series:top",
           "order": 6,
           "type": "series"
         },
@@ -84,6 +91,7 @@
           "custom_title": "",
           "enabled": false,
           "is_collection": false,
+          "key": "com.linvo.cinemeta:movie:year",
           "order": 7,
           "type": "movie"
         },
@@ -94,6 +102,7 @@
           "custom_title": "",
           "enabled": false,
           "is_collection": false,
+          "key": "com.linvo.cinemeta:series:year",
           "order": 8,
           "type": "series"
         },
@@ -104,6 +113,7 @@
           "custom_title": "",
           "enabled": false,
           "is_collection": false,
+          "key": "com.linvo.cinemeta:movie:imdbRating",
           "order": 9,
           "type": "movie"
         },
@@ -114,6 +124,7 @@
           "custom_title": "",
           "enabled": false,
           "is_collection": false,
+          "key": "com.linvo.cinemeta:series:imdbRating",
           "order": 10,
           "type": "series"
         },
@@ -124,6 +135,7 @@
           "custom_title": "",
           "enabled": false,
           "is_collection": false,
+          "key": "com.linvo.cinemeta:series:last-videos",
           "order": 11,
           "type": "series"
         },
@@ -134,6 +146,7 @@
           "custom_title": "",
           "enabled": false,
           "is_collection": false,
+          "key": "com.linvo.cinemeta:series:calendar-videos",
           "order": 12,
           "type": "series"
         },
@@ -162,7 +175,7 @@
       ],
       "show_catalog_type": true
     },
-    "updated_at": "2026-12-06T00:43:53.517067+00:00",
+    "updated_at": "2026-12-06T00:50:21.02551+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
