@@ -1,6 +1,6 @@
 # Nuvio
 
-Copia de seguridad y mantenimiento de la configuración de una cuenta de [Nuvio](https://nuvio.tv) mediante GitHub Actions y la API de la nube de Nuvio (`https://api.nuvio.tv`).
+Copia de seguridad y mantenimiento de la configuración de una cuenta de [Nuvio](https://nuvio.tv) mediante GitHub Actions y la API de la nube de Nuvio (`https://api.nuvio.tv`). Incluye también **IMDB2nuvio**, una app para el móvil que añade títulos a la biblioteca de un perfil compartiendo su ficha de IMDb.
 
 ## Qué incluye
 
@@ -11,6 +11,8 @@ Copia de seguridad y mantenimiento de la configuración de una cuenta de [Nuvio]
 | `.github/workflows/nuvio-clean.yml` | **Limpiar configuración Nuvio**: quita restos de addons y colecciones que ya no existen. |
 | `.github/workflows/nuvio-clone-settings.yml` | **Copiar ajustes entre perfiles**: copia los ajustes del perfil principal a los demás perfiles. |
 | `.github/workflows/nuvio-copy-to-account.yml` | **Copiar perfil principal a otra cuenta**: copia el perfil principal de esta cuenta al perfil principal de la cuenta de otra persona. |
+| `.github/workflows/pages-imdb2nuvio.yml` | **Publicar PWA IMDB2nuvio**: publica la carpeta `imdb2nuvio/` en GitHub Pages cada vez que cambia. |
+| `imdb2nuvio/` | **IMDB2nuvio**: la app web (PWA) para el móvil. Ver [IMDB2nuvio](#6-imdb2nuvio-app-para-el-móvil). |
 | `cleanup/` | Filtros `jq` que usa el workflow de limpieza. |
 | `portadas/generos/` | Imágenes de portada de las colecciones por género. Las colecciones de Nuvio las enlazan por su URL pública (`raw.githubusercontent.com/.../portadas/generos/<género>.png`), por eso el repo es público. Si se renombra o borra una, la colección se queda sin portada. |
 | `conf_fuengiles/` | El backup: ficheros JSON legibles, con los secretos ofuscados. |
@@ -162,6 +164,34 @@ No copia biblioteca, progreso, historial, Trakt, pistas recordadas, ni tus clave
 - **El resto** se copia tal cual. Si alguna URL lleva un token propio, el log lo avisa.
 
 Si la cuenta de destino aún no tiene perfiles, se crea el perfil principal.
+
+### 6. IMDB2nuvio (app para el móvil)
+
+App web instalable (PWA) para Android que añade una película o serie a la biblioteca de un perfil de Nuvio desde el menú **Compartir** de IMDb.
+
+**Dirección:** https://ezdakit.github.io/Nuvio/
+
+**Instalación:** abre la dirección en Chrome del móvil → menú ⋮ → **Instalar app**. La primera vez pide el email y la contraseña de Nuvio. La contraseña no se guarda: solo la sesión, en el propio móvil. En **Ajustes** se elige el perfil por defecto y se puede cerrar la sesión.
+
+**Uso:**
+
+1. En FilmAffinity, sigue el enlace a JustWatch y, desde ahí, el de IMDb (o abre la ficha de IMDb directamente).
+2. En IMDb pulsa **Compartir** y elige **IMDB2nuvio**.
+3. La app muestra la ficha (póster, título, año, géneros y sinopsis en español) con el perfil por defecto, que se puede cambiar. Avisa si el título ya está en la biblioteca de ese perfil.
+4. **Añadir a la biblioteca**. Si se comparte un episodio, se añade la serie.
+
+También se puede pegar un enlace de IMDb en la pantalla principal o buscar por título en TMDB. Los enlaces de FilmAffinity se aceptan, pero solo se identifican solos si Wikidata conoce su ID (pocos títulos recientes); si no, la app abre el buscador.
+
+**Cómo funciona:**
+
+- Todo corre en el móvil, sin servidor propio. GitHub Pages solo sirve los ficheros de `imdb2nuvio/`; nada más del repo se publica en esa dirección.
+- El ID de IMDb (`tt…`) sale de la URL compartida. Con él, TMDB da los datos de la ficha en español.
+- El título se guarda con la misma función y el mismo formato que la app de Nuvio (`sync_push_library_items`): ID de IMDb, tipo, nombre, póster, fondo, logo, sinopsis, año, nota y géneros.
+- Después de añadir, relee la biblioteca para confirmar que el título está. Si faltara algún título que estaba antes, lo vuelve a guardar y lo avisa.
+- Solo escribe en la biblioteca de Nuvio, nunca en Trakt.
+- Lleva en el código la clave pública (`anon`) de Nuvio, la misma que usa su web, y una clave de TMDB de una cuenta dedicada a esta app. Ninguna de las dos da acceso a la cuenta sin login.
+
+**Actualizaciones:** cualquier cambio en `imdb2nuvio/` se publica solo con el workflow **Publicar PWA IMDB2nuvio**, y la app carga siempre la última versión al abrirse. Si se cambia el nombre de la app, hay que desinstalarla y volver a instalarla para que Android actualice el menú Compartir.
 
 ## Cómo guarda Nuvio la configuración
 
