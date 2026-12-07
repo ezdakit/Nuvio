@@ -210,7 +210,7 @@ App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Ti
 - Cómo se identifica cada enlace:
   - **IMDb y TMDB:** el enlace lleva el ID, así que es exacto. Si se comparte un episodio, se añade la serie.
   - **FilmAffinity:** Wikidata si conoce la ficha; si no, abre el buscador.
-  - **Trakt, Letterboxd y JustWatch:** el enlace solo lleva el título (y a veces el año). Si TMDB da una coincidencia clara, va directo a la ficha; si no, abre el buscador con el título ya escrito. Los enlaces cortos de Letterboxd (`boxd.it`) no llevan título: se usa el texto compartido si lo trae.
+  - **Trakt, Letterboxd y JustWatch:** el enlace solo lleva el título (y a veces el año). Si TMDB da una coincidencia clara, va directo a la ficha; si no, abre el buscador con el título ya escrito. Los enlaces cortos de Letterboxd (`boxd.it`) no llevan título: se usa el texto compartido si lo trae; si no, la app lo avisa (indica copiar el enlace largo `letterboxd.com/film/…`) y abre el buscador por título.
 - La ficha de confirmación muestra póster, título, año, géneros y sinopsis en español y el perfil activo en el que se añadirá, y avisa si ya está en su biblioteca.
 
 **Cómo funciona:**

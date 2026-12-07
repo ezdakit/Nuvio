@@ -930,6 +930,11 @@ function viewAdd() {
 async function handleSlug(link) {
   setSection('anadir');
   current.faId = null;
+  if (link.short && !link.query) {
+    // Enlace corto de Letterboxd sin texto: no hay forma de saber qué película es.
+    showMsg('Los enlaces cortos de Letterboxd (boxd.it) no incluyen el título. Abre la película en la web de Letterboxd y copia el enlace largo (letterboxd.com/film/…), o búscala aquí por título:', 'info');
+    return viewSearch('');
+  }
   if (!link.query) { showMsg(`Ese enlace de ${link.service} no trae el título. Búscalo por título:`, 'info'); return viewSearch(''); }
   loading('Buscando la ficha…');
   try {
@@ -942,7 +947,9 @@ async function handleSlug(link) {
     const clear = top && (norm(top.title || top.name) === q || norm(top.original_title || top.original_name) === q) &&
       (res.length === 1 || link.year || norm((res[1].title || res[1].name)) !== q);
     if (clear) return viewConfirm({ type: link.type, id: String(top.id) });
-    showMsg(`Elige el título correcto (enlace de ${link.service}):`, 'info');
+    showMsg(link.short
+      ? 'El enlace corto de Letterboxd no incluye el título; he buscado por el texto compartido. Elige el correcto:'
+      : `Elige el título correcto (enlace de ${link.service}):`, 'info');
     viewSearch(link.query);
   } catch (e) { onError(e); }
 }
