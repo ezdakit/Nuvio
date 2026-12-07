@@ -119,6 +119,23 @@ const SERVICES = [
   { id: 'letterboxd', name: 'Letterboxd', url: 'https://letterboxd.com/', domain: 'letterboxd.com' },
   { id: 'justwatch', name: 'JustWatch', url: 'https://www.justwatch.com/es', domain: 'justwatch.com' },
 ];
+// Mejor enlace posible a la ficha en cada servicio, según los datos que se tengan.
+function serviceUrl(id, { title = '', original, type = 'movie', imdb, tmdb } = {}) {
+  const q = encodeURIComponent(title);
+  const latinOrig = original && isLatin(original) ? original : title;
+  switch (id) {
+    case 'imdb': return imdb ? `https://www.imdb.com/title/${imdb}/` : `https://www.imdb.com/find/?q=${encodeURIComponent(latinOrig)}`;
+    case 'tmdb': return tmdb ? `https://www.themoviedb.org/${type === 'movie' ? 'movie' : 'tv'}/${tmdb}` : `https://www.themoviedb.org/search?query=${q}`;
+    case 'filmaffinity': return faSearchUrl(title);
+    case 'trakt': return `https://app.trakt.tv/search?q=${encodeURIComponent(imdb || latinOrig)}`;
+    case 'letterboxd':
+      if (type === 'movie' && imdb) return `https://letterboxd.com/imdb/${imdb}/`;
+      if (type === 'movie' && tmdb) return `https://letterboxd.com/tmdb/${tmdb}/`;
+      return `https://letterboxd.com/search/${encodeURIComponent(latinOrig)}/`;
+    case 'justwatch': return `https://www.justwatch.com/es/buscar?q=${q}`;
+  }
+  return '#';
+}
 const favicon = domain => `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
 
 // Lee un enlace (o el texto compartido) y dice qué ficha es.
@@ -803,8 +820,9 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
         </div>
       </div>
       <p class="overview" id="ov">${esc(meta.description || '')}</p>
-      <a class="primary disabled" id="fa" target="_blank" rel="noopener">Buscando en FilmAffinity…</a>
-      <a class="secondary hidden" id="faOrig" target="_blank" rel="noopener"></a>
+      <p class="sheet-label">Ver en</p>
+      <div class="services" id="openIn">${SERVICES.map(sv => `
+        <a class="service" data-sv="${sv.id}" target="_blank" rel="noopener" href="${esc(serviceUrl(sv.id, { title: meta.name, type: meta.type === 'movie' ? 'movie' : 'tv', imdb: (String(meta.id).match(/^tt\d+/) || [])[0] }))}"><img src="${favicon(sv.domain)}" alt=""><span>${esc(sv.name)}</span></a>`).join('')}</div>
       <button class="secondary hidden" id="recs">Si te gustó esta…</button>
       ${mode === 'library' ? `
       ${(store.get('profiles') || []).length > 1 ? `
@@ -826,7 +844,7 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
   document.getElementById('close').onclick = closeSheet;
   document.getElementById('x').onclick = closeSheet;
   if (opts.back) document.getElementById('sback').onclick = opts.back.fn;
-  const $fa = document.getElementById('fa');
+  const $fa = document.getElementById('openIn');
   const $st = document.getElementById('libStatus');
   if (mode === 'library') { setupRemove(meta, profile); setupTransfer(meta, profile); }
 
@@ -857,20 +875,15 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
     $r.classList.remove('hidden');
     $r.onclick = () => openRecommendations(ref, title, () => openItemSheet(meta, mode, opts));
   }
-  try {
-    const { url, direct } = await filmAffinityUrl({ imdb, title });
-    if (!$sheet.contains($fa)) return;
-    $fa.href = url;
-    $fa.textContent = direct ? 'Abrir en FilmAffinity' : 'Buscar en FilmAffinity';
-    $fa.classList.remove('disabled');
-    // Segunda opción: título original, si es distinto y en alfabeto latino.
-    if (!direct && original && original.toLowerCase() !== title.toLowerCase() && isLatin(original)) {
-      const $o = document.getElementById('faOrig');
-      $o.href = faSearchUrl(original);
-      $o.textContent = `Buscar «${original}» en FilmAffinity`;
-      $o.classList.remove('hidden');
-    }
-  } catch { $fa.textContent = 'FilmAffinity no disponible'; }
+  // Enlaces "Ver en" con los IDs ya resueltos (ficha exacta donde se puede).
+  const links = { title, original, type: ref?.type || (meta.type === 'movie' ? 'movie' : 'tv'), imdb, tmdb: ref?.id };
+  $fa.querySelectorAll('.service').forEach(a => { a.href = serviceUrl(a.dataset.sv, links); });
+  const $lb = $fa.querySelector('[data-sv="letterboxd"]');
+  if (links.type !== 'movie' && $lb) { $lb.classList.add('na'); $lb.title = 'Letterboxd solo tiene películas'; }
+  // FilmAffinity: ficha directa si Wikidata la conoce.
+  filmAffinityUrl({ imdb, title }).then(({ url }) => {
+    const $f = $fa.querySelector('[data-sv="filmaffinity"]'); if ($f) $f.href = url;
+  }).catch(() => {});
   if (mode === 'library') return;
   // Añadir a la biblioteca del perfil activo sin salir de la ficha (el catálogo sigue debajo).
   const $add = document.getElementById('add');

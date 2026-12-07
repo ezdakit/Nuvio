@@ -169,7 +169,7 @@ Si la cuenta de destino aún no tiene perfiles, se crea el perfil principal.
 
 App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Tiene un menú inferior con estas secciones (para añadir una nueva: una entrada en `SECTIONS` de `minuvio/app.js` y su función de vista):
 
-- **Catálogos**: los catálogos de la pantalla de inicio del perfil elegido, en el mismo orden y con los mismos nombres que en Nuvio. Al tocar un título se abre su ficha (en las series, con el número de temporadas y episodios y si está en emisión o finalizada) con el botón **FilmAffinity** y, debajo, **Añadir a la biblioteca** (del perfil activo). Se añade sin salir de la ficha, y al cerrarla se vuelve al mismo catálogo y posición.
+- **Catálogos**: los catálogos de la pantalla de inicio del perfil elegido, en el mismo orden y con los mismos nombres que en Nuvio. Al tocar un título se abre su ficha (en las series, con el número de temporadas y episodios y si está en emisión o finalizada) con la sección **Ver en** (ver más abajo) y **Añadir a la biblioteca** (del perfil activo). Se añade sin salir de la ficha, y al cerrarla se vuelve al mismo catálogo y posición.
 - **Biblioteca**: la biblioteca del perfil activo, en dos filas (Series y Películas). Al tocar un título se abre su ficha con **FilmAffinity** y **Quitar de la biblioteca**.
 - **Historial**: lo que ha visto el perfil activo, según el historial que guarda Nuvio.
 - **Añadir**: añade a la biblioteca del perfil activo una película o serie a partir de su enlace de IMDb, TMDB, FilmAffinity, Trakt, Letterboxd o JustWatch (pegándolo o compartiéndolo), o buscándola por título.
@@ -185,7 +185,13 @@ App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Ti
 
 - Lee de Nuvio los addons del perfil (o los del principal, si el perfil tiene "Usar addons principales") y su pantalla de inicio; después pide cada catálogo directamente al addon, como hace la app. **Ver todas ›**, al final del título de cada fila, muestra el catálogo completo, con **Cargar más** si el addon lo admite.
 - Solo salen los catálogos de addons visibles en el inicio. Las colecciones (plataformas y géneros) no salen todavía: son búsquedas de TMDB que monta la propia app de Nuvio.
-- **FilmAffinity:** si Wikidata conoce la ficha de FilmAffinity del título (por su ID de IMDb), el botón abre la ficha directamente. Si no, abre el buscador de FilmAffinity con el título en español, que salta directo a la ficha cuando solo hay una coincidencia. Si el título original es distinto y está en alfabeto latino, hay un segundo botón para buscar por él (los títulos en coreano, japonés, ruso… no se ofrecen porque FilmAffinity no los encuentra).
+- **Ver en:** en todas las fichas (Catálogos, Biblioteca, Historial y recomendaciones) hay 6 iconos para abrir el título en **IMDb, TMDB, FilmAffinity, Trakt, Letterboxd o JustWatch**, de la mejor forma posible con los datos que se tienen:
+  - **IMDb y TMDB:** la ficha exacta (por su ID).
+  - **Letterboxd:** la ficha exacta de la película (por el ID de IMDb o TMDB). Solo tiene películas: en las series aparece atenuado y abre su buscador.
+  - **Trakt:** su buscador con el ID de IMDb, que devuelve un único resultado (su web nueva no admite enlaces directos por ID).
+  - **FilmAffinity:** la ficha directa si Wikidata la conoce; si no, su buscador con el título en español (salta a la ficha cuando solo hay una coincidencia).
+  - **JustWatch:** su buscador con el título en español; útil para ver qué episodios hay en cada plataforma.
+  - Android decide si se abre la app del servicio (si está instalada y vinculada a su web) o el navegador.
 
 **Biblioteca:**
 
