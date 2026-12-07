@@ -774,6 +774,14 @@ async function viewCatalog(key) {
 }
 
 // ---------- Ficha de un título del catálogo (hoja inferior) ----------
+// Aviso de resultado dentro de la ficha: recuadro de color y siempre a la vista.
+function sheetStatus($el, text, kind = 'info') {
+  if (!$el) return;
+  if (kind === 'progress') { $el.className = 'muted center'; $el.textContent = text; return; }
+  $el.className = `msg ${kind} sheet-msg`;
+  $el.textContent = text;
+  $el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
 function closeSheet() { $sheet.classList.add('hidden'); $sheet.innerHTML = ''; }
 $sheet.addEventListener('click', ev => { if (ev.target === $sheet) closeSheet(); });
 
@@ -867,22 +875,22 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
   // Añadir a la biblioteca del perfil activo sin salir de la ficha (el catálogo sigue debajo).
   const $add = document.getElementById('add');
   if (!info) { $add.textContent = 'No se puede añadir (sin ficha en TMDB)'; return; }
-  $st.textContent = 'Comprobando la biblioteca…';
+  sheetStatus($st, 'Comprobando la biblioteca…', 'progress');
   try {
     const lib = await getLibrary(profile);
     if (!$sheet.contains($add)) return;
     const there = lib.some(x => x.content_id === info.item.content_id);
-    $st.textContent = there ? `✓ Ya está en la biblioteca de ${profileName(profile)}.` : '';
+    if (there) sheetStatus($st, `✓ Ya está en la biblioteca de ${profileName(profile)}.`, 'info'); else sheetStatus($st, '', 'progress');
     $add.disabled = there;
-  } catch (e) { $st.textContent = e.message; if (e instanceof NeedLogin) return onError(e); }
+  } catch (e) { sheetStatus($st, e.message, 'err'); if (e instanceof NeedLogin) return onError(e); }
   $add.onclick = async () => {
-    $add.disabled = true; $st.textContent = 'Añadiendo…';
+    $add.disabled = true; sheetStatus($st, 'Añadiendo…', 'progress');
     try {
       const res = await addToLibrary(profile, { ...info.item, added_at: Date.now() });
-      $st.textContent = `✓ Añadido a la biblioteca de ${profileName(profile)}.` +
-        (res.restored ? ` (Faltaban ${res.restored} títulos y se han vuelto a guardar.)` : '');
+      sheetStatus($st, `✓ Añadido a la biblioteca de ${profileName(profile)}.` +
+        (res.restored ? ` (Faltaban ${res.restored} títulos y se han vuelto a guardar.)` : ''), 'ok');
     } catch (e) {
-      $st.textContent = e.message; $add.disabled = false;
+      sheetStatus($st, e.message, 'err'); $add.disabled = false;
       if (e instanceof NeedLogin) onError(e);
     }
   };
@@ -898,16 +906,16 @@ function setupRemove(meta, profile) {
   document.getElementById('yes').onclick = async () => {
     const $yes = document.getElementById('yes');
     $yes.disabled = true; document.getElementById('no').disabled = true;
-    $st.textContent = 'Quitando…';
+    sheetStatus($st, 'Quitando…', 'progress');
     try {
       const res = await removeFromLibrary(profile, { content_id: meta.id, content_type: meta.libType || meta.type });
       $box.classList.add('hidden');
-      $st.textContent = `✓ Quitado de la biblioteca de ${profileName(profile)}.` +
-        (res.restored ? ` (Faltaban ${res.restored} títulos más y se han vuelto a guardar.)` : '');
+      sheetStatus($st, `✓ Quitado de la biblioteca de ${profileName(profile)}.` +
+        (res.restored ? ` (Faltaban ${res.restored} títulos más y se han vuelto a guardar.)` : ''), 'ok');
       onLibraryItemRemoved(meta.id);
       document.getElementById('xferBtns')?.classList.add('hidden');
     } catch (e) {
-      $st.textContent = e.message; $yes.disabled = false; document.getElementById('no').disabled = false;
+      sheetStatus($st, e.message, 'err'); $yes.disabled = false; document.getElementById('no').disabled = false;
       if (e instanceof NeedLogin) onError(e);
     }
   };
@@ -927,7 +935,7 @@ function setupTransfer(meta, profile) {
   const item = () => ({ ...slim(meta.lib || {}), content_id: meta.id, content_type: meta.libType || meta.type, added_at: Date.now() });
 
   const pick = move => {
-    $btns.classList.add('hidden'); $rm.classList.add('hidden'); $st.textContent = '';
+    $btns.classList.add('hidden'); $rm.classList.add('hidden'); sheetStatus($st, '', 'progress');
     $box.innerHTML = `
       <p style="margin:0 0 8px">${move ? 'Mover' : 'Copiar'} <b>${esc(meta.name)}</b> a la biblioteca de:</p>
       <div class="profile-list">${others.map(p => `
@@ -952,7 +960,7 @@ function setupTransfer(meta, profile) {
   };
   const run = async (move, dest) => {
     $box.querySelectorAll('button').forEach(b => { b.disabled = true; });
-    $st.textContent = move ? 'Moviendo…' : 'Copiando…';
+    sheetStatus($st, move ? 'Moviendo…' : 'Copiando…', 'progress');
     try {
       const destLib = await pullLibrary(dest);
       const already = destLib.some(x => x.content_id === meta.id);
@@ -964,13 +972,13 @@ function setupTransfer(meta, profile) {
       }
       $box.classList.add('hidden'); $box.innerHTML = '';
       const where = profileName(dest), from = profileName(profile);
-      $st.textContent = (move
+      sheetStatus($st, (move
         ? (already ? `✓ Ya estaba en ${where}; quitado de ${from}.` : `✓ Movido de ${from} a ${where}.`)
-        : (already ? `Ya estaba en la biblioteca de ${where}.` : `✓ Copiado a la biblioteca de ${where}.`)) +
-        (restored ? ` (Faltaban ${restored} títulos y se han vuelto a guardar.)` : '');
+        : (already ? `Ya estaba en la biblioteca de ${where}; no se ha copiado de nuevo.` : `✓ Copiado a la biblioteca de ${where}.`)) +
+        (restored ? ` (Faltaban ${restored} títulos y se han vuelto a guardar.)` : ''), already && !move ? 'info' : 'ok');
       if (!move) { $btns.classList.remove('hidden'); $rm.classList.remove('hidden'); }
     } catch (e) {
-      $st.textContent = e.message; reset();
+      sheetStatus($st, e.message, 'err'); reset();
       if (e instanceof NeedLogin) onError(e);
     }
   };
