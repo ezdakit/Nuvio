@@ -119,7 +119,6 @@ const SERVICES = [
   { id: 'letterboxd', name: 'Letterboxd', url: 'https://letterboxd.com/', domain: 'letterboxd.com' },
   { id: 'justwatch', name: 'JustWatch', url: 'https://www.justwatch.com/es', domain: 'justwatch.com' },
 ];
-const jwSlug = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // Mejor enlace posible a la ficha en cada servicio, según los datos que se tengan.
 function serviceUrl(id, { title = '', original, type = 'movie', imdb, tmdb } = {}) {
   const q = encodeURIComponent(title);
@@ -133,9 +132,9 @@ function serviceUrl(id, { title = '', original, type = 'movie', imdb, tmdb } = {
       if (type === 'movie' && imdb) return `https://letterboxd.com/imdb/${imdb}/`;
       if (type === 'movie' && tmdb) return `https://letterboxd.com/tmdb/${tmdb}/`;
       return `https://letterboxd.com/search/${encodeURIComponent(latinOrig)}/`;
-    // Ficha directa: JustWatch forma la dirección con el título en español (acierta en la mayoría;
-    // en estrenos o títulos repetidos puede no existir, y entonces se usa su lupa con el título copiado).
-    case 'justwatch': return `https://www.justwatch.com/es/${type === 'movie' ? 'pelicula' : 'serie'}/${jwSlug(title)}`;
+    // Página de búsqueda con el título en español. Si el título no sale entre los resultados
+    // (ordena por popularidad), al tocar su lupa las sugerencias lo muestran el primero.
+    case 'justwatch': return `https://www.justwatch.com/es/buscar?q=${q}`;
   }
   return '#';
 }
@@ -891,8 +890,6 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
   filmAffinityUrl({ imdb, title }).then(({ url, direct }) => { if ($f) $f.href = url; faDirect = direct; }).catch(() => {});
   let english = null;
   if (ref) tmdb(`${ref.type}/${ref.id}`, { language: 'en-US' }).then(d => { english = d.title || d.name || null; }).catch(() => {});
-  const $jw = $fa.querySelector('[data-sv="justwatch"]');
-  if ($jw) $jw.onclick = ev => { ev.preventDefault(); showJwNotice($jw.href, title); };
   if ($f) $f.onclick = ev => {
     const en = english || (original && isLatin(original) ? original : null);
     if (faDirect || !en || norm(en) === norm(title)) return; // ficha directa o mismo título: se abre sin más
@@ -954,15 +951,6 @@ function showFaNotice(url, title, english) {
     <p style="margin:0 0 8px">Se buscará en FilmAffinity por el título en castellano: <b>«${esc(title)}»</b>.</p>
     <p style="margin:0 0 10px">Si no aparece, pega en su buscador el título en inglés, que se copiará al portapapeles: <b>«${esc(english)}»</b>.</p>` });
 }
-function showJwNotice(url, title) {
-  showOpenNotice({
-    url, copy: title, service: 'JustWatch', goLabel: 'Abrir ficha',
-    alt: { label: 'Buscar en JustWatch', url: `https://www.justwatch.com/es/buscar?q=${encodeURIComponent(title)}` },
-    html: `
-    <p style="margin:0 0 8px"><b>Abrir ficha</b> va directo a la ficha de JustWatch (falla en algunos estrenos: «404 page not found»).</p>
-    <p style="margin:0 0 10px">Si falla, ciérrala y pulsa <b>Buscar en JustWatch</b>: toca su lupa y pega el título, que se copiará al portapapeles: <b>«${esc(title)}»</b>.</p>` });
-}
-
 // Quitar de la biblioteca, con confirmación dentro de la ficha.
 function setupRemove(meta, profile) {
   const $rm = document.getElementById('remove');
