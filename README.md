@@ -205,7 +205,7 @@ App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Ti
 **Añadir:**
 
 - La pantalla muestra los servicios admitidos con su logo (al pulsarlo se abre su web o app): **IMDb, TMDB, FilmAffinity, Trakt, Letterboxd y JustWatch**. Se pega el enlace de la ficha y se pulsa **Añadir**.
-- También se puede compartir desde la web o app de esos servicios con **Compartir → MiNuvio**. En la web móvil de IMDb hay que usar el menú del navegador (⋮ → Compartir): el icono de compartir de la propia IMDb solo ofrece redes sociales.
+- También se puede compartir con **Compartir → MiNuvio**: desde la app del servicio o, si se usa su web, desde el menú del navegador (⋮ → Compartir). En las webs conviene usar siempre el menú del navegador y no los iconos de compartir de la propia página, que suelen ofrecer solo redes sociales (es el caso de IMDb).
 - **Buscar por título** busca en TMDB sin necesidad de enlace.
 - Cómo se identifica cada enlace:
   - **IMDb y TMDB:** el enlace lleva el ID, así que es exacto. Si se comparte un episodio, se añade la serie.

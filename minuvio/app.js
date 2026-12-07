@@ -911,7 +911,7 @@ function viewAdd() {
         <a class="service" href="${sv.url}" target="_blank" rel="noopener"><img src="${favicon(sv.domain)}" alt="">${esc(sv.name)}</a>`).join('')}</div>
       <input id="paste" placeholder="Pega aquí el enlace" inputmode="url" autocomplete="off">
       <button class="primary" id="go">Añadir</button>
-      <p class="muted" style="margin:14px 0 0">O compártelo desde su web o app con <b>Compartir → MiNuvio</b>. En la web de IMDb, usa el menú del navegador (⋮ → Compartir).</p>
+      <p class="muted" style="margin:14px 0 0">O compártelo con <b>Compartir → MiNuvio</b>: desde la app del servicio o, si usas su web, desde el menú del navegador (⋮ → Compartir).</p>
     </div>
     <button class="secondary" id="manual">Buscar por título</button>`);
   const go = () => {
