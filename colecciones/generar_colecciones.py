@@ -33,6 +33,9 @@ PLATAFORMAS = [
 # Tiendas de alquiler/compra: Apple TV Store, Google Play, Amazon Video, Rakuten TV, Microsoft Store
 TIENDAS = ("Alquiler/Compra", "2|3|10|35|68", "🛒", "704e4ace-b741-529b-b18f-4bb9c454addf")
 MIN_VOTOS_TIENDAS = {"MOVIE": 50, "TV": 20}   # evita cortos y títulos residuales en las tiendas
+# Primera fila de cada género con todo lo disponible en España (plataformas, tiendas y "Otras"),
+# sin separar por servicio. Pon None para quitarla.
+FILA_TODAS = "Lo más popular"
 MIN_VOTOS_GENEROS = 10                        # mínimo en las pestañas de plataformas y "Otras" de los géneros
 # "Otras" (solo en géneros): otros servicios de España que no estén en las plataformas ni en las tiendas:
 # Movistar Plus, SkyShowtime, Atresplayer, Mitele, Pluto TV, MUBI, FlixOlé, Crunchyroll,
@@ -74,6 +77,7 @@ ID_PLATAFORMAS = "ca5a537c-0824-5184-9e71-965ebfe44469"
 NS = uuid.UUID("6ba7b811-9dad-11d1-80b4-00c04fd430c8")
 uid = lambda s: str(uuid.uuid5(NS, "nuvio-fuengiles/" + s))
 EXCLUIR = "|".join(p[1] for p in PLATAFORMAS) + "|" + TIENDAS[1]
+TODOS = EXCLUIR + "|" + OTRAS
 
 
 def fuente(media, titulo, orden, **filtros):
@@ -116,7 +120,11 @@ def plataformas():
 def generos(titulo, media, tabla):
     carpetas = []
     for nombre, g, portada in tabla:
-        fuentes = [fuente(media, plat, "popularity.desc", withGenres=g, withWatchProviders=prov,
+        fuentes = []
+        if FILA_TODAS:
+            fuentes.append(fuente(media, FILA_TODAS, "popularity.desc", withGenres=g,
+                                  withWatchProviders=TODOS, voteCountGte=MIN_VOTOS_GENEROS))
+        fuentes += [fuente(media, plat, "popularity.desc", withGenres=g, withWatchProviders=prov,
                           voteCountGte=MIN_VOTOS_GENEROS)
                    for plat, prov, _, _ in PLATAFORMAS]
         fuentes.append(fuente(media, TIENDAS[0], "popularity.desc", withGenres=g,
