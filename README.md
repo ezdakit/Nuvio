@@ -6,7 +6,7 @@ Copia de seguridad y mantenimiento de la configuración de una cuenta de [Nuvio]
 
 | Ruta | Qué es |
 |---|---|
-| `.github/workflows/nuvio-backup.yml` | **Backup Nuvio**: descarga toda la configuración de la cuenta al repo. Se ejecuta cada día a las 05:00 UTC y también a mano. |
+| `.github/workflows/nuvio-backup.yml` | **Backup Nuvio**: descarga toda la configuración de la cuenta al repo. Lo lanza cada mañana la revisión diaria programada en Claude (no tiene cron en GitHub) y también se puede lanzar a mano. |
 | `.github/workflows/nuvio-restore.yml` | **Nuvio restore**: vuelve a subir a Nuvio un backup del repo. |
 | `.github/workflows/nuvio-clean.yml` | **Limpiar configuración Nuvio**: quita restos de addons y colecciones que ya no existen. |
 | `.github/workflows/nuvio-clone-settings.yml` | **Copiar ajustes entre perfiles**: copia los ajustes del perfil principal a los demás perfiles. |
@@ -59,7 +59,7 @@ Recomendación: lanza **Backup Nuvio** a mano antes de cualquier cambio importan
 
 ### 1. Backup Nuvio
 
-Se ejecuta solo cada día. Para lanzarlo a mano no hace falta rellenar nada. La opción `discover` lista en el log las funciones y tablas que expone la API, y solo sirve para investigar.
+No tiene cron propio: lo lanza cada mañana la revisión diaria programada en Claude justo antes de revisar el backup. Para lanzarlo a mano no hace falta rellenar nada. La opción `discover` lista en el log las funciones y tablas que expone la API, y solo sirve para investigar.
 
 Si algo ha cambiado, el resultado es un commit en `conf_fuengiles/`.
 

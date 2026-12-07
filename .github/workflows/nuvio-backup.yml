@@ -7,8 +7,8 @@ on:
         description: "Listar en el log las funciones RPC y tablas que expone el servidor"
         type: boolean
         default: false
-  schedule:
-    - cron: "0 5 * * *"
+  # Sin cron: el cron de GitHub se retrasa o se salta. Lo lanza cada mañana
+  # la revisión diaria programada en Claude (antes de revisar el backup).
 
 permissions:
   contents: write
