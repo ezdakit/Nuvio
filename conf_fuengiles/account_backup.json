@@ -8,8 +8,8 @@
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 38,
-    "watched_items": 146
+    "watch_progress": 42,
+    "watched_items": 155
   },
   "data": {
     "addons": [
@@ -54,23 +54,18 @@
       {
         "collections_json": [
           {
-            "backdropImageUrl": "",
             "focusGlowEnabled": true,
             "folders": [
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://image.tmdb.org/t/p/original/rK1KljqmbvO9HQa1PBFLILWah72.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "3669799e-334b-5206-946e-2120539ed19d",
                 "sources": [
                   {
                     "filters": {
-                      "voteCountGte": 1,
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withWatchProviders": "8|1796"
                     },
@@ -83,7 +78,7 @@
                   },
                   {
                     "filters": {
-                      "voteCountGte": 1,
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withWatchProviders": "8|1796"
                     },
@@ -146,23 +141,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Netflix",
-                "titleLogoUrl": ""
+                "title": "Netflix"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://image.tmdb.org/t/p/original/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "85b3531c-5147-5d0d-9f97-e63f3bcf3c8f",
                 "sources": [
                   {
                     "filters": {
-                      "voteCountGte": 1,
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withWatchProviders": "119|2100"
                     },
@@ -175,7 +165,7 @@
                   },
                   {
                     "filters": {
-                      "voteCountGte": 1,
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withWatchProviders": "119|2100"
                     },
@@ -238,23 +228,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Prime Video",
-                "titleLogoUrl": ""
+                "title": "Prime Video"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://image.tmdb.org/t/p/original/5eZ872CghnHFLB1j8grszbrx0dx.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "f01de70b-0c2a-5e53-907f-7b12197d5edc",
                 "sources": [
                   {
                     "filters": {
-                      "voteCountGte": 1,
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withWatchProviders": "337"
                     },
@@ -267,7 +252,7 @@
                   },
                   {
                     "filters": {
-                      "voteCountGte": 1,
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withWatchProviders": "337"
                     },
@@ -330,23 +315,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Disney+",
-                "titleLogoUrl": ""
+                "title": "Disney+"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://image.tmdb.org/t/p/original/v9SnyvYt0U3KGgBH3Sbh3z4yODe.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "af8350a3-1b88-5602-8bb0-5efa3ffda27e",
                 "sources": [
                   {
                     "filters": {
-                      "voteCountGte": 1,
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withWatchProviders": "350"
                     },
@@ -359,7 +339,7 @@
                   },
                   {
                     "filters": {
-                      "voteCountGte": 1,
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withWatchProviders": "350"
                     },
@@ -422,23 +402,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Apple TV",
-                "titleLogoUrl": ""
+                "title": "Apple TV"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://image.tmdb.org/t/p/original/skypuy7SXuugIQeYg0IglmzoKaS.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "f41a89ea-bfa4-5df7-9d7e-3a42b9dfba64",
                 "sources": [
                   {
                     "filters": {
-                      "voteCountGte": 1,
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withWatchProviders": "1899"
                     },
@@ -451,7 +426,7 @@
                   },
                   {
                     "filters": {
-                      "voteCountGte": 1,
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withWatchProviders": "1899"
                     },
@@ -514,23 +489,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "HBO Max",
-                "titleLogoUrl": ""
+                "title": "HBO Max"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://image.tmdb.org/t/p/original/pQ3G3Ts5SWjy3Ds4Y6QZWoZFAKJ.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "98c68cd8-3a93-51fa-9849-84501031f38e",
                 "sources": [
                   {
                     "filters": {
-                      "voteCountGte": 1,
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withWatchProviders": "63|64"
                     },
@@ -543,7 +513,7 @@
                   },
                   {
                     "filters": {
-                      "voteCountGte": 1,
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withWatchProviders": "63|64"
                     },
@@ -606,23 +576,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Filmin",
-                "titleLogoUrl": ""
+                "title": "Filmin"
               },
               {
                 "catalogSources": [],
                 "coverEmoji": "🛒",
-                "coverImageUrl": "",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "704e4ace-b741-529b-b18f-4bb9c454addf",
                 "sources": [
                   {
                     "filters": {
-                      "voteCountGte": 1,
+                      "voteCountGte": 50,
                       "watchRegion": "ES",
                       "withWatchProviders": "2|3|10|35|68"
                     },
@@ -635,7 +600,7 @@
                   },
                   {
                     "filters": {
-                      "voteCountGte": 1,
+                      "voteCountGte": 20,
                       "watchRegion": "ES",
                       "withWatchProviders": "2|3|10|35|68"
                     },
@@ -648,6 +613,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 50,
                       "watchRegion": "ES",
                       "withWatchProviders": "2|3|10|35|68"
                     },
@@ -660,6 +626,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 20,
                       "watchRegion": "ES",
                       "withWatchProviders": "2|3|10|35|68"
                     },
@@ -698,8 +665,7 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Alquiler/Compra",
-                "titleLogoUrl": ""
+                "title": "Alquiler/Compra"
               }
             ],
             "id": "ca5a537c-0824-5184-9e71-965ebfe44469",
@@ -709,22 +675,18 @@
             "viewMode": "FOLLOW_LAYOUT"
           },
           {
-            "backdropImageUrl": "",
             "focusGlowEnabled": true,
             "folders": [
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/accion-aventura.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "8e0d4a2c-ec01-5a5f-a07e-53035c01cf36",
                 "sources": [
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "28|12",
                       "withWatchProviders": "8|1796"
@@ -738,6 +700,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "28|12",
                       "withWatchProviders": "119|2100"
@@ -751,6 +714,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "28|12",
                       "withWatchProviders": "337"
@@ -764,6 +728,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "28|12",
                       "withWatchProviders": "350"
@@ -777,6 +742,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "28|12",
                       "withWatchProviders": "1899"
@@ -790,6 +756,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "28|12",
                       "withWatchProviders": "63|64"
@@ -803,6 +770,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 50,
                       "watchRegion": "ES",
                       "withGenres": "28|12",
                       "withWatchProviders": "2|3|10|35|68"
@@ -816,6 +784,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "28|12",
                       "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
@@ -830,22 +799,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Acción y aventura",
-                "titleLogoUrl": ""
+                "title": "Acción y aventura"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/comedia.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "4100bf4f-f05e-5713-90b6-596e9776819f",
                 "sources": [
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "35",
                       "withWatchProviders": "8|1796"
@@ -859,6 +824,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "35",
                       "withWatchProviders": "119|2100"
@@ -872,6 +838,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "35",
                       "withWatchProviders": "337"
@@ -885,6 +852,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "35",
                       "withWatchProviders": "350"
@@ -898,6 +866,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "35",
                       "withWatchProviders": "1899"
@@ -911,6 +880,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "35",
                       "withWatchProviders": "63|64"
@@ -924,6 +894,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 50,
                       "watchRegion": "ES",
                       "withGenres": "35",
                       "withWatchProviders": "2|3|10|35|68"
@@ -937,6 +908,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "35",
                       "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
@@ -951,22 +923,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Comedia",
-                "titleLogoUrl": ""
+                "title": "Comedia"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/drama.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "217188dd-048e-5182-ace6-6233d28193af",
                 "sources": [
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "18",
                       "withWatchProviders": "8|1796"
@@ -980,6 +948,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "18",
                       "withWatchProviders": "119|2100"
@@ -993,6 +962,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "18",
                       "withWatchProviders": "337"
@@ -1006,6 +976,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "18",
                       "withWatchProviders": "350"
@@ -1019,6 +990,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "18",
                       "withWatchProviders": "1899"
@@ -1032,6 +1004,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "18",
                       "withWatchProviders": "63|64"
@@ -1045,6 +1018,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 50,
                       "watchRegion": "ES",
                       "withGenres": "18",
                       "withWatchProviders": "2|3|10|35|68"
@@ -1058,6 +1032,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "18",
                       "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
@@ -1072,22 +1047,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Drama",
-                "titleLogoUrl": ""
+                "title": "Drama"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/romance.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "e2097c5b-9328-5825-96f5-2373786da82b",
                 "sources": [
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10749",
                       "withWatchProviders": "8|1796"
@@ -1101,6 +1072,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10749",
                       "withWatchProviders": "119|2100"
@@ -1114,6 +1086,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10749",
                       "withWatchProviders": "337"
@@ -1127,6 +1100,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10749",
                       "withWatchProviders": "350"
@@ -1140,6 +1114,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10749",
                       "withWatchProviders": "1899"
@@ -1153,6 +1128,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10749",
                       "withWatchProviders": "63|64"
@@ -1166,6 +1142,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 50,
                       "watchRegion": "ES",
                       "withGenres": "10749",
                       "withWatchProviders": "2|3|10|35|68"
@@ -1179,6 +1156,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10749",
                       "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
@@ -1193,22 +1171,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Romance",
-                "titleLogoUrl": ""
+                "title": "Romance"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/thriller-crimen.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "f78071b0-06a0-5cfd-a169-d6dd43ff0bb1",
                 "sources": [
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "53|80|9648",
                       "withWatchProviders": "8|1796"
@@ -1222,6 +1196,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "53|80|9648",
                       "withWatchProviders": "119|2100"
@@ -1235,6 +1210,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "53|80|9648",
                       "withWatchProviders": "337"
@@ -1248,6 +1224,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "53|80|9648",
                       "withWatchProviders": "350"
@@ -1261,6 +1238,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "53|80|9648",
                       "withWatchProviders": "1899"
@@ -1274,6 +1252,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "53|80|9648",
                       "withWatchProviders": "63|64"
@@ -1287,6 +1266,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 50,
                       "watchRegion": "ES",
                       "withGenres": "53|80|9648",
                       "withWatchProviders": "2|3|10|35|68"
@@ -1300,6 +1280,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "53|80|9648",
                       "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
@@ -1314,22 +1295,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Thriller y crimen",
-                "titleLogoUrl": ""
+                "title": "Thriller y crimen"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/terror.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "8b9322c4-f8bc-5d26-9860-0720eb55f5c7",
                 "sources": [
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "27",
                       "withWatchProviders": "8|1796"
@@ -1343,6 +1320,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "27",
                       "withWatchProviders": "119|2100"
@@ -1356,6 +1334,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "27",
                       "withWatchProviders": "337"
@@ -1369,6 +1348,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "27",
                       "withWatchProviders": "350"
@@ -1382,6 +1362,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "27",
                       "withWatchProviders": "1899"
@@ -1395,6 +1376,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "27",
                       "withWatchProviders": "63|64"
@@ -1408,6 +1390,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 50,
                       "watchRegion": "ES",
                       "withGenres": "27",
                       "withWatchProviders": "2|3|10|35|68"
@@ -1421,6 +1404,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "27",
                       "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
@@ -1435,22 +1419,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Terror",
-                "titleLogoUrl": ""
+                "title": "Terror"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/ciencia-ficcion-fantasia.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "b1010484-4278-512f-a527-7afb05f80e0e",
                 "sources": [
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "878|14",
                       "withWatchProviders": "8|1796"
@@ -1464,6 +1444,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "878|14",
                       "withWatchProviders": "119|2100"
@@ -1477,6 +1458,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "878|14",
                       "withWatchProviders": "337"
@@ -1490,6 +1472,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "878|14",
                       "withWatchProviders": "350"
@@ -1503,6 +1486,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "878|14",
                       "withWatchProviders": "1899"
@@ -1516,6 +1500,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "878|14",
                       "withWatchProviders": "63|64"
@@ -1529,6 +1514,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 50,
                       "watchRegion": "ES",
                       "withGenres": "878|14",
                       "withWatchProviders": "2|3|10|35|68"
@@ -1542,6 +1528,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "878|14",
                       "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
@@ -1556,22 +1543,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Ciencia ficción y fantasía",
-                "titleLogoUrl": ""
+                "title": "Ciencia ficción y fantasía"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/animacion.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "616b0df9-15ec-5ce6-b61b-fda3f0e80d93",
                 "sources": [
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "16",
                       "withWatchProviders": "8|1796"
@@ -1585,6 +1568,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "16",
                       "withWatchProviders": "119|2100"
@@ -1598,6 +1582,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "16",
                       "withWatchProviders": "337"
@@ -1611,6 +1596,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "16",
                       "withWatchProviders": "350"
@@ -1624,6 +1610,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "16",
                       "withWatchProviders": "1899"
@@ -1637,6 +1624,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "16",
                       "withWatchProviders": "63|64"
@@ -1650,6 +1638,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 50,
                       "watchRegion": "ES",
                       "withGenres": "16",
                       "withWatchProviders": "2|3|10|35|68"
@@ -1663,6 +1652,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "16",
                       "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
@@ -1677,22 +1667,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Animación",
-                "titleLogoUrl": ""
+                "title": "Animación"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/familia.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "fc0b4e07-9834-5433-9761-007cf4d506a6",
                 "sources": [
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10751",
                       "withWatchProviders": "8|1796"
@@ -1706,6 +1692,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10751",
                       "withWatchProviders": "119|2100"
@@ -1719,6 +1706,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10751",
                       "withWatchProviders": "337"
@@ -1732,6 +1720,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10751",
                       "withWatchProviders": "350"
@@ -1745,6 +1734,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10751",
                       "withWatchProviders": "1899"
@@ -1758,6 +1748,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10751",
                       "withWatchProviders": "63|64"
@@ -1771,6 +1762,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 50,
                       "watchRegion": "ES",
                       "withGenres": "10751",
                       "withWatchProviders": "2|3|10|35|68"
@@ -1784,6 +1776,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10751",
                       "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
@@ -1798,22 +1791,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Familia",
-                "titleLogoUrl": ""
+                "title": "Familia"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/documental.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "91932516-4d92-5029-ac48-d6b418ebae2d",
                 "sources": [
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "99",
                       "withWatchProviders": "8|1796"
@@ -1827,6 +1816,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "99",
                       "withWatchProviders": "119|2100"
@@ -1840,6 +1830,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "99",
                       "withWatchProviders": "337"
@@ -1853,6 +1844,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "99",
                       "withWatchProviders": "350"
@@ -1866,6 +1858,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "99",
                       "withWatchProviders": "1899"
@@ -1879,6 +1872,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "99",
                       "withWatchProviders": "63|64"
@@ -1892,6 +1886,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 50,
                       "watchRegion": "ES",
                       "withGenres": "99",
                       "withWatchProviders": "2|3|10|35|68"
@@ -1905,6 +1900,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "99",
                       "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
@@ -1919,22 +1915,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Documental",
-                "titleLogoUrl": ""
+                "title": "Documental"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/historia-belica.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "a934e3af-17cc-59b4-85f6-8e48e8a2a50b",
                 "sources": [
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "36|10752|37",
                       "withWatchProviders": "8|1796"
@@ -1948,6 +1940,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "36|10752|37",
                       "withWatchProviders": "119|2100"
@@ -1961,6 +1954,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "36|10752|37",
                       "withWatchProviders": "337"
@@ -1974,6 +1968,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "36|10752|37",
                       "withWatchProviders": "350"
@@ -1987,6 +1982,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "36|10752|37",
                       "withWatchProviders": "1899"
@@ -2000,6 +1996,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "36|10752|37",
                       "withWatchProviders": "63|64"
@@ -2013,6 +2010,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 50,
                       "watchRegion": "ES",
                       "withGenres": "36|10752|37",
                       "withWatchProviders": "2|3|10|35|68"
@@ -2026,6 +2024,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "36|10752|37",
                       "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
@@ -2040,8 +2039,7 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Historia y bélica",
-                "titleLogoUrl": ""
+                "title": "Historia y bélica"
               }
             ],
             "id": "6741d482-6a99-5c60-93a9-48515967431e",
@@ -2051,22 +2049,18 @@
             "viewMode": "FOLLOW_LAYOUT"
           },
           {
-            "backdropImageUrl": "",
             "focusGlowEnabled": true,
             "folders": [
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/accion-aventura.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "d7983ccf-2469-5846-b56f-d5f329e78b6e",
                 "sources": [
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10759",
                       "withWatchProviders": "8|1796"
@@ -2080,6 +2074,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10759",
                       "withWatchProviders": "119|2100"
@@ -2093,6 +2088,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10759",
                       "withWatchProviders": "337"
@@ -2106,6 +2102,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10759",
                       "withWatchProviders": "350"
@@ -2119,6 +2116,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10759",
                       "withWatchProviders": "1899"
@@ -2132,6 +2130,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10759",
                       "withWatchProviders": "63|64"
@@ -2145,6 +2144,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 20,
                       "watchRegion": "ES",
                       "withGenres": "10759",
                       "withWatchProviders": "2|3|10|35|68"
@@ -2158,6 +2158,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10759",
                       "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
@@ -2172,22 +2173,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Acción y aventura",
-                "titleLogoUrl": ""
+                "title": "Acción y aventura"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/comedia.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "eb39f780-41b9-5a97-a72a-70a45b13097f",
                 "sources": [
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "35",
                       "withWatchProviders": "8|1796"
@@ -2201,6 +2198,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "35",
                       "withWatchProviders": "119|2100"
@@ -2214,6 +2212,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "35",
                       "withWatchProviders": "337"
@@ -2227,6 +2226,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "35",
                       "withWatchProviders": "350"
@@ -2240,6 +2240,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "35",
                       "withWatchProviders": "1899"
@@ -2253,6 +2254,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "35",
                       "withWatchProviders": "63|64"
@@ -2266,6 +2268,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 20,
                       "watchRegion": "ES",
                       "withGenres": "35",
                       "withWatchProviders": "2|3|10|35|68"
@@ -2279,6 +2282,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "35",
                       "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
@@ -2293,22 +2297,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Comedia",
-                "titleLogoUrl": ""
+                "title": "Comedia"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/drama.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "2ebd5270-7949-5ec7-bb39-c9c4f4a1ca9c",
                 "sources": [
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "18",
                       "withWatchProviders": "8|1796"
@@ -2322,6 +2322,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "18",
                       "withWatchProviders": "119|2100"
@@ -2335,6 +2336,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "18",
                       "withWatchProviders": "337"
@@ -2348,6 +2350,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "18",
                       "withWatchProviders": "350"
@@ -2361,6 +2364,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "18",
                       "withWatchProviders": "1899"
@@ -2374,6 +2378,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "18",
                       "withWatchProviders": "63|64"
@@ -2387,6 +2392,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 20,
                       "watchRegion": "ES",
                       "withGenres": "18",
                       "withWatchProviders": "2|3|10|35|68"
@@ -2400,6 +2406,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "18",
                       "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
@@ -2414,22 +2421,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Drama",
-                "titleLogoUrl": ""
+                "title": "Drama"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/thriller-crimen.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "d2e83741-e55e-58b4-aa9b-11e89eb76ddd",
                 "sources": [
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "80|9648",
                       "withWatchProviders": "8|1796"
@@ -2443,6 +2446,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "80|9648",
                       "withWatchProviders": "119|2100"
@@ -2456,6 +2460,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "80|9648",
                       "withWatchProviders": "337"
@@ -2469,6 +2474,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "80|9648",
                       "withWatchProviders": "350"
@@ -2482,6 +2488,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "80|9648",
                       "withWatchProviders": "1899"
@@ -2495,6 +2502,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "80|9648",
                       "withWatchProviders": "63|64"
@@ -2508,6 +2516,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 20,
                       "watchRegion": "ES",
                       "withGenres": "80|9648",
                       "withWatchProviders": "2|3|10|35|68"
@@ -2521,6 +2530,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "80|9648",
                       "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
@@ -2535,22 +2545,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Crimen y misterio",
-                "titleLogoUrl": ""
+                "title": "Crimen y misterio"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/ciencia-ficcion-fantasia.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "0080c0a3-62fd-5e13-8b21-c2ca85081f1a",
                 "sources": [
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10765",
                       "withWatchProviders": "8|1796"
@@ -2564,6 +2570,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10765",
                       "withWatchProviders": "119|2100"
@@ -2577,6 +2584,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10765",
                       "withWatchProviders": "337"
@@ -2590,6 +2598,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10765",
                       "withWatchProviders": "350"
@@ -2603,6 +2612,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10765",
                       "withWatchProviders": "1899"
@@ -2616,6 +2626,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10765",
                       "withWatchProviders": "63|64"
@@ -2629,6 +2640,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 20,
                       "watchRegion": "ES",
                       "withGenres": "10765",
                       "withWatchProviders": "2|3|10|35|68"
@@ -2642,6 +2654,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10765",
                       "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
@@ -2656,22 +2669,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Ciencia ficción y fantasía",
-                "titleLogoUrl": ""
+                "title": "Ciencia ficción y fantasía"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/animacion.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "5f948f0b-7374-580a-a81e-c1be40882d53",
                 "sources": [
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "16",
                       "withWatchProviders": "8|1796"
@@ -2685,6 +2694,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "16",
                       "withWatchProviders": "119|2100"
@@ -2698,6 +2708,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "16",
                       "withWatchProviders": "337"
@@ -2711,6 +2722,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "16",
                       "withWatchProviders": "350"
@@ -2724,6 +2736,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "16",
                       "withWatchProviders": "1899"
@@ -2737,6 +2750,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "16",
                       "withWatchProviders": "63|64"
@@ -2750,6 +2764,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 20,
                       "watchRegion": "ES",
                       "withGenres": "16",
                       "withWatchProviders": "2|3|10|35|68"
@@ -2763,6 +2778,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "16",
                       "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
@@ -2777,22 +2793,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Animación",
-                "titleLogoUrl": ""
+                "title": "Animación"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/familia.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "7780aba9-887a-5599-843e-a530cf288de1",
                 "sources": [
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10751|10762",
                       "withWatchProviders": "8|1796"
@@ -2806,6 +2818,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10751|10762",
                       "withWatchProviders": "119|2100"
@@ -2819,6 +2832,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10751|10762",
                       "withWatchProviders": "337"
@@ -2832,6 +2846,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10751|10762",
                       "withWatchProviders": "350"
@@ -2845,6 +2860,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10751|10762",
                       "withWatchProviders": "1899"
@@ -2858,6 +2874,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10751|10762",
                       "withWatchProviders": "63|64"
@@ -2871,6 +2888,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 20,
                       "watchRegion": "ES",
                       "withGenres": "10751|10762",
                       "withWatchProviders": "2|3|10|35|68"
@@ -2884,6 +2902,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10751|10762",
                       "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
@@ -2898,22 +2917,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Familia e infantil",
-                "titleLogoUrl": ""
+                "title": "Familia e infantil"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/documental.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "90e931de-4956-58db-a49f-0cd432b444d8",
                 "sources": [
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "99",
                       "withWatchProviders": "8|1796"
@@ -2927,6 +2942,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "99",
                       "withWatchProviders": "119|2100"
@@ -2940,6 +2956,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "99",
                       "withWatchProviders": "337"
@@ -2953,6 +2970,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "99",
                       "withWatchProviders": "350"
@@ -2966,6 +2984,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "99",
                       "withWatchProviders": "1899"
@@ -2979,6 +2998,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "99",
                       "withWatchProviders": "63|64"
@@ -2992,6 +3012,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 20,
                       "watchRegion": "ES",
                       "withGenres": "99",
                       "withWatchProviders": "2|3|10|35|68"
@@ -3005,6 +3026,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "99",
                       "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
@@ -3019,22 +3041,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Documental",
-                "titleLogoUrl": ""
+                "title": "Documental"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/reality.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "ef0d8d0d-35d5-5875-a063-aa6fda81dc71",
                 "sources": [
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10764",
                       "withWatchProviders": "8|1796"
@@ -3048,6 +3066,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10764",
                       "withWatchProviders": "119|2100"
@@ -3061,6 +3080,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10764",
                       "withWatchProviders": "337"
@@ -3074,6 +3094,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10764",
                       "withWatchProviders": "350"
@@ -3087,6 +3108,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10764",
                       "withWatchProviders": "1899"
@@ -3100,6 +3122,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10764",
                       "withWatchProviders": "63|64"
@@ -3113,6 +3136,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 20,
                       "watchRegion": "ES",
                       "withGenres": "10764",
                       "withWatchProviders": "2|3|10|35|68"
@@ -3126,6 +3150,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10764",
                       "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
@@ -3140,22 +3165,18 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Reality",
-                "titleLogoUrl": ""
+                "title": "Reality"
               },
               {
                 "catalogSources": [],
-                "coverEmoji": "",
                 "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/historia-belica.png",
                 "focusGifEnabled": false,
-                "focusGifUrl": "",
-                "heroBackdropUrl": "",
-                "heroVideoUrl": "",
                 "hideTitle": false,
                 "id": "911a50a2-42c4-5496-979d-c2a1246cdd51",
                 "sources": [
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10768",
                       "withWatchProviders": "8|1796"
@@ -3169,6 +3190,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10768",
                       "withWatchProviders": "119|2100"
@@ -3182,6 +3204,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10768",
                       "withWatchProviders": "337"
@@ -3195,6 +3218,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10768",
                       "withWatchProviders": "350"
@@ -3208,6 +3232,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10768",
                       "withWatchProviders": "1899"
@@ -3221,6 +3246,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10768",
                       "withWatchProviders": "63|64"
@@ -3234,6 +3260,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 20,
                       "watchRegion": "ES",
                       "withGenres": "10768",
                       "withWatchProviders": "2|3|10|35|68"
@@ -3247,6 +3274,7 @@
                   },
                   {
                     "filters": {
+                      "voteCountGte": 10,
                       "watchRegion": "ES",
                       "withGenres": "10768",
                       "withWatchProviders": "149|1773|62|456|300|11|393|283|190|475|223|344|188",
@@ -3261,8 +3289,7 @@
                   }
                 ],
                 "tileShape": "SQUARE",
-                "title": "Bélica y política",
-                "titleLogoUrl": ""
+                "title": "Bélica y política"
               }
             ],
             "id": "e709d4a4-89d5-5b75-85be-9f9f09b74842",
@@ -3274,7 +3301,7 @@
         ],
         "created_at": "2026-11-29T21:33:53.090669+00:00",
         "profile_id": 1,
-        "updated_at": "2026-12-06T00:15:47.193253+00:00"
+        "updated_at": "2026-12-07T02:22:17.713113+00:00"
       },
       {
         "collections_json": [
@@ -17066,48 +17093,64 @@
     ],
     "library_items": [
       {
-        "added_at": 1796404796895,
-        "addon_base_url": "",
-        "background": "https://image.tmdb.org/t/p/w1280/aHj7d7wSLqrg5cjAcgHhiGr97Ih.jpg",
-        "content_id": "tt14107334",
-        "content_type": "movie",
-        "created_at": "2026-12-04T17:19:57.274881+00:00",
-        "description": "En una América distópica en el año 2025, Ben Richards participa en el violento reality show \"The Running Man\" con el fin de ganar suficiente dinero para revivir a su hija gravemente enferma.",
+        "added_at": 1796605263598,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/wzbO83x1CJqhoKYciDNa3aC37qT.jpg",
+        "content_id": "tt42767924",
+        "content_type": "series",
+        "created_at": "2026-12-07T01:01:03.581648+00:00",
+        "description": "Un idílico intercambio de casas entre Sicilia y Estocolmo deriva en tóxico según dos parejas acomodadas hacen lo posible para protegerse a sí mismas... y a sus secretos.",
         "genres": [
-          "Acción",
-          "Suspense",
-          "Ciencia ficción"
+          "Drama",
+          "Misterio"
         ],
-        "imdb_rating": 6.3,
-        "name": "The Running Man",
-        "poster": "https://images.metahub.space/poster/small/tt14107334/img",
-        "poster_shape": "POSTER",
-        "profile_id": 1,
-        "release_info": "2025",
-        "updated_at": "2026-12-04T17:19:57.274881+00:00"
-      },
-      {
-        "added_at": 1796404686371,
-        "addon_base_url": "",
-        "background": "https://image.tmdb.org/t/p/w1280/2o9FzuBzCqrDTdlHRuEVnGD2d5h.jpg",
-        "content_id": "tt36583977",
-        "content_type": "movie",
-        "created_at": "2026-12-04T17:18:06.743398+00:00",
-        "description": "Dos amigas se quedan varadas en el místico mundo de Nakali, donde su único escape podría costarles su vida compartida de recuerdos.",
-        "genres": [
-          "Animación",
-          "Fantasía",
-          "Aventura",
-          "Familia",
-          "Comedia"
-        ],
-        "imdb_rating": 7.7,
-        "name": "La isla olvidada",
-        "poster": "https://images.metahub.space/poster/small/tt36583977/img",
+        "imdb_rating": 4.9,
+        "name": "El intercambio",
+        "poster": "https://image.tmdb.org/t/p/w500/AzfQUkItsa8ZypO5tYKb2f0yNy.jpg",
         "poster_shape": "POSTER",
         "profile_id": 1,
         "release_info": "2026",
-        "updated_at": "2026-12-04T17:18:06.743398+00:00"
+        "updated_at": "2026-12-07T01:01:03.581648+00:00"
+      },
+      {
+        "added_at": 1796604846466,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/jM5dhDrpRiVxuzcvAEeHhcAKt50.jpg",
+        "content_id": "tt38707741",
+        "content_type": "series",
+        "created_at": "2026-12-07T00:54:06.468287+00:00",
+        "description": "En el tranquilo pueblo de Pazos, Aniceto y su mujer Irene parecen ser la pareja perfecta hasta que, una noche, ella sufre un brutal ataque como resultado de un presunto robo, lo que le lleva al hospital a luchar por su vida. Elías, un sargento de la Guardia Civil, está convencido de que Aniceto es el autor del crimen.",
+        "genres": [
+          "Crimen",
+          "Misterio",
+          "Drama"
+        ],
+        "imdb_rating": 6.2,
+        "name": "El crimen de Pazos",
+        "poster": "https://image.tmdb.org/t/p/w500/pk7ewQL2vAxtit0YmDEURmAInS9.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 1,
+        "release_info": "2026",
+        "updated_at": "2026-12-07T00:54:06.468287+00:00"
+      },
+      {
+        "added_at": 1796590875694,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/f9BMWxAWzFqXtqayrAyNbDFg9cK.jpg",
+        "content_id": "tt33270224",
+        "content_type": "series",
+        "created_at": "2026-12-06T21:01:16.193954+00:00",
+        "description": "Un abogado luchador se enfrenta a un poderoso gigante tecnológico en una batalla legal de alto riesgo, navegando por el despiadado mundo de Silicon Valley mientras lucha por la justicia y los derechos de los más desfavorecidos.",
+        "genres": [
+          "Drama"
+        ],
+        "imdb_rating": 5.9,
+        "name": "Cupertino",
+        "poster": "https://image.tmdb.org/t/p/w500/70AhJpOqU2oKyQF2paJA764CSje.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 1,
+        "release_info": "2026–",
+        "updated_at": "2026-12-06T21:01:16.193954+00:00"
       },
       {
         "added_at": 1796395002848,
@@ -17125,86 +17168,6 @@
         "profile_id": 1,
         "release_info": "2004",
         "updated_at": "2026-12-04T14:36:43.177306+00:00"
-      },
-      {
-        "added_at": 1796387779863,
-        "addon_base_url": "https://pelis-addon.com/q83y…[oculto 24]",
-        "background": "https://image.tmdb.org/t/p/w1280/wxiBsKFEOOFK8eQStWOykNORlXY.jpg",
-        "content_id": "tt23148340",
-        "content_type": "series",
-        "created_at": "2026-12-04T12:36:20.199086+00:00",
-        "description": "Cuando dos desconocidos llegan a la puerta de Pam indagando en su pasado, se desencadenan inquietantes acontecimientos que lleva a los habitantes de Crystal Lake a preguntarse: ¿Quién es realmente Pam Voorhees?",
-        "genres": [
-          "Drama",
-          "Misterio"
-        ],
-        "imdb_rating": 7.8,
-        "name": "Crystal Lake",
-        "poster": "https://images.metahub.space/poster/small/tt23148340/img",
-        "poster_shape": "POSTER",
-        "profile_id": 1,
-        "release_info": "2026–",
-        "updated_at": "2026-12-04T12:36:20.199086+00:00"
-      },
-      {
-        "added_at": 1796346696234,
-        "addon_base_url": null,
-        "background": "https://image.tmdb.org/t/p/w1280/3zmB6PLnjf7rNNC2lnvinQtlJMx.jpg",
-        "content_id": "tt39394153",
-        "content_type": "series",
-        "created_at": "2026-12-04T01:11:37.114063+00:00",
-        "description": "En la era Meiji, Satoko Kirigaya, una joven aristócrata con una esperanza de vida limitada, sueña con casarse con un noble y convertirse en el orgullo de su familia. Cuando una conspiración la pone al borde de la muerte, se ve obligada a aceptar la ayuda de Shinpei Goto, un asesino que acaba obsesionándose con ella.",
-        "genres": [
-          "Animación",
-          "Drama"
-        ],
-        "imdb_rating": 8.8,
-        "name": "Firefly Wedding",
-        "poster": "https://image.tmdb.org/t/p/w500/1RXEvHmis1oKTAWtKOrzJqenpb6.jpg",
-        "poster_shape": "POSTER",
-        "profile_id": 1,
-        "release_info": "2026–",
-        "updated_at": "2026-12-04T01:11:37.114063+00:00"
-      },
-      {
-        "added_at": 1796345529827,
-        "addon_base_url": null,
-        "background": "https://image.tmdb.org/t/p/w1280/wXTaGcqX3jvdXSKCJAkl5jZyrKp.jpg",
-        "content_id": "tt37510326",
-        "content_type": "movie",
-        "created_at": "2026-12-04T00:52:10.714165+00:00",
-        "description": "Explora las prácticas internas de Facebook, la difusión de información falsa, el impacto en la salud mental de los adolescentes y la conexión con los eventos del 6 de enero en el Capitolio.",
-        "genres": [
-          "Drama",
-          "Suspense"
-        ],
-        "imdb_rating": 6.8,
-        "name": "El precio de la red",
-        "poster": "https://image.tmdb.org/t/p/w500/6OOJvaYJnXNEVnbZAJBHcMqbY3q.jpg",
-        "poster_shape": "POSTER",
-        "profile_id": 1,
-        "release_info": "2026",
-        "updated_at": "2026-12-04T00:52:10.714165+00:00"
-      },
-      {
-        "added_at": 1796345481074,
-        "addon_base_url": null,
-        "background": "https://image.tmdb.org/t/p/w1280/7ojpD6ARKYhRxnsjzMIrorOfj4T.jpg",
-        "content_id": "tt38336631",
-        "content_type": "series",
-        "created_at": "2026-12-04T00:51:21.971144+00:00",
-        "description": "Dos inspectores colaboran tras una oleada de asesinatos brutales y mensajes en clave que trascienden fronteras. La verdad, sin embargo, acecha peligrosamente cerca.",
-        "genres": [
-          "Crimen",
-          "Misterio"
-        ],
-        "imdb_rating": 7.9,
-        "name": "El camino azul",
-        "poster": "https://image.tmdb.org/t/p/w500/knb9JmYjCpBfMxFRfGhslV8fzxV.jpg",
-        "poster_shape": "POSTER",
-        "profile_id": 1,
-        "release_info": "2026–",
-        "updated_at": "2026-12-04T00:51:21.971144+00:00"
       },
       {
         "added_at": 1796145414170,
@@ -17227,67 +17190,6 @@
         "updated_at": "2026-12-01T17:16:54.097714+00:00"
       },
       {
-        "added_at": 1796145158211,
-        "addon_base_url": null,
-        "background": "https://image.tmdb.org/t/p/original/3NA7FxkqAaG1buZC1WtdPDpMlZg.jpg",
-        "content_id": "tt47021035",
-        "content_type": "series",
-        "created_at": "2026-12-01T17:12:38.184212+00:00",
-        "description": "Philomena Cunk repasa la historia del cine con su peculiar sentido del humor en esta serie que parodia los documentales y desconcierta a más de un experto.",
-        "genres": [
-          "Comedia",
-          "Documental"
-        ],
-        "imdb_rating": 7.4,
-        "name": "El cine según Philomena Cunk",
-        "poster": "https://image.tmdb.org/t/p/w500/zrrRRvavkLQupkC6aEkdA8sX4E8.jpg",
-        "poster_shape": "POSTER",
-        "profile_id": 1,
-        "release_info": "2026",
-        "updated_at": "2026-12-01T17:12:38.184212+00:00"
-      },
-      {
-        "added_at": 1796144112723,
-        "addon_base_url": null,
-        "background": "https://image.tmdb.org/t/p/original/ygjcwHWhhCaNPaPP965Du7eR2gO.jpg",
-        "content_id": "tt39957390",
-        "content_type": "series",
-        "created_at": "2026-12-01T16:55:12.671682+00:00",
-        "description": "En un Oeste ‘steampunk’ invadido por forajidos, máquinas y fuerzas sobrenaturales, un padre se ve obligado a ser juez, jurado y verdugo para proteger a su familia.",
-        "genres": [
-          "Animación",
-          "Western",
-          "Sci-Fi & Fantasy"
-        ],
-        "imdb_rating": 7.3,
-        "name": "Bass X Machina",
-        "poster": "https://image.tmdb.org/t/p/w500/q7eWmFOfdHqm15YrKiYmR8XEVRx.jpg",
-        "poster_shape": "POSTER",
-        "profile_id": 1,
-        "release_info": "2026",
-        "updated_at": "2026-12-01T16:55:12.671682+00:00"
-      },
-      {
-        "added_at": 1796142368145,
-        "addon_base_url": null,
-        "background": "https://image.tmdb.org/t/p/original/j1eW6rSf2rpa9FqU6sg3YuUuoqE.jpg",
-        "content_id": "tt40225961",
-        "content_type": "series",
-        "created_at": "2026-12-01T16:26:08.173433+00:00",
-        "description": "Emma Cruz, una abogada tenaz, se hace cargo de un caso sin resolver sobre la desaparición de dos niñas en su ciudad natal hace veinte años. Atormentada por la trágica muerte de su hermana cuando eran niñas —de la que se culpa a sí misma—, se obsesiona con resolver el caso como una forma de superar su trauma. Pero los responsables de la desaparición de las niñas no se detendrán ante nada para mantener el pasado enterrado y evitar que la verdad salga a la luz.",
-        "genres": [
-          "Misterio",
-          "Drama"
-        ],
-        "imdb_rating": 7,
-        "name": "Infamia",
-        "poster": "https://image.tmdb.org/t/p/w500/ngq8DgkTahjjMM4UGbfmPIopjUX.jpg",
-        "poster_shape": "POSTER",
-        "profile_id": 1,
-        "release_info": "2026-",
-        "updated_at": "2026-12-01T16:26:08.173433+00:00"
-      },
-      {
         "added_at": 1795990963938,
         "addon_base_url": "",
         "background": "https://artworks.thetvdb.com/banners/v4/series/430654/backgrounds/6b088f1588d98.jpg",
@@ -17306,6 +17208,132 @@
         "profile_id": 1,
         "release_info": "2026-",
         "updated_at": "2026-11-29T22:22:49.377072+00:00"
+      },
+      {
+        "added_at": 1796605492658,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/mCj3LbCPZo1ZMSKWSyjIJ8iQqsM.jpg",
+        "content_id": "tt39216741",
+        "content_type": "series",
+        "created_at": "2026-12-07T01:04:52.639593+00:00",
+        "description": "Dos inspectores de la UCRIF (Unidad Central de Redes de Inmigración Ilegal y Falsedades Documentales) investigan una red de clubs de carretera en los burdeles de España, donde se explota sexualmente a mujeres de todo el mundo.",
+        "genres": [
+          "Crimen",
+          "Drama"
+        ],
+        "imdb_rating": 6.2,
+        "name": "El Castillo",
+        "poster": "https://image.tmdb.org/t/p/w500/Inj1tjKLEywuVGbxW1GQBCjWT2.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 2,
+        "release_info": "2026",
+        "updated_at": "2026-12-07T01:04:52.639593+00:00"
+      },
+      {
+        "added_at": 1796605205791,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/ygjcwHWhhCaNPaPP965Du7eR2gO.jpg",
+        "content_id": "tt39957390",
+        "content_type": "series",
+        "created_at": "2026-12-07T01:00:05.849421+00:00",
+        "description": "En un Oeste ‘steampunk’ invadido por forajidos, máquinas y fuerzas sobrenaturales, un padre se ve obligado a ser juez, jurado y verdugo para proteger a su familia.",
+        "genres": [
+          "Animación",
+          "Western",
+          "Sci-Fi & Fantasy"
+        ],
+        "imdb_rating": 7.8,
+        "name": "Bass X Machina",
+        "poster": "https://image.tmdb.org/t/p/w500/q7eWmFOfdHqm15YrKiYmR8XEVRx.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 2,
+        "release_info": "2026",
+        "updated_at": "2026-12-07T01:00:05.849421+00:00"
+      },
+      {
+        "added_at": 1796604932542,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/rumSTVTcuZj0khFXxXgwXouIMgg.jpg",
+        "content_id": "tt43613803",
+        "content_type": "series",
+        "created_at": "2026-12-07T00:55:32.599328+00:00",
+        "description": "En un futuro sin sol donde los humanos se convierten en plantas para crear oxígeno, un joven desesperado inicia la transformación... y destapa una conspiración muy arraigada.",
+        "genres": [
+          "Animación",
+          "Drama",
+          "Sci-Fi & Fantasy",
+          "Misterio"
+        ],
+        "imdb_rating": 8.3,
+        "name": "Fool Night",
+        "poster": "https://image.tmdb.org/t/p/w500/vTTr4YG3qIUq6E5uahU0fWSWch7.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 2,
+        "release_info": "2026",
+        "updated_at": "2026-12-07T00:55:32.599328+00:00"
+      },
+      {
+        "added_at": 1796604195021,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/uoXXbN2PrOxH6UKyP7kYwmGpAAP.jpg",
+        "content_id": "tt23112594",
+        "content_type": "series",
+        "created_at": "2026-12-07T00:43:15.004074+00:00",
+        "description": "Tras reiniciarse, Visión ha estado huyendo de quienes pretenden convertirlo en un arma y ahora se encuentra escondido. Buscando un nuevo propósito, pide consejo a las distintas IA que están integradas en su programación, incluidos Friday, Edith, Jarvis y el infame Ultrón. Su discreta existencia llega a su fin cuando una recompensa por su cabeza le obliga a huir junto a Thomas Shepard, un misterioso joven que podría ser la reencarnación de su hijo. Mientras evita ser capturado, Visión tendrá que enfrentarse a su propia naturaleza, resistirse a la influencia de Ultrón y desentrañar el misterio que rodea a su joven compañero si quiere sobrevivir.",
+        "genres": [
+          "Sci-Fi & Fantasy",
+          "Drama"
+        ],
+        "imdb_rating": 8.2,
+        "name": "VisionQuest",
+        "poster": "https://image.tmdb.org/t/p/w500/oi9AqvVPEIjuQW3YmoFquoQKllj.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 2,
+        "release_info": "2026",
+        "updated_at": "2026-12-07T00:43:15.004074+00:00"
+      },
+      {
+        "added_at": 1796603176389,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/qqHFLg90IUSoTmSMpKOOW5RyqN3.jpg",
+        "content_id": "tt27369017",
+        "content_type": "movie",
+        "created_at": "2026-12-07T00:26:16.471695+00:00",
+        "description": "Los refuerzos se han desviado para combatir los incendios forestales y se han cortado todas las comunicaciones. El jefe del puesto policial de Hope, Bum-seok, y la agente Sung-ae luchan por defender un pueblo de ancianos, mientras que en las montañas, Sung-ki y los lugareños que se han lanzado a la búsqueda de la bestia se ven, por el contrario, acosados por ella. Lo que comienza como ignorancia siembra la semilla del desastre, que se intensifica a través del conflicto humano hasta convertirse en una tragedia de proporciones cósmicas.",
+        "genres": [
+          "Ciencia ficción",
+          "Misterio",
+          "Acción"
+        ],
+        "imdb_rating": 7,
+        "name": "Hope",
+        "poster": "https://image.tmdb.org/t/p/w500/lkWqvj24NG3vEgu19ZQ9erG3Vj7.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 2,
+        "release_info": "2026",
+        "updated_at": "2026-12-07T00:26:16.471695+00:00"
+      },
+      {
+        "added_at": 1796592625822,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/uyL0MH8gtDlChQKpfpkVoUP41VY.jpg",
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "created_at": "2026-12-06T21:30:25.968414+00:00",
+        "description": "Cuando asesinan a su amante, una espía que lleva una doble vida como la esposa de un político acude a un viejo amigo para descubrir la verdad y vengarse.",
+        "genres": [
+          "Action & Adventure",
+          "Drama",
+          "Misterio",
+          "Crimen"
+        ],
+        "imdb_rating": 7.1,
+        "name": "Palomas negras",
+        "poster": "https://image.tmdb.org/t/p/w500/3f9jMEug9je89YMT1Pkx7twcgwV.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 2,
+        "release_info": "2024–",
+        "updated_at": "2026-12-06T21:30:25.968414+00:00"
       },
       {
         "added_at": 1796423789223,
@@ -18005,6 +18033,7 @@
               "dismissed_next_up_keys": {
                 "type": "string_set",
                 "value": [
+                  "tt0096697",
                   "tt0108757",
                   "tt0203259",
                   "tt0922037",
@@ -18018,6 +18047,7 @@
                   "tt31262522",
                   "tt31510819",
                   "tt32474482",
+                  "tt47021035",
                   "tt5866074",
                   "tt6601950",
                   "tt6905756",
@@ -18040,7 +18070,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-05T04:21:12.059149+00:00"
+        "updated_at": "2026-12-06T19:11:04.34335+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:32.444865+00:00",
@@ -19641,52 +19671,28 @@
     ],
     "watch_progress": [
       {
-        "content_id": "tt1800864",
+        "content_id": "tt1049413",
+        "content_type": "movie",
+        "duration": 5797952,
+        "episode": null,
+        "last_watched": 1796610362574,
+        "position": 3245733,
+        "profile_id": 1,
+        "progress_key": "tt1049413",
+        "season": null,
+        "video_id": "tt1049413"
+      },
+      {
+        "content_id": "tt33270224",
         "content_type": "series",
-        "duration": 2639424,
+        "duration": 2453680,
         "episode": 1,
-        "last_watched": 1796516417826,
-        "position": 34465,
+        "last_watched": 1796594544131,
+        "position": 2453680,
         "profile_id": 1,
-        "progress_key": "tt1800864_s1e1",
+        "progress_key": "tt33270224_s1e1",
         "season": 1,
-        "video_id": "tt1800864:1:1"
-      },
-      {
-        "content_id": "tt5013056",
-        "content_type": "movie",
-        "duration": 6398784,
-        "episode": null,
-        "last_watched": 1796516295680,
-        "position": 16908,
-        "profile_id": 1,
-        "progress_key": "tt5013056",
-        "season": null,
-        "video_id": "tt5013056"
-      },
-      {
-        "content_id": "tt0047478",
-        "content_type": "movie",
-        "duration": 12418656,
-        "episode": null,
-        "last_watched": 1796514638303,
-        "position": 14272,
-        "profile_id": 1,
-        "progress_key": "tt0047478",
-        "season": null,
-        "video_id": "tt0047478"
-      },
-      {
-        "content_id": "tt36583977",
-        "content_type": "movie",
-        "duration": 6669896,
-        "episode": null,
-        "last_watched": 1796510914022,
-        "position": 2872090,
-        "profile_id": 1,
-        "progress_key": "tt36583977",
-        "season": null,
-        "video_id": "tt36583977"
+        "video_id": "tt33270224:1:1"
       },
       {
         "content_id": "tt23148340",
@@ -19735,42 +19741,6 @@
         "progress_key": "tt0412142_s1e1",
         "season": 1,
         "video_id": "tt0412142:1:1"
-      },
-      {
-        "content_id": "tt4481414",
-        "content_type": "movie",
-        "duration": 6071008,
-        "episode": null,
-        "last_watched": 1796469782680,
-        "position": 58999,
-        "profile_id": 1,
-        "progress_key": "tt4481414",
-        "season": null,
-        "video_id": "tt4481414"
-      },
-      {
-        "content_id": "tt28535715",
-        "content_type": "movie",
-        "duration": 6376480,
-        "episode": null,
-        "last_watched": 1796444488772,
-        "position": 81358,
-        "profile_id": 1,
-        "progress_key": "tt28535715",
-        "season": null,
-        "video_id": "tt28535715"
-      },
-      {
-        "content_id": "tt0085549",
-        "content_type": "movie",
-        "duration": 5680864,
-        "episode": null,
-        "last_watched": 1796442455122,
-        "position": 23357,
-        "profile_id": 1,
-        "progress_key": "tt0085549",
-        "season": null,
-        "video_id": "tt0085549"
       },
       {
         "content_id": "tt23148340",
@@ -19881,18 +19851,6 @@
         "video_id": "tt43655467"
       },
       {
-        "content_id": "tt39957390",
-        "content_type": "series",
-        "duration": 2433748,
-        "episode": 1,
-        "last_watched": 1796329199073,
-        "position": 1255406,
-        "profile_id": 1,
-        "progress_key": "tt39957390_s1e1",
-        "season": 1,
-        "video_id": "tt39957390:1:1"
-      },
-      {
         "content_id": "tt0096697",
         "content_type": "series",
         "duration": 1395008,
@@ -19965,6 +19923,90 @@
         "video_id": "tt26598805:1:1"
       },
       {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "duration": 3011648,
+        "episode": 1,
+        "last_watched": 1796599222070,
+        "position": 2427955,
+        "profile_id": 2,
+        "progress_key": "tt27995113_s2e1",
+        "season": 2,
+        "video_id": "tt27995113:2:1"
+      },
+      {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "duration": 3420000,
+        "episode": 1,
+        "last_watched": 1796595291514,
+        "position": 3420000,
+        "profile_id": 2,
+        "progress_key": "tt27995113_s1e1",
+        "season": 1,
+        "video_id": "tt27995113:1:1"
+      },
+      {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "duration": 3240000,
+        "episode": 2,
+        "last_watched": 1796595291514,
+        "position": 3240000,
+        "profile_id": 2,
+        "progress_key": "tt27995113_s1e2",
+        "season": 1,
+        "video_id": "tt27995113:1:2"
+      },
+      {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "duration": 3480000,
+        "episode": 3,
+        "last_watched": 1796595291514,
+        "position": 3480000,
+        "profile_id": 2,
+        "progress_key": "tt27995113_s1e3",
+        "season": 1,
+        "video_id": "tt27995113:1:3"
+      },
+      {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "duration": 3360000,
+        "episode": 4,
+        "last_watched": 1796595291514,
+        "position": 3360000,
+        "profile_id": 2,
+        "progress_key": "tt27995113_s1e4",
+        "season": 1,
+        "video_id": "tt27995113:1:4"
+      },
+      {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "duration": 3360000,
+        "episode": 5,
+        "last_watched": 1796595291514,
+        "position": 3360000,
+        "profile_id": 2,
+        "progress_key": "tt27995113_s1e5",
+        "season": 1,
+        "video_id": "tt27995113:1:5"
+      },
+      {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "duration": 3240000,
+        "episode": 6,
+        "last_watched": 1796595291514,
+        "position": 3240000,
+        "profile_id": 2,
+        "progress_key": "tt27995113_s1e6",
+        "season": 1,
+        "video_id": "tt27995113:1:6"
+      },
+      {
         "content_id": "tt16995302",
         "content_type": "movie",
         "duration": 6814176,
@@ -19975,6 +20017,42 @@
         "progress_key": "tt16995302",
         "season": null,
         "video_id": "tt16995302"
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "duration": 2683040,
+        "episode": 9,
+        "last_watched": 1796584147376,
+        "position": 1307216,
+        "profile_id": 4,
+        "progress_key": "tt1327801_s1e9",
+        "season": 1,
+        "video_id": "tt1327801:1:9"
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "duration": 2626976,
+        "episode": 8,
+        "last_watched": 1796573083565,
+        "position": 2626976,
+        "profile_id": 4,
+        "progress_key": "tt1327801_s1e8",
+        "season": 1,
+        "video_id": "tt1327801:1:8"
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "duration": 2647328,
+        "episode": 7,
+        "last_watched": 1796567852566,
+        "position": 2647328,
+        "profile_id": 4,
+        "progress_key": "tt1327801_s1e7",
+        "season": 1,
+        "video_id": "tt1327801:1:7"
       },
       {
         "content_id": "tt1327801",
@@ -20098,6 +20176,16 @@
       }
     ],
     "watched_items": [
+      {
+        "content_id": "tt33270224",
+        "content_type": "series",
+        "created_at": "2026-12-06T22:02:24.643718+00:00",
+        "episode": 1,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Cupertino",
+        "watched_at": 1796594544131
+      },
       {
         "content_id": "tt23148340",
         "content_type": "series",
@@ -21479,6 +21567,86 @@
         "watched_at": 1795989413721
       },
       {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "created_at": "2026-12-06T22:14:51.960409+00:00",
+        "episode": 1,
+        "profile_id": 2,
+        "season": 1,
+        "title": "Palomas negras",
+        "watched_at": 1796595291514
+      },
+      {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "created_at": "2026-12-06T22:14:51.960409+00:00",
+        "episode": 2,
+        "profile_id": 2,
+        "season": 1,
+        "title": "Palomas negras",
+        "watched_at": 1796595291514
+      },
+      {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "created_at": "2026-12-06T22:14:51.960409+00:00",
+        "episode": 3,
+        "profile_id": 2,
+        "season": 1,
+        "title": "Palomas negras",
+        "watched_at": 1796595291514
+      },
+      {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "created_at": "2026-12-06T22:14:51.960409+00:00",
+        "episode": 4,
+        "profile_id": 2,
+        "season": 1,
+        "title": "Palomas negras",
+        "watched_at": 1796595291514
+      },
+      {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "created_at": "2026-12-06T22:14:51.960409+00:00",
+        "episode": 5,
+        "profile_id": 2,
+        "season": 1,
+        "title": "Palomas negras",
+        "watched_at": 1796595291514
+      },
+      {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "created_at": "2026-12-06T22:14:51.960409+00:00",
+        "episode": 6,
+        "profile_id": 2,
+        "season": 1,
+        "title": "Palomas negras",
+        "watched_at": 1796595291514
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "created_at": "2026-12-06T16:04:43.943658+00:00",
+        "episode": 8,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Glee",
+        "watched_at": 1796573083565
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "created_at": "2026-12-06T14:37:32.887815+00:00",
+        "episode": 7,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Glee",
+        "watched_at": 1796567852566
+      },
+      {
         "content_id": "tt1327801",
         "content_type": "series",
         "created_at": "2026-12-06T13:53:38.04505+00:00",
@@ -21560,7 +21728,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-06T14:02:25.462074+00:00",
+  "exported_at": "2026-12-07T09:09:10.736473+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [

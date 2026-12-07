@@ -1,1 +1,74 @@
-[]
+[
+  {
+    "content_id": "tt27995113",
+    "content_type": "series",
+    "created_at": "2026-12-06T22:14:51.960409+00:00",
+    "episode": 1,
+    "id": "787edaaa-ff6b-4b4c-b705-cbefda69f4d0",
+    "profile_id": 2,
+    "season": 1,
+    "title": "Palomas negras",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796595291514
+  },
+  {
+    "content_id": "tt27995113",
+    "content_type": "series",
+    "created_at": "2026-12-06T22:14:51.960409+00:00",
+    "episode": 2,
+    "id": "e9c85f22-0d45-44e1-b560-22743ed5731e",
+    "profile_id": 2,
+    "season": 1,
+    "title": "Palomas negras",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796595291514
+  },
+  {
+    "content_id": "tt27995113",
+    "content_type": "series",
+    "created_at": "2026-12-06T22:14:51.960409+00:00",
+    "episode": 3,
+    "id": "309432ca-97c6-4692-b889-4a2f3aa402e2",
+    "profile_id": 2,
+    "season": 1,
+    "title": "Palomas negras",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796595291514
+  },
+  {
+    "content_id": "tt27995113",
+    "content_type": "series",
+    "created_at": "2026-12-06T22:14:51.960409+00:00",
+    "episode": 4,
+    "id": "142f12e6-103d-4e1e-b575-33632cda2c2e",
+    "profile_id": 2,
+    "season": 1,
+    "title": "Palomas negras",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796595291514
+  },
+  {
+    "content_id": "tt27995113",
+    "content_type": "series",
+    "created_at": "2026-12-06T22:14:51.960409+00:00",
+    "episode": 5,
+    "id": "dc0036f6-4ddb-4fe5-b786-39db97b35565",
+    "profile_id": 2,
+    "season": 1,
+    "title": "Palomas negras",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796595291514
+  },
+  {
+    "content_id": "tt27995113",
+    "content_type": "series",
+    "created_at": "2026-12-06T22:14:51.960409+00:00",
+    "episode": 6,
+    "id": "69b71d31-1914-440e-9502-089d643b4ff2",
+    "profile_id": 2,
+    "season": 1,
+    "title": "Palomas negras",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796595291514
+  }
+]

@@ -2,6 +2,30 @@
   {
     "content_id": "tt1327801",
     "content_type": "series",
+    "created_at": "2026-12-06T16:04:43.943658+00:00",
+    "episode": 8,
+    "id": "013b6a3d-518c-4e97-9562-c709c6949aeb",
+    "profile_id": 4,
+    "season": 1,
+    "title": "Glee",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796573083565
+  },
+  {
+    "content_id": "tt1327801",
+    "content_type": "series",
+    "created_at": "2026-12-06T14:37:32.887815+00:00",
+    "episode": 7,
+    "id": "db00705d-6da2-4303-b70f-78aef65e6710",
+    "profile_id": 4,
+    "season": 1,
+    "title": "Glee",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796567852566
+  },
+  {
+    "content_id": "tt1327801",
+    "content_type": "series",
     "created_at": "2026-12-06T13:53:38.04505+00:00",
     "episode": 6,
     "id": "a737e9c0-6316-46ba-a93a-10516179dfe1",

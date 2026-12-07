@@ -1,1 +1,146 @@
-[]
+[
+  {
+    "added_at": 1796605492658,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/w1280/mCj3LbCPZo1ZMSKWSyjIJ8iQqsM.jpg",
+    "content_id": "tt39216741",
+    "content_type": "series",
+    "created_at": "2026-12-07T01:04:52.639593+00:00",
+    "description": "Dos inspectores de la UCRIF (Unidad Central de Redes de Inmigración Ilegal y Falsedades Documentales) investigan una red de clubs de carretera en los burdeles de España, donde se explota sexualmente a mujeres de todo el mundo.",
+    "genres": [
+      "Crimen",
+      "Drama"
+    ],
+    "id": "c87467d0-3025-4828-85d5-12413d313e42",
+    "imdb_rating": 6.2,
+    "logo": "https://image.tmdb.org/t/p/w500/qqZuLcgCGqIk8VSBEoPCIEhQeCx.png",
+    "name": "El Castillo",
+    "poster": "https://image.tmdb.org/t/p/w500/Inj1tjKLEywuVGbxW1GQBCjWT2.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 2,
+    "release_info": "2026",
+    "updated_at": "2026-12-07T01:04:52.639593+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1796605205791,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/w1280/ygjcwHWhhCaNPaPP965Du7eR2gO.jpg",
+    "content_id": "tt39957390",
+    "content_type": "series",
+    "created_at": "2026-12-07T01:00:05.849421+00:00",
+    "description": "En un Oeste ‘steampunk’ invadido por forajidos, máquinas y fuerzas sobrenaturales, un padre se ve obligado a ser juez, jurado y verdugo para proteger a su familia.",
+    "genres": [
+      "Animación",
+      "Western",
+      "Sci-Fi & Fantasy"
+    ],
+    "id": "383077cc-608e-463d-b4b9-492669b01052",
+    "imdb_rating": 7.8,
+    "logo": "https://image.tmdb.org/t/p/w500/2QuNyg8OaRxhBs395xAn0UdcoEa.png",
+    "name": "Bass X Machina",
+    "poster": "https://image.tmdb.org/t/p/w500/q7eWmFOfdHqm15YrKiYmR8XEVRx.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 2,
+    "release_info": "2026",
+    "updated_at": "2026-12-07T01:00:05.849421+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1796604932542,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/w1280/rumSTVTcuZj0khFXxXgwXouIMgg.jpg",
+    "content_id": "tt43613803",
+    "content_type": "series",
+    "created_at": "2026-12-07T00:55:32.599328+00:00",
+    "description": "En un futuro sin sol donde los humanos se convierten en plantas para crear oxígeno, un joven desesperado inicia la transformación... y destapa una conspiración muy arraigada.",
+    "genres": [
+      "Animación",
+      "Drama",
+      "Sci-Fi & Fantasy",
+      "Misterio"
+    ],
+    "id": "a695dd85-e535-4269-9755-e6da468b9866",
+    "imdb_rating": 8.3,
+    "logo": "https://image.tmdb.org/t/p/w500/w8LXR83apLBS8YodzovrgpbRkA8.png",
+    "name": "Fool Night",
+    "poster": "https://image.tmdb.org/t/p/w500/vTTr4YG3qIUq6E5uahU0fWSWch7.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 2,
+    "release_info": "2026",
+    "updated_at": "2026-12-07T00:55:32.599328+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1796604195021,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/w1280/uoXXbN2PrOxH6UKyP7kYwmGpAAP.jpg",
+    "content_id": "tt23112594",
+    "content_type": "series",
+    "created_at": "2026-12-07T00:43:15.004074+00:00",
+    "description": "Tras reiniciarse, Visión ha estado huyendo de quienes pretenden convertirlo en un arma y ahora se encuentra escondido. Buscando un nuevo propósito, pide consejo a las distintas IA que están integradas en su programación, incluidos Friday, Edith, Jarvis y el infame Ultrón. Su discreta existencia llega a su fin cuando una recompensa por su cabeza le obliga a huir junto a Thomas Shepard, un misterioso joven que podría ser la reencarnación de su hijo. Mientras evita ser capturado, Visión tendrá que enfrentarse a su propia naturaleza, resistirse a la influencia de Ultrón y desentrañar el misterio que rodea a su joven compañero si quiere sobrevivir.",
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "id": "852a4d68-d675-4051-a844-22c31c1f5b4f",
+    "imdb_rating": 8.2,
+    "logo": "https://image.tmdb.org/t/p/w500/skoYQABun0gdw4VpN85ZbTIclmT.png",
+    "name": "VisionQuest",
+    "poster": "https://image.tmdb.org/t/p/w500/oi9AqvVPEIjuQW3YmoFquoQKllj.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 2,
+    "release_info": "2026",
+    "updated_at": "2026-12-07T00:43:15.004074+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1796603176389,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/w1280/qqHFLg90IUSoTmSMpKOOW5RyqN3.jpg",
+    "content_id": "tt27369017",
+    "content_type": "movie",
+    "created_at": "2026-12-07T00:26:16.471695+00:00",
+    "description": "Los refuerzos se han desviado para combatir los incendios forestales y se han cortado todas las comunicaciones. El jefe del puesto policial de Hope, Bum-seok, y la agente Sung-ae luchan por defender un pueblo de ancianos, mientras que en las montañas, Sung-ki y los lugareños que se han lanzado a la búsqueda de la bestia se ven, por el contrario, acosados por ella. Lo que comienza como ignorancia siembra la semilla del desastre, que se intensifica a través del conflicto humano hasta convertirse en una tragedia de proporciones cósmicas.",
+    "genres": [
+      "Ciencia ficción",
+      "Misterio",
+      "Acción"
+    ],
+    "id": "4fc84049-4b55-43e2-b853-5cb3f45c9cc5",
+    "imdb_rating": 7,
+    "logo": "https://image.tmdb.org/t/p/w500/nGvdJliury5pDi5DdIt1eldRmW3.png",
+    "name": "Hope",
+    "poster": "https://image.tmdb.org/t/p/w500/lkWqvj24NG3vEgu19ZQ9erG3Vj7.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 2,
+    "release_info": "2026",
+    "updated_at": "2026-12-07T00:26:16.471695+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1796592625822,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/w1280/uyL0MH8gtDlChQKpfpkVoUP41VY.jpg",
+    "content_id": "tt27995113",
+    "content_type": "series",
+    "created_at": "2026-12-06T21:30:25.968414+00:00",
+    "description": "Cuando asesinan a su amante, una espía que lleva una doble vida como la esposa de un político acude a un viejo amigo para descubrir la verdad y vengarse.",
+    "genres": [
+      "Action & Adventure",
+      "Drama",
+      "Misterio",
+      "Crimen"
+    ],
+    "id": "52a12c3c-f93f-4c06-aea3-aab8c4325824",
+    "imdb_rating": 7.1,
+    "logo": "https://image.tmdb.org/t/p/w500/72KLqnmblntpDJ0GvvNiIzFgTD2.png",
+    "name": "Palomas negras",
+    "poster": "https://image.tmdb.org/t/p/w500/3f9jMEug9je89YMT1Pkx7twcgwV.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 2,
+    "release_info": "2024–",
+    "updated_at": "2026-12-06T21:30:25.968414+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  }
+]
