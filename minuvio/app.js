@@ -219,6 +219,22 @@ async function faIdFromImdb(imdbId) {
   return fa;
 }
 
+// ---------- Datos de una serie: temporadas, episodios y estado ----------
+const SERIES_STATUS = { 'Returning Series': 'En emisión', 'Ended': 'Finalizada', 'Canceled': 'Cancelada', 'In Production': 'En producción', 'Planned': 'Anunciada', 'Pilot': 'Piloto' };
+function seriesInfo(d) {
+  // Sin especiales (temporada 0) y sin temporadas anunciadas sin episodios.
+  const seasons = (d.seasons || []).filter(s => s.season_number > 0 && s.episode_count > 0).length || d.number_of_seasons || 0;
+  return { seasons, episodes: d.number_of_episodes || 0, status: SERIES_STATUS[d.status] || d.status || '' };
+}
+function seriesBadges(si) {
+  if (!si) return '';
+  const b = [];
+  if (si.seasons) b.push(`${si.seasons} ${si.seasons === 1 ? 'temporada' : 'temporadas'}`);
+  if (si.episodes) b.push(`${si.episodes} episodios`);
+  if (si.status) b.push(si.status);
+  return b.map(t => `<span class="badge">${esc(t)}</span>`).join('');
+}
+
 // ---------- Ficha completa en el formato de la biblioteca de Nuvio ----------
 async function buildItem({ type, id }) {
   const d = await tmdb(`${type}/${id}`, { append_to_response: 'external_ids,images', include_image_language: 'es,en,null' });
@@ -247,7 +263,7 @@ async function buildItem({ type, id }) {
     added_at: Date.now(),
   };
   for (const k of Object.keys(item)) if (item[k] === null) delete item[k];
-  return { item, hasImdb: !!imdb, imdb, originalTitle: d.original_title || d.original_name || item.name };
+  return { item, hasImdb: !!imdb, imdb, originalTitle: d.original_title || d.original_name || item.name, series: type === 'tv' ? seriesInfo(d) : null };
 }
 
 // ---------- Enlace a FilmAffinity ----------
@@ -436,12 +452,12 @@ async function openItemSheet(meta) {
   const year = yearOf(meta.releaseInfo || meta.year || meta.released);
   $sheet.innerHTML = `
     <div class="panel">
-      <div class="grip"></div>
+      <div class="sheet-top"><div class="grip"></div><button class="sheet-x" id="x" aria-label="Cerrar">✕</button></div>
       <div class="hero">
         ${meta.poster ? `<img src="${esc(meta.poster)}" alt="">` : ''}
         <div>
           <h2>${esc(meta.name)}</h2>
-          <span class="badge">${typeLabel(meta.type)}</span>${year ? `<span class="badge">${esc(year)}</span>` : ''}
+          <span class="badge">${typeLabel(meta.type)}</span>${year ? `<span class="badge">${esc(year)}</span>` : ''}<span id="extra">${meta.type === 'movie' ? '' : '<span class="badge">…</span>'}</span>
           <p class="muted" id="orig" style="margin:6px 0 0"></p>
         </div>
       </div>
@@ -453,10 +469,11 @@ async function openItemSheet(meta) {
         <button class="secondary" id="add" disabled style="flex:2;margin:0">Añadir a la biblioteca</button>
       </div>
       <p class="muted center" id="libStatus" style="margin:8px 0 0"></p>
-      <button class="secondary" id="close">Cerrar</button>
+      <button class="close-btn" id="close">Cerrar</button>
     </div>`;
   $sheet.classList.remove('hidden');
   document.getElementById('close').onclick = closeSheet;
+  document.getElementById('x').onclick = closeSheet;
   const $fa = document.getElementById('fa');
   const $add = document.getElementById('add');
 
@@ -469,6 +486,7 @@ async function openItemSheet(meta) {
     ref = imdbFromId ? await refFromImdb(imdbFromId) : tmdbFromId ? { type: meta.type === 'movie' ? 'movie' : 'tv', id: tmdbFromId } : null;
     if (ref) info = await buildItem(ref);
   } catch { /* sin TMDB: se usa lo que trae el catálogo */ }
+  if (!info && document.getElementById('extra')) document.getElementById('extra').innerHTML = '';
   if (!$sheet.contains($fa)) return; // la hoja se cerró o cambió
 
   const imdb = info?.imdb || imdbFromId;
@@ -476,6 +494,7 @@ async function openItemSheet(meta) {
   const original = info?.originalTitle;
   if (info) {
     if (info.originalTitle && info.originalTitle !== meta.name) document.getElementById('orig').textContent = info.originalTitle;
+    document.getElementById('extra').innerHTML = seriesBadges(info.series);
     if (!meta.description && info.item.description) document.getElementById('ov').textContent = info.item.description;
   }
   try {
@@ -615,7 +634,7 @@ async function viewConfirm(ref) {
   loading('Preparando la ficha…');
   let built;
   try { built = await buildItem(ref); } catch (e) { return onError(e); }
-  const { item, hasImdb } = built;
+  const { item, hasImdb, series } = built;
   const profiles = store.get('profiles') || [];
   render(`
     <div class="card">
@@ -623,7 +642,7 @@ async function viewConfirm(ref) {
         <img src="${esc(item.poster || '')}" alt="">
         <div>
           <h2>${esc(item.name)}</h2>
-          <span class="badge">${typeLabel(ref.type)}</span>${item.release_info ? `<span class="badge">${esc(item.release_info)}</span>` : ''}
+          <span class="badge">${typeLabel(ref.type)}</span>${item.release_info ? `<span class="badge">${esc(item.release_info)}</span>` : ''}${seriesBadges(series)}
           ${item.genres?.length ? `<p class="muted" style="margin:8px 0 0">${esc(item.genres.join(', '))}</p>` : ''}
         </div>
       </div>
