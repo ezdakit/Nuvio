@@ -40,8 +40,8 @@ OTRAS = "149|1773|62|456|300|11|393|283|190|475|223|344|188"
 
 # Pestañas de cada carpeta de Plataformas: (título, tipo, orden, mínimo de votos)
 PESTANAS_PLATAFORMA = [
-    ("Estrenos recientes de películas", "MOVIE", "primary_release_date.desc", 1),
-    ("Estrenos recientes de series",    "TV",    "first_air_date.desc",       1),
+    ("Estrenos recientes de películas", "MOVIE", "primary_release_date.desc", 10),
+    ("Estrenos recientes de series",    "TV",    "first_air_date.desc",       10),
     ("Películas más populares",         "MOVIE", "popularity.desc",           None),
     ("Series más populares",            "TV",    "popularity.desc",           None),
     ("Películas mejor valoradas",       "MOVIE", "vote_average.desc",         300),
