@@ -41,6 +41,11 @@ const store = {
   get(k) { return this.data[k]; },
   set(k, v) { this.data[k] = v; try { localStorage.setItem(STORE_KEY, JSON.stringify(this.data)); } catch {} },
 };
+// Perfil por defecto (se cambia solo en Ajustes) y perfil que se está viendo en
+// Catálogos (selector de la cabecera; solo dura mientras la app está abierta).
+if (store.get('defaultProfile') == null && store.get('profile') != null) store.set('defaultProfile', store.get('profile'));
+const defaultProfile = () => store.get('defaultProfile') ?? PRIMARY_PROFILE;
+let viewProfile = defaultProfile();
 if (!store.get('map')) store.set('map', {});       // ID FilmAffinity → ficha TMDB elegida
 if (!store.get('faLinks')) store.set('faLinks', {}); // ID IMDb → ID FilmAffinity (de Wikidata)
 
@@ -155,7 +160,9 @@ async function loadProfiles() {
       .sort((a, b) => a.index - b.index);
   }
   store.set('profiles', profiles);
-  if (!profiles.some(p => p.index === store.get('profile'))) store.set('profile', profiles[0]?.index ?? PRIMARY_PROFILE);
+  const first = profiles[0]?.index ?? PRIMARY_PROFILE;
+  if (!profiles.some(p => p.index === defaultProfile())) store.set('defaultProfile', first);
+  if (!profiles.some(p => p.index === viewProfile)) viewProfile = defaultProfile();
   return profiles;
 }
 const profileName = idx => (store.get('profiles') || []).find(p => p.index === idx)?.name || `Perfil ${idx}`;
@@ -165,9 +172,9 @@ const pullLibrary = profile => rpc('sync_pull_library', { p_profile_id: profile 
 function showProfileSelector(onChange) {
   const profiles = store.get('profiles') || [];
   if (!profiles.length) { $profileSel.classList.add('hidden'); return; }
-  $profileSel.innerHTML = profiles.map(p => `<option value="${p.index}" ${p.index === store.get('profile') ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
+  $profileSel.innerHTML = profiles.map(p => `<option value="${p.index}" ${p.index === viewProfile ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
   $profileSel.classList.remove('hidden');
-  $profileSel.onchange = () => { store.set('profile', Number($profileSel.value)); onChange?.(); };
+  $profileSel.onchange = () => { viewProfile = Number($profileSel.value); onChange?.(); };
 }
 function hideProfileSelector() { $profileSel.classList.add('hidden'); $profileSel.onchange = null; }
 
@@ -384,7 +391,7 @@ function bindPosterClicks(container) {
 
 async function viewCatalogs() {
   showProfileSelector(() => { catalogsCache = { profile: null }; viewCatalogs(); });
-  const profile = store.get('profile');
+  const profile = viewProfile;
   loading('Cargando catálogos…');
   let list;
   try { list = await profileCatalogs(profile); } catch (e) { return onError(e); }
@@ -413,7 +420,7 @@ async function viewCatalog(key) {
   showProfileSelector(() => { catalogsCache = { profile: null }; go('#/catalogos'); });
   loading('Cargando catálogo…');
   let cat;
-  try { cat = (await profileCatalogs(store.get('profile'))).find(c => c.key === key); } catch (e) { return onError(e); }
+  try { cat = (await profileCatalogs(viewProfile)).find(c => c.key === key); } catch (e) { return onError(e); }
   if (!cat) return go('#/catalogos');
   metasOnScreen = [];
   const seen = new Set();
@@ -465,7 +472,7 @@ async function openItemSheet(meta) {
       <a class="primary disabled" id="fa" target="_blank" rel="noopener">Buscando en FilmAffinity…</a>
       <a class="secondary hidden" id="faOrig" target="_blank" rel="noopener"></a>
       <div style="display:flex;gap:8px;align-items:center;margin-top:10px">
-        <select id="sheetProfile" style="flex:1" aria-label="Perfil">${(store.get('profiles') || []).map(p => `<option value="${p.index}" ${p.index === store.get('profile') ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+        <select id="sheetProfile" style="flex:1" aria-label="Perfil">${(store.get('profiles') || []).map(p => `<option value="${p.index}" ${p.index === defaultProfile() ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
         <button class="secondary" id="add" disabled style="flex:2;margin:0">Añadir a la biblioteca</button>
       </div>
       <p class="muted center" id="libStatus" style="margin:8px 0 0"></p>
@@ -650,7 +657,7 @@ async function viewConfirm(ref) {
       ${item.description ? `<p class="overview">${esc(item.description)}</p>` : ''}
       ${hasImdb ? '' : '<p class="msg info">Este título no tiene ID de IMDb; se guardará con su ID de TMDB y puede que Nuvio lo muestre peor.</p>'}
       <label>Perfil</label>
-      <select id="profile">${profiles.map(p => `<option value="${p.index}" ${p.index === store.get('profile') ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+      <select id="profile">${profiles.map(p => `<option value="${p.index}" ${p.index === defaultProfile() ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
       <p class="muted" id="status">Comprobando la biblioteca…</p>
       <button class="primary" id="add" disabled>Añadir a la biblioteca</button>
     </div>
@@ -719,7 +726,7 @@ function viewSettings(note) {
     ${profiles.length ? `
     <div class="card">
       <label style="margin-top:0">Perfil por defecto</label>
-      <select id="defProfile">${profiles.map(p => `<option value="${p.index}" ${p.index === store.get('profile') ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+      <select id="defProfile">${profiles.map(p => `<option value="${p.index}" ${p.index === defaultProfile() ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
       <button class="secondary" id="reload">Recargar perfiles y catálogos</button>
     </div>` : ''}
     ${logged ? `<button class="secondary" id="logout">Cerrar sesión de Nuvio</button>` : ''}`);
@@ -744,7 +751,7 @@ function viewSettings(note) {
     } catch (e) { showMsg(e.message); viewSettings(); }
   };
   const sel = document.getElementById('defProfile');
-  if (sel) sel.onchange = () => { store.set('profile', Number(sel.value)); catalogsCache = { profile: null }; };
+  if (sel) sel.onchange = () => { store.set('defaultProfile', Number(sel.value)); showMsg(`Perfil por defecto: ${profileName(Number(sel.value))}.`, 'ok'); };
   const rl = document.getElementById('reload');
   if (rl) rl.onclick = async () => {
     try { manifestCache.clear(); catalogsCache = { profile: null }; await loadProfiles(); showMsg('Perfiles y catálogos recargados.', 'ok'); viewSettings(); }

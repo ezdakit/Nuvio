@@ -175,7 +175,9 @@ App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Ti
 
 **Dirección:** https://ezdakit.github.io/Nuvio/
 
-**Instalación:** abre la dirección en Chrome del móvil → menú ⋮ → **Instalar app**. La primera vez pide el email y la contraseña de Nuvio. La contraseña no se guarda: solo la sesión, en el propio móvil. El perfil se cambia desde el selector de la cabecera.
+**Instalación:** abre la dirección en Chrome del móvil → menú ⋮ → **Instalar app**. La primera vez pide el email y la contraseña de Nuvio. La contraseña no se guarda: solo la sesión, en el propio móvil.
+
+**Perfiles:** el **perfil por defecto** se elige en Ajustes y solo se cambia ahí; es con el que se abre la app y el que sale preseleccionado al añadir a la biblioteca. El selector de la cabecera de Catálogos solo cambia el perfil cuyos catálogos estás viendo, y al volver a abrir la app vuelve al perfil por defecto.
 
 **Catálogos:**
 
