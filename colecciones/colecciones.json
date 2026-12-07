@@ -598,6 +598,19 @@
             "provider": "tmdb",
             "tmdbSourceType": "DISCOVER",
             "mediaType": "MOVIE",
+            "title": "Lo más popular",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withGenres": "28|12",
+              "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188",
+              "voteCountGte": 10
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
             "title": "Netflix",
             "sortBy": "popularity.desc",
             "filters": {
@@ -710,6 +723,19 @@
         "tileShape": "SQUARE",
         "catalogSources": [],
         "sources": [
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
+            "title": "Lo más popular",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withGenres": "35",
+              "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188",
+              "voteCountGte": 10
+            }
+          },
           {
             "provider": "tmdb",
             "tmdbSourceType": "DISCOVER",
@@ -830,6 +856,19 @@
             "provider": "tmdb",
             "tmdbSourceType": "DISCOVER",
             "mediaType": "MOVIE",
+            "title": "Lo más popular",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withGenres": "18",
+              "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188",
+              "voteCountGte": 10
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
             "title": "Netflix",
             "sortBy": "popularity.desc",
             "filters": {
@@ -942,6 +981,19 @@
         "tileShape": "SQUARE",
         "catalogSources": [],
         "sources": [
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
+            "title": "Lo más popular",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withGenres": "10749",
+              "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188",
+              "voteCountGte": 10
+            }
+          },
           {
             "provider": "tmdb",
             "tmdbSourceType": "DISCOVER",
@@ -1062,6 +1114,19 @@
             "provider": "tmdb",
             "tmdbSourceType": "DISCOVER",
             "mediaType": "MOVIE",
+            "title": "Lo más popular",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withGenres": "53|80|9648",
+              "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188",
+              "voteCountGte": 10
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
             "title": "Netflix",
             "sortBy": "popularity.desc",
             "filters": {
@@ -1174,6 +1239,19 @@
         "tileShape": "SQUARE",
         "catalogSources": [],
         "sources": [
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
+            "title": "Lo más popular",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withGenres": "27",
+              "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188",
+              "voteCountGte": 10
+            }
+          },
           {
             "provider": "tmdb",
             "tmdbSourceType": "DISCOVER",
@@ -1294,6 +1372,19 @@
             "provider": "tmdb",
             "tmdbSourceType": "DISCOVER",
             "mediaType": "MOVIE",
+            "title": "Lo más popular",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withGenres": "878|14",
+              "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188",
+              "voteCountGte": 10
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
             "title": "Netflix",
             "sortBy": "popularity.desc",
             "filters": {
@@ -1406,6 +1497,19 @@
         "tileShape": "SQUARE",
         "catalogSources": [],
         "sources": [
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
+            "title": "Lo más popular",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withGenres": "16",
+              "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188",
+              "voteCountGte": 10
+            }
+          },
           {
             "provider": "tmdb",
             "tmdbSourceType": "DISCOVER",
@@ -1526,6 +1630,19 @@
             "provider": "tmdb",
             "tmdbSourceType": "DISCOVER",
             "mediaType": "MOVIE",
+            "title": "Lo más popular",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withGenres": "10751",
+              "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188",
+              "voteCountGte": 10
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
             "title": "Netflix",
             "sortBy": "popularity.desc",
             "filters": {
@@ -1642,6 +1759,19 @@
             "provider": "tmdb",
             "tmdbSourceType": "DISCOVER",
             "mediaType": "MOVIE",
+            "title": "Lo más popular",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withGenres": "99",
+              "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188",
+              "voteCountGte": 10
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
             "title": "Netflix",
             "sortBy": "popularity.desc",
             "filters": {
@@ -1754,6 +1884,19 @@
         "tileShape": "SQUARE",
         "catalogSources": [],
         "sources": [
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
+            "title": "Lo más popular",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withGenres": "36|10752|37",
+              "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188",
+              "voteCountGte": 10
+            }
+          },
           {
             "provider": "tmdb",
             "tmdbSourceType": "DISCOVER",
@@ -1884,6 +2027,19 @@
             "provider": "tmdb",
             "tmdbSourceType": "DISCOVER",
             "mediaType": "TV",
+            "title": "Lo más popular",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withGenres": "10759",
+              "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188",
+              "voteCountGte": 10
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
             "title": "Netflix",
             "sortBy": "popularity.desc",
             "filters": {
@@ -1996,6 +2152,19 @@
         "tileShape": "SQUARE",
         "catalogSources": [],
         "sources": [
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
+            "title": "Lo más popular",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withGenres": "35",
+              "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188",
+              "voteCountGte": 10
+            }
+          },
           {
             "provider": "tmdb",
             "tmdbSourceType": "DISCOVER",
@@ -2116,6 +2285,19 @@
             "provider": "tmdb",
             "tmdbSourceType": "DISCOVER",
             "mediaType": "TV",
+            "title": "Lo más popular",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withGenres": "18",
+              "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188",
+              "voteCountGte": 10
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
             "title": "Netflix",
             "sortBy": "popularity.desc",
             "filters": {
@@ -2228,6 +2410,19 @@
         "tileShape": "SQUARE",
         "catalogSources": [],
         "sources": [
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
+            "title": "Lo más popular",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withGenres": "80|9648",
+              "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188",
+              "voteCountGte": 10
+            }
+          },
           {
             "provider": "tmdb",
             "tmdbSourceType": "DISCOVER",
@@ -2348,6 +2543,19 @@
             "provider": "tmdb",
             "tmdbSourceType": "DISCOVER",
             "mediaType": "TV",
+            "title": "Lo más popular",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withGenres": "10765",
+              "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188",
+              "voteCountGte": 10
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
             "title": "Netflix",
             "sortBy": "popularity.desc",
             "filters": {
@@ -2460,6 +2668,19 @@
         "tileShape": "SQUARE",
         "catalogSources": [],
         "sources": [
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
+            "title": "Lo más popular",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withGenres": "16",
+              "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188",
+              "voteCountGte": 10
+            }
+          },
           {
             "provider": "tmdb",
             "tmdbSourceType": "DISCOVER",
@@ -2580,6 +2801,19 @@
             "provider": "tmdb",
             "tmdbSourceType": "DISCOVER",
             "mediaType": "TV",
+            "title": "Lo más popular",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withGenres": "10751|10762",
+              "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188",
+              "voteCountGte": 10
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
             "title": "Netflix",
             "sortBy": "popularity.desc",
             "filters": {
@@ -2692,6 +2926,19 @@
         "tileShape": "SQUARE",
         "catalogSources": [],
         "sources": [
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
+            "title": "Lo más popular",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withGenres": "99",
+              "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188",
+              "voteCountGte": 10
+            }
+          },
           {
             "provider": "tmdb",
             "tmdbSourceType": "DISCOVER",
@@ -2812,6 +3059,19 @@
             "provider": "tmdb",
             "tmdbSourceType": "DISCOVER",
             "mediaType": "TV",
+            "title": "Lo más popular",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withGenres": "10764",
+              "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188",
+              "voteCountGte": 10
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
             "title": "Netflix",
             "sortBy": "popularity.desc",
             "filters": {
@@ -2924,6 +3184,19 @@
         "tileShape": "SQUARE",
         "catalogSources": [],
         "sources": [
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
+            "title": "Lo más popular",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withGenres": "10768",
+              "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188",
+              "voteCountGte": 10
+            }
+          },
           {
             "provider": "tmdb",
             "tmdbSourceType": "DISCOVER",
