@@ -181,7 +181,7 @@ App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Ti
 
 - Lee de Nuvio los addons del perfil (o los del principal, si el perfil tiene "Usar addons principales") y su pantalla de inicio; después pide cada catálogo directamente al addon, como hace la app. **Ver todo** muestra el catálogo completo, con **Cargar más** si el addon lo admite.
 - Solo salen los catálogos de addons visibles en el inicio. Las colecciones (plataformas y géneros) no salen todavía: son búsquedas de TMDB que monta la propia app de Nuvio.
-- **FilmAffinity:** si Wikidata conoce la ficha de FilmAffinity del título (por su ID de IMDb), el botón abre la ficha directamente. Si no, abre el buscador de FilmAffinity con el título original, que salta directo a la ficha cuando solo hay una coincidencia.
+- **FilmAffinity:** si Wikidata conoce la ficha de FilmAffinity del título (por su ID de IMDb), el botón abre la ficha directamente. Si no, abre el buscador de FilmAffinity con el título en español, que salta directo a la ficha cuando solo hay una coincidencia. Si el título original es distinto y está en alfabeto latino, hay un segundo botón para buscar por él (los títulos en coreano, japonés, ruso… no se ofrecen porque FilmAffinity no los encuentra).
 
 **Añadir desde IMDb:**
 

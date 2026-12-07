@@ -251,12 +251,15 @@ async function buildItem({ type, id }) {
 }
 
 // ---------- Enlace a FilmAffinity ----------
-// Directo si Wikidata conoce la ficha; si no, búsqueda por título original
-// (FilmAffinity salta directo a la ficha cuando solo hay una coincidencia).
+// Directo si Wikidata conoce la ficha; si no, búsqueda por el título en español
+// (FilmAffinity España usa los títulos de estreno en España y salta directo a
+// la ficha cuando solo hay una coincidencia).
+const faSearchUrl = title => `https://www.filmaffinity.com/es/search.php?stype=title&stext=${encodeURIComponent(title)}`;
+const isLatin = t => !/[^\u0000-\u024F\u1E00-\u1EFF\s\p{P}\p{N}\p{S}]/u.test(t);
 async function filmAffinityUrl({ imdb, title }) {
   const fa = imdb ? await faIdFromImdb(imdb) : null;
   if (fa) return { url: `https://www.filmaffinity.com/es/film${fa}.html`, direct: true };
-  return { url: `https://www.filmaffinity.com/es/search.php?stype=title&stext=${encodeURIComponent(title)}`, direct: false };
+  return { url: faSearchUrl(title), direct: false };
 }
 
 // ---------- Añadir a la biblioteca (con red de seguridad) ----------
@@ -444,6 +447,7 @@ async function openItemSheet(meta) {
       </div>
       <p class="overview" id="ov">${esc(meta.description || '')}</p>
       <a class="primary disabled" id="fa" target="_blank" rel="noopener">Buscando en FilmAffinity…</a>
+      <a class="secondary hidden" id="faOrig" target="_blank" rel="noopener"></a>
       <button class="secondary" id="add" disabled>Añadir a la biblioteca</button>
       <button class="secondary" id="close">Cerrar</button>
     </div>`;
@@ -464,7 +468,8 @@ async function openItemSheet(meta) {
   if (!$sheet.contains($fa)) return; // la hoja se cerró o cambió
 
   const imdb = info?.imdb || imdbFromId;
-  const title = info?.originalTitle || meta.name;
+  const title = info?.item.name || meta.name;          // título en español
+  const original = info?.originalTitle;
   if (info) {
     if (info.originalTitle && info.originalTitle !== meta.name) document.getElementById('orig').textContent = info.originalTitle;
     if (!meta.description && info.item.description) document.getElementById('ov').textContent = info.item.description;
@@ -475,6 +480,13 @@ async function openItemSheet(meta) {
     $fa.href = url;
     $fa.textContent = direct ? 'Abrir en FilmAffinity' : 'Buscar en FilmAffinity';
     $fa.classList.remove('disabled');
+    // Segunda opción: título original, si es distinto y en alfabeto latino.
+    if (!direct && original && original.toLowerCase() !== title.toLowerCase() && isLatin(original)) {
+      const $o = document.getElementById('faOrig');
+      $o.href = faSearchUrl(original);
+      $o.textContent = `Buscar «${original}» en FilmAffinity`;
+      $o.classList.remove('hidden');
+    }
   } catch { $fa.textContent = 'FilmAffinity no disponible'; }
   if (ref) {
     $add.disabled = false;
