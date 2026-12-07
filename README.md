@@ -189,7 +189,7 @@ App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Ti
   - **IMDb y TMDB:** la ficha exacta (por su ID).
   - **Letterboxd:** la ficha exacta de la película (por el ID de IMDb o TMDB). Solo tiene películas: en las series aparece atenuado y abre su buscador.
   - **Trakt:** su buscador con el ID de IMDb, que devuelve un único resultado (su web nueva no admite enlaces directos por ID).
-  - **FilmAffinity:** la ficha directa si Wikidata la conoce; si no, su buscador con el título en español (salta a la ficha cuando solo hay una coincidencia).
+  - **FilmAffinity:** la ficha directa si Wikidata la conoce. Si no, antes de abrir su buscador con el título en castellano (salta a la ficha cuando solo hay una coincidencia) muestra un aviso: si no aparece, se puede pegar en el buscador de FilmAffinity el título en inglés, que la app copia al portapapeles al pulsar **Abrir FilmAffinity**. Si ambos títulos son iguales, se abre sin aviso.
   - **JustWatch:** su buscador con el título en español; útil para ver qué episodios hay en cada plataforma.
   - Android decide si se abre la app del servicio (si está instalada y vinculada a su web) o el navegador.
 

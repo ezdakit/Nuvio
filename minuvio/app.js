@@ -821,6 +821,7 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
       </div>
       <p class="overview" id="ov">${esc(meta.description || '')}</p>
       <p class="sheet-label">Ver en</p>
+      <div id="faNotice" class="confirm fa-notice hidden"></div>
       <div class="services" id="openIn">${SERVICES.map(sv => `
         <a class="service" data-sv="${sv.id}" target="_blank" rel="noopener" href="${esc(serviceUrl(sv.id, { title: meta.name, type: meta.type === 'movie' ? 'movie' : 'tv', imdb: (String(meta.id).match(/^tt\d+/) || [])[0] }))}"><img src="${favicon(sv.domain)}" alt=""><span>${esc(sv.name)}</span></a>`).join('')}</div>
       <button class="secondary hidden" id="recs">Si te gustó esta…</button>
@@ -880,10 +881,19 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
   $fa.querySelectorAll('.service').forEach(a => { a.href = serviceUrl(a.dataset.sv, links); });
   const $lb = $fa.querySelector('[data-sv="letterboxd"]');
   if (links.type !== 'movie' && $lb) { $lb.classList.add('na'); $lb.title = 'Letterboxd solo tiene películas'; }
-  // FilmAffinity: ficha directa si Wikidata la conoce.
-  filmAffinityUrl({ imdb, title }).then(({ url }) => {
-    const $f = $fa.querySelector('[data-sv="filmaffinity"]'); if ($f) $f.href = url;
-  }).catch(() => {});
+  // FilmAffinity: ficha directa si Wikidata la conoce. Si no, búsqueda por el título en
+  // castellano, con un aviso previo y el título en inglés copiado al portapapeles.
+  const $f = $fa.querySelector('[data-sv="filmaffinity"]');
+  let faDirect = false;
+  filmAffinityUrl({ imdb, title }).then(({ url, direct }) => { if ($f) $f.href = url; faDirect = direct; }).catch(() => {});
+  let english = null;
+  if (ref) tmdb(`${ref.type}/${ref.id}`, { language: 'en-US' }).then(d => { english = d.title || d.name || null; }).catch(() => {});
+  if ($f) $f.onclick = ev => {
+    const en = english || (original && isLatin(original) ? original : null);
+    if (faDirect || !en || norm(en) === norm(title)) return; // ficha directa o mismo título: se abre sin más
+    ev.preventDefault();
+    showFaNotice($f.href, title, en);
+  };
   if (mode === 'library') return;
   // Añadir a la biblioteca del perfil activo sin salir de la ficha (el catálogo sigue debajo).
   const $add = document.getElementById('add');
@@ -906,6 +916,27 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
       sheetStatus($st, e.message, 'err'); $add.disabled = false;
       if (e instanceof NeedLogin) onError(e);
     }
+  };
+}
+
+// Aviso antes de buscar en FilmAffinity por título.
+function showFaNotice(url, title, english) {
+  const $box = document.getElementById('faNotice');
+  if (!$box) return;
+  $box.innerHTML = `
+    <p style="margin:0 0 8px">Se buscará en FilmAffinity por el título en castellano: <b>«${esc(title)}»</b>.</p>
+    <p style="margin:0 0 10px">Si no aparece, pega en su buscador el título en inglés, que se copiará al portapapeles: <b>«${esc(english)}»</b>.</p>
+    <div style="display:flex;gap:8px"><button class="secondary" id="faCancel" style="margin:0">Cancelar</button><button class="primary" id="faGo" style="margin:0;flex:1">Abrir FilmAffinity</button></div>`;
+  $box.classList.remove('hidden');
+  $box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  document.getElementById('faCancel').onclick = () => { $box.classList.add('hidden'); $box.innerHTML = ''; };
+  document.getElementById('faGo').onclick = async () => {
+    // Primero copiar (la app aún tiene el foco) y después abrir FilmAffinity.
+    let copied = false;
+    try { await navigator.clipboard.writeText(english); copied = true; } catch { /* sin permiso: el título queda a la vista */ }
+    $box.innerHTML = `<p style="margin:0">${copied ? 'Título en inglés copiado' : 'No se ha podido copiar; el título en inglés es'}: <b>«${esc(english)}»</b>.</p>`;
+    const w = window.open(url, '_blank');
+    if (w) w.opener = null; else location.href = url; // si el navegador bloqueara la pestaña nueva
   };
 }
 
