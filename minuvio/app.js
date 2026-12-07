@@ -1043,9 +1043,10 @@ function viewAdd() {
         <a class="service" href="${sv.url}" target="_blank" rel="noopener"><img src="${favicon(sv.domain)}" alt=""><span>${esc(sv.name)}</span></a>`).join('')}</div>
       <input id="paste" placeholder="Pega aquí el enlace" inputmode="url" autocomplete="off">
       <button class="primary" id="go">Añadir</button>
-      <button class="secondary" id="manual">Buscar por título</button>
-      <p class="muted add-hint">O compártelo con <b>Compartir → MiNuvio</b>: desde la app del servicio o, si usas su web, desde el menú del navegador (⋮ → Compartir).</p>
-    </div>`);
+      <p class="muted add-hint">También puedes compartirlo con <b>Compartir → MiNuvio</b>: desde la app del servicio o, si usas su web, desde el menú del navegador (⋮ → Compartir).</p>
+    </div>
+    <div class="or"><span>o</span></div>
+    <button class="search-btn" id="manual"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Buscar por título</button>`);
   const go = () => {
     const v = document.getElementById('paste').value.trim();
     if (!v) return showMsg('Pega primero el enlace.');

@@ -100,7 +100,10 @@
   .service img { width:22px; height:22px; border-radius:5px; flex:none; }
   .service span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .add-card .primary { margin-top:10px; }
-  .add-hint { margin:12px 0 0; font-size:13px; }
+  .add-hint { margin:10px 0 0; font-size:13px; }
+  .or { display:flex; align-items:center; gap:10px; margin:6px 4px 14px; color:var(--muted); font-size:14px; }
+  .or::before, .or::after { content:''; flex:1; height:1px; background:var(--line); }
+  .search-btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:14px; border-radius:12px; border:2px solid var(--accent); background:rgba(233,185,73,.08); color:var(--accent); font-weight:600; font-size:16px; }
   .close-btn { display:block; width:100%; margin-top:12px; padding:14px; border:0; border-radius:12px; background:#343947; color:var(--text); font-weight:600; font-size:16px; }
   /* Quitar de la biblioteca */
   .danger { color:#ffb4b4 !important; border-color:#5a2a2e !important; }
