@@ -1,659 +1,582 @@
 [
   {
-    "backdropImageUrl": "",
+    "id": "ca5a537c-0824-5184-9e71-965ebfe44469",
+    "title": "Plataformas",
+    "pinToTop": false,
     "focusGlowEnabled": true,
+    "viewMode": "FOLLOW_LAYOUT",
+    "showAllTab": true,
     "folders": [
       {
-        "catalogSources": [],
-        "coverEmoji": "",
-        "coverImageUrl": "https://image.tmdb.org/t/p/original/rK1KljqmbvO9HQa1PBFLILWah72.png",
-        "focusGifEnabled": false,
-        "focusGifUrl": "",
-        "heroBackdropUrl": "",
-        "heroVideoUrl": "",
-        "hideTitle": false,
         "id": "3669799e-334b-5206-946e-2120539ed19d",
-        "sources": [
-          {
-            "filters": {
-              "voteCountGte": 1,
-              "watchRegion": "ES",
-              "withWatchProviders": "8|1796"
-            },
-            "mediaType": "MOVIE",
-            "provider": "tmdb",
-            "sortBy": "primary_release_date.desc",
-            "title": "Estrenos recientes de películas",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "voteCountGte": 1,
-              "watchRegion": "ES",
-              "withWatchProviders": "8|1796"
-            },
-            "mediaType": "TV",
-            "provider": "tmdb",
-            "sortBy": "first_air_date.desc",
-            "title": "Estrenos recientes de series",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "watchRegion": "ES",
-              "withWatchProviders": "8|1796"
-            },
-            "mediaType": "MOVIE",
-            "provider": "tmdb",
-            "sortBy": "popularity.desc",
-            "title": "Películas más populares",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "watchRegion": "ES",
-              "withWatchProviders": "8|1796"
-            },
-            "mediaType": "TV",
-            "provider": "tmdb",
-            "sortBy": "popularity.desc",
-            "title": "Series más populares",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "voteCountGte": 300,
-              "watchRegion": "ES",
-              "withWatchProviders": "8|1796"
-            },
-            "mediaType": "MOVIE",
-            "provider": "tmdb",
-            "sortBy": "vote_average.desc",
-            "title": "Películas mejor valoradas",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "voteCountGte": 150,
-              "watchRegion": "ES",
-              "withWatchProviders": "8|1796"
-            },
-            "mediaType": "TV",
-            "provider": "tmdb",
-            "sortBy": "vote_average.desc",
-            "title": "Series mejor valoradas",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          }
-        ],
-        "tileShape": "SQUARE",
         "title": "Netflix",
-        "titleLogoUrl": ""
+        "focusGifEnabled": false,
+        "hideTitle": false,
+        "tileShape": "SQUARE",
+        "catalogSources": [],
+        "sources": [
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
+            "title": "Estrenos recientes de películas",
+            "sortBy": "primary_release_date.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 1,
+              "withWatchProviders": "8|1796"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
+            "title": "Estrenos recientes de series",
+            "sortBy": "first_air_date.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 1,
+              "withWatchProviders": "8|1796"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
+            "title": "Películas más populares",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withWatchProviders": "8|1796"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
+            "title": "Series más populares",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withWatchProviders": "8|1796"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
+            "title": "Películas mejor valoradas",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 300,
+              "withWatchProviders": "8|1796"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
+            "title": "Series mejor valoradas",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 150,
+              "withWatchProviders": "8|1796"
+            }
+          }
+        ],
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/rK1KljqmbvO9HQa1PBFLILWah72.png"
       },
       {
-        "catalogSources": [],
-        "coverEmoji": "",
-        "coverImageUrl": "https://image.tmdb.org/t/p/original/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
-        "focusGifEnabled": false,
-        "focusGifUrl": "",
-        "heroBackdropUrl": "",
-        "heroVideoUrl": "",
-        "hideTitle": false,
         "id": "85b3531c-5147-5d0d-9f97-e63f3bcf3c8f",
-        "sources": [
-          {
-            "filters": {
-              "voteCountGte": 1,
-              "watchRegion": "ES",
-              "withWatchProviders": "119|2100"
-            },
-            "mediaType": "MOVIE",
-            "provider": "tmdb",
-            "sortBy": "primary_release_date.desc",
-            "title": "Estrenos recientes de películas",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "voteCountGte": 1,
-              "watchRegion": "ES",
-              "withWatchProviders": "119|2100"
-            },
-            "mediaType": "TV",
-            "provider": "tmdb",
-            "sortBy": "first_air_date.desc",
-            "title": "Estrenos recientes de series",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "watchRegion": "ES",
-              "withWatchProviders": "119|2100"
-            },
-            "mediaType": "MOVIE",
-            "provider": "tmdb",
-            "sortBy": "popularity.desc",
-            "title": "Películas más populares",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "watchRegion": "ES",
-              "withWatchProviders": "119|2100"
-            },
-            "mediaType": "TV",
-            "provider": "tmdb",
-            "sortBy": "popularity.desc",
-            "title": "Series más populares",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "voteCountGte": 300,
-              "watchRegion": "ES",
-              "withWatchProviders": "119|2100"
-            },
-            "mediaType": "MOVIE",
-            "provider": "tmdb",
-            "sortBy": "vote_average.desc",
-            "title": "Películas mejor valoradas",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "voteCountGte": 150,
-              "watchRegion": "ES",
-              "withWatchProviders": "119|2100"
-            },
-            "mediaType": "TV",
-            "provider": "tmdb",
-            "sortBy": "vote_average.desc",
-            "title": "Series mejor valoradas",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          }
-        ],
-        "tileShape": "SQUARE",
         "title": "Prime Video",
-        "titleLogoUrl": ""
+        "focusGifEnabled": false,
+        "hideTitle": false,
+        "tileShape": "SQUARE",
+        "catalogSources": [],
+        "sources": [
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
+            "title": "Estrenos recientes de películas",
+            "sortBy": "primary_release_date.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 1,
+              "withWatchProviders": "119|2100"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
+            "title": "Estrenos recientes de series",
+            "sortBy": "first_air_date.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 1,
+              "withWatchProviders": "119|2100"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
+            "title": "Películas más populares",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withWatchProviders": "119|2100"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
+            "title": "Series más populares",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withWatchProviders": "119|2100"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
+            "title": "Películas mejor valoradas",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 300,
+              "withWatchProviders": "119|2100"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
+            "title": "Series mejor valoradas",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 150,
+              "withWatchProviders": "119|2100"
+            }
+          }
+        ],
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/gMZdpavHmxFNnLpMHwVxfqeux2g.png"
       },
       {
-        "catalogSources": [],
-        "coverEmoji": "",
-        "coverImageUrl": "https://image.tmdb.org/t/p/original/5eZ872CghnHFLB1j8grszbrx0dx.png",
-        "focusGifEnabled": false,
-        "focusGifUrl": "",
-        "heroBackdropUrl": "",
-        "heroVideoUrl": "",
-        "hideTitle": false,
         "id": "f01de70b-0c2a-5e53-907f-7b12197d5edc",
-        "sources": [
-          {
-            "filters": {
-              "voteCountGte": 1,
-              "watchRegion": "ES",
-              "withWatchProviders": "337"
-            },
-            "mediaType": "MOVIE",
-            "provider": "tmdb",
-            "sortBy": "primary_release_date.desc",
-            "title": "Estrenos recientes de películas",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "voteCountGte": 1,
-              "watchRegion": "ES",
-              "withWatchProviders": "337"
-            },
-            "mediaType": "TV",
-            "provider": "tmdb",
-            "sortBy": "first_air_date.desc",
-            "title": "Estrenos recientes de series",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "watchRegion": "ES",
-              "withWatchProviders": "337"
-            },
-            "mediaType": "MOVIE",
-            "provider": "tmdb",
-            "sortBy": "popularity.desc",
-            "title": "Películas más populares",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "watchRegion": "ES",
-              "withWatchProviders": "337"
-            },
-            "mediaType": "TV",
-            "provider": "tmdb",
-            "sortBy": "popularity.desc",
-            "title": "Series más populares",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "voteCountGte": 300,
-              "watchRegion": "ES",
-              "withWatchProviders": "337"
-            },
-            "mediaType": "MOVIE",
-            "provider": "tmdb",
-            "sortBy": "vote_average.desc",
-            "title": "Películas mejor valoradas",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "voteCountGte": 150,
-              "watchRegion": "ES",
-              "withWatchProviders": "337"
-            },
-            "mediaType": "TV",
-            "provider": "tmdb",
-            "sortBy": "vote_average.desc",
-            "title": "Series mejor valoradas",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          }
-        ],
-        "tileShape": "SQUARE",
         "title": "Disney+",
-        "titleLogoUrl": ""
+        "focusGifEnabled": false,
+        "hideTitle": false,
+        "tileShape": "SQUARE",
+        "catalogSources": [],
+        "sources": [
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
+            "title": "Estrenos recientes de películas",
+            "sortBy": "primary_release_date.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 1,
+              "withWatchProviders": "337"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
+            "title": "Estrenos recientes de series",
+            "sortBy": "first_air_date.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 1,
+              "withWatchProviders": "337"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
+            "title": "Películas más populares",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withWatchProviders": "337"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
+            "title": "Series más populares",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withWatchProviders": "337"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
+            "title": "Películas mejor valoradas",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 300,
+              "withWatchProviders": "337"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
+            "title": "Series mejor valoradas",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 150,
+              "withWatchProviders": "337"
+            }
+          }
+        ],
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/5eZ872CghnHFLB1j8grszbrx0dx.png"
       },
       {
-        "catalogSources": [],
-        "coverEmoji": "",
-        "coverImageUrl": "https://image.tmdb.org/t/p/original/v9SnyvYt0U3KGgBH3Sbh3z4yODe.png",
-        "focusGifEnabled": false,
-        "focusGifUrl": "",
-        "heroBackdropUrl": "",
-        "heroVideoUrl": "",
-        "hideTitle": false,
         "id": "af8350a3-1b88-5602-8bb0-5efa3ffda27e",
-        "sources": [
-          {
-            "filters": {
-              "voteCountGte": 1,
-              "watchRegion": "ES",
-              "withWatchProviders": "350"
-            },
-            "mediaType": "MOVIE",
-            "provider": "tmdb",
-            "sortBy": "primary_release_date.desc",
-            "title": "Estrenos recientes de películas",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "voteCountGte": 1,
-              "watchRegion": "ES",
-              "withWatchProviders": "350"
-            },
-            "mediaType": "TV",
-            "provider": "tmdb",
-            "sortBy": "first_air_date.desc",
-            "title": "Estrenos recientes de series",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "watchRegion": "ES",
-              "withWatchProviders": "350"
-            },
-            "mediaType": "MOVIE",
-            "provider": "tmdb",
-            "sortBy": "popularity.desc",
-            "title": "Películas más populares",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "watchRegion": "ES",
-              "withWatchProviders": "350"
-            },
-            "mediaType": "TV",
-            "provider": "tmdb",
-            "sortBy": "popularity.desc",
-            "title": "Series más populares",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "voteCountGte": 300,
-              "watchRegion": "ES",
-              "withWatchProviders": "350"
-            },
-            "mediaType": "MOVIE",
-            "provider": "tmdb",
-            "sortBy": "vote_average.desc",
-            "title": "Películas mejor valoradas",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "voteCountGte": 150,
-              "watchRegion": "ES",
-              "withWatchProviders": "350"
-            },
-            "mediaType": "TV",
-            "provider": "tmdb",
-            "sortBy": "vote_average.desc",
-            "title": "Series mejor valoradas",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          }
-        ],
-        "tileShape": "SQUARE",
         "title": "Apple TV",
-        "titleLogoUrl": ""
+        "focusGifEnabled": false,
+        "hideTitle": false,
+        "tileShape": "SQUARE",
+        "catalogSources": [],
+        "sources": [
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
+            "title": "Estrenos recientes de películas",
+            "sortBy": "primary_release_date.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 1,
+              "withWatchProviders": "350"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
+            "title": "Estrenos recientes de series",
+            "sortBy": "first_air_date.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 1,
+              "withWatchProviders": "350"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
+            "title": "Películas más populares",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withWatchProviders": "350"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
+            "title": "Series más populares",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withWatchProviders": "350"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
+            "title": "Películas mejor valoradas",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 300,
+              "withWatchProviders": "350"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
+            "title": "Series mejor valoradas",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 150,
+              "withWatchProviders": "350"
+            }
+          }
+        ],
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/v9SnyvYt0U3KGgBH3Sbh3z4yODe.png"
       },
       {
-        "catalogSources": [],
-        "coverEmoji": "",
-        "coverImageUrl": "https://image.tmdb.org/t/p/original/skypuy7SXuugIQeYg0IglmzoKaS.png",
-        "focusGifEnabled": false,
-        "focusGifUrl": "",
-        "heroBackdropUrl": "",
-        "heroVideoUrl": "",
-        "hideTitle": false,
         "id": "f41a89ea-bfa4-5df7-9d7e-3a42b9dfba64",
-        "sources": [
-          {
-            "filters": {
-              "voteCountGte": 1,
-              "watchRegion": "ES",
-              "withWatchProviders": "1899"
-            },
-            "mediaType": "MOVIE",
-            "provider": "tmdb",
-            "sortBy": "primary_release_date.desc",
-            "title": "Estrenos recientes de películas",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "voteCountGte": 1,
-              "watchRegion": "ES",
-              "withWatchProviders": "1899"
-            },
-            "mediaType": "TV",
-            "provider": "tmdb",
-            "sortBy": "first_air_date.desc",
-            "title": "Estrenos recientes de series",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "watchRegion": "ES",
-              "withWatchProviders": "1899"
-            },
-            "mediaType": "MOVIE",
-            "provider": "tmdb",
-            "sortBy": "popularity.desc",
-            "title": "Películas más populares",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "watchRegion": "ES",
-              "withWatchProviders": "1899"
-            },
-            "mediaType": "TV",
-            "provider": "tmdb",
-            "sortBy": "popularity.desc",
-            "title": "Series más populares",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "voteCountGte": 300,
-              "watchRegion": "ES",
-              "withWatchProviders": "1899"
-            },
-            "mediaType": "MOVIE",
-            "provider": "tmdb",
-            "sortBy": "vote_average.desc",
-            "title": "Películas mejor valoradas",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "voteCountGte": 150,
-              "watchRegion": "ES",
-              "withWatchProviders": "1899"
-            },
-            "mediaType": "TV",
-            "provider": "tmdb",
-            "sortBy": "vote_average.desc",
-            "title": "Series mejor valoradas",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          }
-        ],
-        "tileShape": "SQUARE",
         "title": "HBO Max",
-        "titleLogoUrl": ""
+        "focusGifEnabled": false,
+        "hideTitle": false,
+        "tileShape": "SQUARE",
+        "catalogSources": [],
+        "sources": [
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
+            "title": "Estrenos recientes de películas",
+            "sortBy": "primary_release_date.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 1,
+              "withWatchProviders": "1899"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
+            "title": "Estrenos recientes de series",
+            "sortBy": "first_air_date.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 1,
+              "withWatchProviders": "1899"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
+            "title": "Películas más populares",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withWatchProviders": "1899"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
+            "title": "Series más populares",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withWatchProviders": "1899"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
+            "title": "Películas mejor valoradas",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 300,
+              "withWatchProviders": "1899"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
+            "title": "Series mejor valoradas",
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 150,
+              "withWatchProviders": "1899"
+            }
+          }
+        ],
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/skypuy7SXuugIQeYg0IglmzoKaS.png"
       },
       {
-        "catalogSources": [],
-        "coverEmoji": "",
-        "coverImageUrl": "https://image.tmdb.org/t/p/original/pQ3G3Ts5SWjy3Ds4Y6QZWoZFAKJ.png",
-        "focusGifEnabled": false,
-        "focusGifUrl": "",
-        "heroBackdropUrl": "",
-        "heroVideoUrl": "",
-        "hideTitle": false,
         "id": "98c68cd8-3a93-51fa-9849-84501031f38e",
+        "title": "Filmin",
+        "focusGifEnabled": false,
+        "hideTitle": false,
+        "tileShape": "SQUARE",
+        "catalogSources": [],
         "sources": [
           {
-            "filters": {
-              "voteCountGte": 1,
-              "watchRegion": "ES",
-              "withWatchProviders": "63|64"
-            },
-            "mediaType": "MOVIE",
             "provider": "tmdb",
-            "sortBy": "primary_release_date.desc",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
             "title": "Estrenos recientes de películas",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
+            "sortBy": "primary_release_date.desc",
             "filters": {
+              "watchRegion": "ES",
               "voteCountGte": 1,
-              "watchRegion": "ES",
               "withWatchProviders": "63|64"
-            },
-            "mediaType": "TV",
+            }
+          },
+          {
             "provider": "tmdb",
-            "sortBy": "first_air_date.desc",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
             "title": "Estrenos recientes de series",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
+            "sortBy": "first_air_date.desc",
             "filters": {
               "watchRegion": "ES",
+              "voteCountGte": 1,
               "withWatchProviders": "63|64"
-            },
-            "mediaType": "MOVIE",
+            }
+          },
+          {
             "provider": "tmdb",
-            "sortBy": "popularity.desc",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
             "title": "Películas más populares",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "watchRegion": "ES",
-              "withWatchProviders": "63|64"
-            },
-            "mediaType": "TV",
-            "provider": "tmdb",
             "sortBy": "popularity.desc",
-            "title": "Series más populares",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
             "filters": {
-              "voteCountGte": 300,
               "watchRegion": "ES",
               "withWatchProviders": "63|64"
-            },
-            "mediaType": "MOVIE",
+            }
+          },
+          {
             "provider": "tmdb",
-            "sortBy": "vote_average.desc",
-            "title": "Películas mejor valoradas",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "voteCountGte": 150,
-              "watchRegion": "ES",
-              "withWatchProviders": "63|64"
-            },
+            "tmdbSourceType": "DISCOVER",
             "mediaType": "TV",
+            "title": "Series más populares",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "withWatchProviders": "63|64"
+            }
+          },
+          {
             "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
+            "title": "Películas mejor valoradas",
             "sortBy": "vote_average.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 300,
+              "withWatchProviders": "63|64"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
             "title": "Series mejor valoradas",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 150,
+              "withWatchProviders": "63|64"
+            }
           }
         ],
-        "tileShape": "SQUARE",
-        "title": "Filmin",
-        "titleLogoUrl": ""
+        "coverImageUrl": "https://image.tmdb.org/t/p/original/pQ3G3Ts5SWjy3Ds4Y6QZWoZFAKJ.png"
       },
       {
-        "catalogSources": [],
-        "coverEmoji": "🛒",
-        "focusGifEnabled": false,
-        "focusGifUrl": "",
-        "heroBackdropUrl": "",
-        "heroVideoUrl": "",
-        "hideTitle": false,
         "id": "704e4ace-b741-529b-b18f-4bb9c454addf",
+        "title": "Alquiler/Compra",
+        "focusGifEnabled": false,
+        "hideTitle": false,
+        "tileShape": "SQUARE",
+        "catalogSources": [],
         "sources": [
           {
-            "filters": {
-              "voteCountGte": 50,
-              "watchRegion": "ES",
-              "withWatchProviders": "2|3|10|35|68"
-            },
-            "mediaType": "MOVIE",
             "provider": "tmdb",
-            "sortBy": "primary_release_date.desc",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
             "title": "Estrenos recientes de películas",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
+            "sortBy": "primary_release_date.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 50,
+              "withWatchProviders": "2|3|10|35|68"
+            }
           },
           {
-            "filters": {
-              "voteCountGte": 20,
-              "watchRegion": "ES",
-              "withWatchProviders": "2|3|10|35|68"
-            },
-            "mediaType": "TV",
             "provider": "tmdb",
-            "sortBy": "first_air_date.desc",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
             "title": "Estrenos recientes de series",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
+            "sortBy": "first_air_date.desc",
             "filters": {
               "watchRegion": "ES",
-              "withWatchProviders": "2|3|10|35|68",
-              "voteCountGte": 50
-            },
-            "mediaType": "MOVIE",
+              "voteCountGte": 20,
+              "withWatchProviders": "2|3|10|35|68"
+            }
+          },
+          {
             "provider": "tmdb",
-            "sortBy": "popularity.desc",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
             "title": "Películas más populares",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "watchRegion": "ES",
-              "withWatchProviders": "2|3|10|35|68",
-              "voteCountGte": 20
-            },
-            "mediaType": "TV",
-            "provider": "tmdb",
             "sortBy": "popularity.desc",
-            "title": "Series más populares",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 50,
+              "withWatchProviders": "2|3|10|35|68"
+            }
           },
           {
-            "filters": {
-              "voteCountGte": 300,
-              "watchRegion": "ES",
-              "withWatchProviders": "2|3|10|35|68"
-            },
-            "mediaType": "MOVIE",
             "provider": "tmdb",
-            "sortBy": "vote_average.desc",
-            "title": "Películas mejor valoradas",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
-          },
-          {
-            "filters": {
-              "voteCountGte": 150,
-              "watchRegion": "ES",
-              "withWatchProviders": "2|3|10|35|68"
-            },
+            "tmdbSourceType": "DISCOVER",
             "mediaType": "TV",
+            "title": "Series más populares",
+            "sortBy": "popularity.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 20,
+              "withWatchProviders": "2|3|10|35|68"
+            }
+          },
+          {
             "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "MOVIE",
+            "title": "Películas mejor valoradas",
             "sortBy": "vote_average.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 300,
+              "withWatchProviders": "2|3|10|35|68"
+            }
+          },
+          {
+            "provider": "tmdb",
+            "tmdbSourceType": "DISCOVER",
+            "mediaType": "TV",
             "title": "Series mejor valoradas",
-            "tmdbId": null,
-            "tmdbSourceType": "DISCOVER"
+            "sortBy": "vote_average.desc",
+            "filters": {
+              "watchRegion": "ES",
+              "voteCountGte": 150,
+              "withWatchProviders": "2|3|10|35|68"
+            }
           }
         ],
-        "tileShape": "SQUARE",
-        "title": "Alquiler/Compra",
-        "titleLogoUrl": ""
+        "coverEmoji": "🛒"
       }
-    ],
-    "id": "ca5a537c-0824-5184-9e71-965ebfe44469",
-    "pinToTop": false,
-    "showAllTab": true,
-    "title": "Plataformas",
-    "viewMode": "FOLLOW_LAYOUT"
+    ]
   },
   {
     "id": "6741d482-6a99-5c60-93a9-48515967431e",
@@ -666,7 +589,6 @@
       {
         "id": "8e0d4a2c-ec01-5a5f-a07e-53035c01cf36",
         "title": "Acción y aventura",
-        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/accion-aventura.png",
         "focusGifEnabled": false,
         "hideTitle": false,
         "tileShape": "SQUARE",
@@ -770,12 +692,12 @@
               "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
             }
           }
-        ]
+        ],
+        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/accion-aventura.png"
       },
       {
         "id": "4100bf4f-f05e-5713-90b6-596e9776819f",
         "title": "Comedia",
-        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/comedia.png",
         "focusGifEnabled": false,
         "hideTitle": false,
         "tileShape": "SQUARE",
@@ -879,12 +801,12 @@
               "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
             }
           }
-        ]
+        ],
+        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/comedia.png"
       },
       {
         "id": "217188dd-048e-5182-ace6-6233d28193af",
         "title": "Drama",
-        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/drama.png",
         "focusGifEnabled": false,
         "hideTitle": false,
         "tileShape": "SQUARE",
@@ -988,12 +910,12 @@
               "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
             }
           }
-        ]
+        ],
+        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/drama.png"
       },
       {
         "id": "e2097c5b-9328-5825-96f5-2373786da82b",
         "title": "Romance",
-        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/romance.png",
         "focusGifEnabled": false,
         "hideTitle": false,
         "tileShape": "SQUARE",
@@ -1097,12 +1019,12 @@
               "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
             }
           }
-        ]
+        ],
+        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/romance.png"
       },
       {
         "id": "f78071b0-06a0-5cfd-a169-d6dd43ff0bb1",
         "title": "Thriller y crimen",
-        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/thriller-crimen.png",
         "focusGifEnabled": false,
         "hideTitle": false,
         "tileShape": "SQUARE",
@@ -1206,12 +1128,12 @@
               "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
             }
           }
-        ]
+        ],
+        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/thriller-crimen.png"
       },
       {
         "id": "8b9322c4-f8bc-5d26-9860-0720eb55f5c7",
         "title": "Terror",
-        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/terror.png",
         "focusGifEnabled": false,
         "hideTitle": false,
         "tileShape": "SQUARE",
@@ -1315,12 +1237,12 @@
               "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
             }
           }
-        ]
+        ],
+        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/terror.png"
       },
       {
         "id": "b1010484-4278-512f-a527-7afb05f80e0e",
         "title": "Ciencia ficción y fantasía",
-        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/ciencia-ficcion-fantasia.png",
         "focusGifEnabled": false,
         "hideTitle": false,
         "tileShape": "SQUARE",
@@ -1424,12 +1346,12 @@
               "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
             }
           }
-        ]
+        ],
+        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/ciencia-ficcion-fantasia.png"
       },
       {
         "id": "616b0df9-15ec-5ce6-b61b-fda3f0e80d93",
         "title": "Animación",
-        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/animacion.png",
         "focusGifEnabled": false,
         "hideTitle": false,
         "tileShape": "SQUARE",
@@ -1533,12 +1455,12 @@
               "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
             }
           }
-        ]
+        ],
+        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/animacion.png"
       },
       {
         "id": "fc0b4e07-9834-5433-9761-007cf4d506a6",
         "title": "Familia",
-        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/familia.png",
         "focusGifEnabled": false,
         "hideTitle": false,
         "tileShape": "SQUARE",
@@ -1642,12 +1564,12 @@
               "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
             }
           }
-        ]
+        ],
+        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/familia.png"
       },
       {
         "id": "91932516-4d92-5029-ac48-d6b418ebae2d",
         "title": "Documental",
-        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/documental.png",
         "focusGifEnabled": false,
         "hideTitle": false,
         "tileShape": "SQUARE",
@@ -1751,12 +1673,12 @@
               "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
             }
           }
-        ]
+        ],
+        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/documental.png"
       },
       {
         "id": "a934e3af-17cc-59b4-85f6-8e48e8a2a50b",
         "title": "Historia y bélica",
-        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/historia-belica.png",
         "focusGifEnabled": false,
         "hideTitle": false,
         "tileShape": "SQUARE",
@@ -1860,7 +1782,8 @@
               "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
             }
           }
-        ]
+        ],
+        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/historia-belica.png"
       }
     ]
   },
@@ -1875,7 +1798,6 @@
       {
         "id": "d7983ccf-2469-5846-b56f-d5f329e78b6e",
         "title": "Acción y aventura",
-        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/accion-aventura.png",
         "focusGifEnabled": false,
         "hideTitle": false,
         "tileShape": "SQUARE",
@@ -1979,12 +1901,12 @@
               "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
             }
           }
-        ]
+        ],
+        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/accion-aventura.png"
       },
       {
         "id": "eb39f780-41b9-5a97-a72a-70a45b13097f",
         "title": "Comedia",
-        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/comedia.png",
         "focusGifEnabled": false,
         "hideTitle": false,
         "tileShape": "SQUARE",
@@ -2088,12 +2010,12 @@
               "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
             }
           }
-        ]
+        ],
+        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/comedia.png"
       },
       {
         "id": "2ebd5270-7949-5ec7-bb39-c9c4f4a1ca9c",
         "title": "Drama",
-        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/drama.png",
         "focusGifEnabled": false,
         "hideTitle": false,
         "tileShape": "SQUARE",
@@ -2197,12 +2119,12 @@
               "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
             }
           }
-        ]
+        ],
+        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/drama.png"
       },
       {
         "id": "d2e83741-e55e-58b4-aa9b-11e89eb76ddd",
         "title": "Crimen y misterio",
-        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/thriller-crimen.png",
         "focusGifEnabled": false,
         "hideTitle": false,
         "tileShape": "SQUARE",
@@ -2306,12 +2228,12 @@
               "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
             }
           }
-        ]
+        ],
+        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/thriller-crimen.png"
       },
       {
         "id": "0080c0a3-62fd-5e13-8b21-c2ca85081f1a",
         "title": "Ciencia ficción y fantasía",
-        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/ciencia-ficcion-fantasia.png",
         "focusGifEnabled": false,
         "hideTitle": false,
         "tileShape": "SQUARE",
@@ -2415,12 +2337,12 @@
               "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
             }
           }
-        ]
+        ],
+        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/ciencia-ficcion-fantasia.png"
       },
       {
         "id": "5f948f0b-7374-580a-a81e-c1be40882d53",
         "title": "Animación",
-        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/animacion.png",
         "focusGifEnabled": false,
         "hideTitle": false,
         "tileShape": "SQUARE",
@@ -2524,12 +2446,12 @@
               "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
             }
           }
-        ]
+        ],
+        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/animacion.png"
       },
       {
         "id": "7780aba9-887a-5599-843e-a530cf288de1",
         "title": "Familia e infantil",
-        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/familia.png",
         "focusGifEnabled": false,
         "hideTitle": false,
         "tileShape": "SQUARE",
@@ -2633,12 +2555,12 @@
               "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
             }
           }
-        ]
+        ],
+        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/familia.png"
       },
       {
         "id": "90e931de-4956-58db-a49f-0cd432b444d8",
         "title": "Documental",
-        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/documental.png",
         "focusGifEnabled": false,
         "hideTitle": false,
         "tileShape": "SQUARE",
@@ -2742,12 +2664,12 @@
               "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
             }
           }
-        ]
+        ],
+        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/documental.png"
       },
       {
         "id": "ef0d8d0d-35d5-5875-a063-aa6fda81dc71",
         "title": "Reality",
-        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/reality.png",
         "focusGifEnabled": false,
         "hideTitle": false,
         "tileShape": "SQUARE",
@@ -2851,12 +2773,12 @@
               "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
             }
           }
-        ]
+        ],
+        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/reality.png"
       },
       {
         "id": "911a50a2-42c4-5496-979d-c2a1246cdd51",
         "title": "Bélica y política",
-        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/historia-belica.png",
         "focusGifEnabled": false,
         "hideTitle": false,
         "tileShape": "SQUARE",
@@ -2960,7 +2882,8 @@
               "withoutWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68"
             }
           }
-        ]
+        ],
+        "coverImageUrl": "https://raw.githubusercontent.com/ezdakit/nuvio/main/portadas/generos/historia-belica.png"
       }
     ]
   }
