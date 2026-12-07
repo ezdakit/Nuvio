@@ -926,21 +926,28 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
 
 // Aviso antes de abrir un servicio: explica qué hacer si no encuentra el título y copia un
 // título al portapapeles al pulsar el botón (primero copia, con la app aún en primer plano, y luego abre).
-function showOpenNotice({ url, html, copy, service }) {
+function showOpenNotice({ url, html, copy, service, goLabel, alt }) {
   const $box = document.getElementById('faNotice');
   if (!$box) return;
   $box.innerHTML = `${html}
-    <div style="display:flex;gap:8px"><button class="secondary" id="ntCancel" style="margin:0">Cancelar</button><button class="primary" id="ntGo" style="margin:0;flex:1">Abrir ${esc(service)}</button></div>`;
+    <div style="display:flex;gap:8px"><button class="secondary" id="ntCancel" style="margin:0">Cancelar</button><button class="primary" id="ntGo" style="margin:0;flex:1">${esc(goLabel || 'Abrir ' + service)}</button></div>
+    ${alt ? `<button class="secondary" id="ntAlt" style="margin-top:8px">${esc(alt.label)}</button>` : ''}`;
   $box.classList.remove('hidden');
   $box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   document.getElementById('ntCancel').onclick = () => { $box.classList.add('hidden'); $box.innerHTML = ''; };
-  document.getElementById('ntGo').onclick = async () => {
+  const go = async (target, keepOpen) => {
     let copied = false;
     try { await navigator.clipboard.writeText(copy); copied = true; } catch { /* sin permiso: el título queda a la vista */ }
-    $box.innerHTML = `<p style="margin:0">${copied ? 'Título copiado' : 'No se ha podido copiar; el título es'}: <b>«${esc(copy)}»</b>.</p>`;
-    const w = window.open(url, '_blank');
-    if (w) w.opener = null; else location.href = url; // si el navegador bloqueara la pestaña nueva
+    const note = `<p style="margin:0">${copied ? 'Título copiado' : 'No se ha podido copiar; el título es'}: <b>«${esc(copy)}»</b>.</p>`;
+    if (keepOpen) { // se queda el aviso para poder usar la otra opción al volver
+      $box.querySelector('.nt-note')?.remove();
+      $box.insertAdjacentHTML('afterbegin', `<div class="nt-note" style="margin-bottom:8px">${note}</div>`);
+    } else $box.innerHTML = note;
+    const w = window.open(target, '_blank');
+    if (w) w.opener = null; else location.href = target; // si el navegador bloqueara la pestaña nueva
   };
+  document.getElementById('ntGo').onclick = () => go(url, !!alt);
+  if (alt) document.getElementById('ntAlt').onclick = () => go(alt.url, true);
 }
 function showFaNotice(url, title, english) {
   showOpenNotice({ url, copy: english, service: 'FilmAffinity', html: `
@@ -948,8 +955,12 @@ function showFaNotice(url, title, english) {
     <p style="margin:0 0 10px">Si no aparece, pega en su buscador el título en inglés, que se copiará al portapapeles: <b>«${esc(english)}»</b>.</p>` });
 }
 function showJwNotice(url, title) {
-  showOpenNotice({ url, copy: title, service: 'JustWatch', html: `
-    <p style="margin:0 0 10px">Se abrirá la ficha en JustWatch. Si no la encuentra, toca su lupa y pega el título, que se copiará al portapapeles: <b>«${esc(title)}»</b>.</p>` });
+  showOpenNotice({
+    url, copy: title, service: 'JustWatch', goLabel: 'Abrir ficha',
+    alt: { label: 'Buscar en JustWatch', url: `https://www.justwatch.com/es/buscar?q=${encodeURIComponent(title)}` },
+    html: `
+    <p style="margin:0 0 8px"><b>Abrir ficha</b> va directo a la ficha de JustWatch (falla en algunos estrenos: «404 page not found»).</p>
+    <p style="margin:0 0 10px">Si falla, ciérrala y pulsa <b>Buscar en JustWatch</b>: toca su lupa y pega el título, que se copiará al portapapeles: <b>«${esc(title)}»</b>.</p>` });
 }
 
 // Quitar de la biblioteca, con confirmación dentro de la ficha.
