@@ -915,15 +915,15 @@ let current = { faId: null };
 
 function viewAdd() {
   render(`
-    <div class="card">
-      <p style="margin-top:0">Pega el enlace de una película o serie de:</p>
+    <div class="card add-card">
+      <p class="add-title">Pega el enlace de una película o serie de:</p>
       <div class="services">${SERVICES.map(sv => `
-        <a class="service" href="${sv.url}" target="_blank" rel="noopener"><img src="${favicon(sv.domain)}" alt="">${esc(sv.name)}</a>`).join('')}</div>
+        <a class="service" href="${sv.url}" target="_blank" rel="noopener"><img src="${favicon(sv.domain)}" alt=""><span>${esc(sv.name)}</span></a>`).join('')}</div>
       <input id="paste" placeholder="Pega aquí el enlace" inputmode="url" autocomplete="off">
       <button class="primary" id="go">Añadir</button>
-      <p class="muted" style="margin:14px 0 0">O compártelo con <b>Compartir → MiNuvio</b>: desde la app del servicio o, si usas su web, desde el menú del navegador (⋮ → Compartir).</p>
-    </div>
-    <button class="secondary" id="manual">Buscar por título</button>`);
+      <button class="secondary" id="manual">Buscar por título</button>
+      <p class="muted add-hint">O compártelo con <b>Compartir → MiNuvio</b>: desde la app del servicio o, si usas su web, desde el menú del navegador (⋮ → Compartir).</p>
+    </div>`);
   const go = () => {
     const v = document.getElementById('paste').value.trim();
     if (!v) return showMsg('Pega primero el enlace.');
