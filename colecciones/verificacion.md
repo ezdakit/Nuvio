@@ -1,26 +1,16 @@
 # Verificación de colecciones contra TMDB
 
-Generado el 2026-12-07 02:04 UTC · 210 catálogos · idioma es-ES.
+Generado el 2026-12-07 02:10 UTC · 210 catálogos · idioma es-ES.
 Se revisan los 10 primeros títulos de cada catálogo (lo que se ve al abrirlo).
 Avisos: vacío, menos de 20 resultados, películas de menos de 40 min, títulos con menos de 5 votos o sin estrenar.
 
-## Avisos (46 catálogos)
+## Avisos (36 catálogos)
 
 | Catálogo | Resultados | Aviso |
 |---|---|---|
-| Plataformas › Netflix › Estrenos recientes de películas | 6548 | «Gianmarco Soresi: God Forbid» (4 votos); «Jão: Memórias Póstumas» (2 votos); «Tyson Fury» (4 votos) |
-| Plataformas › Netflix › Estrenos recientes de series | 3085 | «En diciembre llegaban las brisas» (1 votos); «Love Is Blind: South Africa» (2 votos); «Amada mía: La esencia del deseo» (2 votos); «Las llamas del poder» (2 votos); «Trampa de seducción» (4 votos); «Collect & Praise» (1 votos) |
-| Plataformas › Prime Video › Estrenos recientes de películas | 8084 | «Las cinco calaveras» (2 votos); «Disturbia» (6 min, 1 votos); «Terrell & T.O.» (3 votos); «Stellar Web» (1 votos) |
-| Plataformas › Prime Video › Estrenos recientes de series | 1449 | «Joya sagrada» (4 votos); «Alan Carr's Great Big Bucket List» (3 votos); «De nueve a seis» (4 votos); «Plein» (2 votos); «Mascarade» (4 votos); «Rock, Paper, Landmines» (2 votos) |
-| Plataformas › Disney+ › Estrenos recientes de películas | 2411 | «Padre de familia: The Peter Clause» (24 min); «Disney Adventure: Charting a New Course» (3 votos); «Mickey: Solo en casa» (27 min); «Time+» (2 min, 1 votos); «Give Me the Ball!» (1 votos); «The Pursuit: F1 ACADEMY» (3 votos) |
-| Plataformas › Disney+ › Estrenos recientes de series | 988 | «Caldas: El último barco» (1 votos); «La vida secreta de las esposas mormonas: Orange County» (3 votos); «Get Huge: Looksmaxxing to Death» (4 votos); «The Mob: Infiltrados en la villa» (2 votos); «Swipe Right on the Devil» (4 votos) |
-| Plataformas › Apple TV › Estrenos recientes de películas | 124 | «Los Fraguel: Un regalo navideño» (35 min, 3 votos); «Snoopy presenta: 12 días para Navidad» (33 min); «Snoopy presenta: Hogar, dulce hogar» (32 min) |
-| Plataformas › Apple TV › Estrenos recientes de series | 224 | «La dinastía: UConn Huskies» (4 votos) |
+| Plataformas › Disney+ › Estrenos recientes de películas | 1759 | «Mickey: Solo en casa» (27 min); «Padre de familia: Happy Hell-o-ween» (22 min); «Spidey y Los Vengadores: Superequipo Halloween» (26 min) |
+| Plataformas › Apple TV › Estrenos recientes de películas | 120 | «Snoopy presenta: 12 días para Navidad» (33 min); «Snoopy presenta: Hogar, dulce hogar» (32 min) |
 | Plataformas › Apple TV › Películas mejor valoradas | 54 | «El niño, el topo, el zorro y el caballo» (34 min) |
-| Plataformas › HBO Max › Estrenos recientes de películas | 798 | «The Buffalo Miracle» (36 min); «Tadej Pogacar: Anatomy of a G.O.A.T.» (1 votos); «Un testigo retractado» (3 votos); «Miller Night Football» (1 votos); «Tragovi pripadanja» (1 votos); «Whitmer Thomas: Terminal Crew of Dudes» (1 votos); «Jurassic Sharks» (3 votos) |
-| Plataformas › HBO Max › Estrenos recientes de series | 1069 | «Seveso: il disastro della diossina» (1 votos); «Expediente Linares» (3 votos); «Los Segelström: El Arte del Engaño» (1 votos); «Oobah: Timando por un mundo mejor» (3 votos); «Clangold» (2 votos); «Az igazság mániákusai» (2 votos) |
-| Plataformas › Filmin › Estrenos recientes de películas | 9927 | «La superviviente» (1 votos); «Mala bestia» (4 votos) |
-| Plataformas › Filmin › Estrenos recientes de series | 262 | «Gone» (1 votos); «Millennial Mal» (1 votos); «El peso de la justicia» (4 votos); «Vincent Finch: 10 años después» (2 votos) |
 | Géneros películas › Comedia › Apple TV | 44 | «Los Fraguel: Un regalo navideño» (35 min, 3 votos) |
 | Géneros películas › Drama › Apple TV | 39 | «El niño, el topo, el zorro y el caballo» (34 min) |
 | Géneros películas › Drama › Otras | 824 | «La historia de Derry» (30 min) |
@@ -63,8 +53,8 @@ Avisos: vacío, menos de 20 resultados, películas de menos de 40 min, títulos 
 
 ### Netflix
 
-- **Estrenos recientes de películas** · 6548 resultados: ¿Quién mató a la viuda del banquero? (2026), The Gallerist (2026), Gianmarco Soresi: God Forbid (2026) ⚠️, Jão: Memórias Póstumas (2026) ⚠️, Las locuras de mi novia feminista (2026), Atrapada en las vacaciones (2026), Secretos (2026), Marcos: Otro mundo es posible (2026), Tyson Fury (2026) ⚠️, Enmienda XIV (2026)
-- **Estrenos recientes de series** · 3085 resultados: En diciembre llegaban las brisas (2026) ⚠️, Love Is Blind: South Africa (2026) ⚠️, Amada mía: La esencia del deseo (2026) ⚠️, Todo el amor que guardamos (2026), Las llamas del poder (2026) ⚠️, Orgullo y prejuicio (2026), La II Guerra Mundial Tras las líneas enemigas (2026), El buen jefe (2026), Trampa de seducción (2026) ⚠️, Collect & Praise (2026) ⚠️
+- **Estrenos recientes de películas** · 4983 resultados: The Gallerist (2026), Las locuras de mi novia feminista (2026), Atrapada en las vacaciones (2026), Secretos (2026), Quasimodo, el alma de París (2026), Rob Lowe: El marginado (2026), Chiara Ferragni: De frente (2026), Hermanastras (2026), Guardaespaldas por navidad (2026), Predicadore$ mediáticos (2026)
+- **Estrenos recientes de series** · 2581 resultados: Todo el amor que guardamos (2026), Orgullo y prejuicio (2026), La II Guerra Mundial Tras las líneas enemigas (2026), Trinity (2026), Fool Night (2026), Los juicios de Karen Read (2026), El camino azul (2026), Los altruistas (2026), Gordon (2026), La ley de las bestias (2026)
 - **Películas más populares** · 6820 resultados: La escena del crimen (2026), The Gallerist (2026), Hermanastras (2026), Interstellar (2014), Atrapada en las vacaciones (2026), Iron Man (2008), Quasimodo, el alma de París (2026), Mosquito Bowl: Un partido en plena guerra (2026), Guardaespaldas por navidad (2026), El padrino (1972)
 - **Series más populares** · 3200 resultados: The Rookie (2018), Breaking Bad (2008), The Office (2005), Crónicas vampíricas (2009), Pokémon (1997), Ozark (2017), Peaky Blinders (2013), Killing Eve (2018), Ley y orden: Unidad de Víctimas Especiales (1999), El mentalista (2008)
 - **Películas mejor valoradas** · 1303 resultados: Intercambiados (2026), Guardianes de la noche: Kimetsu no Yaiba La fortaleza infinita (2025), La captura (2026), El padrino (1972), El padrino II (1974), El viaje de Chihiro (2001), Sangre asesina (2026), Un amor contra viento y marea (1995), Interstellar (2014), Parásitos (2019)
@@ -72,8 +62,8 @@ Avisos: vacío, menos de 20 resultados, películas de menos de 40 min, títulos 
 
 ### Prime Video
 
-- **Estrenos recientes de películas** · 8084 resultados: Las cinco calaveras (2026) ⚠️, En busca del saco mágico (2026), Perfectos mentirosos (2026), La última cena (2026), Madden (2026), Disturbia (2026) ⚠️, Zeta (2026), Bronca Navidad (2026), Terrell & T.O. (2026) ⚠️, Stellar Web (2026) ⚠️
-- **Estrenos recientes de series** · 1449 resultados: Joya sagrada (2026) ⚠️, El chico que robó miles de millones (2026), Alan Carr's Great Big Bucket List (2026) ⚠️, De nueve a seis (2026) ⚠️, Blade Runner 2099 (2026), Plein (2026) ⚠️, Mascarade (2026) ⚠️, MELANIA the Series (2026), Rock, Paper, Landmines (2026) ⚠️, Devils' Crest (2026)
+- **Estrenos recientes de películas** · 6175 resultados: En busca del saco mágico (2026), Perfectos mentirosos (2026), La última cena (2026), Madden (2026), Zeta (2026), Bronca Navidad (2026), Barbie en el Cascanueces (2026), La mangosta (2026), Drive: Los farsantes (2026), Ali G: Kién es yo? (2026)
+- **Estrenos recientes de series** · 870 resultados: Blade Runner 2099 (2026), Campus Drivers (2026), El más grande (2026), La mesa final (2026), Un amor infiltrado (2026), Juegos, amigos y sexo (2026), Carrie (2026), Prefiero la muerte (2026), Catedrales (2026), Neagley (2026)
 - **Películas más populares** · 8905 resultados: En busca del saco mágico (2026), Dune: Parte dos (2024), Proyecto Salvación (2026), Dune (2021), Interstellar (2014), El caballero oscuro (2008), Cadena perpetua (1994), Origen (2010), Harry Potter y la piedra filosofal (2001), El señor de los anillos: La comunidad del anillo (2001)
 - **Series más populares** · 1654 resultados: El Señor de los Anillos: Los Anillos de Poder (2022), Dos hombres y medio (2003), The Office (2005), Crónicas vampíricas (2009), ¡Llama a la comadrona! (2012), Peaky Blinders (2013), Ley y orden: Unidad de Víctimas Especiales (1999), Ley y orden (1990), El mentalista (2008), Navy: Investigación criminal (2003)
 - **Películas mejor valoradas** · 1979 resultados: Guardianes de la noche: Kimetsu no Yaiba La fortaleza infinita (2025), Cadena perpetua (1994), Proyecto Salvación (2026), Doce hombres sin piedad (1957), El caballero oscuro (2008), El señor de los anillos: El retorno del rey (2003), Interstellar (2014), Your name (2016), Parásitos (2019), Harakiri (1962)
@@ -81,8 +71,8 @@ Avisos: vacío, menos de 20 resultados, películas de menos de 40 min, títulos 
 
 ### Disney+
 
-- **Estrenos recientes de películas** · 2411 resultados: El diario de Greg en Navidad: Volando voy (2026), Padre de familia: The Peter Clause (2026) ⚠️, Disney Adventure: Charting a New Course (2026) ⚠️, Holiday Ever After: Un deseo de Navidad en Disney (2026), Bobby Lee: Finally (2026), Ceniella, el reno que cambió la Navidad (2026), Mickey: Solo en casa (2026) ⚠️, Time+ (2026) ⚠️, Give Me the Ball! (2026) ⚠️, The Pursuit: F1 ACADEMY (2026) ⚠️
-- **Estrenos recientes de series** · 988 resultados: Caldas: El último barco (2026) ⚠️, Vienna Game (2026), La vida secreta de las esposas mormonas: Orange County (2026) ⚠️, Get Huge: Looksmaxxing to Death (2026) ⚠️, La emperatriz divorciada (2026), The Mob: Infiltrados en la villa (2026) ⚠️, Swipe Right on the Devil (2026) ⚠️, Farsante (2026), VisionQuest (2026), Dragon Ball Super: Beerus (2026)
+- **Estrenos recientes de películas** · 1759 resultados: Holiday Ever After: Un deseo de Navidad en Disney (2026), Mickey: Solo en casa (2026) ⚠️, La familia Proud: Especial de navidad (2026), Lobos en primer plano con Bertie Gregory (2026), Padre de familia: Happy Hell-o-ween (2026) ⚠️, Spidey y Los Vengadores: Superequipo Halloween (2026) ⚠️, Oasis: Don't Look Back in Anger (2026), LEGO Star Wars: The Mandalorian (2026), La última escena (2026), La constelación del perro (2026)
+- **Estrenos recientes de series** · 754 resultados: La emperatriz divorciada (2026), Farsante (2026), VisionQuest (2026), Dragon Ball Super: Beerus (2026), Amor, dulce amor (2026), África: El Corazón Salvaje de la Tierra (2026), Coven Academy: El hechizo de las brujas (2026), City of Blood (2026), Mínima Seguridad (2026), The Drop: Una historia de Snowfall (2026)
 - **Películas más populares** · 2550 resultados: Solo en casa (1990), Vengadores: Infinity War (2018), Vengadores (2012), Spider-Man: No Way Home (2021), El señor de los anillos: La comunidad del anillo (2001), Vengadores: Endgame (2019), Los Juegos del Hambre: En llamas (2013), Los Juegos del Hambre: Sinsajo - Parte 1 (2014), Solo en casa 2: Perdido en Nueva York (1992), El club de la lucha (1999)
 - **Series más populares** · 1085 resultados: Los Simpson (1989), The Rookie (2018), Mentes criminales (2005), Anatomía de Grey (2005), American Horror Story (2011), The Office (2005), Colgados en Filadelfia (2005), Modern Family (2009), New Girl (2011), Cómo conocí a vuestra madre (2005)
 - **Películas mejor valoradas** · 1060 resultados: Guardianes de la noche: Kimetsu no Yaiba La fortaleza infinita (2025), El señor de los anillos: El retorno del rey (2003), El señor de los anillos: La comunidad del anillo (2001), El club de la lucha (1999), El señor de los anillos: Las dos torres (2002), Spider-Man: un nuevo universo (2018), El imperio contraataca (1980), El pianista (2002), Érase una vez en América (1984), El club de los poetas muertos (1989)
@@ -90,8 +80,8 @@ Avisos: vacío, menos de 20 resultados, películas de menos de 40 min, títulos 
 
 ### Apple TV
 
-- **Estrenos recientes de películas** · 124 resultados: Los Fraguel: Un regalo navideño (2026) ⚠️, El camino del pequeño guerrero (2026), Snoopy presenta: 12 días para Navidad (2026) ⚠️, Siendo Heumann (2026), Tenzing (2026), Matchbox: La película (2026), La última gran escalada: El K2 en invierno (2026), Mayday (2026), Snoopy presenta: Hogar, dulce hogar (2026) ⚠️, Dink (2026)
-- **Estrenos recientes de series** · 224 resultados: 12 12 12 (2026), Awkwafina: Una chef inesperada (2026), Nocturno (2026), Brothers (2026), Causa abierta (2026), La dinastía: UConn Huskies (2026) ⚠️, Lucky (2026), Cape Fear (2026), Ciudad de las estrellas (2026), Satisfacción garantizada (2026)
+- **Estrenos recientes de películas** · 120 resultados: El camino del pequeño guerrero (2026), Snoopy presenta: 12 días para Navidad (2026) ⚠️, Siendo Heumann (2026), Tenzing (2026), Matchbox: La película (2026), La última gran escalada: El K2 en invierno (2026), Mayday (2026), Snoopy presenta: Hogar, dulce hogar (2026) ⚠️, Dink (2026), Ven a volar conmigo (2026)
+- **Estrenos recientes de series** · 181 resultados: 12 12 12 (2026), Nocturno (2026), Brothers (2026), Causa abierta (2026), Lucky (2026), Cape Fear (2026), Ciudad de las estrellas (2026), Satisfacción garantizada (2026), La maldición de Widow's Bay (2026), Incondicional (2026)
 - **Películas más populares** · 124 resultados: El camino del pequeño guerrero (2026), Mad Max: Furia en la carretera (2015), F1 la película (2025), Spider-Man: Lejos de casa (2019), Los asesinos de la luna (2023), El abismo secreto (2025), Ready Player One (2018), Hombres de negro (1997), Matchbox: La película (2026), Napoleón (2023)
 - **Series más populares** · 226 resultados: Slow Horses (2022), Ted Lasso (2020), Silo (2023), Mono malo (2024), Para toda la humanidad (2019), Nocturno (2026), Separación (2022), Sticks: Cracks del golf (2025), The Morning Show (2019), Fundación (2021)
 - **Películas mejor valoradas** · 54 resultados: Selena Gomez: Mi mente y yo (2022), El niño, el topo, el zorro y el caballo (2022) ⚠️, Wolfwalkers (2020), Billie Eilish: The World's a Little Blurry (2021), Tenzing (2026), Palmer (2021), F1 la película (2025), Finch (2021), Mayday (2026), Tetris (2023)
@@ -99,8 +89,8 @@ Avisos: vacío, menos de 20 resultados, películas de menos de 40 min, títulos 
 
 ### HBO Max
 
-- **Estrenos recientes de películas** · 798 resultados: The Buffalo Miracle (2026) ⚠️, Tadej Pogacar: Anatomy of a G.O.A.T. (2026) ⚠️, Un testigo retractado (2026) ⚠️, Kate Berlant: Parmesan (2026), Miller Night Football (2026) ⚠️, Band of Brothers: Legacy (2026), Tragovi pripadanja (2026) ⚠️, Whitmer Thomas: Terminal Crew of Dudes (2026) ⚠️, El final de Oak Street (2026), Jurassic Sharks (2026) ⚠️
-- **Estrenos recientes de series** · 1069 resultados: Seveso: il disastro della diossina (2026) ⚠️, Expediente Linares (2026) ⚠️, Los Segelström: El Arte del Engaño (2026) ⚠️, Oobah: Timando por un mundo mejor (2026) ⚠️, Clangold (2026) ⚠️, Az igazság mániákusai (2026) ⚠️, Infamia (2026), Noche de Paz (2026), The Good Daughter (2026), Melania Rea (2026)
+- **Estrenos recientes de películas** · 573 resultados: Band of Brothers: Legacy (2026), El final de Oak Street (2026), Euphoria: Echando la vista atrás (2026), Tres de más (2026), Ni contigo ni sin mí (2026), Supergirl (2026), Todo lo que nunca fuimos (2026), Backrooms (2026), Josh Johnson: Symphony (2026), Un talento único (2026)
+- **Estrenos recientes de series** · 609 resultados: Infamia (2026), Noche de Paz (2026), The Good Daughter (2026), Yaga (2026), Tragedia en el Estadio Corregidora (2026), Crystal Lake (2026), Los crímenes del cementerio de animales: una historia de terror (2026), ¡A por Jiro! (2026), Kill Jackie (2026), El Calvario (2026)
 - **Películas más populares** · 853 resultados: Dune: Parte dos (2024), Dune (2021), El caballero oscuro (2008), Cadena perpetua (1994), Spider-Man: No Way Home (2021), Harry Potter y la piedra filosofal (2001), El señor de los anillos: La comunidad del anillo (2001), The Batman (2022), El señor de los anillos: El retorno del rey (2003), El final de Oak Street (2026)
 - **Series más populares** · 1226 resultados: Crónicas vampíricas (2009), La edad dorada (2022), Bajo escucha (2002), Doraemon, el gato cósmico (2005), El mentalista (2008), Friends (1994), Supernatural (2005), Juego de tronos (2011), Real Time with Bill Maher (2003), From (2022)
 - **Películas mejor valoradas** · 236 resultados: Cadena perpetua (1994), El caballero oscuro (2008), El señor de los anillos: El retorno del rey (2003), Pulp Fiction (1994), El señor de los anillos: La comunidad del anillo (2001), Uno de los nuestros (1990), El señor de los anillos: Las dos torres (2002), Spider-Man: un nuevo universo (2018), Green Book (2018), Steven Universe: La película (2019)
@@ -108,8 +98,8 @@ Avisos: vacío, menos de 20 resultados, películas de menos de 40 min, títulos 
 
 ### Filmin
 
-- **Estrenos recientes de películas** · 9927 resultados: Clayface (2026), La otra madre (2026), La isla olvidada (2026), Bad Apples (2026), La superviviente (2026) ⚠️, Tadeo Jones y La Lámpara Maravillosa (2026), Lady (2026), El final de Oak Street (2026), Mala bestia (2026) ⚠️, Tres de más (2026)
-- **Estrenos recientes de series** · 262 resultados: Gone (2026) ⚠️, Millennial Mal (2026) ⚠️, Babies (2026), Gone (2026), El peso de la justicia (2026) ⚠️, El uniforme (2026), El caso de Laura Stern (2026), Vincent Finch: 10 años después (2025) ⚠️, Un hombre mejor (2025), Amenaza de tormenta (2025)
+- **Estrenos recientes de películas** · 7521 resultados: Clayface (2026), La otra madre (2026), La isla olvidada (2026), Bad Apples (2026), Tadeo Jones y La Lámpara Maravillosa (2026), El final de Oak Street (2026), Tres de más (2026), La noche de los muertos vivientes. Estallido zombi (2026), Jackass: Lo mejor para el final (2026), Minions & Monsters (2026)
+- **Estrenos recientes de series** · 139 resultados: Gone (2026), Un hombre mejor (2025), The Hack (2025), Contra la ley (2025), Esto no es un misterioso asesinato (2025), Bookish (2025), What It Feels Like for a Girl (2025), Código de silencio (2025), El juego del asesino (2025), El dinero de otros (2025)
 - **Películas más populares** · 11424 resultados: Clayface (2026), Obsession (2026), La otra madre (2026), El padrino (1972), El final de Oak Street (2026), El día de la revelación (2026), El padrino II (1974), Minions & Monsters (2026), Blade Runner (1982), Doce hombres sin piedad (1957)
 - **Series más populares** · 330 resultados: Twin Peaks (1990), Agatha Christie: Poirot (1989), Shetland (2013), Te quiero, Lucy (1951), Vera (2011), Doctor en Alaska (1990), Friday Night Lights (2006), Todas las criaturas grandes y pequeñas (2020), Endeavour (2013), Los invasores (1967)
 - **Películas mejor valoradas** · 1672 resultados: El padrino (1972), Doce hombres sin piedad (1957), El padrino II (1974), Harakiri (1962), Los siete samuráis (1954), Uno de los nuestros (1990), La leyenda de Hei (2019), Alguien voló sobre el nido del cuco (1975), El infierno del odio (1963), Stop Making Sense (1984)
