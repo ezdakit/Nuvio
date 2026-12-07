@@ -1,5 +1,96 @@
 [
   {
+    "added_at": 1796659420527,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/w1280/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
+    "content_id": "tt45368240",
+    "content_type": "movie",
+    "created_at": "2026-12-07T16:03:40.280454+00:00",
+    "description": "Treinta y cuatro días antes de ingresar en prisión, la famosa fundadora de Theranos, Elizabeth Holmes, invita a un equipo de rodaje escéptico a documentar cada uno de sus movimientos. Lo que comienza como un retrato íntimo se convierte en un alucinante viaje de tres años.",
+    "genres": [
+      "Documental"
+    ],
+    "id": "11aa80e6-8809-4290-a18f-8e95662abbbc",
+    "imdb_rating": 8.3,
+    "logo": "https://image.tmdb.org/t/p/w500/7bKJSBOtSeq9pTyRgH0Di01nXK9.png",
+    "name": "Puedes verlo todo",
+    "poster": "https://image.tmdb.org/t/p/w500/hcuFuAlGeQy1yKhd3I0hZ5sgCzl.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 2,
+    "release_info": "2026",
+    "updated_at": "2026-12-07T16:03:40.280454+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1796659340383,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/w1280/yc7xi4ajWRsgI8GE7h80Wi0pnLj.jpg",
+    "content_id": "tt41939482",
+    "content_type": "series",
+    "created_at": "2026-12-07T16:02:20.336438+00:00",
+    "description": "En 1258, ante la inminente derrota tras casi 30 años de guerra contra los mongoles, el emperador de Goryeo ordena recuperar la Joya Sagrada de Avalokitesvara. Una unidad de élite parte en busca de esta última esperanza, atravesando tierras desoladas mientras elude a las fuerzas mongolas. Al llegar al continente, se encuentran un Goryeo devastado y pronto los persigue la unidad mongola más letal.",
+    "genres": [
+      "Drama",
+      "Action & Adventure"
+    ],
+    "id": "4747e193-3206-470c-ac27-c0f6b35f57ca",
+    "imdb_rating": 8,
+    "logo": "https://image.tmdb.org/t/p/w500/18jssjUnqEb91SBuQmFZcAGj9kF.png",
+    "name": "Joya sagrada",
+    "poster": "https://image.tmdb.org/t/p/w500/l6pTdr1rxXcJKN5iGEKRrreTMgi.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 2,
+    "release_info": "2026–",
+    "updated_at": "2026-12-07T16:02:20.336438+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1796658403755,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/w1280/ABuIGbnT6uQtHULIst9DiR7pyG.jpg",
+    "content_id": "tt13309170",
+    "content_type": "movie",
+    "created_at": "2026-12-07T15:46:43.430017+00:00",
+    "description": "Mientras lucha en un viaje de mochilero en solitario en Tailandia, la influencer de las redes sociales Madison conoce a CW, quien viaja con facilidad y le muestra una forma de vida más desinhibida, pero el interés de CW en ella da un giro más oscuro.",
+    "genres": [
+      "Terror",
+      "Suspense"
+    ],
+    "id": "13ef6bdc-4276-461c-9d96-3a23bc01e182",
+    "imdb_rating": 6.2,
+    "logo": "https://image.tmdb.org/t/p/w500/xClaINVVbuO3kjPaXrpuG21ZaYW.png",
+    "name": "Influencer",
+    "poster": "https://image.tmdb.org/t/p/w500/oFrKqO3oDq6O05KYfCKsgE1HjVZ.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 2,
+    "release_info": "2023",
+    "updated_at": "2026-12-07T15:46:43.430017+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1796658357635,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/w1280/tNYExvyQluc5zj6eQdQj8KKsCFB.jpg",
+    "content_id": "tt36833584",
+    "content_type": "movie",
+    "created_at": "2026-12-07T15:45:57.482067+00:00",
+    "description": "En los pintorescos paisajes del sur de Francia, la inquietante obsesión de una joven por el asesinato y la suplantación de identidad arrastra su vida hacia una espiral de caos.",
+    "genres": [
+      "Terror",
+      "Suspense"
+    ],
+    "id": "8cf835aa-b35b-43b5-bd2c-254c16148aa0",
+    "imdb_rating": 6.2,
+    "logo": "https://image.tmdb.org/t/p/w500/qwZEyFagCku5BISsU0awpySYFyS.png",
+    "name": "Influencers",
+    "poster": "https://image.tmdb.org/t/p/w500/kFloagfwJtYys7hG6XOVWdwLycB.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 2,
+    "release_info": "2025",
+    "updated_at": "2026-12-07T15:45:57.482067+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
     "added_at": 1796605492658,
     "addon_base_url": null,
     "background": "https://image.tmdb.org/t/p/w1280/mCj3LbCPZo1ZMSKWSyjIJ8iQqsM.jpg",
@@ -69,29 +160,6 @@
     "profile_id": 2,
     "release_info": "2026",
     "updated_at": "2026-12-07T00:55:32.599328+00:00",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
-  },
-  {
-    "added_at": 1796604195021,
-    "addon_base_url": null,
-    "background": "https://image.tmdb.org/t/p/w1280/uoXXbN2PrOxH6UKyP7kYwmGpAAP.jpg",
-    "content_id": "tt23112594",
-    "content_type": "series",
-    "created_at": "2026-12-07T00:43:15.004074+00:00",
-    "description": "Tras reiniciarse, Visión ha estado huyendo de quienes pretenden convertirlo en un arma y ahora se encuentra escondido. Buscando un nuevo propósito, pide consejo a las distintas IA que están integradas en su programación, incluidos Friday, Edith, Jarvis y el infame Ultrón. Su discreta existencia llega a su fin cuando una recompensa por su cabeza le obliga a huir junto a Thomas Shepard, un misterioso joven que podría ser la reencarnación de su hijo. Mientras evita ser capturado, Visión tendrá que enfrentarse a su propia naturaleza, resistirse a la influencia de Ultrón y desentrañar el misterio que rodea a su joven compañero si quiere sobrevivir.",
-    "genres": [
-      "Sci-Fi & Fantasy",
-      "Drama"
-    ],
-    "id": "852a4d68-d675-4051-a844-22c31c1f5b4f",
-    "imdb_rating": 8.2,
-    "logo": "https://image.tmdb.org/t/p/w500/skoYQABun0gdw4VpN85ZbTIclmT.png",
-    "name": "VisionQuest",
-    "poster": "https://image.tmdb.org/t/p/w500/oi9AqvVPEIjuQW3YmoFquoQKllj.jpg",
-    "poster_shape": "POSTER",
-    "profile_id": 2,
-    "release_info": "2026",
-    "updated_at": "2026-12-07T00:43:15.004074+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {

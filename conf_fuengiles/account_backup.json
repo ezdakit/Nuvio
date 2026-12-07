@@ -3,12 +3,12 @@
     "addons": 4,
     "collections": 5,
     "home_catalog_settings": 5,
-    "library_items": 22,
+    "library_items": 24,
     "plugins": 0,
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 42,
+    "watch_progress": 45,
     "watched_items": 155
   },
   "data": {
@@ -17242,25 +17242,6 @@
         "updated_at": "2026-12-07T00:54:06.468287+00:00"
       },
       {
-        "added_at": 1796590875694,
-        "addon_base_url": null,
-        "background": "https://image.tmdb.org/t/p/w1280/f9BMWxAWzFqXtqayrAyNbDFg9cK.jpg",
-        "content_id": "tt33270224",
-        "content_type": "series",
-        "created_at": "2026-12-06T21:01:16.193954+00:00",
-        "description": "Un abogado luchador se enfrenta a un poderoso gigante tecnológico en una batalla legal de alto riesgo, navegando por el despiadado mundo de Silicon Valley mientras lucha por la justicia y los derechos de los más desfavorecidos.",
-        "genres": [
-          "Drama"
-        ],
-        "imdb_rating": 5.9,
-        "name": "Cupertino",
-        "poster": "https://image.tmdb.org/t/p/w500/70AhJpOqU2oKyQF2paJA764CSje.jpg",
-        "poster_shape": "POSTER",
-        "profile_id": 1,
-        "release_info": "2026–",
-        "updated_at": "2026-12-06T21:01:16.193954+00:00"
-      },
-      {
         "added_at": 1796395002848,
         "addon_base_url": "https://v3-cinemeta.strem.io",
         "background": "https://images.metahub.space/background/medium/tt0412142/img",
@@ -17316,6 +17297,85 @@
         "profile_id": 1,
         "release_info": "2026-",
         "updated_at": "2026-11-29T22:22:49.377072+00:00"
+      },
+      {
+        "added_at": 1796659420527,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
+        "content_id": "tt45368240",
+        "content_type": "movie",
+        "created_at": "2026-12-07T16:03:40.280454+00:00",
+        "description": "Treinta y cuatro días antes de ingresar en prisión, la famosa fundadora de Theranos, Elizabeth Holmes, invita a un equipo de rodaje escéptico a documentar cada uno de sus movimientos. Lo que comienza como un retrato íntimo se convierte en un alucinante viaje de tres años.",
+        "genres": [
+          "Documental"
+        ],
+        "imdb_rating": 8.3,
+        "name": "Puedes verlo todo",
+        "poster": "https://image.tmdb.org/t/p/w500/hcuFuAlGeQy1yKhd3I0hZ5sgCzl.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 2,
+        "release_info": "2026",
+        "updated_at": "2026-12-07T16:03:40.280454+00:00"
+      },
+      {
+        "added_at": 1796659340383,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/yc7xi4ajWRsgI8GE7h80Wi0pnLj.jpg",
+        "content_id": "tt41939482",
+        "content_type": "series",
+        "created_at": "2026-12-07T16:02:20.336438+00:00",
+        "description": "En 1258, ante la inminente derrota tras casi 30 años de guerra contra los mongoles, el emperador de Goryeo ordena recuperar la Joya Sagrada de Avalokitesvara. Una unidad de élite parte en busca de esta última esperanza, atravesando tierras desoladas mientras elude a las fuerzas mongolas. Al llegar al continente, se encuentran un Goryeo devastado y pronto los persigue la unidad mongola más letal.",
+        "genres": [
+          "Drama",
+          "Action & Adventure"
+        ],
+        "imdb_rating": 8,
+        "name": "Joya sagrada",
+        "poster": "https://image.tmdb.org/t/p/w500/l6pTdr1rxXcJKN5iGEKRrreTMgi.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 2,
+        "release_info": "2026–",
+        "updated_at": "2026-12-07T16:02:20.336438+00:00"
+      },
+      {
+        "added_at": 1796658403755,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/ABuIGbnT6uQtHULIst9DiR7pyG.jpg",
+        "content_id": "tt13309170",
+        "content_type": "movie",
+        "created_at": "2026-12-07T15:46:43.430017+00:00",
+        "description": "Mientras lucha en un viaje de mochilero en solitario en Tailandia, la influencer de las redes sociales Madison conoce a CW, quien viaja con facilidad y le muestra una forma de vida más desinhibida, pero el interés de CW en ella da un giro más oscuro.",
+        "genres": [
+          "Terror",
+          "Suspense"
+        ],
+        "imdb_rating": 6.2,
+        "name": "Influencer",
+        "poster": "https://image.tmdb.org/t/p/w500/oFrKqO3oDq6O05KYfCKsgE1HjVZ.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 2,
+        "release_info": "2023",
+        "updated_at": "2026-12-07T15:46:43.430017+00:00"
+      },
+      {
+        "added_at": 1796658357635,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/tNYExvyQluc5zj6eQdQj8KKsCFB.jpg",
+        "content_id": "tt36833584",
+        "content_type": "movie",
+        "created_at": "2026-12-07T15:45:57.482067+00:00",
+        "description": "En los pintorescos paisajes del sur de Francia, la inquietante obsesión de una joven por el asesinato y la suplantación de identidad arrastra su vida hacia una espiral de caos.",
+        "genres": [
+          "Terror",
+          "Suspense"
+        ],
+        "imdb_rating": 6.2,
+        "name": "Influencers",
+        "poster": "https://image.tmdb.org/t/p/w500/kFloagfwJtYys7hG6XOVWdwLycB.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 2,
+        "release_info": "2025",
+        "updated_at": "2026-12-07T15:45:57.482067+00:00"
       },
       {
         "added_at": 1796605492658,
@@ -17379,26 +17439,6 @@
         "profile_id": 2,
         "release_info": "2026",
         "updated_at": "2026-12-07T00:55:32.599328+00:00"
-      },
-      {
-        "added_at": 1796604195021,
-        "addon_base_url": null,
-        "background": "https://image.tmdb.org/t/p/w1280/uoXXbN2PrOxH6UKyP7kYwmGpAAP.jpg",
-        "content_id": "tt23112594",
-        "content_type": "series",
-        "created_at": "2026-12-07T00:43:15.004074+00:00",
-        "description": "Tras reiniciarse, Visión ha estado huyendo de quienes pretenden convertirlo en un arma y ahora se encuentra escondido. Buscando un nuevo propósito, pide consejo a las distintas IA que están integradas en su programación, incluidos Friday, Edith, Jarvis y el infame Ultrón. Su discreta existencia llega a su fin cuando una recompensa por su cabeza le obliga a huir junto a Thomas Shepard, un misterioso joven que podría ser la reencarnación de su hijo. Mientras evita ser capturado, Visión tendrá que enfrentarse a su propia naturaleza, resistirse a la influencia de Ultrón y desentrañar el misterio que rodea a su joven compañero si quiere sobrevivir.",
-        "genres": [
-          "Sci-Fi & Fantasy",
-          "Drama"
-        ],
-        "imdb_rating": 8.2,
-        "name": "VisionQuest",
-        "poster": "https://image.tmdb.org/t/p/w500/oi9AqvVPEIjuQW3YmoFquoQKllj.jpg",
-        "poster_shape": "POSTER",
-        "profile_id": 2,
-        "release_info": "2026",
-        "updated_at": "2026-12-07T00:43:15.004074+00:00"
       },
       {
         "added_at": 1796603176389,
@@ -18155,6 +18195,7 @@
                   "tt31262522",
                   "tt31510819",
                   "tt32474482",
+                  "tt33270224",
                   "tt47021035",
                   "tt5866074",
                   "tt6601950",
@@ -18178,7 +18219,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-06T19:11:04.34335+00:00"
+        "updated_at": "2026-12-07T18:09:08.489581+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:32.444865+00:00",
@@ -19779,6 +19820,18 @@
     ],
     "watch_progress": [
       {
+        "content_id": "tt28535715",
+        "content_type": "movie",
+        "duration": 6376480,
+        "episode": null,
+        "last_watched": 1796666913095,
+        "position": 3169,
+        "profile_id": 1,
+        "progress_key": "tt28535715",
+        "season": null,
+        "video_id": "tt28535715"
+      },
+      {
         "content_id": "tt1049413",
         "content_type": "movie",
         "duration": 5797952,
@@ -20029,6 +20082,30 @@
         "progress_key": "tt26598805_s1e1",
         "season": 1,
         "video_id": "tt26598805:1:1"
+      },
+      {
+        "content_id": "tt37971717",
+        "content_type": "movie",
+        "duration": 5900288,
+        "episode": null,
+        "last_watched": 1796666883762,
+        "position": 95848,
+        "profile_id": 2,
+        "progress_key": "tt37971717",
+        "season": null,
+        "video_id": "tt37971717"
+      },
+      {
+        "content_id": "tt11464826",
+        "content_type": "movie",
+        "duration": 5670176,
+        "episode": null,
+        "last_watched": 1796645709507,
+        "position": 437399,
+        "profile_id": 2,
+        "progress_key": "tt11464826",
+        "season": null,
+        "video_id": "tt11464826"
       },
       {
         "content_id": "tt27995113",
@@ -21836,7 +21913,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-07T09:48:21.431595+00:00",
+  "exported_at": "2026-12-07T18:18:40.887747+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [
