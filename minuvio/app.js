@@ -448,7 +448,11 @@ async function openItemSheet(meta) {
       <p class="overview" id="ov">${esc(meta.description || '')}</p>
       <a class="primary disabled" id="fa" target="_blank" rel="noopener">Buscando en FilmAffinity…</a>
       <a class="secondary hidden" id="faOrig" target="_blank" rel="noopener"></a>
-      <button class="secondary" id="add" disabled>Añadir a la biblioteca</button>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:10px">
+        <select id="sheetProfile" style="flex:1" aria-label="Perfil">${(store.get('profiles') || []).map(p => `<option value="${p.index}" ${p.index === store.get('profile') ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+        <button class="secondary" id="add" disabled style="flex:2;margin:0">Añadir a la biblioteca</button>
+      </div>
+      <p class="muted center" id="libStatus" style="margin:8px 0 0"></p>
       <button class="secondary" id="close">Cerrar</button>
     </div>`;
   $sheet.classList.remove('hidden');
@@ -488,10 +492,34 @@ async function openItemSheet(meta) {
       $o.classList.remove('hidden');
     }
   } catch { $fa.textContent = 'FilmAffinity no disponible'; }
-  if (ref) {
-    $add.disabled = false;
-    $add.onclick = () => { closeSheet(); setSection('anadir'); current.faId = null; viewConfirm(ref); };
-  } else $add.textContent = 'No se puede añadir (sin ficha en TMDB)';
+  // Añadir a la biblioteca sin salir de la ficha (el catálogo sigue debajo).
+  const $prof = document.getElementById('sheetProfile');
+  const $st = document.getElementById('libStatus');
+  if (!info) { $add.textContent = 'No se puede añadir (sin ficha en TMDB)'; $prof.disabled = true; return; }
+  const check = async () => {
+    $add.disabled = true; $st.textContent = 'Comprobando la biblioteca…';
+    try {
+      const lib = await pullLibrary(Number($prof.value));
+      if (!$sheet.contains($add)) return;
+      const there = lib.some(x => x.content_id === info.item.content_id);
+      $st.textContent = there ? `✓ Ya está en la biblioteca de ${profileName(Number($prof.value))}.` : '';
+      $add.disabled = there;
+    } catch (e) { $st.textContent = e.message; if (e instanceof NeedLogin) onError(e); }
+  };
+  $prof.onchange = check;
+  $add.onclick = async () => {
+    const profile = Number($prof.value);
+    $add.disabled = true; $prof.disabled = true; $st.textContent = 'Añadiendo…';
+    try {
+      const res = await addToLibrary(profile, { ...info.item, added_at: Date.now() });
+      $st.textContent = `✓ Añadido a la biblioteca de ${profileName(profile)}.` +
+        (res.restored ? ` (Faltaban ${res.restored} títulos y se han vuelto a guardar.)` : '');
+    } catch (e) {
+      $st.textContent = e.message; $add.disabled = false;
+      if (e instanceof NeedLogin) onError(e);
+    } finally { $prof.disabled = false; }
+  };
+  check();
 }
 
 // ===========================================================================

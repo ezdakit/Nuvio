@@ -169,7 +169,7 @@ Si la cuenta de destino aún no tiene perfiles, se crea el perfil principal.
 
 App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Tiene un menú inferior con estas secciones (para añadir una nueva: una entrada en `SECTIONS` de `minuvio/app.js` y su función de vista):
 
-- **Catálogos**: los catálogos de la pantalla de inicio del perfil elegido, en el mismo orden y con los mismos nombres que en Nuvio. Al tocar un título se abre su ficha con dos botones: **FilmAffinity** y **Añadir a la biblioteca**.
+- **Catálogos**: los catálogos de la pantalla de inicio del perfil elegido, en el mismo orden y con los mismos nombres que en Nuvio. Al tocar un título se abre su ficha con el botón **FilmAffinity** y, debajo, **Añadir a la biblioteca** con un selector de perfil. Se añade sin salir de la ficha, y al cerrarla se vuelve al mismo catálogo y posición.
 - **Añadir**: añade a la biblioteca de un perfil lo que se comparte desde IMDb.
 - **Ajustes**: sesión de Nuvio y perfil por defecto.
 
