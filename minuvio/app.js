@@ -100,6 +100,49 @@ function extractImdbId(...texts) {
   }
   return null;
 }
+// Servicios cuyos enlaces se pueden pegar o compartir (los logos son el favicon de cada web).
+const SERVICES = [
+  { id: 'imdb', name: 'IMDb', url: 'https://m.imdb.com/', domain: 'imdb.com' },
+  { id: 'tmdb', name: 'TMDB', url: 'https://www.themoviedb.org/', domain: 'themoviedb.org' },
+  { id: 'filmaffinity', name: 'FilmAffinity', url: 'https://www.filmaffinity.com/es/', domain: 'filmaffinity.com' },
+  { id: 'trakt', name: 'Trakt', url: 'https://trakt.tv/', domain: 'trakt.tv' },
+  { id: 'letterboxd', name: 'Letterboxd', url: 'https://letterboxd.com/', domain: 'letterboxd.com' },
+  { id: 'justwatch', name: 'JustWatch', url: 'https://www.justwatch.com/es', domain: 'justwatch.com' },
+];
+const favicon = domain => `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
+
+// Lee un enlace (o el texto compartido) y dice qué ficha es.
+//  {src:'imdb', imdb} · {src:'tmdb', ref} · {src:'fa', faId} · {src:'slug', type, query, year, service}
+function parseLink(text) {
+  const t = String(text || '');
+  const imdb = extractImdbId(t);
+  if (imdb) return { src: 'imdb', imdb };
+  let m = t.match(/themoviedb\.org\/(?:[a-z]{2}(?:-[A-Z]{2})?\/)?(movie|tv)\/(\d+)/i);
+  if (m) return { src: 'tmdb', ref: { type: m[1].toLowerCase(), id: m[2] } };
+  m = t.match(/^\s*fa:(\d+)\s*$/) || t.match(/filmaffinity\.com\/[a-z]{2}\/film(\d+)\.html/i);
+  if (m) return { src: 'fa', faId: m[1] };
+  m = t.match(/trakt\.tv\/(movies|shows)\/([a-z0-9-]+)/i);
+  if (m) return { src: 'slug', service: 'Trakt', type: m[1].toLowerCase() === 'movies' ? 'movie' : 'tv', ...slugToQuery(m[2]) };
+  m = t.match(/letterboxd\.com\/(?:[^/\s]+\/)?film\/([a-z0-9-]+)/i);
+  if (m) return { src: 'slug', service: 'Letterboxd', type: 'movie', ...slugToQuery(m[1]) };
+  m = t.match(/justwatch\.com\/[a-z]{2}\/(pelicula|movie|film|serie|tv-show|tv-series)\/([a-z0-9-]+)/i);
+  if (m) return { src: 'slug', service: 'JustWatch', type: /^(pelicula|movie|film)$/i.test(m[1]) ? 'movie' : 'tv', ...slugToQuery(m[2]) };
+  // Enlaces cortos de Letterboxd (boxd.it): no llevan el título; se usa el texto compartido si lo trae.
+  if (/boxd\.it\//i.test(t)) {
+    const rest = t.replace(/https?:\/\/\S+/g, '').replace(/on Letterboxd|en Letterboxd|Letterboxd/gi, '').replace(/[“”"«»]/g, '').trim();
+    return { src: 'slug', service: 'Letterboxd', type: 'movie', query: rest.replace(/\(\d{4}\)/, '').trim(), year: (rest.match(/\((\d{4})\)/) || [])[1] || null, short: true };
+  }
+  return null;
+}
+// "the-running-man-2025" → { query: "the running man", year: "2025" }
+function slugToQuery(slug) {
+  const parts = slug.split('-').filter(Boolean);
+  let year = null;
+  if (parts.length > 1 && /^(19|20)\d{2}$/.test(parts[parts.length - 1])) year = parts.pop();
+  return { query: parts.join(' '), year };
+}
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+
 function extractFaId(...texts) {
   for (const t of texts) {
     const m = String(t || '').match(/filmaffinity\.com\/[a-z]{2}\/film(\d+)\.html/i);
@@ -863,20 +906,45 @@ let current = { faId: null };
 function viewAdd() {
   render(`
     <div class="card">
-      <p style="margin-top:0">En la ficha de IMDb, comparte la página desde el <b>menú del navegador</b> (⋮ → Compartir) y elige <b>MiNuvio</b>.</p>
-      <p class="muted">El icono de compartir de la propia web de IMDb solo ofrece redes sociales.</p>
-      <p class="muted">También puedes pegar aquí un enlace de IMDb (o de FilmAffinity):</p>
-      <input id="paste" placeholder="https://www.imdb.com/title/tt…" inputmode="url">
-      <button class="primary" id="go">Buscar ficha</button>
-      <button class="secondary" id="manual">Buscar por título en TMDB</button>
-    </div>`);
-  document.getElementById('go').onclick = () => {
-    const v = document.getElementById('paste').value;
-    const imdb = extractImdbId(v), fa = extractFaId(v);
-    if (!imdb && !fa) return showMsg('Ese enlace no parece una ficha de IMDb ni de FilmAffinity.');
-    showMsg(''); imdb ? handleImdb(imdb) : handleFa(fa);
+      <p style="margin-top:0">Pega el enlace de una película o serie de:</p>
+      <div class="services">${SERVICES.map(sv => `
+        <a class="service" href="${sv.url}" target="_blank" rel="noopener"><img src="${favicon(sv.domain)}" alt="">${esc(sv.name)}</a>`).join('')}</div>
+      <input id="paste" placeholder="Pega aquí el enlace" inputmode="url" autocomplete="off">
+      <button class="primary" id="go">Añadir</button>
+      <p class="muted" style="margin:14px 0 0">O compártelo desde su web o app con <b>Compartir → MiNuvio</b>. En la web de IMDb, usa el menú del navegador (⋮ → Compartir).</p>
+    </div>
+    <button class="secondary" id="manual">Buscar por título</button>`);
+  const go = () => {
+    const v = document.getElementById('paste').value.trim();
+    if (!v) return showMsg('Pega primero el enlace.');
+    if (!parseLink(v)) return showMsg('Ese enlace no es una ficha de película o serie de los servicios de la lista.');
+    showMsg(''); openShared(v);
   };
+  document.getElementById('go').onclick = go;
+  document.getElementById('paste').onkeydown = e => { if (e.key === 'Enter') go(); };
   document.getElementById('manual').onclick = () => { current.faId = null; viewSearch(''); };
+}
+
+// Enlaces que solo traen el título (Trakt, Letterboxd, JustWatch): busca en TMDB.
+// Si la primera coincidencia es clara, va a la ficha; si no, abre el buscador con el título escrito.
+async function handleSlug(link) {
+  setSection('anadir');
+  current.faId = null;
+  if (!link.query) { showMsg(`Ese enlace de ${link.service} no trae el título. Búscalo por título:`, 'info'); return viewSearch(''); }
+  loading('Buscando la ficha…');
+  try {
+    const params = { query: link.query };
+    if (link.year) params[link.type === 'movie' ? 'primary_release_year' : 'first_air_date_year'] = link.year;
+    let res = (await tmdb(`search/${link.type}`, params)).results || [];
+    if (!res.length && link.year) res = (await tmdb(`search/${link.type}`, { query: link.query })).results || [];
+    const top = res[0];
+    const q = norm(link.query);
+    const clear = top && (norm(top.title || top.name) === q || norm(top.original_title || top.original_name) === q) &&
+      (res.length === 1 || link.year || norm((res[1].title || res[1].name)) !== q);
+    if (clear) return viewConfirm({ type: link.type, id: String(top.id) });
+    showMsg(`Elige el título correcto (enlace de ${link.service}):`, 'info');
+    viewSearch(link.query);
+  } catch (e) { onError(e); }
 }
 
 async function handleImdb(imdbId) {
@@ -1101,21 +1169,25 @@ function onError(e) {
 }
 
 // ---------- Arranque ----------
-// shared: 'tt…' (IMDb) o 'fa:NNNN' (FilmAffinity)
+// shared: el texto o enlace compartido/pegado (versiones anteriores guardaban 'tt…' o 'fa:NNNN').
 function openShared(shared) {
-  if (shared.startsWith('tt')) return handleImdb(shared);
-  if (shared.startsWith('fa:')) return handleFa(shared.slice(3));
+  const link = parseLink(shared);
+  setSection('anadir');
+  if (!link) { showMsg('Lo compartido no es una ficha de película o serie de los servicios admitidos.'); return viewAdd(); }
+  if (link.src === 'imdb') return handleImdb(link.imdb);
+  if (link.src === 'tmdb') { current.faId = null; return viewConfirm(link.ref); }
+  if (link.src === 'fa') return handleFa(link.faId);
+  return handleSlug(link);
 }
 
 (async function boot() {
   drawProfileChip();
   const p = new URLSearchParams(location.search);
   const shared = [p.get('url'), p.get('text'), p.get('title')];
-  const imdb = extractImdbId(...shared);
-  const fa = extractFaId(...shared);
-  const got = imdb || (fa ? 'fa:' + fa : null);
+  const sharedText = shared.filter(Boolean).join(' ');
+  const got = parseLink(sharedText) ? sharedText : null;
   if (shared.some(Boolean)) history.replaceState(null, '', location.pathname + location.hash);
-  if (shared.some(Boolean) && !got) showMsg('Lo compartido no es una ficha de IMDb ni de FilmAffinity.');
+  if (shared.some(Boolean) && !got) showMsg('Lo compartido no es una ficha de película o serie de los servicios admitidos.');
   // Versiones anteriores guardaban aquí lo compartido antes del login.
   const legacy = store.get('pendingFa'); if (legacy) { store.set('pending', legacy); store.set('pendingFa', null); }
 
@@ -1123,7 +1195,7 @@ function openShared(shared) {
   if (store.get('session') && !(store.get('profiles') || []).every(x => 'usesPrimaryAddons' in x)) { try { await loadProfiles(); } catch (e) { return onError(e); } }
   if (needsSetup()) { if (got) store.set('pending', got); return route(); }
   drawProfileChip();
-  if (got) { setSection('anadir'); return openShared(got); }
+  if (got) return openShared(got);
   route();
 })();
 

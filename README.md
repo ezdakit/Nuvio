@@ -172,7 +172,7 @@ App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Ti
 - **Catálogos**: los catálogos de la pantalla de inicio del perfil elegido, en el mismo orden y con los mismos nombres que en Nuvio. Al tocar un título se abre su ficha (en las series, con el número de temporadas y episodios y si está en emisión o finalizada) con el botón **FilmAffinity** y, debajo, **Añadir a la biblioteca** (del perfil activo). Se añade sin salir de la ficha, y al cerrarla se vuelve al mismo catálogo y posición.
 - **Biblioteca**: la biblioteca del perfil activo, en dos filas (Series y Películas). Al tocar un título se abre su ficha con **FilmAffinity** y **Quitar de la biblioteca**.
 - **Historial**: lo que ha visto el perfil activo, según el historial que guarda Nuvio.
-- **Añadir**: añade a la biblioteca del perfil activo lo que se comparte desde IMDb.
+- **Añadir**: añade a la biblioteca del perfil activo una película o serie a partir de su enlace de IMDb, TMDB, FilmAffinity, Trakt, Letterboxd o JustWatch (pegándolo o compartiéndolo), o buscándola por título.
 - **Ajustes**: sesión de Nuvio y perfil activo.
 
 **Dirección:** https://ezdakit.github.io/Nuvio/
@@ -202,15 +202,16 @@ App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Ti
 
 **Si te gustó esta… (en todas las fichas):** en las fichas de Catálogos, Biblioteca e Historial hay un botón que muestra, dentro de la misma ficha, las películas o series que recomienda TMDB para ese título (si TMDB no tiene recomendaciones, muestra las similares). Cada una abre su ficha, con un botón para volver a las recomendaciones y de ahí a la ficha original. Al cerrar se vuelve a la pantalla de debajo sin perder la posición.
 
-**Añadir desde IMDb:**
+**Añadir:**
 
-1. En FilmAffinity, sigue el enlace a JustWatch y, desde ahí, el de IMDb (o abre la ficha de IMDb directamente).
-2. Comparte la URL de la ficha de IMDb desde el **propio navegador** (en Chrome: menú ⋮ → **Compartir**) y elige **MiNuvio**.
-   > No uses el icono de compartir de la web móvil de IMDb (el que aparece junto a la película o serie): solo ofrece 4 redes sociales y no permite elegir MiNuvio.
-3. La app muestra la ficha (póster, título, año, géneros y sinopsis en español) y el perfil activo en el que se añadirá. Avisa si el título ya está en su biblioteca.
-4. **Añadir a la biblioteca**. Si se comparte un episodio, se añade la serie.
-
-También se puede pegar un enlace de IMDb en la sección Añadir o buscar por título en TMDB. Los enlaces de FilmAffinity se aceptan, pero solo se identifican solos si Wikidata conoce su ID (pocos títulos recientes); si no, la app abre el buscador.
+- La pantalla muestra los servicios admitidos con su logo (al pulsarlo se abre su web o app): **IMDb, TMDB, FilmAffinity, Trakt, Letterboxd y JustWatch**. Se pega el enlace de la ficha y se pulsa **Añadir**.
+- También se puede compartir desde la web o app de esos servicios con **Compartir → MiNuvio**. En la web móvil de IMDb hay que usar el menú del navegador (⋮ → Compartir): el icono de compartir de la propia IMDb solo ofrece redes sociales.
+- **Buscar por título** busca en TMDB sin necesidad de enlace.
+- Cómo se identifica cada enlace:
+  - **IMDb y TMDB:** el enlace lleva el ID, así que es exacto. Si se comparte un episodio, se añade la serie.
+  - **FilmAffinity:** Wikidata si conoce la ficha; si no, abre el buscador.
+  - **Trakt, Letterboxd y JustWatch:** el enlace solo lleva el título (y a veces el año). Si TMDB da una coincidencia clara, va directo a la ficha; si no, abre el buscador con el título ya escrito. Los enlaces cortos de Letterboxd (`boxd.it`) no llevan título: se usa el texto compartido si lo trae.
+- La ficha de confirmación muestra póster, título, año, géneros y sinopsis en español y el perfil activo en el que se añadirá, y avisa si ya está en su biblioteca.
 
 **Cómo funciona:**
 
