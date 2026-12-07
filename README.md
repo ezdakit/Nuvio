@@ -186,7 +186,8 @@ App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Ti
 **Añadir desde IMDb:**
 
 1. En FilmAffinity, sigue el enlace a JustWatch y, desde ahí, el de IMDb (o abre la ficha de IMDb directamente).
-2. En IMDb pulsa **Compartir** y elige **MiNuvio**.
+2. Comparte la URL de la ficha de IMDb desde el **propio navegador** (en Chrome: menú ⋮ → **Compartir**) y elige **MiNuvio**.
+   > No uses el icono de compartir de la web móvil de IMDb (el que aparece junto a la película o serie): solo ofrece 4 redes sociales y no permite elegir MiNuvio.
 3. La app muestra la ficha (póster, título, año, géneros y sinopsis en español) con el perfil por defecto, que se puede cambiar. Avisa si el título ya está en la biblioteca de ese perfil.
 4. **Añadir a la biblioteca**. Si se comparte un episodio, se añade la serie.
 

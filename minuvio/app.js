@@ -550,7 +550,8 @@ function viewAdd() {
   hideProfileSelector();
   render(`
     <div class="card">
-      <p style="margin-top:0">En la ficha de IMDb pulsa <b>Compartir</b> y elige <b>MiNuvio</b>.</p>
+      <p style="margin-top:0">En la ficha de IMDb, comparte la página desde el <b>menú del navegador</b> (⋮ → Compartir) y elige <b>MiNuvio</b>.</p>
+      <p class="muted">El icono de compartir de la propia web de IMDb solo ofrece redes sociales.</p>
       <p class="muted">También puedes pegar aquí un enlace de IMDb (o de FilmAffinity):</p>
       <input id="paste" placeholder="https://www.imdb.com/title/tt…" inputmode="url">
       <button class="primary" id="go">Buscar ficha</button>
