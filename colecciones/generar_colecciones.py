@@ -33,6 +33,7 @@ PLATAFORMAS = [
 # Tiendas de alquiler/compra: Apple TV Store, Google Play, Amazon Video, Rakuten TV, Microsoft Store
 TIENDAS = ("Alquiler/Compra", "2|3|10|35|68", "🛒", "704e4ace-b741-529b-b18f-4bb9c454addf")
 MIN_VOTOS_TIENDAS = {"MOVIE": 50, "TV": 20}   # evita cortos y títulos residuales en las tiendas
+MIN_VOTOS_GENEROS = 10                        # mínimo en las pestañas de plataformas y "Otras" de los géneros
 # "Otras" (solo en géneros): otros servicios de España que no estén en las plataformas ni en las tiendas:
 # Movistar Plus, SkyShowtime, Atresplayer, Mitele, Pluto TV, MUBI, FlixOlé, Crunchyroll,
 # Curiosity Stream, Docsville, Hayu, Rakuten Viki, YouTube Premium
@@ -115,12 +116,14 @@ def plataformas():
 def generos(titulo, media, tabla):
     carpetas = []
     for nombre, g, portada in tabla:
-        fuentes = [fuente(media, plat, "popularity.desc", withGenres=g, withWatchProviders=prov)
+        fuentes = [fuente(media, plat, "popularity.desc", withGenres=g, withWatchProviders=prov,
+                          voteCountGte=MIN_VOTOS_GENEROS)
                    for plat, prov, _, _ in PLATAFORMAS]
         fuentes.append(fuente(media, TIENDAS[0], "popularity.desc", withGenres=g,
                               withWatchProviders=TIENDAS[1], voteCountGte=MIN_VOTOS_TIENDAS[media]))
         fuentes.append(fuente(media, "Otras", "popularity.desc", withGenres=g,
-                              withWatchProviders=OTRAS, withoutWatchProviders=EXCLUIR))
+                              withWatchProviders=OTRAS, withoutWatchProviders=EXCLUIR,
+                              voteCountGte=MIN_VOTOS_GENEROS))
         carpetas.append(carpeta(uid(f"{titulo}/{nombre}"), nombre, fuentes,
                                 logo=PORTADA_GENERO + portada + ".png"))
     return coleccion(uid(titulo), titulo, carpetas)
