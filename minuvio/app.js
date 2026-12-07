@@ -25,6 +25,7 @@ const PRIMARY_PROFILE = 1;
 const SECTIONS = [
   { id: 'catalogos', label: 'Catálogos', icon: '▦', view: () => viewCatalogs() },
   { id: 'biblioteca', label: 'Biblioteca', icon: '★', view: () => viewLibrary() },
+  { id: 'historial', label: 'Historial', icon: '◷', view: () => viewHistory() },
   { id: 'anadir', label: 'Añadir', icon: '＋', view: () => viewAdd() },
   { id: 'ajustes', label: 'Ajustes', icon: '⚙', view: () => viewSettings() },
 ];
@@ -186,15 +187,21 @@ function drawProfileChip() {
 }
 
 // ---------- TMDB ----------
+const tmdbMemo = new Map();
 async function tmdb(path, params = {}) {
   const u = new URL(`https://api.themoviedb.org/3/${path}`);
   u.searchParams.set('language', 'es-ES');
   u.searchParams.set('api_key', TMDB_KEY);
   for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
-  const r = await fetch(u);
-  if (r.status === 401) throw new Error('TMDB ha rechazado la clave de la app.');
-  if (!r.ok) throw new Error(`TMDB respondió ${r.status}.`);
-  return r.json();
+  const key = u.toString();
+  if (!tmdbMemo.has(key)) {
+    tmdbMemo.set(key, fetch(u).then(r => {
+      if (r.status === 401) throw new Error('TMDB ha rechazado la clave de la app.');
+      if (!r.ok) throw new Error(`TMDB respondió ${r.status}.`);
+      return r.json();
+    }).catch(e => { tmdbMemo.delete(key); throw e; }));
+  }
+  return tmdbMemo.get(key);
 }
 // Ficha de TMDB a partir de un ID de IMDb.
 async function refFromImdb(imdbId) {
@@ -407,6 +414,171 @@ function onLibraryItemRemoved(contentId) {
   });
 }
 
+// ---------- Recomendaciones de TMDB ("Si te gustó esta…") ----------
+// Se muestran dentro de la hoja: lo que hay debajo (catálogo, biblioteca, historial) no se pierde.
+const tmdbToMeta = (r, type) => ({
+  id: `tmdb:${r.id}`, type: type === 'movie' ? 'movie' : 'series',
+  name: r.title || r.name, poster: r.poster_path ? `${IMG}w342${r.poster_path}` : null,
+  releaseInfo: (r.release_date || r.first_air_date || '').slice(0, 4), description: r.overview,
+});
+async function openRecommendations(ref, title, backToItem) {
+  $sheet.innerHTML = `
+    <div class="panel">
+      <div class="sheet-top"><button class="sheet-back" id="sback">‹ ${esc(title)}</button><div class="grip"></div><button class="sheet-x" id="x" aria-label="Cerrar">✕</button></div>
+      <h2 style="margin:0 0 4px;font-size:19px">Si te gustó «${esc(title)}»</h2>
+      <p class="muted" id="recsNote" style="margin:0 0 12px">${ref.type === 'movie' ? 'Películas' : 'Series'} recomendadas por TMDB</p>
+      <div class="grid" id="recsGrid"><div class="spinner small"></div></div>
+      <button class="close-btn" id="close">Cerrar</button>
+    </div>`;
+  $sheet.classList.remove('hidden');
+  $sheet.querySelector('.panel').scrollTop = 0;
+  document.getElementById('x').onclick = closeSheet;
+  document.getElementById('close').onclick = closeSheet;
+  document.getElementById('sback').onclick = backToItem;
+  const $g = document.getElementById('recsGrid');
+  let list = [];
+  try {
+    list = (await tmdb(`${ref.type}/${ref.id}/recommendations`)).results || [];
+    if (!list.length) {
+      list = (await tmdb(`${ref.type}/${ref.id}/similar`)).results || [];
+      if (document.getElementById('recsNote')) document.getElementById('recsNote').textContent = `TMDB no tiene recomendaciones; ${ref.type === 'movie' ? 'películas' : 'series'} similares:`;
+    }
+  } catch (e) { if ($g.isConnected) $g.outerHTML = `<p class="muted">No se han podido cargar (${esc(e.message)})</p>`; return; }
+  if (!$g.isConnected) return;
+  const metas = list.slice(0, 20).map(r => tmdbToMeta(r, ref.type));
+  if (!metas.length) { $g.outerHTML = '<p class="muted">TMDB no tiene recomendaciones para este título.</p>'; return; }
+  $g.innerHTML = metas.map((m, i) => `<div class="poster" data-r="${i}">${m.poster ? `<img loading="lazy" src="${esc(m.poster)}" alt="">` : `<div class="ph">${esc(m.name)}</div>`}<div class="cap">${esc(m.name)}</div></div>`).join('');
+  $g.onclick = ev => {
+    const el = ev.target.closest('.poster[data-r]');
+    if (el) openItemSheet(metas[Number(el.dataset.r)], 'catalog', { back: { label: 'Recomendaciones', fn: () => openRecommendations(ref, title, backToItem) } });
+  };
+}
+
+// ===========================================================================
+// HISTORIAL (lo visto en Nuvio; el historial de Trakt no se gestiona aquí)
+// ===========================================================================
+const pullHistory = profile => rpc('sync_pull_watched_items', { p_profile_id: profile, p_page: 1, p_page_size: 5000 }).then(l => l || []);
+
+// Agrupa por título: una entrada por película o serie (con sus episodios vistos).
+function historyGroups(rows) {
+  const map = new Map();
+  for (const r of rows) {
+    const type = r.content_type === 'movie' ? 'movie' : 'series';
+    const k = `${type}|${r.content_id}`;
+    let g = map.get(k);
+    if (!g) map.set(k, g = { id: r.content_id, type, name: r.title || r.content_id, last: 0, eps: new Set(), lastEp: null });
+    const t = Number(r.watched_at) || 0;
+    if (r.season != null && r.episode != null) g.eps.add(`${r.season}x${r.episode}`);
+    if (t >= g.last) {
+      g.last = t;
+      if (r.title) g.name = r.title;
+      if (r.season != null && r.episode != null) g.lastEp = { s: r.season, e: r.episode };
+    }
+  }
+  return [...map.values()].sort((a, b) => b.last - a.last);
+}
+const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+function dateBucket(ms) {
+  const d = new Date(ms), now = new Date();
+  const day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const diff = Math.round((day(now) - day(d)) / 86400000);
+  if (!ms) return 'Sin fecha';
+  if (diff <= 0) return 'Hoy';
+  if (diff === 1) return 'Ayer';
+  if (diff < 7) return 'Esta semana';
+  const m = MONTHS[d.getMonth()];
+  return d.getFullYear() === now.getFullYear() ? m[0].toUpperCase() + m.slice(1) : `${m[0].toUpperCase() + m.slice(1)} ${d.getFullYear()}`;
+}
+const shortDate = ms => ms ? `${new Date(ms).getDate()} ${MONTHS[new Date(ms).getMonth()].slice(0, 3)}` : '';
+const pad2 = n => String(n).padStart(2, '0');
+function historySubtitle(g) {
+  if (g.type === 'movie') return `Película · vista el ${shortDate(g.last)}`;
+  const parts = ['Serie'];
+  if (g.eps.size) parts.push(`${g.eps.size} ${g.eps.size === 1 ? 'episodio' : 'episodios'}`);
+  if (g.lastEp) parts.push(`último T${g.lastEp.s}·E${pad2(g.lastEp.e)}`);
+  else parts.push('marcada como vista');
+  parts.push(shortDate(g.last));
+  return parts.join(' · ');
+}
+
+// Póster y título en español de cada título del historial (TMDB), guardados en el móvil.
+if (!store.get('metaCache')) store.set('metaCache', {});
+async function historyMeta(g) {
+  const cache = store.get('metaCache');
+  const key = `${g.type}|${g.id}`;
+  if (cache[key]) return cache[key];
+  let out = null;
+  const tm = String(g.id).match(/^tmdb:(\d+)/);
+  if (/^tt\d+/.test(g.id)) {
+    const f = await tmdb(`find/${g.id}`, { external_source: 'imdb_id' });
+    const r = (g.type === 'movie' ? f.movie_results : f.tv_results)?.[0] || f.movie_results?.[0] || f.tv_results?.[0];
+    if (r) out = { name: r.title || r.name, poster: r.poster_path ? `${IMG}w185${r.poster_path}` : null };
+  } else if (tm) {
+    const r = await tmdb(`${g.type === 'movie' ? 'movie' : 'tv'}/${tm[1]}`);
+    out = { name: r.title || r.name, poster: r.poster_path ? `${IMG}w185${r.poster_path}` : null };
+  }
+  out = out || { name: null, poster: null };
+  cache[key] = out; store.set('metaCache', cache);
+  return out;
+}
+
+let historyState = null;
+async function viewHistory() {
+  const profile = activeProfile();
+  loading('Cargando el historial…');
+  let rows;
+  try { rows = await pullHistory(profile); } catch (e) { return onError(e); }
+  if (activeSection !== 'historial') return;
+  const groups = historyGroups(rows);
+  if (!groups.length) return render(`<div class="card"><p style="margin:0 0 6px"><b>${esc(profileName(profile))}</b> no tiene historial en Nuvio.</p><p class="muted" style="margin:0">Si este perfil guarda lo visto en Trakt, se gestiona allí y no aparece en MiNuvio.</p></div>`);
+  historyState = { groups, shown: 0, metas: [] };
+  render(`<p class="muted" style="margin:0 0 10px">${groups.length} títulos vistos en ${esc(profileName(profile))}</p><div id="hist"></div><div id="histMore"></div>`);
+  const $h = document.getElementById('hist');
+  $h.onclick = ev => {
+    const el = ev.target.closest('li[data-h]');
+    if (el) openItemSheet(historyState.metas[Number(el.dataset.h)], 'catalog');
+  };
+  showMoreHistory();
+}
+function showMoreHistory() {
+  const st = historyState, $h = document.getElementById('hist'), $more = document.getElementById('histMore');
+  if (!$h) return;
+  const page = st.groups.slice(st.shown, st.shown + 40);
+  for (const g of page) {
+    const bucket = dateBucket(g.last);
+    let $ul = $h.lastElementChild;
+    if ($h.dataset.bucket !== bucket || !$ul) {
+      $h.insertAdjacentHTML('beforeend', `<h3 class="hist-day">${esc(bucket)}</h3><ul class="results hist"></ul>`);
+      $h.dataset.bucket = bucket;
+      $ul = $h.lastElementChild;
+    }
+    const i = st.metas.push({ id: g.id, type: g.type, name: g.name }) - 1;
+    $ul.insertAdjacentHTML('beforeend', `<li data-h="${i}"><img loading="lazy" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="><div><div class="t">${esc(g.name)}</div><div class="muted">${esc(historySubtitle(g))}</div></div></li>`);
+  }
+  const from = st.shown;
+  st.shown += page.length;
+  $more.innerHTML = st.shown < st.groups.length ? '<button class="secondary" id="histMoreBtn">Cargar más</button>' : '';
+  const b = document.getElementById('histMoreBtn'); if (b) b.onclick = showMoreHistory;
+  // Pósters y títulos en español, de pocos en pocos.
+  (async () => {
+    for (let i = from; i < st.shown; i += 6) {
+      await Promise.all(st.groups.slice(i, i + 6).map(async (g, j) => {
+        try {
+          const m = await historyMeta(g);
+          const idx = i + j, meta = st.metas[idx];
+          if (m.poster) meta.poster = m.poster.replace('/w185/', '/w342/');
+          if (m.name) meta.name = m.name;
+          const li = $h.querySelector(`li[data-h="${idx}"]`);
+          if (!li) return;
+          if (m.poster) li.querySelector('img').src = m.poster;
+          if (m.name) li.querySelector('.t').textContent = m.name;
+        } catch { /* sin póster */ }
+      }));
+      if (!$h.isConnected) return;
+    }
+  })();
+}
+
 // ===========================================================================
 // CATÁLOGOS
 // ===========================================================================
@@ -555,15 +727,16 @@ function closeSheet() { $sheet.classList.add('hidden'); $sheet.innerHTML = ''; }
 $sheet.addEventListener('click', ev => { if (ev.target === $sheet) closeSheet(); });
 
 // mode: 'catalog' (botón Añadir) o 'library' (botón Quitar). Siempre sobre el perfil activo.
-async function openItemSheet(meta, mode = 'catalog') {
+// opts.back: { label, fn } para volver a la pantalla anterior dentro de la hoja (recomendaciones).
+async function openItemSheet(meta, mode = 'catalog', opts = {}) {
   if (!meta) return;
   const profile = activeProfile();
   const year = yearOf(meta.releaseInfo || meta.year || meta.released);
   $sheet.innerHTML = `
     <div class="panel">
-      <div class="sheet-top"><div class="grip"></div><button class="sheet-x" id="x" aria-label="Cerrar">✕</button></div>
+      <div class="sheet-top">${opts.back ? `<button class="sheet-back" id="sback">‹ ${esc(opts.back.label)}</button>` : ''}<div class="grip"></div><button class="sheet-x" id="x" aria-label="Cerrar">✕</button></div>
       <div class="hero">
-        ${meta.poster ? `<img src="${esc(meta.poster)}" alt="">` : ''}
+        ${meta.poster ? `<img src="${esc(meta.poster)}" alt="">` : '<img id="heroImg" class="hidden" alt="">'}
         <div>
           <h2>${esc(meta.name)}</h2>
           <span class="badge">${typeLabel(meta.type)}</span>${year ? `<span class="badge">${esc(year)}</span>` : ''}<span id="extra">${meta.type === 'movie' ? '' : '<span class="badge">…</span>'}</span>
@@ -573,6 +746,7 @@ async function openItemSheet(meta, mode = 'catalog') {
       <p class="overview" id="ov">${esc(meta.description || '')}</p>
       <a class="primary disabled" id="fa" target="_blank" rel="noopener">Buscando en FilmAffinity…</a>
       <a class="secondary hidden" id="faOrig" target="_blank" rel="noopener"></a>
+      <button class="secondary hidden" id="recs">Si te gustó esta…</button>
       ${mode === 'library' ? `
       <button class="secondary danger" id="remove">Quitar de la biblioteca</button>
       <div id="confirmBox" class="confirm hidden">
@@ -586,6 +760,7 @@ async function openItemSheet(meta, mode = 'catalog') {
   $sheet.classList.remove('hidden');
   document.getElementById('close').onclick = closeSheet;
   document.getElementById('x').onclick = closeSheet;
+  if (opts.back) document.getElementById('sback').onclick = opts.back.fn;
   const $fa = document.getElementById('fa');
   const $st = document.getElementById('libStatus');
   if (mode === 'library') setupRemove(meta, profile);
@@ -609,6 +784,13 @@ async function openItemSheet(meta, mode = 'catalog') {
     if (info.originalTitle && info.originalTitle !== meta.name) document.getElementById('orig').textContent = info.originalTitle;
     document.getElementById('extra').innerHTML = seriesBadges(info.series);
     if (!meta.description && info.item.description) document.getElementById('ov').textContent = info.item.description;
+    const $hi = document.getElementById('heroImg');
+    if ($hi && info.item.poster) { $hi.src = info.item.poster; $hi.classList.remove('hidden'); }
+  }
+  if (ref) {
+    const $r = document.getElementById('recs');
+    $r.classList.remove('hidden');
+    $r.onclick = () => openRecommendations(ref, title, () => openItemSheet(meta, mode, opts));
   }
   try {
     const { url, direct } = await filmAffinityUrl({ imdb, title });
@@ -915,7 +1097,7 @@ function onError(e) {
   if (e instanceof NeedLogin) { showMsg(e.message); setSection('ajustes'); return viewSettings(); }
   showMsg(e.message || String(e));
   if (activeSection === 'anadir') viewAdd();
-  else if (activeSection === 'catalogos' || activeSection === 'biblioteca') render('');
+  else if (['catalogos', 'biblioteca', 'historial'].includes(activeSection)) render('');
 }
 
 // ---------- Arranque ----------

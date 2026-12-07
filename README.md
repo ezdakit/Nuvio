@@ -171,6 +171,7 @@ App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Ti
 
 - **Catálogos**: los catálogos de la pantalla de inicio del perfil elegido, en el mismo orden y con los mismos nombres que en Nuvio. Al tocar un título se abre su ficha (en las series, con el número de temporadas y episodios y si está en emisión o finalizada) con el botón **FilmAffinity** y, debajo, **Añadir a la biblioteca** (del perfil activo). Se añade sin salir de la ficha, y al cerrarla se vuelve al mismo catálogo y posición.
 - **Biblioteca**: la biblioteca del perfil activo, en dos filas (Series y Películas). Al tocar un título se abre su ficha con **FilmAffinity** y **Quitar de la biblioteca**.
+- **Historial**: lo que ha visto el perfil activo, según el historial que guarda Nuvio.
 - **Añadir**: añade a la biblioteca del perfil activo lo que se comparte desde IMDb.
 - **Ajustes**: sesión de Nuvio y perfil activo.
 
@@ -192,6 +193,15 @@ App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Ti
 - La ficha de cada título es la misma que en Catálogos (temporadas en las series y botón de FilmAffinity), pero con **Quitar de la biblioteca**. Pide confirmación dentro de la propia ficha (**Sí, quitar**), sin deshacer.
 - Para quitar usa la función de Nuvio que borra solo los títulos indicados (`sync_delete_library_items`). Después relee la biblioteca para comprobar que ese título ya no está y que no falta ningún otro; si faltara alguno, lo vuelve a guardar y lo avisa. El título desaparece de la pantalla sin perder la posición.
 
+**Historial:**
+
+- Lo visto por el perfil activo según Nuvio (`sync_pull_watched_items`), lo más reciente primero y agrupado por fechas (Hoy, Ayer, Esta semana, y luego por meses). Muestra 40 títulos y **Cargar más**.
+- Una entrada por título: las películas con la fecha en que se vieron, y las series con los episodios vistos y el último (por ejemplo, «8 episodios · último T1·E08»).
+- Solo se lee el historial guardado en Nuvio. Si un perfil guarda lo visto en Trakt, no se gestiona desde MiNuvio y la pestaña lo avisa.
+- Al tocar un título se abre la ficha de siempre (FilmAffinity, temporadas y Añadir a la biblioteca).
+
+**Si te gustó esta… (en todas las fichas):** en las fichas de Catálogos, Biblioteca e Historial hay un botón que muestra, dentro de la misma ficha, las películas o series que recomienda TMDB para ese título (si TMDB no tiene recomendaciones, muestra las similares). Cada una abre su ficha, con un botón para volver a las recomendaciones y de ahí a la ficha original. Al cerrar se vuelve a la pantalla de debajo sin perder la posición.
+
 **Añadir desde IMDb:**
 
 1. En FilmAffinity, sigue el enlace a JustWatch y, desde ahí, el de IMDb (o abre la ficha de IMDb directamente).
@@ -207,7 +217,7 @@ También se puede pegar un enlace de IMDb en la sección Añadir o buscar por t�
 - Todo corre en el móvil, sin servidor propio. GitHub Pages solo sirve los ficheros de `minuvio/`; nada más del repo se publica en esa dirección.
 - El título se guarda con la misma función y el mismo formato que la app de Nuvio (`sync_push_library_items`): ID de IMDb, tipo, nombre, póster, fondo, logo, sinopsis, año, nota y géneros.
 - Después de añadir, relee la biblioteca para confirmar que el título está. Si faltara algún título que estaba antes, lo vuelve a guardar y lo avisa.
-- Solo escribe en la biblioteca de Nuvio (añadir y quitar títulos), nunca en Trakt. Los catálogos y addons solo se leen.
+- Solo escribe en la biblioteca de Nuvio (añadir y quitar títulos), nunca en Trakt. Los catálogos, los addons y el historial solo se leen.
 - Lleva en el código la clave pública (`anon`) de Nuvio, la misma que usa su web, y una clave de TMDB de una cuenta dedicada a esta app. Ninguna de las dos da acceso a la cuenta sin login.
 
 **Actualizaciones:** cualquier cambio en `minuvio/` se publica solo con el workflow **Publicar PWA MiNuvio**, y la app carga siempre la última versión al abrirse. Si cambia el nombre de la app, hay que desinstalarla y volver a instalarla para que Android actualice el menú Compartir.
