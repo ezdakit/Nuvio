@@ -1061,7 +1061,7 @@ function viewAdd() {
   const go = () => {
     const v = document.getElementById('paste').value.trim();
     if (!v) return showMsg('Pega primero el enlace.');
-    if (!parseLink(v)) return showMsg('Ese enlace no es una ficha de película o serie de los servicios de la lista.');
+    if (!parseLink(v) && hasUrl(v)) return showMsg('Ese enlace no es una ficha de película o serie de los servicios de la lista.');
     showMsg(''); openShared(v);
   };
   document.getElementById('go').onclick = go;
@@ -1321,9 +1321,19 @@ function onError(e) {
 
 // ---------- Arranque ----------
 // shared: el texto o enlace compartido/pegado (versiones anteriores guardaban 'tt…' o 'fa:NNNN').
+// Texto compartido sin enlace (p. ej. un título): se usa para buscar por título en TMDB.
+const hasUrl = t => /(https?:\/\/|www\.)\S+/i.test(String(t || ''));
+function textToQuery(t) {
+  return String(t || '').replace(/[“”"«»]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 100);
+}
 function openShared(shared) {
   const link = parseLink(shared);
   setSection('anadir');
+  if (!link && !hasUrl(shared) && textToQuery(shared)) {
+    current.faId = null;
+    showMsg(`Resultados para «${textToQuery(shared)}»:`, 'info');
+    return viewSearch(textToQuery(shared));
+  }
   if (!link) { showMsg('Lo compartido no es una ficha de película o serie de los servicios admitidos.'); return viewAdd(); }
   if (link.src === 'imdb') return handleImdb(link.imdb);
   if (link.src === 'tmdb') { current.faId = null; return viewConfirm(link.ref); }
@@ -1336,9 +1346,9 @@ function openShared(shared) {
   const p = new URLSearchParams(location.search);
   const shared = [p.get('url'), p.get('text'), p.get('title')];
   const sharedText = shared.filter(Boolean).join(' ');
-  const got = parseLink(sharedText) ? sharedText : null;
+  const got = parseLink(sharedText) || (sharedText.trim() && !hasUrl(sharedText)) ? sharedText : null;
   if (shared.some(Boolean)) history.replaceState(null, '', location.pathname + location.hash);
-  if (shared.some(Boolean) && !got) showMsg('Lo compartido no es una ficha de película o serie de los servicios admitidos.');
+  const badShare = shared.some(Boolean) && !got;
   // Versiones anteriores guardaban aquí lo compartido antes del login.
   const legacy = store.get('pendingFa'); if (legacy) { store.set('pending', legacy); store.set('pendingFa', null); }
 
@@ -1347,6 +1357,7 @@ function openShared(shared) {
   if (needsSetup()) { if (got) store.set('pending', got); return route(); }
   drawProfileChip();
   if (got) return openShared(got);
+  if (badShare) { setSection('anadir'); viewAdd(); return showMsg('Lo compartido no es una ficha de película o serie de los servicios admitidos.'); }
   route();
 })();
 
