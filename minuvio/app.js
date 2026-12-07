@@ -119,6 +119,7 @@ const SERVICES = [
   { id: 'letterboxd', name: 'Letterboxd', url: 'https://letterboxd.com/', domain: 'letterboxd.com' },
   { id: 'justwatch', name: 'JustWatch', url: 'https://www.justwatch.com/es', domain: 'justwatch.com' },
 ];
+const jwSlug = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // Mejor enlace posible a la ficha en cada servicio, según los datos que se tengan.
 function serviceUrl(id, { title = '', original, type = 'movie', imdb, tmdb } = {}) {
   const q = encodeURIComponent(title);
@@ -132,7 +133,9 @@ function serviceUrl(id, { title = '', original, type = 'movie', imdb, tmdb } = {
       if (type === 'movie' && imdb) return `https://letterboxd.com/imdb/${imdb}/`;
       if (type === 'movie' && tmdb) return `https://letterboxd.com/tmdb/${tmdb}/`;
       return `https://letterboxd.com/search/${encodeURIComponent(latinOrig)}/`;
-    case 'justwatch': return `https://www.justwatch.com/es/buscar?q=${q}`;
+    // Ficha directa: JustWatch forma la dirección con el título en español (acierta en la mayoría;
+    // en estrenos o títulos repetidos puede no existir, y entonces se usa su lupa con el título copiado).
+    case 'justwatch': return `https://www.justwatch.com/es/${type === 'movie' ? 'pelicula' : 'serie'}/${jwSlug(title)}`;
   }
   return '#';
 }
@@ -888,6 +891,8 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
   filmAffinityUrl({ imdb, title }).then(({ url, direct }) => { if ($f) $f.href = url; faDirect = direct; }).catch(() => {});
   let english = null;
   if (ref) tmdb(`${ref.type}/${ref.id}`, { language: 'en-US' }).then(d => { english = d.title || d.name || null; }).catch(() => {});
+  const $jw = $fa.querySelector('[data-sv="justwatch"]');
+  if ($jw) $jw.onclick = ev => { ev.preventDefault(); showJwNotice($jw.href, title); };
   if ($f) $f.onclick = ev => {
     const en = english || (original && isLatin(original) ? original : null);
     if (faDirect || !en || norm(en) === norm(title)) return; // ficha directa o mismo título: se abre sin más
@@ -919,25 +924,32 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
   };
 }
 
-// Aviso antes de buscar en FilmAffinity por título.
-function showFaNotice(url, title, english) {
+// Aviso antes de abrir un servicio: explica qué hacer si no encuentra el título y copia un
+// título al portapapeles al pulsar el botón (primero copia, con la app aún en primer plano, y luego abre).
+function showOpenNotice({ url, html, copy, service }) {
   const $box = document.getElementById('faNotice');
   if (!$box) return;
-  $box.innerHTML = `
-    <p style="margin:0 0 8px">Se buscará en FilmAffinity por el título en castellano: <b>«${esc(title)}»</b>.</p>
-    <p style="margin:0 0 10px">Si no aparece, pega en su buscador el título en inglés, que se copiará al portapapeles: <b>«${esc(english)}»</b>.</p>
-    <div style="display:flex;gap:8px"><button class="secondary" id="faCancel" style="margin:0">Cancelar</button><button class="primary" id="faGo" style="margin:0;flex:1">Abrir FilmAffinity</button></div>`;
+  $box.innerHTML = `${html}
+    <div style="display:flex;gap:8px"><button class="secondary" id="ntCancel" style="margin:0">Cancelar</button><button class="primary" id="ntGo" style="margin:0;flex:1">Abrir ${esc(service)}</button></div>`;
   $box.classList.remove('hidden');
   $box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  document.getElementById('faCancel').onclick = () => { $box.classList.add('hidden'); $box.innerHTML = ''; };
-  document.getElementById('faGo').onclick = async () => {
-    // Primero copiar (la app aún tiene el foco) y después abrir FilmAffinity.
+  document.getElementById('ntCancel').onclick = () => { $box.classList.add('hidden'); $box.innerHTML = ''; };
+  document.getElementById('ntGo').onclick = async () => {
     let copied = false;
-    try { await navigator.clipboard.writeText(english); copied = true; } catch { /* sin permiso: el título queda a la vista */ }
-    $box.innerHTML = `<p style="margin:0">${copied ? 'Título en inglés copiado' : 'No se ha podido copiar; el título en inglés es'}: <b>«${esc(english)}»</b>.</p>`;
+    try { await navigator.clipboard.writeText(copy); copied = true; } catch { /* sin permiso: el título queda a la vista */ }
+    $box.innerHTML = `<p style="margin:0">${copied ? 'Título copiado' : 'No se ha podido copiar; el título es'}: <b>«${esc(copy)}»</b>.</p>`;
     const w = window.open(url, '_blank');
     if (w) w.opener = null; else location.href = url; // si el navegador bloqueara la pestaña nueva
   };
+}
+function showFaNotice(url, title, english) {
+  showOpenNotice({ url, copy: english, service: 'FilmAffinity', html: `
+    <p style="margin:0 0 8px">Se buscará en FilmAffinity por el título en castellano: <b>«${esc(title)}»</b>.</p>
+    <p style="margin:0 0 10px">Si no aparece, pega en su buscador el título en inglés, que se copiará al portapapeles: <b>«${esc(english)}»</b>.</p>` });
+}
+function showJwNotice(url, title) {
+  showOpenNotice({ url, copy: title, service: 'JustWatch', html: `
+    <p style="margin:0 0 10px">Se abrirá la ficha en JustWatch. Si no la encuentra, toca su lupa y pega el título, que se copiará al portapapeles: <b>«${esc(title)}»</b>.</p>` });
 }
 
 // Quitar de la biblioteca, con confirmación dentro de la ficha.
