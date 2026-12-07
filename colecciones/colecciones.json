@@ -23,7 +23,7 @@
             "sortBy": "primary_release_date.desc",
             "filters": {
               "watchRegion": "ES",
-              "voteCountGte": 1,
+              "voteCountGte": 10,
               "withWatchProviders": "8|1796"
             }
           },
@@ -35,7 +35,7 @@
             "sortBy": "first_air_date.desc",
             "filters": {
               "watchRegion": "ES",
-              "voteCountGte": 1,
+              "voteCountGte": 10,
               "withWatchProviders": "8|1796"
             }
           },
@@ -104,7 +104,7 @@
             "sortBy": "primary_release_date.desc",
             "filters": {
               "watchRegion": "ES",
-              "voteCountGte": 1,
+              "voteCountGte": 10,
               "withWatchProviders": "119|2100"
             }
           },
@@ -116,7 +116,7 @@
             "sortBy": "first_air_date.desc",
             "filters": {
               "watchRegion": "ES",
-              "voteCountGte": 1,
+              "voteCountGte": 10,
               "withWatchProviders": "119|2100"
             }
           },
@@ -185,7 +185,7 @@
             "sortBy": "primary_release_date.desc",
             "filters": {
               "watchRegion": "ES",
-              "voteCountGte": 1,
+              "voteCountGte": 10,
               "withWatchProviders": "337"
             }
           },
@@ -197,7 +197,7 @@
             "sortBy": "first_air_date.desc",
             "filters": {
               "watchRegion": "ES",
-              "voteCountGte": 1,
+              "voteCountGte": 10,
               "withWatchProviders": "337"
             }
           },
@@ -266,7 +266,7 @@
             "sortBy": "primary_release_date.desc",
             "filters": {
               "watchRegion": "ES",
-              "voteCountGte": 1,
+              "voteCountGte": 10,
               "withWatchProviders": "350"
             }
           },
@@ -278,7 +278,7 @@
             "sortBy": "first_air_date.desc",
             "filters": {
               "watchRegion": "ES",
-              "voteCountGte": 1,
+              "voteCountGte": 10,
               "withWatchProviders": "350"
             }
           },
@@ -347,7 +347,7 @@
             "sortBy": "primary_release_date.desc",
             "filters": {
               "watchRegion": "ES",
-              "voteCountGte": 1,
+              "voteCountGte": 10,
               "withWatchProviders": "1899"
             }
           },
@@ -359,7 +359,7 @@
             "sortBy": "first_air_date.desc",
             "filters": {
               "watchRegion": "ES",
-              "voteCountGte": 1,
+              "voteCountGte": 10,
               "withWatchProviders": "1899"
             }
           },
@@ -428,7 +428,7 @@
             "sortBy": "primary_release_date.desc",
             "filters": {
               "watchRegion": "ES",
-              "voteCountGte": 1,
+              "voteCountGte": 10,
               "withWatchProviders": "63|64"
             }
           },
@@ -440,7 +440,7 @@
             "sortBy": "first_air_date.desc",
             "filters": {
               "watchRegion": "ES",
-              "voteCountGte": 1,
+              "voteCountGte": 10,
               "withWatchProviders": "63|64"
             }
           },
