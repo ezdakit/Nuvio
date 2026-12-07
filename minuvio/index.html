@@ -58,9 +58,13 @@
 
   /* Catálogos */
   .row { margin-bottom:22px; }
-  .row-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px; }
-  .row-head h3 { margin:0; font-size:17px; }
-  .row-head a { font-size:14px; text-decoration:none; }
+  .row-title { margin:0 0 8px; font-size:17px; line-height:1.35; }
+  .row-title .muted { font-weight:400; font-size:inherit; }
+  .row-title .see-all { font-weight:500; font-size:.85em; text-decoration:none; white-space:nowrap; margin-left:4px; }
+  .xfer-btns { display:flex; gap:8px; }
+  .xfer-btns .secondary { flex:1; }
+  .xfer { margin-top:10px; }
+  .profile-btn.small { padding:12px 14px; font-size:16px; }
   .strip { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x proximity; padding-bottom:4px; scrollbar-width:none; }
   .strip::-webkit-scrollbar { display:none; }
   .poster { flex:none; width:108px; cursor:pointer; scroll-snap-align:start; }

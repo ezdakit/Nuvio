@@ -183,14 +183,17 @@ App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Ti
 
 **Catálogos:**
 
-- Lee de Nuvio los addons del perfil (o los del principal, si el perfil tiene "Usar addons principales") y su pantalla de inicio; después pide cada catálogo directamente al addon, como hace la app. **Ver todo** muestra el catálogo completo, con **Cargar más** si el addon lo admite.
+- Lee de Nuvio los addons del perfil (o los del principal, si el perfil tiene "Usar addons principales") y su pantalla de inicio; después pide cada catálogo directamente al addon, como hace la app. **Ver todas ›**, al final del título de cada fila, muestra el catálogo completo, con **Cargar más** si el addon lo admite.
 - Solo salen los catálogos de addons visibles en el inicio. Las colecciones (plataformas y géneros) no salen todavía: son búsquedas de TMDB que monta la propia app de Nuvio.
 - **FilmAffinity:** si Wikidata conoce la ficha de FilmAffinity del título (por su ID de IMDb), el botón abre la ficha directamente. Si no, abre el buscador de FilmAffinity con el título en español, que salta directo a la ficha cuando solo hay una coincidencia. Si el título original es distinto y está en alfabeto latino, hay un segundo botón para buscar por él (los títulos en coreano, japonés, ruso… no se ofrecen porque FilmAffinity no los encuentra).
 
 **Biblioteca:**
 
-- Dos filas, **Series** y **Películas**, con lo último añadido primero y el número de títulos de cada una. Si hay más de 20, **Ver todo** muestra la lista completa.
-- La ficha de cada título es la misma que en Catálogos (temporadas en las series y botón de FilmAffinity), pero con **Quitar de la biblioteca**. Pide confirmación dentro de la propia ficha (**Sí, quitar**), sin deshacer.
+- Dos filas, **Series** y **Películas**, con lo último añadido primero y el número de títulos de cada una. Si hay más de 20, **Ver todas ›** muestra la lista completa.
+- La ficha de cada título es la misma que en Catálogos (temporadas en las series y botón de FilmAffinity), pero con estas opciones:
+  - **Copiar a otro perfil**: se elige el perfil de destino y se añade a su biblioteca; sigue también en la del perfil activo.
+  - **Mover a otro perfil**: se elige el destino y, tras confirmar (**Sí, mover**), se añade allí y se quita del perfil activo. Si ya estaba en el destino, solo se quita del activo.
+  - **Quitar de la biblioteca**: pide confirmación dentro de la propia ficha (**Sí, quitar**), sin deshacer.
 - Para quitar usa la función de Nuvio que borra solo los títulos indicados (`sync_delete_library_items`). Después relee la biblioteca para comprobar que ese título ya no está y que no falta ningún otro; si faltara alguno, lo vuelve a guardar y lo avisa. El título desaparece de la pantalla sin perder la posición.
 
 **Historial:**

@@ -403,7 +403,7 @@ async function getLibrary(profile, fresh = false) {
   libraryCache = { profile, items };
   return items;
 }
-const libToMeta = x => ({
+const libToMeta = x => ({ lib: x,
   id: x.content_id, type: x.content_type === 'movie' ? 'movie' : 'series', libType: x.content_type,
   name: x.name, poster: x.poster, releaseInfo: x.release_info, description: x.description,
 });
@@ -427,8 +427,7 @@ async function viewLibrary() {
   metasOnScreen = [];
   render(LIB_ROWS.map(r => `
     <section class="row" data-type="${r.type}">
-      <div class="row-head"><h3>${r.title} <span class="muted count" style="font-weight:400">· ${groups[r.type].length}</span></h3>
-      ${groups[r.type].length > 20 ? `<a href="#/biblioteca/${r.slug}">Ver todo</a>` : ''}</div>
+      <h3 class="row-title">${r.title} <span class="muted count">· ${groups[r.type].length}</span>${groups[r.type].length > 20 ? ` <a class="see-all" href="#/biblioteca/${r.slug}">Ver todas ›</a>` : ''}</h3>
       <div class="strip">${groups[r.type].length
         ? groups[r.type].slice(0, 20).map(m => posterHtml(m, metasOnScreen.push(m) - 1)).join('')
         : `<p class="muted">No hay ${r.title.toLowerCase()} en la biblioteca de ${esc(profileName(profile))}.</p>`}</div>
@@ -727,8 +726,7 @@ async function viewCatalogs() {
   if (!list.length) return render(`${warn}<div class="card"><p class="muted" style="margin:0">El inicio de ${esc(profileName(profile))} no tiene catálogos de addons.</p></div>`);
   render(warn + list.map(c => `
     <section class="row" data-key="${c.key}">
-      <div class="row-head"><h3>${esc(c.title)} <span class="muted" style="font-weight:400">· ${c.type === 'movie' ? 'Películas' : 'Series'}</span></h3>
-      <a href="#/catalogos/${c.key}">Ver todo</a></div>
+      <h3 class="row-title">${esc(c.title)} <span class="muted">· ${c.type === 'movie' ? 'Películas' : 'Series'}</span> <a class="see-all" href="#/catalogos/${c.key}">Ver todas ›</a></h3>
       <div class="strip"><div class="spinner small"></div></div>
     </section>`).join(''));
   bindPosterClicks($view);
@@ -801,6 +799,12 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
       <a class="secondary hidden" id="faOrig" target="_blank" rel="noopener"></a>
       <button class="secondary hidden" id="recs">Si te gustó esta…</button>
       ${mode === 'library' ? `
+      ${(store.get('profiles') || []).length > 1 ? `
+      <div class="xfer-btns" id="xferBtns">
+        <button class="secondary" id="copyBtn">Copiar a otro perfil</button>
+        <button class="secondary" id="moveBtn">Mover a otro perfil</button>
+      </div>
+      <div id="xferBox" class="xfer hidden"></div>` : ''}
       <button class="secondary danger" id="remove">Quitar de la biblioteca</button>
       <div id="confirmBox" class="confirm hidden">
         <p style="margin:0 0 10px">¿Quitar <b>${esc(meta.name)}</b> de la biblioteca de <b>${esc(profileName(profile))}</b>?</p>
@@ -816,7 +820,7 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
   if (opts.back) document.getElementById('sback').onclick = opts.back.fn;
   const $fa = document.getElementById('fa');
   const $st = document.getElementById('libStatus');
-  if (mode === 'library') setupRemove(meta, profile);
+  if (mode === 'library') { setupRemove(meta, profile); setupTransfer(meta, profile); }
 
   // Identificar el título: ID de IMDb o de TMDB del catálogo.
   const id = String(meta.imdb_id || meta.id || '');
@@ -901,11 +905,77 @@ function setupRemove(meta, profile) {
       $st.textContent = `✓ Quitado de la biblioteca de ${profileName(profile)}.` +
         (res.restored ? ` (Faltaban ${res.restored} títulos más y se han vuelto a guardar.)` : '');
       onLibraryItemRemoved(meta.id);
+      document.getElementById('xferBtns')?.classList.add('hidden');
     } catch (e) {
       $st.textContent = e.message; $yes.disabled = false; document.getElementById('no').disabled = false;
       if (e instanceof NeedLogin) onError(e);
     }
   };
+}
+
+// Copiar o mover un título de la biblioteca a otro perfil: se elige el perfil de destino
+// dentro de la ficha. Mover = copiar (comprobado) y después quitar del perfil activo.
+function setupTransfer(meta, profile) {
+  const $copy = document.getElementById('copyBtn');
+  if (!$copy) return;
+  const $btns = document.getElementById('xferBtns');
+  const $box = document.getElementById('xferBox');
+  const $rm = document.getElementById('remove');
+  const $st = document.getElementById('libStatus');
+  const others = (store.get('profiles') || []).filter(p => p.index !== profile);
+  const reset = () => { $box.classList.add('hidden'); $box.innerHTML = ''; $btns.classList.remove('hidden'); $rm.classList.remove('hidden'); };
+  const item = () => ({ ...slim(meta.lib || {}), content_id: meta.id, content_type: meta.libType || meta.type, added_at: Date.now() });
+
+  const pick = move => {
+    $btns.classList.add('hidden'); $rm.classList.add('hidden'); $st.textContent = '';
+    $box.innerHTML = `
+      <p style="margin:0 0 8px">${move ? 'Mover' : 'Copiar'} <b>${esc(meta.name)}</b> a la biblioteca de:</p>
+      <div class="profile-list">${others.map(p => `
+        <button class="profile-btn small" data-idx="${p.index}"><span class="dot" style="background:${esc(p.color || '#6b7280')}"></span>${esc(p.name)}</button>`).join('')}</div>
+      <button class="secondary" id="xferCancel">Cancelar</button>`;
+    $box.classList.remove('hidden');
+    document.getElementById('xferCancel').onclick = reset;
+    $box.querySelectorAll('.profile-btn').forEach(b => b.onclick = () => {
+      const dest = Number(b.dataset.idx);
+      if (move) return confirmMove(dest);
+      run(false, dest);
+    });
+  };
+  const confirmMove = dest => {
+    $box.innerHTML = `
+      <div class="confirm" style="margin-top:0">
+        <p style="margin:0 0 10px">¿Mover <b>${esc(meta.name)}</b> de <b>${esc(profileName(profile))}</b> a <b>${esc(profileName(dest))}</b>? Dejará de estar en la biblioteca de ${esc(profileName(profile))}.</p>
+        <div style="display:flex;gap:8px"><button class="secondary" id="mvNo" style="margin:0">No</button><button class="danger-btn" id="mvYes">Sí, mover</button></div>
+      </div>`;
+    document.getElementById('mvNo').onclick = reset;
+    document.getElementById('mvYes').onclick = () => run(true, dest);
+  };
+  const run = async (move, dest) => {
+    $box.querySelectorAll('button').forEach(b => { b.disabled = true; });
+    $st.textContent = move ? 'Moviendo…' : 'Copiando…';
+    try {
+      const destLib = await pullLibrary(dest);
+      const already = destLib.some(x => x.content_id === meta.id);
+      let restored = 0;
+      if (!already) restored += (await addToLibrary(dest, item())).restored;
+      if (move) {
+        restored += (await removeFromLibrary(profile, { content_id: meta.id, content_type: meta.libType || meta.type })).restored;
+        onLibraryItemRemoved(meta.id);
+      }
+      $box.classList.add('hidden'); $box.innerHTML = '';
+      const where = profileName(dest), from = profileName(profile);
+      $st.textContent = (move
+        ? (already ? `✓ Ya estaba en ${where}; quitado de ${from}.` : `✓ Movido de ${from} a ${where}.`)
+        : (already ? `Ya estaba en la biblioteca de ${where}.` : `✓ Copiado a la biblioteca de ${where}.`)) +
+        (restored ? ` (Faltaban ${restored} títulos y se han vuelto a guardar.)` : '');
+      if (!move) { $btns.classList.remove('hidden'); $rm.classList.remove('hidden'); }
+    } catch (e) {
+      $st.textContent = e.message; reset();
+      if (e instanceof NeedLogin) onError(e);
+    }
+  };
+  $copy.onclick = () => pick(false);
+  document.getElementById('moveBtn').onclick = () => pick(true);
 }
 
 // ===========================================================================
