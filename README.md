@@ -169,15 +169,16 @@ Si la cuenta de destino aún no tiene perfiles, se crea el perfil principal.
 
 App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Tiene un menú inferior con estas secciones (para añadir una nueva: una entrada en `SECTIONS` de `minuvio/app.js` y su función de vista):
 
-- **Catálogos**: los catálogos de la pantalla de inicio del perfil elegido, en el mismo orden y con los mismos nombres que en Nuvio. Al tocar un título se abre su ficha (en las series, con el número de temporadas y episodios y si está en emisión o finalizada) con el botón **FilmAffinity** y, debajo, **Añadir a la biblioteca** con un selector de perfil. Se añade sin salir de la ficha, y al cerrarla se vuelve al mismo catálogo y posición.
-- **Añadir**: añade a la biblioteca de un perfil lo que se comparte desde IMDb.
-- **Ajustes**: sesión de Nuvio y perfil por defecto.
+- **Catálogos**: los catálogos de la pantalla de inicio del perfil elegido, en el mismo orden y con los mismos nombres que en Nuvio. Al tocar un título se abre su ficha (en las series, con el número de temporadas y episodios y si está en emisión o finalizada) con el botón **FilmAffinity** y, debajo, **Añadir a la biblioteca** (del perfil activo). Se añade sin salir de la ficha, y al cerrarla se vuelve al mismo catálogo y posición.
+- **Biblioteca**: la biblioteca del perfil activo, en dos filas (Series y Películas). Al tocar un título se abre su ficha con **FilmAffinity** y **Quitar de la biblioteca**.
+- **Añadir**: añade a la biblioteca del perfil activo lo que se comparte desde IMDb.
+- **Ajustes**: sesión de Nuvio y perfil activo.
 
 **Dirección:** https://ezdakit.github.io/Nuvio/
 
 **Instalación:** abre la dirección en Chrome del móvil → menú ⋮ → **Instalar app**. La primera vez pide el email y la contraseña de Nuvio. La contraseña no se guarda: solo la sesión, en el propio móvil.
 
-**Perfiles:** el **perfil por defecto** se elige en Ajustes y solo se cambia ahí; es con el que se abre la app y el que sale preseleccionado al añadir a la biblioteca. El selector de la cabecera de Catálogos solo cambia el perfil cuyos catálogos estás viendo, y al volver a abrir la app vuelve al perfil por defecto.
+**Perfil activo:** toda la app trabaja con un único perfil. Se elige justo después de iniciar sesión y se queda guardado hasta que se cambia en **Ajustes → Cambiar de perfil**, que es el único sitio donde se puede cambiar. En el resto de pantallas aparece arriba a la derecha solo como información.
 
 **Catálogos:**
 
@@ -185,12 +186,18 @@ App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Ti
 - Solo salen los catálogos de addons visibles en el inicio. Las colecciones (plataformas y géneros) no salen todavía: son búsquedas de TMDB que monta la propia app de Nuvio.
 - **FilmAffinity:** si Wikidata conoce la ficha de FilmAffinity del título (por su ID de IMDb), el botón abre la ficha directamente. Si no, abre el buscador de FilmAffinity con el título en español, que salta directo a la ficha cuando solo hay una coincidencia. Si el título original es distinto y está en alfabeto latino, hay un segundo botón para buscar por él (los títulos en coreano, japonés, ruso… no se ofrecen porque FilmAffinity no los encuentra).
 
+**Biblioteca:**
+
+- Dos filas, **Series** y **Películas**, con lo último añadido primero y el número de títulos de cada una. Si hay más de 20, **Ver todo** muestra la lista completa.
+- La ficha de cada título es la misma que en Catálogos (temporadas en las series y botón de FilmAffinity), pero con **Quitar de la biblioteca**. Pide confirmación dentro de la propia ficha (**Sí, quitar**), sin deshacer.
+- Para quitar usa la función de Nuvio que borra solo los títulos indicados (`sync_delete_library_items`). Después relee la biblioteca para comprobar que ese título ya no está y que no falta ningún otro; si faltara alguno, lo vuelve a guardar y lo avisa. El título desaparece de la pantalla sin perder la posición.
+
 **Añadir desde IMDb:**
 
 1. En FilmAffinity, sigue el enlace a JustWatch y, desde ahí, el de IMDb (o abre la ficha de IMDb directamente).
 2. Comparte la URL de la ficha de IMDb desde el **propio navegador** (en Chrome: menú ⋮ → **Compartir**) y elige **MiNuvio**.
    > No uses el icono de compartir de la web móvil de IMDb (el que aparece junto a la película o serie): solo ofrece 4 redes sociales y no permite elegir MiNuvio.
-3. La app muestra la ficha (póster, título, año, géneros y sinopsis en español) con el perfil por defecto, que se puede cambiar. Avisa si el título ya está en la biblioteca de ese perfil.
+3. La app muestra la ficha (póster, título, año, géneros y sinopsis en español) y el perfil activo en el que se añadirá. Avisa si el título ya está en su biblioteca.
 4. **Añadir a la biblioteca**. Si se comparte un episodio, se añade la serie.
 
 También se puede pegar un enlace de IMDb en la sección Añadir o buscar por título en TMDB. Los enlaces de FilmAffinity se aceptan, pero solo se identifican solos si Wikidata conoce su ID (pocos títulos recientes); si no, la app abre el buscador.
@@ -200,7 +207,7 @@ También se puede pegar un enlace de IMDb en la sección Añadir o buscar por t�
 - Todo corre en el móvil, sin servidor propio. GitHub Pages solo sirve los ficheros de `minuvio/`; nada más del repo se publica en esa dirección.
 - El título se guarda con la misma función y el mismo formato que la app de Nuvio (`sync_push_library_items`): ID de IMDb, tipo, nombre, póster, fondo, logo, sinopsis, año, nota y géneros.
 - Después de añadir, relee la biblioteca para confirmar que el título está. Si faltara algún título que estaba antes, lo vuelve a guardar y lo avisa.
-- Solo escribe en la biblioteca de Nuvio, nunca en Trakt. Los catálogos y addons solo se leen.
+- Solo escribe en la biblioteca de Nuvio (añadir y quitar títulos), nunca en Trakt. Los catálogos y addons solo se leen.
 - Lleva en el código la clave pública (`anon`) de Nuvio, la misma que usa su web, y una clave de TMDB de una cuenta dedicada a esta app. Ninguna de las dos da acceso a la cuenta sin login.
 
 **Actualizaciones:** cualquier cambio en `minuvio/` se publica solo con el workflow **Publicar PWA MiNuvio**, y la app carga siempre la última versión al abrirse. Si cambia el nombre de la app, hay que desinstalarla y volver a instalarla para que Android actualice el menú Compartir.
