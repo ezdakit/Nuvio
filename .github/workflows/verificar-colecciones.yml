@@ -1,0 +1,65 @@
+name: Verificar colecciones
+
+# Lanza contra TMDB todos los catálogos de colecciones/colecciones.json con la clave
+# de TMDB de la cuenta de Nuvio y guarda el informe en colecciones/verificacion.md.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - colecciones/colecciones.json
+      - colecciones/verificar_colecciones.py
+      - .github/workflows/verificar-colecciones.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verificar-colecciones
+  cancel-in-progress: true
+
+env:
+  NUVIO_URL: https://api.nuvio.tv
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Obtener la clave de TMDB de la cuenta de Nuvio
+        env:
+          NUVIO_EMAIL: ${{ secrets.NUVIO_EMAIL }}
+          NUVIO_PASSWORD: ${{ secrets.NUVIO_PASSWORD }}
+          NUVIO_PUBLISHABLE_KEY: ${{ secrets.NUVIO_PUBLISHABLE_KEY }}
+        run: |
+          set -euo pipefail
+          TOKEN=$(jq -n --arg e "$NUVIO_EMAIL" --arg p "$NUVIO_PASSWORD" '{email:$e, password:$p}' \
+            | curl -fsS "$NUVIO_URL/auth/v1/token?grant_type=password" \
+                -H "apikey: $NUVIO_PUBLISHABLE_KEY" -H "Content-Type: application/json" -d @- \
+            | jq -r .access_token)
+          [ -n "$TOKEN" ] && [ "$TOKEN" != null ] || { echo "::error::Login fallido"; exit 1; }
+          echo "::add-mask::$TOKEN"
+          KEY=""
+          for BODY in '{"p_profile_id":1}' '{}'; do
+            KEY=$(curl -sS -X POST "$NUVIO_URL/rest/v1/rpc/sync_pull_provider_credentials" \
+                    -H "apikey: $NUVIO_PUBLISHABLE_KEY" -H "Authorization: Bearer $TOKEN" \
+                    -H "Content-Type: application/json" -d "$BODY" \
+                  | jq -r '[.[]? | select(.provider == "tmdb") | .credential_json.api_key // empty][0] // empty' || true)
+            [ -n "$KEY" ] && break
+          done
+          [ -n "$KEY" ] || { echo "::error::La cuenta no tiene clave de TMDB guardada"; exit 1; }
+          echo "::add-mask::$KEY"
+          echo "TMDB_API_KEY=$KEY" >> "$GITHUB_ENV"
+
+      - name: Verificar catálogos
+        run: python3 colecciones/verificar_colecciones.py
+
+      - name: Guardar informe
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add colecciones/verificacion.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Verificación de colecciones $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
