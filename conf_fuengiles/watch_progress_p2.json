@@ -1,5 +1,19 @@
 [
   {
+    "content_id": "tt27995113",
+    "content_type": "series",
+    "duration": 3011648,
+    "episode": 1,
+    "id": "91630bd7-4b0f-464b-b265-6e7770019ec4",
+    "last_watched": 1796690149508,
+    "position": 3011648,
+    "profile_id": 2,
+    "progress_key": "tt27995113_s2e1",
+    "season": 2,
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "video_id": "tt27995113:2:1"
+  },
+  {
     "content_id": "tt37971717",
     "content_type": "movie",
     "duration": 5900288,
@@ -26,20 +40,6 @@
     "season": null,
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
     "video_id": "tt11464826"
-  },
-  {
-    "content_id": "tt27995113",
-    "content_type": "series",
-    "duration": 3011648,
-    "episode": 1,
-    "id": "91630bd7-4b0f-464b-b265-6e7770019ec4",
-    "last_watched": 1796599222070,
-    "position": 2427955,
-    "profile_id": 2,
-    "progress_key": "tt27995113_s2e1",
-    "season": 2,
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "video_id": "tt27995113:2:1"
   },
   {
     "content_id": "tt27995113",

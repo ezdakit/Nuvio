@@ -1,5 +1,41 @@
 [
   {
+    "content_id": "tt31842126",
+    "content_type": "series",
+    "created_at": "2026-12-07T22:50:21.468802+00:00",
+    "episode": 2,
+    "id": "6c57851a-2ac8-418d-9da7-f4bb840b23ce",
+    "profile_id": 1,
+    "season": 1,
+    "title": "The Good Daughter",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796683985609
+  },
+  {
+    "content_id": "tt31842126",
+    "content_type": "series",
+    "created_at": "2026-12-07T22:04:38.791509+00:00",
+    "episode": 1,
+    "id": "1c63b9eb-7feb-452c-b0d8-ce232783efe4",
+    "profile_id": 1,
+    "season": 1,
+    "title": "The Good Daughter",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796680703881
+  },
+  {
+    "content_id": "tt1358522",
+    "content_type": "series",
+    "created_at": "2026-12-07T19:18:32.731566+00:00",
+    "episode": 1,
+    "id": "b6c1ca46-f00c-4b3f-90d1-883efe2c0663",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Ladrón de guante blanco",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796671111901
+  },
+  {
     "content_id": "tt33270224",
     "content_type": "series",
     "created_at": "2026-12-06T22:02:24.643718+00:00",
