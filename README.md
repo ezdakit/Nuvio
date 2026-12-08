@@ -221,7 +221,7 @@ App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Ti
   - **IMDb y TMDB:** el enlace lleva el ID, así que es exacto. Si se comparte un episodio, se añade la serie.
   - **FilmAffinity:** Wikidata si conoce la ficha; si no, abre el buscador.
   - **Trakt, Letterboxd y JustWatch:** el enlace solo lleva el título (y a veces el año). Si TMDB da una coincidencia clara, va directo a la ficha; si no, abre el buscador con el título ya escrito. Los enlaces cortos de Letterboxd (`boxd.it`) no llevan título: se usa el texto compartido si lo trae; si no, la app lo avisa (indica copiar el enlace largo `letterboxd.com/film/…`) y abre el buscador por título.
-- La ficha de confirmación muestra póster, título, año, géneros y sinopsis en español y el perfil activo en el que se añadirá, y avisa si ya está en su biblioteca.
+- Se abre la misma ficha que en Catálogos, Biblioteca e Historial (con **Ver en**, recomendaciones y **Añadir a la biblioteca** del perfil activo), más **No es este: buscar otro**. Avisa si ya está en la biblioteca y si el título no tiene ID de IMDb.
 
 **Cómo funciona:**
 
@@ -231,7 +231,11 @@ App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Ti
 - Solo escribe en la biblioteca de Nuvio (añadir y quitar títulos), nunca en Trakt. Los catálogos, los addons y el historial solo se leen.
 - Lleva en el código la clave pública (`anon`) de Nuvio, la misma que usa su web, y una clave de TMDB de una cuenta dedicada a esta app. Ninguna de las dos da acceso a la cuenta sin login.
 
-**Actualizaciones:** cualquier cambio en `minuvio/` se publica solo con el workflow **Publicar PWA MiNuvio**, y la app carga siempre la última versión al abrirse. Si cambia el nombre de la app, hay que desinstalarla y volver a instalarla para que Android actualice el menú Compartir.
+**Navegación (botón atrás de Android):** las pestañas y las pantallas **Ver todas** tienen su propia dirección (`#/…`). Todo lo que se abre encima (la ficha, las recomendaciones, los avisos y confirmaciones dentro de la ficha, el buscador por título y la elección de perfil en Ajustes) crea su paso en el historial, así que el botón atrás lo cierra en orden: primero la confirmación, luego la ficha, luego vuelve a la lista. Al volver atrás a una pantalla se recupera la posición en la que estaba, y las filas de Catálogos no se vuelven a descargar mientras la app está abierta. Si la app se abre desde **Compartir**, detrás de Añadir queda Catálogos, para que atrás no la cierre.
+
+**Estilo:** un único juego de botones (bloques redondeados con letra gruesa): principal (amarillo), secundario (gris), suave (amarillo tenue, p. ej. Buscar por título), peligro (rojo) y peligro suave (Quitar, Cerrar sesión). Los avisos de cada pantalla salen arriba; los de la ficha, dentro de la propia ficha.
+
+**Actualizaciones:** cualquier cambio en `minuvio/` se publica solo con el workflow **Publicar PWA MiNuvio**, que además pone como versión de la caché el identificador del commit publicado; la app carga siempre la última versión al abrirse. Si cambia el nombre de la app, hay que desinstalarla y volver a instalarla para que Android actualice el menú Compartir.
 
 ## Cómo guarda Nuvio la configuración
 

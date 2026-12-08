@@ -1,14 +1,16 @@
 'use strict';
 
 // ---------------------------------------------------------------------------
-// MiNuvio
-// App web (PWA) para el móvil con utilidades para una cuenta de Nuvio:
-//  · Catálogos: ver los catálogos de la pantalla de inicio de un perfil y abrir
-//    cada título en FilmAffinity (o añadirlo a la biblioteca).
-//  · Añadir: recibe una ficha de IMDb (o FilmAffinity) compartida desde Android
-//    y la añade a la biblioteca de un perfil.
-// Todo corre en el móvil: no hay servidor propio.
-// Para añadir una sección nueva: entrada en SECTIONS + función de vista.
+// MiNuvio · App web (PWA) para el móvil con utilidades para una cuenta de Nuvio.
+// Pestañas: Catálogos, Biblioteca, Historial, Añadir y Ajustes (ver SECTIONS).
+// Todo trabaja sobre un único "perfil activo", que solo se cambia en Ajustes.
+// Todo corre en el móvil: no hay servidor propio (Nuvio, TMDB y Wikidata se
+// consultan directamente desde el navegador).
+//
+// Navegación: las pestañas y "Ver todas" usan la dirección (#/…). Todo lo que se
+// abre encima (ficha, recomendaciones, avisos, buscador) es una "capa" con su paso
+// en el historial, para que el botón atrás de Android la cierre (pushLayer/backLayer).
+// Para añadir una sección nueva: entrada en SECTIONS + su función de vista.
 // ---------------------------------------------------------------------------
 
 const NUVIO = 'https://api.nuvio.tv';
@@ -59,9 +61,14 @@ if (store.get('activeProfile') == null && store.get('defaultProfile') != null) s
 const activeProfile = () => store.get('activeProfile');
 function setActiveProfile(idx) {
   store.set('activeProfile', idx);
+  clearCaches();
+  drawProfileChip();
+}
+// Datos guardados mientras la app está abierta (se vacían al cambiar de perfil o recargar).
+function clearCaches() {
   catalogsCache = { profile: null };
   libraryCache = { profile: null };
-  drawProfileChip();
+  rowsCache.clear();
 }
 if (!store.get('map')) store.set('map', {});       // ID FilmAffinity → ficha TMDB elegida
 if (!store.get('faLinks')) store.set('faLinks', {}); // ID IMDb → ID FilmAffinity (de Wikidata)
@@ -75,11 +82,42 @@ const $profileChip = document.getElementById('profileChip');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function showMsg(text, kind = 'err') { $msg.innerHTML = text ? `<div class="msg ${kind}">${esc(text)}</div>` : ''; }
 function render(html) { $view.innerHTML = html; window.scrollTo(0, 0); }
+// Al volver atrás a una pantalla, recupera la posición en la que estaba.
+let pendingScroll = null;
+function restoreScroll() { if (pendingScroll != null) { window.scrollTo(0, pendingScroll); pendingScroll = null; } }
+// Imagen vacía para huecos sin póster (evita el icono de imagen rota).
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
 function loading(text) { render(`<div class="spinner"></div><p class="center muted">${esc(text || 'Cargando…')}</p>`); }
 const typeLabel = t => (t === 'movie' ? 'Película' : 'Serie');
 const yearOf = s => (String(s || '').match(/\d{4}/) || [''])[0];
 
 // ---------- Navegación ----------
+// Capas: cada una guarda la función que restaura lo que había debajo.
+const layers = [];
+let navBack = false;          // la última navegación fue "atrás" (para recuperar la posición)
+const scrollMemo = {};        // posición de cada pantalla (#/…)
+let curHash = null;
+let visited = 0;
+// "‹ Volver" de las pantallas "Ver todas": atrás si se llegó desde la app; si no, a la pestaña.
+function goBackTo(hash) { if (visited > 1) history.back(); else go(hash); }
+function pushLayer(restore) {
+  layers.push(restore);
+  history.pushState({ depth: layers.length }, '');
+}
+// Cerrar la capa de arriba (equivale al botón atrás).
+function backLayer() { if (layers.length) history.back(); }
+// Cerrar varias capas de golpe (p. ej. la ficha entera con sus recomendaciones).
+function closeLayersTo(depth) { const n = layers.length - depth; if (n > 0) history.go(-n); }
+// Sustituir la capa de arriba sin tocar el historial (p. ej. pasar de la ficha al buscador).
+function replaceTopLayer(restore) { if (layers.length) layers[layers.length - 1] = restore; }
+window.addEventListener('popstate', ev => {
+  const target = Math.min(ev.state?.depth || 0, layers.length);
+  if (target < layers.length) {
+    // Se cierran todas las capas por encima de "target"; basta con restaurar la más baja.
+    const closing = layers.splice(target);
+    closing[0]();
+  } else navBack = true; // atrás entre pantallas: lo gestiona route() por el cambio de dirección
+});
 let activeSection = null;
 function drawTabs() {
   $tabs.innerHTML = SECTIONS.map(s =>
@@ -88,7 +126,14 @@ function drawTabs() {
 function setSection(id) { activeSection = id; drawTabs(); }
 function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
 function route() {
-  closeSheet();
+  // Posición de la pantalla que se deja y, si se vuelve atrás, la de la que se recupera.
+  if (curHash) scrollMemo[curHash] = window.scrollY;
+  curHash = location.hash || '#/catalogos';
+  pendingScroll = navBack ? scrollMemo[curHash] ?? null : null;
+  navBack = false;
+  layers.length = 0; // las capas de la pantalla anterior ya no aplican
+  visited++;
+  hideSheet();
   showMsg('');
   drawProfileChip();
   if (!store.get('session')) { setSection('ajustes'); return viewSettings('Inicia sesión en Nuvio (solo la primera vez).'); }
@@ -172,13 +217,6 @@ function slugToQuery(slug) {
 }
 const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
-function extractFaId(...texts) {
-  for (const t of texts) {
-    const m = String(t || '').match(/filmaffinity\.com\/[a-z]{2}\/film(\d+)\.html/i);
-    if (m) return m[1];
-  }
-  return null;
-}
 
 // ---------- Nuvio (Supabase) ----------
 class NeedLogin extends Error { constructor() { super('Tienes que volver a iniciar sesión en Nuvio.'); } }
@@ -214,7 +252,9 @@ async function token() {
       method: 'POST', headers: nuvioHeaders(), body: JSON.stringify({ refresh_token: s.refresh_token }),
     });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || !j.access_token) { store.set('session', null); throw new NeedLogin(); }
+    // Solo se da la sesión por cerrada si Nuvio la rechaza (no por un corte de red o un fallo del servidor).
+    if (r.status === 400 || r.status === 401 || r.status === 403) { store.set('session', null); throw new NeedLogin(); }
+    if (!r.ok || !j.access_token) throw new Error(`No se ha podido renovar la sesión (Nuvio respondió ${r.status}). Inténtalo de nuevo.`);
     saveSession(j);
     return j.access_token;
   })().finally(() => { refreshing = null; });
@@ -451,7 +491,7 @@ async function viewLibrary() {
         ? groups[r.type].slice(0, 20).map(m => posterHtml(m, metasOnScreen.push(m) - 1)).join('')
         : `<p class="muted">No hay ${r.title.toLowerCase()} en la biblioteca de ${esc(profileName(profile))}.</p>`}</div>
     </section>`).join(''));
-  bindPosterClicks($view);
+  restoreScroll();
 }
 
 async function viewLibraryAll(type) {
@@ -463,11 +503,11 @@ async function viewLibraryAll(type) {
   const list = libraryGroups(items)[type];
   metasOnScreen = [];
   render(`
-    <button class="back" id="back">‹ Biblioteca</button>
-    <h2 style="margin:0 0 12px;font-size:20px">${row.title} <span class="muted count" style="font-weight:400">· ${list.length}</span></h2>
+    <button class="btn btn-secondary btn-sm back" id="back">‹ Biblioteca</button>
+    <h2 class="title">${row.title} <span class="muted count">· ${list.length}</span></h2>
     <div class="grid" id="grid">${list.map(m => posterHtml(m, metasOnScreen.push(m) - 1)).join('')}</div>`);
-  document.getElementById('back').onclick = () => history.length > 1 ? history.back() : go('#/biblioteca');
-  bindPosterClicks(document.getElementById('grid'));
+  restoreScroll();
+  document.getElementById('back').onclick = () => goBackTo('#/biblioteca');
 }
 
 // Al quitar un título: desaparece de la pantalla sin recargarla (se conserva la posición).
@@ -492,20 +532,21 @@ const tmdbToMeta = (r, type) => ({
   name: r.title || r.name, poster: r.poster_path ? `${IMG}w342${r.poster_path}` : null,
   releaseInfo: (r.release_date || r.first_air_date || '').slice(0, 4), description: r.overview,
 });
-async function openRecommendations(ref, title, backToItem) {
+async function openRecommendations(ref, title, backToItem, { replace = false } = {}) {
+  if (!replace) pushLayer(backToItem);
   $sheet.innerHTML = `
     <div class="panel">
       <div class="sheet-top"><button class="sheet-back" id="sback">‹ ${esc(title)}</button><div class="grip"></div><button class="sheet-x" id="x" aria-label="Cerrar">✕</button></div>
-      <h2 style="margin:0 0 4px;font-size:19px">Si te gustó «${esc(title)}»</h2>
+      <h2 class="title">Si te gustó «${esc(title)}»</h2>
       <p class="muted" id="recsNote" style="margin:0 0 12px">${ref.type === 'movie' ? 'Películas' : 'Series'} recomendadas por TMDB</p>
       <div class="grid" id="recsGrid"><div class="spinner small"></div></div>
-      <button class="close-btn" id="close">Cerrar</button>
+      <button class="btn btn-secondary block" id="close">Cerrar</button>
     </div>`;
-  $sheet.classList.remove('hidden');
+  showSheet();
   $sheet.querySelector('.panel').scrollTop = 0;
   document.getElementById('x').onclick = closeSheet;
   document.getElementById('close').onclick = closeSheet;
-  document.getElementById('sback').onclick = backToItem;
+  document.getElementById('sback').onclick = backLayer;
   const $g = document.getElementById('recsGrid');
   let list = [];
   try {
@@ -518,10 +559,12 @@ async function openRecommendations(ref, title, backToItem) {
   if (!$g.isConnected) return;
   const metas = list.slice(0, 20).map(r => tmdbToMeta(r, ref.type));
   if (!metas.length) { $g.outerHTML = '<p class="muted">TMDB no tiene recomendaciones para este título.</p>'; return; }
-  $g.innerHTML = metas.map((m, i) => `<div class="poster" data-r="${i}">${m.poster ? `<img loading="lazy" src="${esc(m.poster)}" alt="">` : `<div class="ph">${esc(m.name)}</div>`}<div class="cap">${esc(m.name)}</div></div>`).join('');
+  $g.innerHTML = metas.map((m, i) => posterHtml(m, i, 'r')).join('');
   $g.onclick = ev => {
     const el = ev.target.closest('.poster[data-r]');
-    if (el) openItemSheet(metas[Number(el.dataset.r)], 'catalog', { back: { label: 'Recomendaciones', fn: () => openRecommendations(ref, title, backToItem) } });
+    if (el) openItemSheet(metas[Number(el.dataset.r)], 'catalog', {
+      back: { label: 'Recomendaciones', fn: () => openRecommendations(ref, title, backToItem, { replace: true }) },
+    });
   };
 }
 
@@ -589,8 +632,19 @@ async function historyMeta(g) {
     out = { name: r.title || r.name, poster: r.poster_path ? `${IMG}w185${r.poster_path}` : null };
   }
   out = out || { name: null, poster: null };
-  cache[key] = out; store.set('metaCache', cache);
+  cache[key] = out; saveMetaCacheSoon();
   return out;
+}
+// Se guarda una sola vez por tanda (antes se reescribía todo en cada título) y con tope.
+let metaSaveTimer = null;
+function saveMetaCacheSoon() {
+  clearTimeout(metaSaveTimer);
+  metaSaveTimer = setTimeout(() => {
+    const c = store.get('metaCache') || {};
+    const keys = Object.keys(c);
+    if (keys.length > 1500) keys.slice(0, keys.length - 1500).forEach(k => delete c[k]);
+    store.set('metaCache', c);
+  }, 800);
 }
 
 let historyState = null;
@@ -604,12 +658,16 @@ async function viewHistory() {
   if (!groups.length) return render(`<div class="card"><p style="margin:0 0 6px"><b>${esc(profileName(profile))}</b> no tiene historial en Nuvio.</p><p class="muted" style="margin:0">Si este perfil guarda lo visto en Trakt, se gestiona allí y no aparece en MiNuvio.</p></div>`);
   historyState = { groups, shown: 0, metas: [] };
   render(`<p class="muted" style="margin:0 0 10px">${groups.length} títulos vistos en ${esc(profileName(profile))}</p><div id="hist"></div><div id="histMore"></div>`);
+  const keepScroll = pendingScroll;
   const $h = document.getElementById('hist');
   $h.onclick = ev => {
     const el = ev.target.closest('li[data-h]');
     if (el) openItemSheet(historyState.metas[Number(el.dataset.h)], 'catalog');
   };
   showMoreHistory();
+  // Al volver atrás, se cargan las tandas necesarias para recuperar la posición.
+  while (keepScroll != null && document.body.scrollHeight < keepScroll + window.innerHeight && historyState.shown < groups.length) showMoreHistory();
+  restoreScroll();
 }
 function showMoreHistory() {
   const st = historyState, $h = document.getElementById('hist'), $more = document.getElementById('histMore');
@@ -624,11 +682,11 @@ function showMoreHistory() {
       $ul = $h.lastElementChild;
     }
     const i = st.metas.push({ id: g.id, type: g.type, name: g.name }) - 1;
-    $ul.insertAdjacentHTML('beforeend', `<li data-h="${i}"><img loading="lazy" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="><div><div class="t">${esc(g.name)}</div><div class="muted">${esc(historySubtitle(g))}</div></div></li>`);
+    $ul.insertAdjacentHTML('beforeend', `<li data-h="${i}"><img loading="lazy" alt="" src="${BLANK}"><div><div class="t">${esc(g.name)}</div><div class="muted">${esc(historySubtitle(g))}</div></div></li>`);
   }
   const from = st.shown;
   st.shown += page.length;
-  $more.innerHTML = st.shown < st.groups.length ? '<button class="secondary" id="histMoreBtn">Cargar más</button>' : '';
+  $more.innerHTML = st.shown < st.groups.length ? '<button class="btn btn-secondary block" id="histMoreBtn">Cargar más</button>' : '';
   const b = document.getElementById('histMoreBtn'); if (b) b.onclick = showMoreHistory;
   // Pósters y títulos en español, de pocos en pocos.
   (async () => {
@@ -667,6 +725,7 @@ async function manifestOf(base) {
 
 // Catálogos visibles en la pantalla de inicio del perfil, en el mismo orden que en Nuvio.
 let catalogsCache = { profile: null, list: null };
+const rowsCache = new Map(); // primera página de cada fila, para no recargar al volver
 async function profileCatalogs(profile) {
   if (catalogsCache.profile === profile && catalogsCache.list) return catalogsCache.list;
   const prof = (store.get('profiles') || []).find(p => p.index === profile);
@@ -721,18 +780,18 @@ async function catalogPage(cat, skip = 0) {
   return (j.metas || []).map(m => ({ ...m, type: m.type || cat.type }));
 }
 
-function posterHtml(m, idx) {
+function posterHtml(m, idx, attr = 'i') {
   const img = m.poster ? `<img loading="lazy" src="${esc(m.poster)}" alt="">` : `<div class="ph">${esc(m.name)}</div>`;
-  return `<div class="poster" data-i="${idx}" data-cid="${esc(m.id)}">${img}<div class="cap">${esc(m.name)}</div></div>`;
+  return `<div class="poster" data-${attr}="${idx}" data-cid="${esc(m.id)}">${img}<div class="cap">${esc(m.name)}</div></div>`;
 }
 
+// Un único oyente para los pósters de cualquier pantalla (antes se añadía uno por visita
+// y un toque llegaba a abrir la ficha varias veces).
 let metasOnScreen = [];
-function bindPosterClicks(container) {
-  container.addEventListener('click', ev => {
-    const el = ev.target.closest('.poster[data-i]');
-    if (el) openItemSheet(metasOnScreen[Number(el.dataset.i)], activeSection === 'biblioteca' ? 'library' : 'catalog');
-  });
-}
+$view.addEventListener('click', ev => {
+  const el = ev.target.closest('.poster[data-i]');
+  if (el) openItemSheet(metasOnScreen[Number(el.dataset.i)], activeSection === 'biblioteca' ? 'library' : 'catalog');
+});
 
 async function viewCatalogs() {
   const profile = activeProfile();
@@ -748,14 +807,23 @@ async function viewCatalogs() {
       <h3 class="row-title">${esc(c.title)} <span class="muted">· ${c.type === 'movie' ? 'Películas' : 'Series'}</span> <a class="see-all" href="#/catalogos/${c.key}">Ver todas ›</a></h3>
       <div class="strip"><div class="spinner small"></div></div>
     </section>`).join(''));
-  bindPosterClicks($view);
-  await Promise.all(list.map(async c => {
+  const fill = ($strip, metas) => {
+    $strip.innerHTML = metas.length ? metas.map(m => posterHtml(m, metasOnScreen.push(m) - 1)).join('') : '<p class="muted">Vacío</p>';
+  };
+  // Primero las filas ya cargadas (al volver se ven al instante y en la misma posición).
+  const pending = [];
+  for (const c of list) {
     const $strip = $view.querySelector(`.row[data-key="${c.key}"] .strip`);
+    const key = `${profile}|${c.base}|${c.type}|${c.id}`;
+    if (rowsCache.has(key)) fill($strip, rowsCache.get(key)); else pending.push({ c, $strip, key });
+  }
+  restoreScroll();
+  await Promise.all(pending.map(async ({ c, $strip, key }) => {
     try {
       const metas = (await catalogPage(c)).slice(0, 20);
-      if (!$strip?.isConnected) return;
-      $strip.innerHTML = metas.length ? metas.map(m => posterHtml(m, metasOnScreen.push(m) - 1)).join('') : '<p class="muted">Vacío</p>';
-    } catch (e) { if ($strip) $strip.innerHTML = `<p class="muted">No se ha podido cargar (${esc(e.message)})</p>`; }
+      rowsCache.set(key, metas);
+      if ($strip.isConnected) fill($strip, metas);
+    } catch (e) { if ($strip.isConnected) $strip.innerHTML = `<p class="muted">No se ha podido cargar (${esc(e.message)})</p>`; }
   }));
 }
 
@@ -768,14 +836,13 @@ async function viewCatalog(key) {
   const seen = new Set();
   let skip = 0;
   render(`
-    <button class="back" id="back">‹ Catálogos</button>
-    <h2 style="margin:0 0 12px;font-size:20px">${esc(cat.title)} <span class="muted" style="font-weight:400">· ${cat.type === 'movie' ? 'Películas' : 'Series'}</span></h2>
+    <button class="btn btn-secondary btn-sm back" id="back">‹ Catálogos</button>
+    <h2 class="title">${esc(cat.title)} <span class="muted">· ${cat.type === 'movie' ? 'Películas' : 'Series'}</span></h2>
     <div class="grid" id="grid"></div>
     <div id="more"></div>`);
-  document.getElementById('back').onclick = () => history.length > 1 ? history.back() : go('#/catalogos');
+  document.getElementById('back').onclick = () => goBackTo('#/catalogos');
   const $grid = document.getElementById('grid');
   const $more = document.getElementById('more');
-  bindPosterClicks($grid);
   const load = async () => {
     $more.innerHTML = '<div class="spinner small"></div>';
     try {
@@ -784,7 +851,7 @@ async function viewCatalog(key) {
       skip += metas.length;
       $grid.insertAdjacentHTML('beforeend', fresh.map(m => posterHtml(m, metasOnScreen.push(m) - 1)).join(''));
       if (!$grid.children.length) $grid.outerHTML = '<p class="muted">Este catálogo está vacío.</p>';
-      $more.innerHTML = cat.skip && fresh.length ? '<button class="secondary" id="loadMore">Cargar más</button>' : '';
+      $more.innerHTML = cat.skip && fresh.length ? '<button class="btn btn-secondary block" id="loadMore">Cargar más</button>' : '';
       const b = document.getElementById('loadMore');
       if (b) b.onclick = load;
     } catch (e) { $more.innerHTML = `<p class="muted">No se ha podido cargar (${esc(e.message)})</p>`; }
@@ -801,13 +868,25 @@ function sheetStatus($el, text, kind = 'info') {
   $el.textContent = text;
   $el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
-function closeSheet() { $sheet.classList.add('hidden'); $sheet.innerHTML = ''; }
+let sheetBase = 0; // nº de capas que había antes de abrir la hoja
+function showSheet() { $sheet.classList.remove('hidden'); document.body.classList.add('sheet-open'); }
+function hideSheet() { $sheet.classList.add('hidden'); $sheet.innerHTML = ''; document.body.classList.remove('sheet-open'); }
+// Cerrar la hoja entera (ficha, recomendaciones y avisos), como pulsar atrás varias veces.
+function closeSheet() { if (layers.length > sheetBase) closeLayersTo(sheetBase); else hideSheet(); }
 $sheet.addEventListener('click', ev => { if (ev.target === $sheet) closeSheet(); });
+// Una caja de la ficha (confirmación, aviso, elegir perfil) también es una capa: atrás la cierra.
+function openBox(close) { pushLayer(close); }
 
-// mode: 'catalog' (botón Añadir) o 'library' (botón Quitar). Siempre sobre el perfil activo.
-// opts.back: { label, fn } para volver a la pantalla anterior dentro de la hoja (recomendaciones).
+// mode: 'catalog' (botón Añadir) o 'library' (Copiar, Mover, Quitar). Siempre sobre el perfil activo.
+// opts.back: { label, fn } vuelve a la pantalla anterior dentro de la hoja (recomendaciones).
+// opts.replace: redibuja sin crear otro paso de historial. opts.fromAdd: viene de Añadir
+// (muestra "No es este: buscar otro"). opts.faId: ficha de FilmAffinity de origen.
 async function openItemSheet(meta, mode = 'catalog', opts = {}) {
   if (!meta) return;
+  if (!opts.replace) {
+    if ($sheet.classList.contains('hidden')) sheetBase = layers.length;
+    pushLayer(opts.back ? opts.back.fn : hideSheet);
+  }
   const profile = activeProfile();
   const year = yearOf(meta.releaseInfo || meta.year || meta.released);
   $sheet.innerHTML = `
@@ -816,37 +895,40 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
       <div class="hero">
         ${meta.poster ? `<img src="${esc(meta.poster)}" alt="">` : '<img id="heroImg" class="hidden" alt="">'}
         <div>
-          <h2>${esc(meta.name)}</h2>
-          <span class="badge">${typeLabel(meta.type)}</span>${year ? `<span class="badge">${esc(year)}</span>` : ''}<span id="extra">${meta.type === 'movie' ? '' : '<span class="badge">…</span>'}</span>
+          <h2 id="sheetTitle">${esc(meta.name || '…')}</h2>
+          <span class="badge">${typeLabel(meta.type)}</span><span id="yearBadge">${year ? `<span class="badge">${esc(year)}</span>` : ''}</span><span id="extra">${meta.type === 'movie' ? '' : '<span class="badge">…</span>'}</span>
           <p class="muted" id="orig" style="margin:6px 0 0"></p>
         </div>
       </div>
       <p class="overview" id="ov">${esc(meta.description || '')}</p>
+      <p class="msg info hidden" id="noImdb">Este título no tiene ID de IMDb; se guardará con su ID de TMDB y puede que Nuvio lo muestre peor.</p>
       <p class="sheet-label">Ver en</p>
-      <div id="faNotice" class="confirm fa-notice hidden"></div>
+      <div id="openNotice" class="notice hidden"></div>
       <div class="services" id="openIn">${SERVICES.map(sv => `
         <a class="service" data-sv="${sv.id}" target="_blank" rel="noopener" href="${esc(serviceUrl(sv.id, { title: meta.name, type: meta.type === 'movie' ? 'movie' : 'tv', imdb: (String(meta.id).match(/^tt\d+/) || [])[0] }))}"><img src="${favicon(sv.domain)}" alt=""><span>${esc(sv.name)}</span></a>`).join('')}</div>
-      <button class="secondary hidden" id="recs">Si te gustó esta…</button>
+      <button class="btn btn-secondary block hidden" id="recs">Si te gustó esta…</button>
       ${mode === 'library' ? `
       ${(store.get('profiles') || []).length > 1 ? `
-      <div class="xfer-btns" id="xferBtns">
-        <button class="secondary" id="copyBtn">Copiar a otro perfil</button>
-        <button class="secondary" id="moveBtn">Mover a otro perfil</button>
+      <div class="btn-row" id="xferBtns">
+        <button class="btn btn-secondary" id="copyBtn">Copiar a otro perfil</button>
+        <button class="btn btn-secondary" id="moveBtn">Mover a otro perfil</button>
       </div>
-      <div id="xferBox" class="xfer hidden"></div>` : ''}
-      <button class="secondary danger" id="remove">Quitar de la biblioteca</button>
+      <div id="xferBox" class="hidden"></div>` : ''}
+      <button class="btn btn-danger-soft block" id="remove">Quitar de la biblioteca</button>
       <div id="confirmBox" class="confirm hidden">
         <p style="margin:0 0 10px">¿Quitar <b>${esc(meta.name)}</b> de la biblioteca de <b>${esc(profileName(profile))}</b>?</p>
-        <div style="display:flex;gap:8px"><button class="secondary" id="no" style="margin:0">No</button><button class="danger-btn" id="yes">Sí, quitar</button></div>
+        <div class="btn-row"><button class="btn btn-secondary" id="no">No</button><button class="btn btn-danger" id="yes">Sí, quitar</button></div>
       </div>` : `
-      <button class="secondary" id="add" disabled>Añadir a la biblioteca</button>`}
+      <button class="btn btn-primary block" id="add" disabled>Añadir a la biblioteca</button>
+      ${opts.fromAdd ? '<button class="btn btn-secondary block" id="other">No es este: buscar otro</button>' : ''}`}
       <p class="muted center" id="libStatus" style="margin:8px 0 0"></p>
-      <button class="close-btn" id="close">Cerrar</button>
+      <button class="btn btn-secondary block" id="close">Cerrar</button>
     </div>`;
-  $sheet.classList.remove('hidden');
+  showSheet();
+  $sheet.querySelector('.panel').scrollTop = 0;
   document.getElementById('close').onclick = closeSheet;
   document.getElementById('x').onclick = closeSheet;
-  if (opts.back) document.getElementById('sback').onclick = opts.back.fn;
+  if (opts.back) document.getElementById('sback').onclick = backLayer;
   const $fa = document.getElementById('openIn');
   const $st = document.getElementById('libStatus');
   if (mode === 'library') { setupRemove(meta, profile); setupTransfer(meta, profile); }
@@ -867,7 +949,11 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
   const title = info?.item.name || meta.name;          // título en español
   const original = info?.originalTitle;
   if (info) {
-    if (info.originalTitle && info.originalTitle !== meta.name) document.getElementById('orig').textContent = info.originalTitle;
+    // Datos que faltaban al abrir (p. ej. al venir de un enlace solo con el ID).
+    document.getElementById('sheetTitle').textContent = info.item.name;
+    if (!year && info.item.release_info) document.getElementById('yearBadge').innerHTML = `<span class="badge">${esc(info.item.release_info)}</span>`;
+    if (mode === 'catalog' && !info.hasImdb) document.getElementById('noImdb').classList.remove('hidden');
+    if (info.originalTitle && info.originalTitle !== info.item.name) document.getElementById('orig').textContent = info.originalTitle;
     document.getElementById('extra').innerHTML = seriesBadges(info.series);
     if (!meta.description && info.item.description) document.getElementById('ov').textContent = info.item.description;
     const $hi = document.getElementById('heroImg');
@@ -876,7 +962,7 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
   if (ref) {
     const $r = document.getElementById('recs');
     $r.classList.remove('hidden');
-    $r.onclick = () => openRecommendations(ref, title, () => openItemSheet(meta, mode, opts));
+    $r.onclick = () => openRecommendations(ref, title, () => openItemSheet(meta, mode, { ...opts, replace: true }));
   }
   // Enlaces "Ver en" con los IDs ya resueltos (ficha exacta donde se puede).
   const links = { title, original, type: ref?.type || (meta.type === 'movie' ? 'movie' : 'tv'), imdb, tmdb: ref?.id };
@@ -897,8 +983,18 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
     showFaNotice($f.href, title, en);
   };
   if (mode === 'library') return;
-  // Añadir a la biblioteca del perfil activo sin salir de la ficha (el catálogo sigue debajo).
+  // Añadir a la biblioteca del perfil activo sin salir de la ficha (lo de debajo no se pierde).
   const $add = document.getElementById('add');
+  const $other = document.getElementById('other');
+  if ($other) $other.onclick = () => {
+    if (opts.fromSearch) return closeSheet(); // se vuelve al buscador, con la búsqueda que había
+    // De la ficha al buscador sin añadir un paso de historial: atrás vuelve a Añadir.
+    const depth = sheetBase;
+    replaceTopLayer(() => { current.faId = null; viewAdd(); });
+    layers.length = depth + 1;
+    hideSheet();
+    viewSearch(title, { replace: true });
+  };
   if (!info) { $add.textContent = 'No se puede añadir (sin ficha en TMDB)'; return; }
   sheetStatus($st, 'Comprobando la biblioteca…', 'progress');
   try {
@@ -912,6 +1008,7 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
     $add.disabled = true; sheetStatus($st, 'Añadiendo…', 'progress');
     try {
       const res = await addToLibrary(profile, { ...info.item, added_at: Date.now() });
+      if (opts.faId) { const m = store.get('map'); m[opts.faId] = ref; store.set('map', m); }
       sheetStatus($st, `✓ Añadido a la biblioteca de ${profileName(profile)}.` +
         (res.restored ? ` (Faltaban ${res.restored} títulos y se han vuelto a guardar.)` : ''), 'ok');
     } catch (e) {
@@ -923,28 +1020,23 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
 
 // Aviso antes de abrir un servicio: explica qué hacer si no encuentra el título y copia un
 // título al portapapeles al pulsar el botón (primero copia, con la app aún en primer plano, y luego abre).
-function showOpenNotice({ url, html, copy, service, goLabel, alt }) {
-  const $box = document.getElementById('faNotice');
+function showOpenNotice({ url, html, copy, service }) {
+  const $box = document.getElementById('openNotice');
   if (!$box) return;
+  const hide = () => { $box.classList.add('hidden'); $box.innerHTML = ''; };
+  openBox(hide);
   $box.innerHTML = `${html}
-    <div style="display:flex;gap:8px"><button class="secondary" id="ntCancel" style="margin:0">Cancelar</button><button class="primary" id="ntGo" style="margin:0;flex:1">${esc(goLabel || 'Abrir ' + service)}</button></div>
-    ${alt ? `<button class="secondary" id="ntAlt" style="margin-top:8px">${esc(alt.label)}</button>` : ''}`;
+    <div class="btn-row"><button class="btn btn-secondary" id="ntCancel">Cancelar</button><button class="btn btn-primary grow" id="ntGo">Abrir ${esc(service)}</button></div>`;
   $box.classList.remove('hidden');
   $box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  document.getElementById('ntCancel').onclick = () => { $box.classList.add('hidden'); $box.innerHTML = ''; };
-  const go = async (target, keepOpen) => {
+  document.getElementById('ntCancel').onclick = backLayer;
+  document.getElementById('ntGo').onclick = async () => {
     let copied = false;
     try { await navigator.clipboard.writeText(copy); copied = true; } catch { /* sin permiso: el título queda a la vista */ }
-    const note = `<p style="margin:0">${copied ? 'Título copiado' : 'No se ha podido copiar; el título es'}: <b>«${esc(copy)}»</b>.</p>`;
-    if (keepOpen) { // se queda el aviso para poder usar la otra opción al volver
-      $box.querySelector('.nt-note')?.remove();
-      $box.insertAdjacentHTML('afterbegin', `<div class="nt-note" style="margin-bottom:8px">${note}</div>`);
-    } else $box.innerHTML = note;
-    const w = window.open(target, '_blank');
-    if (w) w.opener = null; else location.href = target; // si el navegador bloqueara la pestaña nueva
+    $box.innerHTML = `<p style="margin:0">${copied ? 'Título copiado' : 'No se ha podido copiar; el título es'}: <b>«${esc(copy)}»</b>.</p>`;
+    const w = window.open(url, '_blank');
+    if (w) w.opener = null; else location.href = url; // si el navegador bloqueara la pestaña nueva
   };
-  document.getElementById('ntGo').onclick = () => go(url, !!alt);
-  if (alt) document.getElementById('ntAlt').onclick = () => go(alt.url, true);
 }
 function showFaNotice(url, title, english) {
   showOpenNotice({ url, copy: english, service: 'FilmAffinity', html: `
@@ -956,15 +1048,18 @@ function setupRemove(meta, profile) {
   const $rm = document.getElementById('remove');
   const $box = document.getElementById('confirmBox');
   const $st = document.getElementById('libStatus');
-  $rm.onclick = () => { $rm.classList.add('hidden'); $box.classList.remove('hidden'); };
-  document.getElementById('no').onclick = () => { $box.classList.add('hidden'); $rm.classList.remove('hidden'); };
+  let removed = false;
+  const hide = () => { $box.classList.add('hidden'); if (!removed) $rm.classList.remove('hidden'); };
+  $rm.onclick = () => { openBox(hide); $rm.classList.add('hidden'); $box.classList.remove('hidden'); };
+  document.getElementById('no').onclick = backLayer;
   document.getElementById('yes').onclick = async () => {
     const $yes = document.getElementById('yes');
     $yes.disabled = true; document.getElementById('no').disabled = true;
     sheetStatus($st, 'Quitando…', 'progress');
     try {
       const res = await removeFromLibrary(profile, { content_id: meta.id, content_type: meta.libType || meta.type });
-      $box.classList.add('hidden');
+      removed = true;
+      backLayer(); // cierra la confirmación
       sheetStatus($st, `✓ Quitado de la biblioteca de ${profileName(profile)}.` +
         (res.restored ? ` (Faltaban ${res.restored} títulos más y se han vuelto a guardar.)` : ''), 'ok');
       onLibraryItemRemoved(meta.id);
@@ -986,18 +1081,20 @@ function setupTransfer(meta, profile) {
   const $rm = document.getElementById('remove');
   const $st = document.getElementById('libStatus');
   const others = (store.get('profiles') || []).filter(p => p.index !== profile);
-  const reset = () => { $box.classList.add('hidden'); $box.innerHTML = ''; $btns.classList.remove('hidden'); $rm.classList.remove('hidden'); };
+  let done = false; // tras mover, no se vuelven a mostrar los botones
+  const reset = () => { $box.classList.add('hidden'); $box.innerHTML = ''; if (!done) { $btns.classList.remove('hidden'); $rm.classList.remove('hidden'); } };
   const item = () => ({ ...slim(meta.lib || {}), content_id: meta.id, content_type: meta.libType || meta.type, added_at: Date.now() });
 
   const pick = move => {
+    openBox(reset);
     $btns.classList.add('hidden'); $rm.classList.add('hidden'); sheetStatus($st, '', 'progress');
     $box.innerHTML = `
       <p style="margin:0 0 8px">${move ? 'Mover' : 'Copiar'} <b>${esc(meta.name)}</b> a la biblioteca de:</p>
       <div class="profile-list">${others.map(p => `
         <button class="profile-btn small" data-idx="${p.index}"><span class="dot" style="background:${esc(p.color || '#6b7280')}"></span>${esc(p.name)}</button>`).join('')}</div>
-      <button class="secondary" id="xferCancel">Cancelar</button>`;
+      <button class="btn btn-secondary block" id="xferCancel">Cancelar</button>`;
     $box.classList.remove('hidden');
-    document.getElementById('xferCancel').onclick = reset;
+    document.getElementById('xferCancel').onclick = backLayer;
     $box.querySelectorAll('.profile-btn').forEach(b => b.onclick = () => {
       const dest = Number(b.dataset.idx);
       if (move) return confirmMove(dest);
@@ -1008,9 +1105,9 @@ function setupTransfer(meta, profile) {
     $box.innerHTML = `
       <div class="confirm" style="margin-top:0">
         <p style="margin:0 0 10px">¿Mover <b>${esc(meta.name)}</b> de <b>${esc(profileName(profile))}</b> a <b>${esc(profileName(dest))}</b>? Dejará de estar en la biblioteca de ${esc(profileName(profile))}.</p>
-        <div style="display:flex;gap:8px"><button class="secondary" id="mvNo" style="margin:0">No</button><button class="danger-btn" id="mvYes">Sí, mover</button></div>
+        <div class="btn-row"><button class="btn btn-secondary" id="mvNo">No</button><button class="btn btn-danger" id="mvYes">Sí, mover</button></div>
       </div>`;
-    document.getElementById('mvNo').onclick = reset;
+    document.getElementById('mvNo').onclick = backLayer;
     document.getElementById('mvYes').onclick = () => run(true, dest);
   };
   const run = async (move, dest) => {
@@ -1025,15 +1122,15 @@ function setupTransfer(meta, profile) {
         restored += (await removeFromLibrary(profile, { content_id: meta.id, content_type: meta.libType || meta.type })).restored;
         onLibraryItemRemoved(meta.id);
       }
-      $box.classList.add('hidden'); $box.innerHTML = '';
+      done = move;
+      backLayer(); // cierra la elección de perfil
       const where = profileName(dest), from = profileName(profile);
       sheetStatus($st, (move
         ? (already ? `✓ Ya estaba en ${where}; quitado de ${from}.` : `✓ Movido de ${from} a ${where}.`)
         : (already ? `Ya estaba en la biblioteca de ${where}; no se ha copiado de nuevo.` : `✓ Copiado a la biblioteca de ${where}.`)) +
         (restored ? ` (Faltaban ${restored} títulos y se han vuelto a guardar.)` : ''), already && !move ? 'info' : 'ok');
-      if (!move) { $btns.classList.remove('hidden'); $rm.classList.remove('hidden'); }
     } catch (e) {
-      sheetStatus($st, e.message, 'err'); reset();
+      sheetStatus($st, e.message, 'err'); backLayer();
       if (e instanceof NeedLogin) onError(e);
     }
   };
@@ -1053,11 +1150,11 @@ function viewAdd() {
       <div class="services">${SERVICES.map(sv => `
         <a class="service" href="${sv.url}" target="_blank" rel="noopener"><img src="${favicon(sv.domain)}" alt=""><span>${esc(sv.name)}</span></a>`).join('')}</div>
       <input id="paste" placeholder="Pega aquí el enlace" inputmode="url" autocomplete="off">
-      <button class="primary" id="go">Añadir</button>
+      <button class="btn btn-primary block" id="go">Añadir</button>
       <p class="muted add-hint">También puedes compartirlo con <b>Compartir → MiNuvio</b>: desde la app del servicio o, si usas su web, desde el menú del navegador (⋮ → Compartir).</p>
     </div>
     <div class="or"><span>o</span></div>
-    <button class="search-btn" id="manual"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Buscar por título</button>`);
+    <button class="btn btn-soft block" id="manual"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Buscar por título</button>`);
   const go = () => {
     const v = document.getElementById('paste').value.trim();
     if (!v) return showMsg('Pega primero el enlace.');
@@ -1066,7 +1163,7 @@ function viewAdd() {
   };
   document.getElementById('go').onclick = go;
   document.getElementById('paste').onkeydown = e => { if (e.key === 'Enter') go(); };
-  document.getElementById('manual').onclick = () => { current.faId = null; viewSearch(''); };
+  document.getElementById('manual').onclick = () => { current.faId = null; showMsg(''); viewSearch(''); };
 }
 
 // Enlaces que solo traen el título (Trakt, Letterboxd, JustWatch): busca en TMDB.
@@ -1080,7 +1177,7 @@ async function handleSlug(link) {
     return viewSearch('');
   }
   if (!link.query) { showMsg(`Ese enlace de ${link.service} no trae el título. Búscalo por título:`, 'info'); return viewSearch(''); }
-  loading('Buscando la ficha…');
+  viewAdd(); showMsg('Buscando la ficha…', 'info');
   try {
     const params = { query: link.query };
     if (link.year) params[link.type === 'movie' ? 'primary_release_year' : 'first_air_date_year'] = link.year;
@@ -1090,7 +1187,7 @@ async function handleSlug(link) {
     const q = norm(link.query);
     const clear = top && (norm(top.title || top.name) === q || norm(top.original_title || top.original_name) === q) &&
       (res.length === 1 || link.year || norm((res[1].title || res[1].name)) !== q);
-    if (clear) return viewConfirm({ type: link.type, id: String(top.id) });
+    if (clear) { showMsg(''); return viewConfirm({ type: link.type, id: String(top.id) }); }
     showMsg(link.short
       ? 'El enlace corto de Letterboxd no incluye el título; he buscado por el texto compartido. Elige el correcto:'
       : `Elige el título correcto (enlace de ${link.service}):`, 'info');
@@ -1101,10 +1198,10 @@ async function handleSlug(link) {
 async function handleImdb(imdbId) {
   setSection('anadir');
   current.faId = null;
-  loading('Buscando la ficha…');
+  viewAdd(); showMsg('Buscando la ficha…', 'info');
   try {
     const ref = await refFromImdb(imdbId);
-    if (ref) return viewConfirm(ref);
+    if (ref) { showMsg(''); return viewConfirm(ref); }
     showMsg(`TMDB no conoce ${imdbId}. Búscalo por título:`, 'info');
     viewSearch('');
   } catch (e) { onError(e); }
@@ -1113,24 +1210,27 @@ async function handleImdb(imdbId) {
 async function handleFa(faId) {
   setSection('anadir');
   current.faId = faId;
-  loading('Buscando la ficha…');
+  viewAdd(); showMsg('Buscando la ficha…', 'info');
   try {
     let ref = store.get('map')[faId];
     if (!ref) ref = await wikidataLookup(faId);
-    if (ref) return viewConfirm(ref);
+    if (ref) { showMsg(''); return viewConfirm(ref, { faId }); }
     showMsg('No la he encontrado automáticamente. Búscala por título:', 'info');
     viewSearch('');
   } catch (e) { onError(e); }
 }
 
-function viewSearch(q) {
+// Buscar por título (TMDB). Es una capa sobre Añadir: atrás o "Volver" regresan a Añadir.
+function viewSearch(q, { replace = false } = {}) {
+  setSection('anadir');
+  if (!replace) pushLayer(() => { current.faId = null; showMsg(''); viewAdd(); });
   render(`
+    <button class="btn btn-secondary btn-sm back" id="back">‹ Añadir</button>
     <div class="card">
       <input id="q" placeholder="Título de la película o serie" value="${esc(q)}" autocomplete="off">
       <ul class="results" id="res"></ul>
       ${current.faId ? `<p class="muted">Ficha de FilmAffinity: <a href="https://www.filmaffinity.com/es/film${esc(current.faId)}.html" target="_blank" rel="noopener">abrir</a></p>` : ''}
-    </div>
-    <button class="secondary" id="back">Volver</button>`);
+    </div>`);
   const $q = document.getElementById('q');
   const $res = document.getElementById('res');
   let timer, seq = 0;
@@ -1144,7 +1244,7 @@ function viewSearch(q) {
       const items = (j.results || []).filter(r => r.media_type === 'movie' || r.media_type === 'tv').slice(0, 15);
       $res.innerHTML = items.length ? items.map(r => `
         <li data-type="${r.media_type}" data-id="${r.id}">
-          <img loading="lazy" src="${r.poster_path ? IMG + 'w92' + r.poster_path : ''}" alt="">
+          <img loading="lazy" src="${r.poster_path ? IMG + 'w92' + r.poster_path : BLANK}" alt="">
           <div><div class="t">${esc(r.title || r.name)}</div>
           <div class="muted">${esc(((r.release_date || r.first_air_date || '').slice(0, 4)) || 's/f')} · ${typeLabel(r.media_type)}${(r.original_title || r.original_name) && (r.original_title || r.original_name) !== (r.title || r.name) ? ' · ' + esc(r.original_title || r.original_name) : ''}</div></div>
         </li>`).join('') : '<li class="muted">Sin resultados</li>';
@@ -1155,73 +1255,17 @@ function viewSearch(q) {
     const li = ev.target.closest('li[data-id]');
     if (!li) return;
     showMsg('');
-    viewConfirm({ type: li.dataset.type, id: li.dataset.id });
+    viewConfirm({ type: li.dataset.type, id: li.dataset.id }, { fromSearch: true, faId: current.faId });
   };
-  document.getElementById('back').onclick = () => { showMsg(''); current.faId = null; go('#/anadir'); };
+  document.getElementById('back').onclick = backLayer;
   $q.focus();
   if (q) search();
 }
 
-async function viewConfirm(ref) {
-  loading('Preparando la ficha…');
-  let built;
-  try { built = await buildItem(ref); } catch (e) { return onError(e); }
-  const { item, hasImdb, series } = built;
-  const profile = activeProfile();
-  render(`
-    <div class="card">
-      <div class="hero">
-        <img src="${esc(item.poster || '')}" alt="">
-        <div>
-          <h2>${esc(item.name)}</h2>
-          <span class="badge">${typeLabel(ref.type)}</span>${item.release_info ? `<span class="badge">${esc(item.release_info)}</span>` : ''}${seriesBadges(series)}
-          ${item.genres?.length ? `<p class="muted" style="margin:8px 0 0">${esc(item.genres.join(', '))}</p>` : ''}
-        </div>
-      </div>
-      ${item.description ? `<p class="overview">${esc(item.description)}</p>` : ''}
-      ${hasImdb ? '' : '<p class="msg info">Este título no tiene ID de IMDb; se guardará con su ID de TMDB y puede que Nuvio lo muestre peor.</p>'}
-      <p class="muted" style="margin-bottom:0">Se añadirá a la biblioteca de <b>${esc(profileName(activeProfile()))}</b>.</p>
-      <p class="muted" id="status">Comprobando la biblioteca…</p>
-      <button class="primary" id="add" disabled>Añadir a la biblioteca</button>
-    </div>
-    <button class="secondary" id="other">No es este: buscar otro</button>`);
-
-  const $status = document.getElementById('status');
-  const $add = document.getElementById('add');
-  const check = async () => {
-    $add.disabled = true; $status.textContent = 'Comprobando la biblioteca…';
-    try {
-      const lib = await getLibrary(profile, true);
-      const there = lib.some(x => x.content_id === item.content_id);
-      $status.textContent = there ? `Ya está en la biblioteca de ${profileName(profile)}.` : '';
-      $add.classList.toggle('hidden', there);
-      $add.disabled = there;
-    } catch (e) { onError(e); }
-  };
-  $add.onclick = async () => {
-    $add.disabled = true; $status.textContent = 'Añadiendo…';
-    try {
-      item.added_at = Date.now();
-      const res = await addToLibrary(profile, item);
-      if (current.faId) { const m = store.get('map'); m[current.faId] = ref; store.set('map', m); }
-      viewDone(item, profileName(profile), res.restored);
-    } catch (e) { onError(e); }
-  };
-  document.getElementById('other').onclick = () => viewSearch(item.name);
-  check();
-}
-
-function viewDone(item, name, restored) {
-  showMsg(restored ? `Atención: al añadir faltaban ${restored} títulos en la biblioteca y se han vuelto a guardar.` : '', 'info');
-  render(`
-    <div class="card center">
-      <div class="big">✓</div>
-      <p><b>${esc(item.name)}</b> añadido a la biblioteca de <b>${esc(name)}</b>.</p>
-      <button class="primary" id="close">Cerrar</button>
-      <button class="secondary" id="another">Añadir otro</button>
-    </div>`);
-  document.getElementById('close').onclick = () => { window.close(); setTimeout(() => { current.faId = null; go('#/anadir'); }, 300); };
-  document.getElementById('another').onclick = () => { current.faId = null; go('#/anadir'); };
+// Abre la ficha (la misma hoja que en Catálogos, Biblioteca e Historial) sobre la pantalla Añadir.
+function viewConfirm(ref, opts = {}) {
+  if (activeSection !== 'anadir' || !document.getElementById('paste') && !document.getElementById('q')) { setSection('anadir'); viewAdd(); }
+  openItemSheet({ id: `tmdb:${ref.id}`, type: ref.type === 'movie' ? 'movie' : 'series', name: '' }, 'catalog', { fromAdd: true, ...opts });
 }
 
 // ===========================================================================
@@ -1233,26 +1277,27 @@ function needsSetup() { return !store.get('session') || !profileIsValid(); }
 function viewChooseProfile(fromSettings = false) {
   const profiles = store.get('profiles') || [];
   setSection('ajustes');
+  if (fromSettings) pushLayer(() => viewSettings());
   render(`
     <div class="card">
-      <h2 style="margin:0 0 4px;font-size:19px">¿Con qué perfil quieres usar MiNuvio?</h2>
-      <p class="muted" style="margin:0 0 6px">Se usará en Catálogos, Biblioteca y Añadir hasta que lo cambies en Ajustes.</p>
+      <h2 class="title">¿Con qué perfil quieres usar MiNuvio?</h2>
+      <p class="muted" style="margin:0 0 6px">Se usará en Catálogos, Biblioteca, Historial y Añadir hasta que lo cambies en Ajustes.</p>
       <div class="profile-list">${profiles.map(p => `
         <button class="profile-btn ${p.index === activeProfile() ? 'current' : ''}" data-idx="${p.index}">
           <span class="dot" style="background:${esc(p.color || '#6b7280')}"></span>${esc(p.name)}${p.index === activeProfile() ? ' <span class="muted">(actual)</span>' : ''}
         </button>`).join('')}</div>
     </div>
-    ${fromSettings ? '<button class="secondary" id="cancel">Cancelar</button>' : ''}`);
+    ${fromSettings ? '<button class="btn btn-secondary block" id="cancel">Cancelar</button>' : ''}`);
   $view.querySelectorAll('.profile-btn').forEach(b => b.onclick = () => {
     setActiveProfile(Number(b.dataset.idx));
     showMsg(`Perfil activo: ${profileName(activeProfile())}.`, 'ok');
     const pending = store.get('pending'); store.set('pending', null);
-    if (pending) return openShared(pending);
-    if (fromSettings) { setSection('ajustes'); return viewSettings(); }
+    if (pending) { setSection('anadir'); viewAdd(); return openShared(pending); }
+    if (fromSettings) return backLayer(); // vuelve a Ajustes, ya con el perfil nuevo
     go('#/catalogos');
   });
   const c = document.getElementById('cancel');
-  if (c) c.onclick = () => viewSettings();
+  if (c) c.onclick = backLayer;
 }
 
 function viewSettings(note) {
@@ -1266,16 +1311,16 @@ function viewSettings(note) {
       <label>Contraseña ${logged ? '(solo para volver a entrar)' : ''}</label>
       <input id="password" type="password" autocomplete="current-password" placeholder="${logged ? 'Sesión iniciada' : ''}">
       <p class="muted">La contraseña no se guarda: solo se usa para iniciar sesión.</p>
-      <button class="primary" id="save">${logged ? 'Guardar' : 'Iniciar sesión'}</button>
+      <button class="btn btn-primary block" id="save">${logged ? 'Guardar' : 'Iniciar sesión'}</button>
     </div>
     ${profiles.length && logged ? `
     <div class="card">
       <label style="margin-top:0">Perfil activo</label>
       <p style="margin:4px 0 0;font-size:18px;font-weight:600">${profileIsValid() ? esc(profileName(activeProfile())) : 'Sin elegir'}</p>
-      <button class="primary" id="changeProfile">Cambiar de perfil</button>
-      <button class="secondary" id="reload">Recargar perfiles y catálogos</button>
+      <button class="btn btn-primary block" id="changeProfile">Cambiar de perfil</button>
+      <button class="btn btn-secondary block" id="reload">Recargar perfiles y catálogos</button>
     </div>` : ''}
-    ${logged ? `<button class="secondary" id="logout">Cerrar sesión de Nuvio</button>` : ''}`);
+    ${logged ? `<button class="btn btn-danger-soft block" id="logout">Cerrar sesión de Nuvio</button>` : ''}`);
 
   document.getElementById('save').onclick = async () => {
     showMsg('');
@@ -1290,11 +1335,11 @@ function viewSettings(note) {
       const fresh = !!password;
       loading('Cargando perfiles…');
       await loadProfiles();
-      catalogsCache = { profile: null }; libraryCache = { profile: null };
+      clearCaches();
       // Tras iniciar sesión (o si no hay perfil válido) se pide el perfil.
       if (fresh || !profileIsValid()) { store.set('activeProfile', profileIsValid() ? activeProfile() : null); return viewChooseProfile(); }
       const pending = store.get('pending'); store.set('pending', null);
-      if (pending) return openShared(pending);
+      if (pending) { setSection('anadir'); viewAdd(); return openShared(pending); }
       showMsg('Ajustes guardados.', 'ok');
       go('#/catalogos');
     } catch (e) { showMsg(e.message); viewSettings(); }
@@ -1303,7 +1348,7 @@ function viewSettings(note) {
   if (cp) cp.onclick = () => { showMsg(''); viewChooseProfile(true); };
   const rl = document.getElementById('reload');
   if (rl) rl.onclick = async () => {
-    try { manifestCache.clear(); catalogsCache = { profile: null }; libraryCache = { profile: null }; await loadProfiles(); showMsg('Perfiles y catálogos recargados.', 'ok'); viewSettings(); }
+    try { clearCaches(); manifestCache.clear(); await loadProfiles(); showMsg('Perfiles y catálogos recargados.', 'ok'); viewSettings(); }
     catch (e) { onError(e); }
   };
   const lo = document.getElementById('logout');
@@ -1316,7 +1361,10 @@ function onError(e) {
   if (e instanceof NeedLogin) { showMsg(e.message); setSection('ajustes'); return viewSettings(); }
   showMsg(e.message || String(e));
   if (activeSection === 'anadir') viewAdd();
-  else if (['catalogos', 'biblioteca', 'historial'].includes(activeSection)) render('');
+  else if (['catalogos', 'biblioteca', 'historial'].includes(activeSection)) {
+    render('<button class="btn btn-primary block" id="retry">Reintentar</button>');
+    document.getElementById('retry').onclick = () => route();
+  }
 }
 
 // ---------- Arranque ----------
@@ -1331,12 +1379,13 @@ function openShared(shared) {
   setSection('anadir');
   if (!link && !hasUrl(shared) && textToQuery(shared)) {
     current.faId = null;
-    showMsg(`Resultados para «${textToQuery(shared)}»:`, 'info');
-    return viewSearch(textToQuery(shared));
+    viewSearch(textToQuery(shared));
+    return showMsg(`Resultados para «${textToQuery(shared)}»:`, 'info');
   }
   if (!link) { showMsg('Lo compartido no es una ficha de película o serie de los servicios admitidos.'); return viewAdd(); }
   if (link.src === 'imdb') return handleImdb(link.imdb);
   if (link.src === 'tmdb') { current.faId = null; return viewConfirm(link.ref); }
+  // (imdb, fa y enlaces con título dejan la pantalla Añadir debajo de la ficha)
   if (link.src === 'fa') return handleFa(link.faId);
   return handleSlug(link);
 }
@@ -1347,7 +1396,12 @@ function openShared(shared) {
   const shared = [p.get('url'), p.get('text'), p.get('title')];
   const sharedText = shared.filter(Boolean).join(' ');
   const got = parseLink(sharedText) || (sharedText.trim() && !hasUrl(sharedText)) ? sharedText : null;
-  if (shared.some(Boolean)) history.replaceState(null, '', location.pathname + location.hash);
+  if (shared.some(Boolean)) {
+    // Queda Catálogos detrás de Añadir, para que atrás no cierre la app.
+    history.replaceState(null, '', location.pathname + '#/catalogos');
+    history.pushState(null, '', location.pathname + '#/anadir');
+    curHash = '#/anadir';
+  }
   const badShare = shared.some(Boolean) && !got;
   // Versiones anteriores guardaban aquí lo compartido antes del login.
   const legacy = store.get('pendingFa'); if (legacy) { store.set('pending', legacy); store.set('pendingFa', null); }
@@ -1356,7 +1410,7 @@ function openShared(shared) {
   if (store.get('session') && !(store.get('profiles') || []).every(x => 'usesPrimaryAddons' in x)) { try { await loadProfiles(); } catch (e) { return onError(e); } }
   if (needsSetup()) { if (got) store.set('pending', got); return route(); }
   drawProfileChip();
-  if (got) return openShared(got);
+  if (got) { setSection('anadir'); viewAdd(); return openShared(got); }
   if (badShare) { setSection('anadir'); viewAdd(); return showMsg('Lo compartido no es una ficha de película o serie de los servicios admitidos.'); }
   route();
 })();
