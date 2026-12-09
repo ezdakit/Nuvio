@@ -2,7 +2,7 @@
 
 // ---------------------------------------------------------------------------
 // MiNuvio · App web (PWA) para el móvil con utilidades para una cuenta de Nuvio.
-// Pestañas: Catálogos, Biblioteca, Historial, Añadir y Ajustes (ver SECTIONS).
+// Pestañas: Catálogos, Biblioteca, Historial, Debrid (debrid.js) y Añadir; Ajustes, en la cabecera (ver SECTIONS).
 // Todo trabaja sobre un único "perfil activo", que solo se cambia en Ajustes.
 // Todo corre en el móvil: no hay servidor propio (Nuvio, TMDB y Wikidata se
 // consultan directamente desde el navegador).
@@ -29,6 +29,7 @@ const ICONS = {
   catalogos: svg('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
   biblioteca: svg('<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>'),
   historial: svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+  debrid: svg('<path d="M7 18a4.5 4.5 0 0 1-.9-8.9A6 6 0 0 1 17.7 8 4 4 0 0 1 17 18"/><path d="M12 11v8M9 16l3 3 3-3"/>'),
   anadir: svg('<path d="M12 5v14M5 12h14"/>'),
   ajustes: svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'),
 };
@@ -38,6 +39,7 @@ const SECTIONS = [
   { id: 'catalogos', label: 'Catálogos', icon: ICONS.catalogos, view: () => viewCatalogs() },
   { id: 'biblioteca', label: 'Biblioteca', icon: ICONS.biblioteca, view: () => viewLibrary() },
   { id: 'historial', label: 'Historial', icon: ICONS.historial, view: () => viewHistory() },
+  { id: 'debrid', label: 'Debrid', icon: ICONS.debrid, view: () => viewDebrid() },
   { id: 'anadir', label: 'Añadir', icon: ICONS.anadir, view: () => viewAdd() },
   { id: 'ajustes', label: 'Ajustes', icon: ICONS.ajustes, view: () => viewSettings(), tab: false }, // en la cabecera
 ];
@@ -127,7 +129,12 @@ let activeSection = null;
 function drawTabs() {
   document.getElementById('gear')?.classList.toggle('active', activeSection === 'ajustes');
   $tabs.innerHTML = SECTIONS.filter(s => s.tab !== false).map(s =>
-    `<a href="#/${s.id}" class="${s.id === activeSection ? 'active' : ''}"><span class="ic">${s.icon}</span>${esc(s.label)}</a>`).join('');
+    `<a href="#/${s.id}" class="${s.id === activeSection ? 'active' : ''}"><span class="ic">${s.icon}${s.id === 'debrid' ? debridBadge() : ''}</span>${esc(s.label)}</a>`).join('');
+}
+// Nº de cacheos terminados sin ver (Debrid).
+function debridBadge() {
+  const n = typeof adKey === 'function' && adKey() ? adPending().length : 0;
+  return n ? `<span class="tab-badge">${n > 9 ? '9+' : n}</span>` : '';
 }
 function setSection(id) { activeSection = id; drawTabs(); }
 function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
@@ -1397,6 +1404,7 @@ function viewChooseProfile(fromSettings = false) {
     ${fromSettings ? '<button class="btn btn-secondary block" id="cancel">Cancelar</button>' : ''}`);
   $view.querySelectorAll('.profile-btn').forEach(b => b.onclick = () => {
     setActiveProfile(Number(b.dataset.idx));
+    debridStart();
     showMsg(`Perfil activo: ${profileName(activeProfile())}.`, 'ok');
     const pending = store.get('pending'); store.set('pending', null);
     if (pending) { setSection('anadir'); viewAdd(); return openShared(pending); }
@@ -1427,6 +1435,7 @@ function viewSettings(note) {
       <button class="btn btn-primary block" id="changeProfile">Cambiar de perfil</button>
       <button class="btn btn-secondary block" id="reload">Recargar perfiles y catálogos</button>
     </div>` : ''}
+    ${logged && profileIsValid() ? adSettingsCard() : ''}
     ${logged && profileIsValid() ? `<a class="btn btn-secondary block" href="#/ajustes/debrid">Prueba debrid (técnica)</a>` : ''}
     ${logged ? `<button class="btn btn-danger-soft block" id="logout">Cerrar sesión de Nuvio</button>` : ''}`);
 
@@ -1459,6 +1468,7 @@ function viewSettings(note) {
     try { clearCaches(); manifestCache.clear(); await loadProfiles(); showMsg('Perfiles y catálogos recargados.', 'ok'); viewSettings(); }
     catch (e) { onError(e); }
   };
+  adSettingsBind();
   const lo = document.getElementById('logout');
   if (lo) lo.onclick = () => { store.set('session', null); drawProfileChip(); showMsg('Sesión cerrada.', 'ok'); viewSettings(); };
 }
@@ -1483,6 +1493,8 @@ function textToQuery(t) {
   return String(t || '').replace(/[“”"«»]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 100);
 }
 function openShared(shared) {
+  if (shared === '__torrent__') { adTakeSharedFile().then(file => file ? debridShared({ file }) : (setSection('anadir'), viewAdd(), showMsg('No se ha recibido ningún archivo.'))); return; }
+  if (adHasMagnet(shared)) return debridShared({ text: shared });
   const link = parseLink(shared);
   setSection('anadir');
   if (!link && !hasUrl(shared) && textToQuery(shared)) {
@@ -1503,12 +1515,16 @@ function openShared(shared) {
   const p = new URLSearchParams(location.search);
   const shared = [p.get('url'), p.get('text'), p.get('title')];
   const sharedText = shared.filter(Boolean).join(' ');
-  const got = parseLink(sharedText) || (sharedText.trim() && !hasUrl(sharedText)) ? sharedText : null;
-  if (shared.some(Boolean)) {
-    // Queda Catálogos detrás de Añadir, para que atrás no cierre la app.
+  const torrent = p.get('torrent') === '1'; // .torrent compartido (lo guarda el service worker)
+  const got = torrent ? '__torrent__'
+    : parseLink(sharedText) || (sharedText.trim() && !hasUrl(sharedText)) ? sharedText : null;
+  const isShare = shared.some(Boolean) || torrent;
+  if (isShare) {
+    // Queda Catálogos detrás, para que atrás no cierre la app.
+    const target = torrent || adHasMagnet(sharedText) ? '#/debrid' : '#/anadir';
     history.replaceState(null, '', location.pathname + '#/catalogos');
-    history.pushState(null, '', location.pathname + '#/anadir');
-    curHash = '#/anadir';
+    history.pushState(null, '', location.pathname + target);
+    curHash = target;
   }
   const badShare = shared.some(Boolean) && !got;
   // Versiones anteriores guardaban aquí lo compartido antes del login.
@@ -1518,9 +1534,14 @@ function openShared(shared) {
   if (store.get('session') && !(store.get('profiles') || []).every(x => 'usesPrimaryAddons' in x)) { try { await loadProfiles(); } catch (e) { return onError(e); } }
   if (needsSetup()) { if (got) store.set('pending', got); return route(); }
   drawProfileChip();
-  if (got) { setSection('anadir'); viewAdd(); return openShared(got); }
+  debridStart();
+  if (got) { if (curHash !== '#/debrid') { setSection('anadir'); viewAdd(); } return openShared(got); }
   if (badShare) { setSection('anadir'); viewAdd(); return showMsg('Lo compartido no es una ficha de película o serie de los servicios admitidos.'); }
   route();
 })();
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  // Al tocar una notificación con la app ya abierta, el service worker pide ir a su pantalla.
+  navigator.serviceWorker.addEventListener('message', ev => { if (ev.data?.type === 'nav' && ev.data.hash) go(ev.data.hash); });
+}

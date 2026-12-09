@@ -1,7 +1,7 @@
 {
   "name": "MiNuvio",
   "short_name": "MiNuvio",
-  "description": "Utilidades para tu cuenta de Nuvio: catálogos con enlace a FilmAffinity y añadir títulos a la biblioteca desde IMDb.",
+  "description": "Utilidades para tu cuenta de Nuvio: catálogos, biblioteca, historial con recomendaciones, añadir títulos y descargas de AllDebrid.",
   "lang": "es",
   "id": "./",
   "start_url": "./",
@@ -28,12 +28,22 @@
     }
   ],
   "share_target": {
-    "action": "./",
-    "method": "GET",
+    "action": "./share-target",
+    "method": "POST",
+    "enctype": "multipart/form-data",
     "params": {
       "title": "title",
       "text": "text",
-      "url": "url"
+      "url": "url",
+      "files": [
+        {
+          "name": "torrent",
+          "accept": [
+            "application/x-bittorrent",
+            ".torrent"
+          ]
+        }
+      ]
     }
   }
 }

@@ -172,6 +172,7 @@ App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Ti
 - **Catálogos**: los catálogos de la pantalla de inicio del perfil elegido, en el mismo orden y con los mismos nombres que en Nuvio. Al tocar un título se abre su ficha (en las series, con el número de temporadas y episodios y si está en emisión o finalizada) con la sección **Ver en** (ver más abajo) y **Añadir a la biblioteca** (del perfil activo). Se añade sin salir de la ficha, y al cerrarla se vuelve al mismo catálogo y posición.
 - **Biblioteca**: la biblioteca del perfil activo, en dos filas (Series y Películas). Al tocar un título se abre su ficha con **FilmAffinity** y **Quitar de la biblioteca**.
 - **Historial**: recomendaciones a partir de lo visto (**Series para ti** y **Películas para ti**) y lo que ha visto el perfil activo, según el historial que guarda Nuvio.
+- **Debrid**: tus descargas de AllDebrid (ver más abajo).
 - **Añadir**: añade a la biblioteca del perfil activo una película o serie a partir de su enlace de IMDb, TMDB, FilmAffinity, Trakt, Letterboxd o JustWatch (pegándolo o compartiéndolo), o buscándola por título.
 - **Ajustes** (engranaje de la cabecera, o tocando el indicador de perfil): sesión de Nuvio y perfil activo. No ocupa pestaña en el menú inferior.
 
@@ -213,6 +214,14 @@ App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Ti
 
 **Si te gustó esta… (en todas las fichas):** en las fichas de Catálogos, Biblioteca e Historial hay un botón que muestra, dentro de la misma ficha, las películas o series que recomienda TMDB para ese título (si TMDB no tiene recomendaciones, muestra las similares). Cada una abre su ficha, con un botón para volver a las recomendaciones y de ahí a la ficha original. Al cerrar se vuelve a la pantalla de debajo sin perder la posición.
 
+**Debrid (AllDebrid):**
+
+- **Conectar:** en Ajustes → **Conectar AllDebrid** (o desde la propia pestaña). La app muestra un código; se confirma en la web de AllDebrid y la conexión se completa sola. La clave se guarda **solo en el móvil** (nunca en el código ni en el repo). **Desconectar AllDebrid** la olvida en el móvil; la clave sigue existiendo en alldebrid.com/apikeys hasta que se borre allí.
+- **Magnets:** lista de los magnets de la cuenta con estado (en cola, descargando, listo, error), barra de progreso, velocidad y fuentes, y filtros Todos / Activos / Listos / Errores. Se actualiza cada 5 s si hay descargas en marcha (si no, cada 30 s). Al tocar un magnet: **Reintentar** (los que fallaron) y **Borrar** (con confirmación). Avisa cuando te acercas o llegas al límite de 30 magnets activos de AllDebrid.
+- **Subir:** pegar uno o varios magnets o hashes, o elegir un **.torrent**. También se puede compartir un magnet o un .torrent desde otra app con **Compartir → MiNuvio**: se abre Debrid con lo recibido y se sube al pulsar **Subir**. Al subir, dice al momento si ya estaba cacheado.
+- **Avisos:** la app guarda en el móvil un historial de los magnets de la cuenta (también los que crea Nuvio al elegir un stream no cacheado). Lo que termina (listo o con error) queda **pendiente** hasta pulsar **Visto**: aparece en la tarjeta **Terminados sin ver**, con un contador rojo en la pestaña. Con los avisos activados (Ajustes o la propia pestaña), al abrir la app se notifica lo pendiente y, con la app abierta, lo que termina en el momento; la notificación tiene un botón **Visto**. Lo que ya estaba cacheado al subirlo (listo en menos de un minuto) no se avisa, ni lo que ya había al conectar. Sin servidor: el aviso llega al abrir la app, no con la app cerrada.
+- **Prueba técnica:** la pantalla temporal **Prueba debrid (técnica)** de Ajustes sigue disponible hasta la siguiente entrega (¿Está cacheado?).
+
 **Añadir:**
 
 - La pantalla muestra los servicios admitidos con su logo (al pulsarlo se abre su web o app): **IMDb, TMDB, FilmAffinity, Trakt, Letterboxd y JustWatch**. Se pega el enlace de la ficha y se pulsa **Añadir**.
@@ -230,7 +239,7 @@ App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Ti
 - Todo corre en el móvil, sin servidor propio. GitHub Pages solo sirve los ficheros de `minuvio/`; nada más del repo se publica en esa dirección.
 - El título se guarda con la misma función y el mismo formato que la app de Nuvio (`sync_push_library_items`): ID de IMDb, tipo, nombre, póster, fondo, logo, sinopsis, año, nota y géneros.
 - Después de añadir, relee la biblioteca para confirmar que el título está. Si faltara algún título que estaba antes, lo vuelve a guardar y lo avisa.
-- Solo escribe en la biblioteca de Nuvio (añadir y quitar títulos), nunca en Trakt. Los catálogos, los addons y el historial solo se leen.
+- Solo escribe en la biblioteca de Nuvio (añadir y quitar títulos), nunca en Trakt. Los catálogos, los addons y el historial solo se leen. En AllDebrid solo sube, reintenta o borra magnets cuando se pulsa el botón correspondiente.
 - Lleva en el código la clave pública (`anon`) de Nuvio, la misma que usa su web, y una clave de TMDB de una cuenta dedicada a esta app. Ninguna de las dos da acceso a la cuenta sin login.
 
 **Navegación (botón atrás de Android):** las pestañas y las pantallas **Ver todas** tienen su propia dirección (`#/…`). Todo lo que se abre encima (la ficha, las recomendaciones, los avisos y confirmaciones dentro de la ficha, el buscador por título y la elección de perfil en Ajustes) crea su paso en el historial, así que el botón atrás lo cierra en orden: primero la confirmación, luego la ficha, luego vuelve a la lista. Al volver atrás a una pantalla se recupera la posición en la que estaba, y las filas de Catálogos no se vuelven a descargar mientras la app está abierta. Si la app se abre desde **Compartir**, detrás de Añadir queda Catálogos, para que atrás no la cierre.

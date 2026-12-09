@@ -126,6 +126,32 @@
   .profile-btn.current { border-color:var(--accent); }
   .profile-btn .dot { width:14px; height:14px; border-radius:50%; flex:none; }
 
+  /* ===== Debrid ===== */
+  textarea { width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:15px var(--font); resize:vertical; }
+  nav#tabs a .ic { position:relative; }
+  .tab-badge { position:absolute; top:-6px; right:-10px; min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:#d9534f; color:#fff; font-size:11px; font-weight:800; line-height:18px; text-align:center; }
+  .ad-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:18px 0 8px; }
+  .chips { display:flex; gap:6px; margin-bottom:10px; overflow-x:auto; scrollbar-width:none; }
+  .chip-f { flex:none; min-height:36px; padding:0 14px; border:0; border-radius:12px; background:var(--card); color:var(--muted); font:700 14px var(--font); }
+  .chip-f.on { background:var(--accent); color:var(--accent-ink); }
+  .ad-list { list-style:none; margin:0; padding:0; }
+  .ad-item { background:var(--card); border-radius:var(--r); padding:12px; margin-bottom:8px; cursor:pointer; }
+  .ad-top { display:flex; gap:8px; align-items:flex-start; }
+  .ad-top .t { font-weight:700; font-size:14px; word-break:break-word; }
+  .ad-item .muted { font-size:13px; margin-top:4px; }
+  .ad-actions { display:none; }
+  .ad-item.open .ad-actions { display:flex; }
+  .bar { height:6px; border-radius:3px; background:var(--bg); overflow:hidden; margin-top:8px; }
+  .bar span { display:block; height:100%; background:var(--accent); border-radius:3px; transition:width .4s; }
+  .ad-plist { list-style:none; margin:0; padding:0; }
+  .ad-plist li { display:flex; gap:10px; align-items:center; padding:8px 0; border-top:1px solid var(--line); }
+  .ad-plist li:first-child { border-top:0; }
+  .ad-plist .grow { flex:1; min-width:0; }
+  .ad-plist .t { font-weight:700; font-size:14px; word-break:break-word; }
+  .ad-pending { border:2px solid var(--accent); }
+  .ad-pin { font-size:34px; font-weight:800; letter-spacing:6px; text-align:center; margin:14px 0 4px; }
+  .msg.ad-up { display:block; margin:10px 0 0; }
+
   /* ===== Ficha (hoja inferior) ===== */
   #sheet { position:fixed; inset:0; z-index:20; background:rgba(0,0,0,.6); display:flex; align-items:flex-end; justify-content:center; }
   #sheet .panel { width:100%; max-width:720px; max-height:88vh; overflow:auto; overscroll-behavior:contain; background:var(--card); border-radius:20px 20px 0 0; padding:8px 16px calc(18px + env(safe-area-inset-bottom)); }
@@ -153,6 +179,7 @@
 </main>
 <nav id="tabs"></nav>
 <div id="sheet" class="hidden"></div>
+<script src="debrid.js"></script>
 <script src="app.js"></script>
 <script src="debrid-test.js"></script>
 </body>
