@@ -22,11 +22,39 @@
 // Las reglas de cada addon están en avClassify: si cambian su formato, se ajusta ahí.
 // ---------------------------------------------------------------------------
 
-const AV_TTL_OK = 12 * 3600e3;   // lo cacheado se vuelve a mirar a las 12 h
-const AV_TTL = 2 * 3600e3;       // lo demás, a las 2 h
+const AV_TTL_OK = 24 * 3600e3;   // lo cacheado se vuelve a mirar al día siguiente
+const AV_TTL = 8 * 3600e3;       // lo demás, a las 8 h (al cachear algo, su estado se borra al momento)
 const AV_MEMO = 10 * 60e3;       // streams completos (solo en memoria)
 const AV_ICON = { ok: '✅', wait: '⏳', none: '❌', err: '⚠️' };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// ---------- Límite de consultas de PeLis ----------
+// PeLis admite 60 títulos o episodios cada 10 minutos (contando también lo que pide
+// Nuvio); al pasarse, devuelve un stream falso "Demasiadas peticiones…" y bloquea un rato.
+// La app lleva la cuenta en el móvil: Biblioteca (en segundo plano) usa como mucho 25 y
+// la ficha hasta 45, para dejar margen a Nuvio.
+const AV_WINDOW = 10 * 60e3;
+const AV_LIMIT = { bg: 25, fg: 45 };
+const avLimited = a => a.kind === 'pelis';
+const avLogOf = a => ((store.get('avLog') || {})[a.name] || []).filter(t => Date.now() - t < AV_WINDOW);
+const avBlockOf = a => (store.get('avBlock') || {})[a.name] || 0;
+function avNoteAsk(a) {
+  if (!avLimited(a)) return;
+  const l = store.get('avLog') || {};
+  l[a.name] = [...avLogOf(a), Date.now()];
+  store.set('avLog', l);
+}
+function avCanAsk(a, bg) {
+  if (!avLimited(a)) return true;
+  if (avBlockOf(a) > Date.now()) return false;
+  return avLogOf(a).length < (bg ? AV_LIMIT.bg : AV_LIMIT.fg);
+}
+// Minutos hasta que vuelva a poder preguntarse.
+function avWaitMin(a) {
+  const until = Math.max(avBlockOf(a), avLogOf(a).length ? avLogOf(a)[0] + AV_WINDOW : 0);
+  return Math.max(1, Math.ceil((until - Date.now()) / 60e3));
+}
+const AV_RATE_RE = /demasiadas peticiones|too many requests|rate.?limit/i;
 
 // ---------- Addons del perfil que dan streams ----------
 let avAddonsCache = { profile: null, list: null };
@@ -81,37 +109,59 @@ const AV_QRANK = { '1080p': 0, '720p': 1, '2160p': 2, '576p': 3, '480p': 4, SD: 
 const avByBest = (a, b) => (b.seeds ?? -1) - (a.seeds ?? -1) || (AV_QRANK[a.q] ?? 6) - (AV_QRANK[b.q] ?? 6);
 
 // ---------- Consultar los streams de un título ----------
-async function avFetchStreams(type, sid) {
+// skipped: addons sin consultar (límite de PeLis); el resultado queda incompleto y no se guarda.
+async function avFetchStreams(type, sid, { bg = false } = {}) {
   const addons = (await avAddons()).filter(a => !a.types.length || a.types.includes(type));
   if (!addons.length) throw new Error('Ninguno de tus addons da streams.');
   let errors = 0;
+  const skipped = [];
   const all = await Promise.all(addons.map(async a => {
+    if (!avCanAsk(a, bg)) { skipped.push(a); return []; }
+    avNoteAsk(a);
     const ctl = new AbortController();
     const t = setTimeout(() => ctl.abort(), 20000);
     try {
       const r = await fetch(`${a.base}/stream/${type}/${encodeURIComponent(sid)}.json`, { signal: ctl.signal });
+      if (r.status === 429) throw Object.assign(new Error('429'), { rate: true });
       if (!r.ok) throw new Error(r.status);
       const j = await r.json();
-      return (j.streams || []).map(s => avClassify(s, a));
-    } catch { errors++; return []; } finally { clearTimeout(t); }
+      const raw = j.streams || [];
+      const rate = raw.find(s => AV_RATE_RE.test([s.name, s.title, s.description].join(' ')));
+      if (rate) throw Object.assign(new Error('rate'), { rate: true, text: [s => s.title, s => s.description].map(f => f(rate)).join(' ') });
+      return raw.map(s => avClassify(s, a));
+    } catch (e) {
+      if (e.rate) {
+        // Bloqueado por PeLis: no se le vuelve a preguntar hasta que pase el tiempo que diga (10 min si no lo dice).
+        const min = Number((String(e.text || '').match(/bloquead\w*\D{0,25}(\d+)\s*min/i) || [])[1]) || 10;
+        const b = store.get('avBlock') || {}; b[a.name] = Date.now() + min * 60e3; store.set('avBlock', b);
+        skipped.push(a);
+      } else errors++;
+      return [];
+    } finally { clearTimeout(t); }
   }));
   const streams = all.flat();
-  if (errors === addons.length) throw new Error('Tus addons no han respondido.');
-  return streams;
+  if (skipped.length === addons.length) throw Object.assign(new Error(avLimitText(skipped)), { limit: true });
+  if (errors + skipped.length === addons.length) throw new Error('Tus addons no han respondido.');
+  return { streams, skipped };
 }
+const avLimitText = skipped => skipped.map(a => `${a.name} en pausa: su límite es de 60 consultas cada 10 minutos (cuentan también las de Nuvio). Vuelve a comprobar en ${avWaitMin(a)} min.`).join(' ');
 function avSummarize(streams) {
   const es = streams.filter(s => s.es);
   const c = es.filter(s => s.cached).length;
   return { st: c ? 'ok' : es.length ? 'wait' : 'none', n: es.length, c, o: streams.length - es.length, oc: streams.filter(s => !s.es && s.cached).length, t: Date.now() };
 }
-const avStore = () => store.get('adAvail') || {};
+const AV_KEY = 'adAvail2'; // (la 1 guardó como "sin cachear" los avisos de límite de PeLis)
+const avStore = () => store.get(AV_KEY) || {};
 const avFresh = sum => sum && Date.now() - sum.t < (sum.st === 'ok' ? AV_TTL_OK : AV_TTL);
-function avSave(key, sum) { const c = avStore(); delete c[key]; c[key] = sum; store.set('adAvail', c); saveStoreSoon('adAvail', 3000); }
-function avForget(key) { const c = avStore(); if (c[key]) { delete c[key]; store.set('adAvail', c); } }
+function avSave(key, sum) { const c = avStore(); delete c[key]; c[key] = sum; store.set(AV_KEY, c); saveStoreSoon(AV_KEY, 3000); }
+function avForget(key) { const c = avStore(); if (c[key]) { delete c[key]; store.set(AV_KEY, c); } }
+try { if (store.get('adAvail')) store.set('adAvail', null); } catch {}
 
 const avMemo = new Map(); // sid → { t, streams }
 // Estado de un título o episodio. needStreams: también la lista (para la ficha).
-async function avGet(type, sid, { fresh = false, needStreams = false } = {}) {
+// Si algún addon no se ha podido consultar (límite), el resultado es parcial: se muestra con
+// un aviso pero no se guarda.
+async function avGet(type, sid, { fresh = false, needStreams = false, bg = false } = {}) {
   const key = `${type}|${sid}`;
   if (!fresh) {
     const m = avMemo.get(key);
@@ -119,11 +169,21 @@ async function avGet(type, sid, { fresh = false, needStreams = false } = {}) {
     const s = avStore()[key];
     if (!needStreams && avFresh(s)) return { sum: s };
   }
-  const streams = await avFetchStreams(type, sid);
-  avMemo.set(key, { t: Date.now(), streams });
+  const { streams, skipped } = await avFetchStreams(type, sid, { bg });
   const sum = avSummarize(streams);
+  if (skipped.length) return { sum, streams, partial: avLimitText(skipped) };
+  avMemo.set(key, { t: Date.now(), streams });
   avSave(key, sum);
   return { sum, streams };
+}
+// Biblioteca: espera a que haya hueco en el límite (sigue solo mientras se está en Biblioteca).
+async function avWaitBudget() {
+  for (;;) {
+    if (activeSection !== 'biblioteca' || !adKey()) throw new Error('stop');
+    const lim = (await avAddons()).filter(avLimited);
+    if (lim.every(a => avCanAsk(a, true))) return;
+    await sleep(30000);
+  }
 }
 
 // ---------- Series: qué temporada mirar ----------
@@ -172,21 +232,24 @@ async function avSeriesPlan(imdb, season) {
   return { seasons, s, eps, picked: season == null };
 }
 // Comprueba los episodios emitidos de la temporada (de 3 en 3); onEp(ep, res) por cada uno.
-async function avSeasonCheck(imdb, plan, { fresh = false, onEp } = {}) {
+async function avSeasonCheck(imdb, plan, { fresh = false, onEp, bg = false } = {}) {
   const todo = plan.eps.filter(x => x.aired);
   const out = { ok: 0, wait: 0, none: 0, err: 0, aired: todo.length, total: plan.eps.length, s: plan.s };
-  let i = 0;
+  let i = 0, partial = null;
   const worker = async () => {
     while (i < todo.length) {
+      if (bg) await avWaitBudget();
       const ep = todo[i++];
       let res;
-      try { res = await avGet('series', `${imdb}:${plan.s}:${ep.e}`, { fresh }); } catch (e) { res = { sum: { st: 'err' }, error: e.message }; }
+      try { res = await avGet('series', `${imdb}:${plan.s}:${ep.e}`, { fresh, bg }); } catch (e) { res = { sum: { st: 'err' }, error: e.message }; if (e.limit) partial = e.message; }
+      if (res.partial) partial = res.partial;
       out[res.sum.st]++;
       onEp?.(ep, res);
     }
   };
-  await Promise.all([worker(), worker(), worker()]);
-  if (out.err < out.aired) avSave(`S|${imdb}`, { st: out.ok === out.aired && out.aired ? 'ok' : out.ok || out.wait ? 'wait' : 'none', ...out, t: Date.now() });
+  await Promise.all(bg ? [worker()] : [worker(), worker()]);
+  out.partial = partial;
+  if (!partial && out.err < out.aired) avSave(`S|${imdb}`, { st: out.ok === out.aired && out.aired ? 'ok' : out.ok || out.wait ? 'wait' : 'none', ...out, t: Date.now() });
   return out;
 }
 
@@ -211,7 +274,7 @@ const avQueue = [];
 const avQueued = new Set();
 let avWorkers = 0;
 async function avRunQueue() {
-  if (avWorkers >= 2) return;
+  if (avWorkers >= 1) return;
   avWorkers++;
   try {
     while (avQueue.length) {
@@ -219,10 +282,10 @@ async function avRunQueue() {
       if (activeSection !== 'biblioteca' || !adKey()) { avQueue.length = 0; avQueued.clear(); break; }
       try {
         let sum;
-        if (type === 'movie') sum = (await avGet('movie', id)).sum;
-        else { const plan = await avSeriesPlan(id); sum = plan ? await avSeasonCheck(id, plan) : null; }
+        if (type === 'movie') { await avWaitBudget(); const r = await avGet('movie', id, { bg: true }); sum = r.partial ? null : r.sum; }
+        else { const plan = await avSeriesPlan(id); sum = plan ? await avSeasonCheck(id, plan, { bg: true }) : null; if (sum?.partial) sum = null; }
         if (sum) avPaint(id, type, sum.aired != null ? { ...sum, st: sum.ok === sum.aired && sum.aired ? 'ok' : sum.ok || sum.wait ? 'wait' : 'none' } : sum);
-      } catch { /* sin respuesta: se reintenta al volver a la pantalla */ }
+      } catch (e) { if (e.message === 'stop') { avQueue.length = 0; avQueued.clear(); break; } /* sin respuesta: se reintenta al volver */ }
       avQueued.delete(id);
     }
   } finally { avWorkers--; }
@@ -243,7 +306,7 @@ function avWatchPosters() {
       if (avFresh(avStore()[type === 'movie' ? `movie|${m.id}` : `S|${m.id}`])) continue;
       avQueued.add(m.id);
       avQueue.push({ id: m.id, type });
-      avRunQueue(); avRunQueue();
+      avRunQueue();
     }
   }, { rootMargin: '200px' });
   $view.querySelectorAll('.poster[data-i]').forEach(p => {
@@ -303,7 +366,7 @@ async function avMovieBox($box, imdb, fresh = false) {
   catch (e) { if ($box.isConnected) $box.querySelector('.av-note').textContent = `⚠️ ${e.message}`; return; }
   if (!$box.isConnected) return;
   const ctx = {};
-  $box.innerHTML = `${avHead()}<p class="av-sum">${esc(avSumText(res.sum, 'Película'))}</p>${avStreamList(res.streams, ctx)}${avOtherText(res.sum)}`;
+  $box.innerHTML = `${avHead()}${res.partial ? `<p class="msg info ad-up">⚠️ ${esc(res.partial)}</p>` : ''}<p class="av-sum">${esc(avSumText(res.sum, 'Película'))}</p>${avStreamList(res.streams, ctx)}${avOtherText(res.sum)}`;
   $box.querySelector('[data-av="re"]').onclick = () => avMovieBox($box, imdb, true);
   avBindCache($box, ctx, `movie|${imdb}`);
 }
@@ -335,11 +398,12 @@ async function avSeriesBox($box, imdb, season, fresh = false) {
     if (!$li) return;
     const s = res.sum;
     $li.querySelector('.av-st').textContent = AV_ICON[s.st];
-    $li.querySelector('.av-epinfo').textContent = s.st === 'ok' ? `Cacheado · ${s.c} en castellano` : s.st === 'wait' ? `${s.n} en castellano, sin cachear` : s.st === 'none' ? 'Sin streams en castellano' : (res.error || 'Sin respuesta');
+    $li.querySelector('.av-epinfo').textContent = (s.st === 'ok' ? `Cacheado · ${s.c} en castellano` : s.st === 'wait' ? `${s.n} en castellano, sin cachear` : s.st === 'none' ? 'Sin streams en castellano' : (res.error ? 'Sin consultar (límite del addon)' : 'Sin respuesta')) + (res.partial && s.st !== 'ok' ? ' · sin PeLis (límite)' : '');
     $li.querySelector('.av-act').innerHTML = s.st === 'wait' ? '<button class="btn btn-secondary btn-sm" data-epc="1">Cachear</button>' : '';
   };
   const out = await avSeasonCheck(imdb, plan, { fresh, onEp: drawEp });
   if (!$box.isConnected) return;
+  if (out.partial) avOut($box, `⚠️ ${out.partial}`, 'info');
   document.getElementById('avSum').textContent = out.aired ? `Temporada ${plan.s}: ${out.ok}/${out.aired} cacheados${out.aired < out.total ? ` (${out.total - out.aired} sin emitir)` : ''}` : `Temporada ${plan.s}: aún sin emitir`;
   const missing = plan.eps.filter(x => results[x.e]?.sum.st === 'wait');
   const $all = document.getElementById('avAll');
