@@ -47,16 +47,28 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const AV_WINDOW = 10 * 60e3;
 const AV_LIMIT = { bg: 25, fg: 45 };
 const avLimited = a => a.kind === 'pelis';
-const avLogOf = a => ((store.get('avLog') || {})[a.name] || []).filter(t => Date.now() - t < AV_WINDOW);
-const avBlockOf = a => (store.get('avBlock') || {})[a.name] || 0;
+// Por dirección del addon (no por nombre): con dos instancias de PeLis (una activa y otra de
+// reserva), el bloqueo de una no afecta a la otra.
+const avLogOf = a => ((store.get('avLog') || {})[a.base] || []).filter(t => Date.now() - t < AV_WINDOW);
+const avBlockOf = a => (store.get('avBlock') || {})[a.base] || 0;
+// Cuentas antiguas guardadas por nombre del addon: fuera (una vez, cuando ya existe store).
+let avCleaned = false;
+function avCleanOld() {
+  if (avCleaned) return; avCleaned = true;
+  for (const k of ['avLog', 'avBlock']) {
+    const o = store.get(k);
+    if (o && Object.keys(o).some(x => !/^https?:/.test(x))) store.set(k, Object.fromEntries(Object.entries(o).filter(([x]) => /^https?:/.test(x))));
+  }
+}
 function avNoteAsk(a) {
   if (!avLimited(a)) return;
   const l = store.get('avLog') || {};
-  l[a.name] = [...avLogOf(a), Date.now()];
+  l[a.base] = [...avLogOf(a), Date.now()];
   store.set('avLog', l);
 }
 function avCanAsk(a, bg) {
   if (!avLimited(a)) return true;
+  avCleanOld();
   if (avBlockOf(a) > Date.now()) return false;
   return avLogOf(a).length < (bg ? AV_LIMIT.bg : AV_LIMIT.fg);
 }
@@ -143,8 +155,9 @@ async function avFetchStreams(type, sid, { bg = false } = {}) {
     } catch (e) {
       if (e.rate) {
         // Bloqueado por PeLis: no se le vuelve a preguntar hasta que pase el tiempo que diga (10 min si no lo dice).
-        const min = Number((String(e.text || '').match(/bloquead\w*\D{0,25}(\d+)\s*min/i) || [])[1]) || 10;
-        const b = store.get('avBlock') || {}; b[a.name] = Date.now() + min * 60e3; store.set('avBlock', b);
+        const m = String(e.text || '').match(/bloquead\w*\D{0,25}(\d+)\s*(min|h)/i);
+        const min = m ? Number(m[1]) * (/^h/i.test(m[2]) ? 60 : 1) : 10;
+        const b = store.get('avBlock') || {}; b[a.base] = Date.now() + min * 60e3; store.set('avBlock', b);
         skipped.push(a);
       } else errors++;
       return [];
@@ -155,7 +168,8 @@ async function avFetchStreams(type, sid, { bg = false } = {}) {
   if (errors + skipped.length === addons.length) throw new Error('Tus addons no han respondido.');
   return { streams, skipped };
 }
-const avLimitText = skipped => skipped.map(a => `${a.name} en pausa: su límite es de 60 consultas cada 10 minutos (cuentan también las de Nuvio). Vuelve a comprobar en ${avWaitMin(a)} min.`).join(' ');
+const avMinText = m => (m < 90 ? `${m} min` : `${Math.round(m / 60)} h`);
+const avLimitText = skipped => skipped.map(a => `${a.name} en pausa: ha recibido demasiadas consultas (cuentan también las de Nuvio). Vuelve a comprobar en ${avMinText(avWaitMin(a))}.`).join(' ');
 function avSummarize(streams) {
   const es = streams.filter(s => s.es);
   const c = es.filter(s => s.cached).length;
@@ -210,7 +224,9 @@ function avLinkMagnet(id, key, seriesKey) {
   store.set('debridHist', h);
 }
 function avForget(key) { const c = avStore(); if (c[key]) { delete c[key]; store.set(AV_KEY, c); } }
-try { if (store.get('adAvail')) store.set('adAvail', null); } catch {}
+try {
+  if (store.get('adAvail')) store.set('adAvail', null);
+} catch {}
 
 const avMemo = new Map(); // sid → { t, streams }
 // Estado de un título o episodio. needStreams: también la lista (para la ficha).
