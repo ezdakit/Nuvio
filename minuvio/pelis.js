@@ -221,8 +221,9 @@ async function viewPelisContribute(m) {
       <ul class="pelis-fields">${rows.map(([k, v, copy]) => `
         <li><span class="muted">${k}</span><b>${esc(v)}</b>${copy ? `<button class="btn btn-secondary btn-sm" data-copy="${esc(copy)}">Copiar</button>` : ''}</li>`).join('')}</ul>
       <p class="notice" style="margin:10px 0">Comprueba que el audio es <b>castellano de España</b> (no latino) antes de aportarlo: el nombre del archivo no siempre lo dice bien.</p>
-      <p class="muted" style="margin:0 0 8px">Se copia el magnet y se abre PeLis. Allí: elige ${type === 'movie' ? '«Película»' : '«Serie»'}, pega el magnet, copia aquí el enlace de TMDB y pégalo, revisa calidad y audio, pasa la verificación y pulsa <b>Enviar enlace</b>.</p>
-      <button class="btn btn-primary block" id="pgo" ${magnet ? '' : 'disabled'}>Copiar magnet y abrir PeLis</button>`;
+      <p class="muted" style="margin:0 0 8px">Se copian el magnet y el enlace de TMDB (por este orden, para que en el historial del portapapeles del teclado salga arriba lo primero que pide el formulario) y se abre PeLis. Allí: elige ${type === 'movie' ? '«Película»' : '«Serie»'}, pega el enlace de TMDB y el magnet desde el portapapeles del teclado${type === 'movie' ? '' : ', pon temporada y episodio'}, revisa calidad y audio, pasa la verificación y pulsa <b>Enviar enlace</b>.</p>
+      <button class="btn btn-primary block" id="pgo" ${magnet && pick ? '' : 'disabled'}>Copiar los datos y abrir PeLis</button>
+      <p class="muted" style="margin:8px 0 0">Con Gboard: activa su portapapeles (icono 📋 del teclado) para tener los dos a mano sin volver aquí.</p>`;
     $d.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
       const ok = await copyText(b.dataset.copy);
       showMsg(ok ? 'Copiado.' : 'No se ha podido copiar.', ok ? 'ok' : 'err');
@@ -230,9 +231,18 @@ async function viewPelisContribute(m) {
     document.getElementById('pgo').onclick = async () => {
       const base = await pelisBase();
       if (!base) return showMsg('No tienes el addon PeLis en este perfil.');
-      await copyText(magnet);
+      // Orden inverso al del formulario (TMDB y luego el magnet): lo último copiado sale el primero
+      // en el historial del portapapeles. Con una pausa entre copias para que el teclado registre cada una.
+      const $go = document.getElementById('pgo');
+      $go.disabled = true; $go.textContent = 'Copiando…';
+      const ok1 = await copyText(magnet);
+      await sleep(900);
+      const ok2 = await copyText(tmdbUrl(type, pick.id));
+      await sleep(300);
+      $go.disabled = false; $go.textContent = 'Copiar los datos y abrir PeLis';
+      if (!ok1 || !ok2) return showMsg('No se ha podido copiar: usa los botones «Copiar» de cada dato.');
       window.open(`${base}/upload`, '_blank', 'noopener');
-      showMsg('Magnet copiado. Vuelve aquí para copiar el enlace de TMDB.', 'ok');
+      showMsg('Copiados el magnet y el enlace de TMDB.', 'ok');
     };
   };
   let seq = 0;
