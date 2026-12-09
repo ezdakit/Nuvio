@@ -171,7 +171,7 @@ App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Ti
 
 - **Catálogos**: los catálogos de la pantalla de inicio del perfil elegido, en el mismo orden y con los mismos nombres que en Nuvio. Al tocar un título se abre su ficha (en las series, con el número de temporadas y episodios y si está en emisión o finalizada) con la sección **Ver en** (ver más abajo) y **Añadir a la biblioteca** (del perfil activo). Se añade sin salir de la ficha, y al cerrarla se vuelve al mismo catálogo y posición.
 - **Biblioteca**: la biblioteca del perfil activo, en dos filas (Series y Películas). Al tocar un título se abre su ficha con **FilmAffinity** y **Quitar de la biblioteca**.
-- **Historial**: recomendaciones a partir de lo visto (**Recomendado para ti**) y lo que ha visto el perfil activo, según el historial que guarda Nuvio.
+- **Historial**: recomendaciones a partir de lo visto (**Series para ti** y **Películas para ti**) y lo que ha visto el perfil activo, según el historial que guarda Nuvio.
 - **Añadir**: añade a la biblioteca del perfil activo una película o serie a partir de su enlace de IMDb, TMDB, FilmAffinity, Trakt, Letterboxd o JustWatch (pegándolo o compartiéndolo), o buscándola por título.
 - **Ajustes** (engranaje de la cabecera, o tocando el indicador de perfil): sesión de Nuvio y perfil activo. No ocupa pestaña en el menú inferior.
 
@@ -204,7 +204,7 @@ App web instalable (PWA) para Android con utilidades para la cuenta de Nuvio. Ti
 
 **Historial:**
 
-- Arriba, **Recomendado para ti** (con **Ver todas ›**): recomendaciones de TMDB combinadas a partir de los 15 títulos vistos más recientes. Cada título suma puntos por aparecer en las recomendaciones de varios de ellos y por salir arriba en cada lista; pesa más lo visto hace menos y las series de las que se han visto más episodios. Se quita lo que ya se ha visto. La ficha indica el motivo («Porque viste «X» y «Y»…»). No se filtra por plataformas.
+- Arriba, dos filas, **Series para ti** y **Películas para ti** (hasta 40 de cada; **Ver todas ›** si hay más de 20): recomendaciones de TMDB combinadas a partir de los 15 títulos vistos más recientes. Cada título suma puntos por aparecer en las recomendaciones de varios de ellos y por salir arriba en cada lista; pesa más lo visto hace menos y las series de las que se han visto más episodios. Se quita lo que ya se ha visto. La ficha indica el motivo («Porque viste «X» y «Y»…»). No se filtra por plataformas.
 
 - Lo visto por el perfil activo según Nuvio (`sync_pull_watched_items`), lo más reciente primero y agrupado por fechas (Hoy, Ayer, Esta semana, y luego por meses). Muestra 40 títulos y **Cargar más**.
 - Una entrada por título: las películas con la fecha en que se vieron, y las series con los episodios vistos y el último (por ejemplo, «8 episodios · último T1·E08»).

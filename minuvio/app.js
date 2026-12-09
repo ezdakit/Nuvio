@@ -149,7 +149,8 @@ function route() {
   setSection(s.id);
   if (s.id === 'catalogos' && arg !== undefined) return viewCatalog(decodeURIComponent(arg));
   if (s.id === 'biblioteca' && arg) return viewLibraryAll(arg === 'peliculas' ? 'movie' : 'series');
-  if (s.id === 'historial' && arg === 'recomendaciones') return viewRecsAll();
+  if (s.id === 'historial' && arg === 'series') return viewRecsAll('series');
+  if (s.id === 'historial' && arg === 'peliculas') return viewRecsAll('movie');
   s.view();
 }
 window.addEventListener('hashchange', route);
@@ -666,10 +667,11 @@ async function viewHistory() {
   historyState = { groups, shown: 0, metas: [] };
   metasOnScreen = [];
   render(`
-    <section class="row" id="recsRow">
-      <h3 class="row-title">Recomendado para ti <span class="muted count"></span> <a class="see-all hidden" href="#/historial/recomendaciones">Ver todas ›</a></h3>
+    ${REC_ROWS.map(r => `
+    <section class="row recs-row" data-type="${r.type}">
+      <h3 class="row-title">${r.title} <span class="muted count"></span> <a class="see-all hidden" href="#/historial/${r.slug}">Ver todas ›</a></h3>
       <div class="strip"><div class="spinner small"></div></div>
-    </section>
+    </section>`).join('')}
     <h3 class="row-title">Visto <span class="muted">· ${groups.length} títulos</span></h3>
     <div id="hist"></div><div id="histMore"></div>`);
   fillRecsRow(profile, groups);
@@ -763,7 +765,7 @@ async function computeRecs(groups) {
       score.set(key, e);
     });
   }));
-  return [...score.values()].sort((a, b) => b.pts - a.pts).slice(0, 40).map(e => {
+  return [...score.values()].sort((a, b) => b.pts - a.pts).slice(0, 120).map(e => {
     const names = [...e.from.entries()].sort((a, b) => b[1] - a[1]).map(([n]) => n);
     const extra = names.length > 2 ? ` y ${names.length - 2} más` : '';
     return { ...e.meta, reason: `Porque viste ${names.slice(0, 2).map(n => `«${n}»`).join(' y ')}${extra}` };
@@ -774,27 +776,37 @@ async function getRecs(profile, groups) {
   if (recsCache.key !== key) recsCache = { key, list: await computeRecs(groups) };
   return recsCache.list;
 }
+// Recomendaciones separadas en series y películas (hasta 40 de cada).
+const REC_ROWS = [
+  { type: 'series', title: 'Series para ti', slug: 'series' },
+  { type: 'movie', title: 'Películas para ti', slug: 'peliculas' },
+];
+const recsOfType = (list, type) => list.filter(m => (m.type === 'movie') === (type === 'movie')).slice(0, 40);
 async function fillRecsRow(profile, groups) {
-  const $row = document.getElementById('recsRow');
   let list;
   try { list = await getRecs(profile, groups); } catch (e) { list = null; }
-  if (!$row?.isConnected) return;
-  const $strip = $row.querySelector('.strip');
-  if (!list) { $strip.innerHTML = '<p class="muted">No se han podido cargar las recomendaciones.</p>'; return; }
-  if (!list.length) { $strip.innerHTML = '<p class="muted">Aún no hay recomendaciones para lo que has visto.</p>'; return; }
-  $row.querySelector('.count').textContent = `· ${list.length}`;
-  $row.querySelector('.see-all').classList.remove('hidden');
-  $strip.innerHTML = list.slice(0, 20).map(m => posterHtml(m, metasOnScreen.push(m) - 1)).join('');
+  for (const r of REC_ROWS) {
+    const $row = $view.querySelector(`.recs-row[data-type="${r.type}"]`);
+    if (!$row?.isConnected) return;
+    const $strip = $row.querySelector('.strip');
+    if (!list) { $strip.innerHTML = '<p class="muted">No se han podido cargar las recomendaciones.</p>'; continue; }
+    const items = recsOfType(list, r.type);
+    if (!items.length) { $strip.innerHTML = `<p class="muted">Aún no hay ${r.type === 'movie' ? 'películas' : 'series'} recomendadas para lo que has visto.</p>`; continue; }
+    $row.querySelector('.count').textContent = `· ${items.length}`;
+    $row.querySelector('.see-all').classList.toggle('hidden', items.length <= 20);
+    $strip.innerHTML = items.slice(0, 20).map(m => posterHtml(m, metasOnScreen.push(m) - 1)).join('');
+  }
 }
-async function viewRecsAll() {
+async function viewRecsAll(type) {
   const profile = activeProfile();
+  const row = REC_ROWS.find(r => r.type === type);
   loading('Buscando recomendaciones…');
   let list;
-  try { list = await getRecs(profile, historyGroups(await pullHistory(profile))); } catch (e) { return onError(e); }
+  try { list = recsOfType(await getRecs(profile, historyGroups(await pullHistory(profile))), type); } catch (e) { return onError(e); }
   metasOnScreen = [];
   render(`
     <button class="btn btn-secondary btn-sm back" id="back">‹ Historial</button>
-    <h2 class="title">Recomendado para ti <span class="muted count">· ${list.length}</span></h2>
+    <h2 class="title">${row.title} <span class="muted count">· ${list.length}</span></h2>
     <p class="muted" style="margin:-6px 0 12px">Según lo último que has visto en ${esc(profileName(profile))} (recomendaciones de TMDB).</p>
     <div class="grid" id="grid">${list.map(m => posterHtml(m, metasOnScreen.push(m) - 1)).join('')}</div>`);
   document.getElementById('back').onclick = () => goBackTo('#/historial');
