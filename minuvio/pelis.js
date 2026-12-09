@@ -43,17 +43,9 @@ async function pelisCheckFollowed({ force = false } = {}) {
   pelisChecking = true;
   store.set('pelisLastCheck', Date.now());
   try {
-    const base = await pelisBase();
-    if (!base) return;
+    if (!(await pelisBase())) return;
     // Lo recién añadido a PeLis (IDs de TMDB): si aparece algo seguido, se comprueba ya.
-    const added = new Set();
-    for (const [t, id] of [['movie', 'added-movies'], ['series', 'added-series']]) {
-      if (!list.some(f => (f.type === 'movie') === (t === 'movie'))) continue;
-      try {
-        const j = await (await fetch(`${base}/catalog/${t}/${id}.json`)).json();
-        for (const m of j.metas || []) added.add(String(m.id).replace(/^tmdb:/, ''));
-      } catch {}
-    }
+    const added = await pelisAdded();
     const found = [];
     for (const f of list) {
       // Lo que está en "añadidas", o cada 12 h aunque no esté (puede haber entrado antes).

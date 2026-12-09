@@ -22,8 +22,15 @@
 // Las reglas de cada addon están en avClassify: si cambian su formato, se ajusta ahí.
 // ---------------------------------------------------------------------------
 
-const AV_TTL_OK = 24 * 3600e3;   // lo cacheado se vuelve a mirar al día siguiente
-const AV_TTL = 8 * 3600e3;       // lo demás, a las 8 h (al cachear algo, su estado se borra al momento)
+// Cuándo se vuelve a consultar (para gastar lo mínimo del límite de PeLis):
+// · Cacheado: nunca, salvo con "Volver a comprobar".
+// · Lo demás: cada vez más espaciado mientras no cambie (horas), y al momento si
+//   PeLis lo añade (catálogos "Últimas añadidas") o si termina el cacheo que se
+//   lanzó con "Cachear" (entonces pasa a cacheado sin preguntar a nadie).
+// · Resumen de temporada: se rehace a las 12 h, pero solo pregunta por los
+//   episodios que lo necesiten (p. ej. uno recién emitido).
+const AV_NEXT = { wait: [12, 24, 48, 96], none: [72, 168], err: [1] };
+const AV_SEASON_TTL = 12 * 3600e3;
 const AV_MEMO = 10 * 60e3;       // streams completos (solo en memoria)
 const AV_ICON = { ok: '✅', wait: '⏳', none: '❌', err: '⚠️' };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -152,8 +159,69 @@ function avSummarize(streams) {
 }
 const AV_KEY = 'adAvail2'; // (la 1 guardó como "sin cachear" los avisos de límite de PeLis)
 const avStore = () => store.get(AV_KEY) || {};
-const avFresh = sum => sum && Date.now() - sum.t < (sum.st === 'ok' ? AV_TTL_OK : AV_TTL);
-function avSave(key, sum) { const c = avStore(); delete c[key]; c[key] = sum; store.set(AV_KEY, c); saveStoreSoon(AV_KEY, 3000); }
+function avFresh(sum) {
+  if (!sum) return false;
+  if (sum.aired != null) return Date.now() - sum.t < AV_SEASON_TTL; // resumen de una temporada
+  if (sum.st === 'ok') return true;
+  const steps = AV_NEXT[sum.st] || [2];
+  return Date.now() - sum.t < steps[Math.min(sum.k || 0, steps.length - 1)] * 3600e3;
+}
+// k: cuántas veces seguidas ha salido lo mismo (alarga la espera). tm: ID de TMDB (para "Últimas añadidas").
+function avSave(key, sum, extra = {}) {
+  const c = avStore(); const prev = c[key];
+  delete c[key];
+  c[key] = { ...sum, k: prev && prev.st === sum.st ? (prev.k || 0) + 1 : 0, tm: extra.tm ?? prev?.tm };
+  store.set(AV_KEY, c); saveStoreSoon(AV_KEY, 6000);
+}
+function avSetTm(key, tm) { const c = avStore(); if (c[key] && tm && c[key].tm !== tm) { c[key].tm = tm; store.set(AV_KEY, c); } }
+// Cacheado sin preguntar: al terminar en AllDebrid lo que se lanzó con "Cachear".
+function avMarkOk(key) {
+  const c = avStore();
+  c[key] = { ...(c[key] || { n: 1, o: 0, oc: 0 }), st: 'ok', c: Math.max(1, c[key]?.c || 0), t: Date.now(), k: 0 };
+  store.set(AV_KEY, c); avMemo.delete(key);
+}
+// Se llama desde el historial de Debrid cuando un magnet pasa a listo.
+function avOnMagnetReady(e) {
+  if (!e.av) return;
+  if (e.av[0]) avMarkOk(e.av[0]);
+  if (e.av[1]) avForget(e.av[1]);
+}
+function avLinkMagnet(id, key, seriesKey) {
+  if (!id) return;
+  const h = adHist(); const e = h[String(id)];
+  if (!e) return;
+  e.av = [key, seriesKey || null];
+  store.set('debridHist', h);
+}
+// Lo que PeLis ha añadido hace poco: vuelve a mirarse lo que no estaba (cada 2 h como mucho).
+let avAddedMemo = { t: 0, ids: null };
+async function pelisAdded() {
+  if (avAddedMemo.ids && Date.now() - avAddedMemo.t < 30 * 60e3) return avAddedMemo.ids;
+  const base = await pelisBase();
+  if (!base) return new Set();
+  const ids = new Set();
+  for (const [t, id] of [['movie', 'added-movies'], ['series', 'added-series']]) {
+    try { for (const m of (await (await fetch(`${base}/catalog/${t}/${id}.json`)).json()).metas || []) ids.add(String(m.id).replace(/^tmdb:/, '')); } catch {}
+  }
+  avAddedMemo = { t: Date.now(), ids };
+  return ids;
+}
+async function avApplyAdded() {
+  if (Date.now() - (store.get('avAddedAt') || 0) < 2 * 3600e3) return;
+  store.set('avAddedAt', Date.now());
+  const ids = await pelisAdded().catch(() => null);
+  if (!ids?.size) return;
+  const c = avStore(); let n = 0;
+  for (const [k, v] of Object.entries(c)) {
+    if (!v.tm || !ids.has(String(v.tm))) continue;
+    if (k.startsWith('S|')) {
+      const imdb = k.slice(2);
+      v.t = 0; n++;
+      for (const [k2, v2] of Object.entries(c)) if (k2.startsWith(`series|${imdb}:`) && v2.st !== 'ok') { v2.t = 0; v2.k = 0; }
+    } else if (v.st !== 'ok') { v.t = 0; v.k = 0; n++; }
+  }
+  if (n) store.set(AV_KEY, c);
+}
 function avForget(key) { const c = avStore(); if (c[key]) { delete c[key]; store.set(AV_KEY, c); } }
 try { if (store.get('adAvail')) store.set('adAvail', null); } catch {}
 
@@ -238,7 +306,7 @@ async function avSeriesPlan(imdb, season) {
   let eps = (sd.episodes || []).filter(e => e.episode_number > 0).map(e => ({
     e: e.episode_number, name: e.name || '', aired: !!e.air_date && e.air_date <= today, seen: !!g?.eps.has(`${s}x${e.episode_number}`) }));
   if (!eps.length) { const c = seasons.find(x => x.n === s)?.count || 0; eps = Array.from({ length: c }, (_, i) => ({ e: i + 1, name: '', aired: true, seen: false })); }
-  return { seasons, s, eps, picked: season == null };
+  return { seasons, s, eps, picked: season == null, tm: ref.id };
 }
 // Comprueba los episodios emitidos de la temporada (de 3 en 3); onEp(ep, res) por cada uno.
 async function avSeasonCheck(imdb, plan, { fresh = false, onEp, bg = false } = {}) {
@@ -258,7 +326,7 @@ async function avSeasonCheck(imdb, plan, { fresh = false, onEp, bg = false } = {
   };
   await Promise.all(bg ? [worker()] : [worker(), worker()]);
   out.partial = partial;
-  if (!partial && out.err < out.aired) avSave(`S|${imdb}`, { st: out.ok === out.aired && out.aired ? 'ok' : out.ok || out.wait ? 'wait' : 'none', ...out, t: Date.now() });
+  if (!partial && out.err < out.aired) avSave(`S|${imdb}`, { st: out.ok === out.aired && out.aired ? 'ok' : out.ok || out.wait ? 'wait' : 'none', ...out, t: Date.now() }, { tm: plan.tm });
   return out;
 }
 
@@ -292,7 +360,11 @@ async function avRunQueue() {
       avStatus(`Comprobando si está cacheado… quedan ${avQueue.length + 1}`);
       try {
         let sum;
-        if (type === 'movie') { await avWaitBudget(); const r = await avGet('movie', id, { bg: true }); sum = r.partial ? null : r.sum; }
+        if (type === 'movie') {
+          await avWaitBudget();
+          const r = await avGet('movie', id, { bg: true }); sum = r.partial ? null : r.sum;
+          refFromImdb(id).then(ref => avSetTm(`movie|${id}`, ref?.id)).catch(() => {});
+        }
         else { const plan = await avSeriesPlan(id); sum = plan ? await avSeasonCheck(id, plan, { bg: true }) : null; if (sum?.partial) sum = null; }
         if (sum) avPaint(id, type, sum.aired != null ? { ...sum, st: sum.ok === sum.aired && sum.aired ? 'ok' : sum.ok || sum.wait ? 'wait' : 'none' } : sum);
       } catch (e) { if (e.message === 'stop') { avQueue.length = 0; avQueued.clear(); break; } /* sin respuesta: se reintenta al volver */ }
@@ -307,6 +379,7 @@ function avWatchPosters() {
   avObserver?.disconnect();
   if (!adKey()) return;
   $view.insertAdjacentHTML('afterbegin', '<p class="muted av-status hidden" id="avStatus"></p>');
+  avApplyAdded().catch(() => {});
   if (avWorkers) avStatus(`Comprobando si está cacheado…`);
   avObserver = new IntersectionObserver(entries => {
     for (const en of entries) {
@@ -371,12 +444,20 @@ function avStreamList(streams, ctx) {
     <div class="av-out"></div>`;
 }
 
-async function avMovieBox($box, imdb, fresh = false) {
-  $box.innerHTML = `${avHead()}<p class="muted av-note"><span class="spinner small inline"></span> Consultando tus addons…</p>`;
-  $box.querySelector('[data-av="re"]').onclick = () => avMovieBox($box, imdb, true);
+// load: traer la lista de streams aunque el estado guardado siga valiendo (gasta una consulta).
+async function avMovieBox($box, imdb, fresh = false, load = false) {
+  const key = `movie|${imdb}`;
+  const stored = avStore()[key];
+  const memo = avMemo.get(key);
   let res;
-  try { res = await avGet('movie', imdb, { fresh, needStreams: true }); }
-  catch (e) { if ($box.isConnected) $box.querySelector('.av-note').textContent = `⚠️ ${e.message}`; return; }
+  if (!fresh && !load && !(memo && Date.now() - memo.t < AV_MEMO) && avFresh(stored)) res = { sum: stored, streams: null };
+  else {
+    $box.innerHTML = `${avHead()}<p class="muted av-note"><span class="spinner small inline"></span> Consultando tus addons…</p>`;
+    $box.querySelector('[data-av="re"]').onclick = () => avMovieBox($box, imdb, true);
+    try { res = await avGet('movie', imdb, { fresh, needStreams: true }); }
+    catch (e) { if ($box.isConnected) $box.querySelector('.av-note').textContent = `⚠️ ${e.message}`; return; }
+    refFromImdb(imdb).then(ref => avSetTm(key, ref?.id)).catch(() => {});
+  }
   if (!$box.isConnected) return;
   const ctx = {};
   // Nada en castellano: pedirlo en PeLis (o, si ya se pidió, cuándo).
@@ -384,8 +465,13 @@ async function avMovieBox($box, imdb, fresh = false) {
   const ask = res.sum.st === 'none' && !res.partial && await pelisBase()
     ? pelisFollowLine(pkey) || '<button class="btn btn-secondary block" data-av="ask">Pedir en PeLis</button>' : '';
   if (!$box.isConnected) return;
-  $box.innerHTML = `${avHead()}${res.partial ? `<p class="msg info ad-up">⚠️ ${esc(res.partial)}</p>` : ''}<p class="av-sum">${esc(avSumText(res.sum, 'Película'))}</p>${ask}${avStreamList(res.streams, ctx)}${avOtherText(res.sum)}`;
+  const list = res.streams ? avStreamList(res.streams, ctx)
+    : `<p class="muted av-note">Comprobado ${esc(fmtWhen(Math.floor(res.sum.t / 1000)))}${res.sum.st === 'ok' ? ' (lo cacheado no se vuelve a mirar)' : ''}.</p>
+       ${res.sum.st !== 'none' ? `<button class="btn btn-secondary block" data-av="load">${res.sum.st === 'wait' ? 'Ver streams y cachear' : 'Ver streams'}</button>` : ''}<div class="av-out"></div>`;
+  $box.innerHTML = `${avHead()}${res.partial ? `<p class="msg info ad-up">⚠️ ${esc(res.partial)}</p>` : ''}<p class="av-sum">${esc(avSumText(res.sum, 'Película'))}</p>${ask}${list}${avOtherText(res.sum)}`;
   $box.querySelector('[data-av="re"]').onclick = () => avMovieBox($box, imdb, true);
+  const $load = $box.querySelector('[data-av="load"]');
+  if ($load) $load.onclick = () => avMovieBox($box, imdb, false, true);
   avBindCache($box, ctx, `movie|${imdb}`);
   pelisBindFollowLine($box, () => avMovieBox($box, imdb));
   const $ask = $box.querySelector('[data-av="ask"]');
@@ -496,8 +582,9 @@ function avCacheWithConfirm($at, s, key, label, reenable, seriesId) {
     avOut($box, `${label ? `${label}: ` : ''}Enviando a AllDebrid…`);
     try {
       const r = await avCache(s);
-      avForget(key); avMemo.delete(key);
-      if (seriesId) avForget(`S|${seriesId}`);
+      // Ya cacheado: se apunta. Si no, se apunta cuando termine el magnet (sin volver a preguntar al addon).
+      if (r.ready) { avMarkOk(key); if (seriesId) avForget(`S|${seriesId}`); }
+      else avLinkMagnet(r.id, key, seriesId ? `S|${seriesId}` : null);
       avOut($box, r.ready ? `✅ ${label ? `${label}: ` : ''}ya estaba cacheado${r.name ? `: ${r.name}` : ''}.`
         : r.name ? `⏳ ${label ? `${label}: ` : ''}cacheando en AllDebrid: ${r.name}. Te avisaré cuando termine.`
           : `${label ? `${label}: ` : ''}enviado al addon. Si en un rato no aparece en Debrid, prueba con otro stream.`, r.ready || r.name ? 'ok' : 'info');
@@ -527,7 +614,7 @@ async function avCache(s) {
     if (x.error) throw new AdError(x.error.code, AD_ERRORS[x.error.code] || x.error.message);
     adTrackUploaded([x]);
     drawTabs();
-    return { ready: !!x.ready, name: x.name };
+    return { ready: !!x.ready, name: x.name, id: x.id };
   }
   if (!s.url) throw new Error('Este stream no trae ninguna forma de cachearlo.');
   const ids = new Set(before.map(m => String(m.id)));
@@ -546,7 +633,7 @@ async function avCache(s) {
       const fresh = adUpdateHist(list);
       if (fresh.length) adNotify(adPending(), true);
       drawTabs();
-      return { ready: adReady(nw), name: nw.filename };
+      return { ready: adReady(nw), name: nw.filename, id: nw.id };
     }
   }
   return {};
@@ -589,7 +676,10 @@ async function avCacheSeason($box, imdb, plan, missing, redraw) {
     let ok = 0, fail = 0;
     for (const p of send) {
       avOut($box, `Enviando E${pad2(p.ep.e)} (${ok + fail + 1}/${send.length})…`);
-      try { await avCache(p.best); ok++; avForget(`series|${p.sid}`); avMemo.delete(`series|${p.sid}`); } catch { fail++; }
+      try {
+        const r = await avCache(p.best); ok++;
+        if (r.ready) avMarkOk(`series|${p.sid}`); else avLinkMagnet(r.id, `series|${p.sid}`, `S|${imdb}`);
+      } catch { fail++; }
     }
     avForget(`S|${imdb}`);
     backLayer();

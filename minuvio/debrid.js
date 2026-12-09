@@ -114,6 +114,7 @@ function adUpdateHist(list) {
       const instant = st === 'ready' && e.st === null && m.completionDate && m.uploadDate && m.completionDate - m.uploadDate < 60;
       e.st = st;
       e.msg = m.status;
+      if (st === 'ready' && e.av) avOnMagnetReady(e); // lanzado con "Cachear": el título pasa a cacheado
       if (st === 'active') e.ack = true; // reintentado o aún en marcha: se vuelve a seguir
       else {
         e.at = m.completionDate || Math.floor(Date.now() / 1000);
