@@ -193,10 +193,10 @@ let adStarted = false;
 function debridStart() {
   if (adStarted) return;
   adStarted = true;
-  adCheck({ onOpen: true }).then(() => pelisCheckFollowed());
+  adCheck({ onOpen: true });
   clearInterval(adBackgroundTimer);
   adBackgroundTimer = setInterval(() => { if (document.visibilityState === 'visible') adCheck(); }, 60000);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') adCheck({ onOpen: true }).then(() => pelisCheckFollowed()); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') adCheck({ onOpen: true }); });
 }
 
 // ---------- Pestaña Debrid ----------
@@ -523,8 +523,6 @@ function adSettingsCard() {
       ${on ? `${perm === 'default' ? '<button class="btn btn-primary block" id="adPermS">Activar avisos</button>' : ''}
         <button class="btn btn-danger-soft block" id="adOff">Desconectar AllDebrid</button>`
       : '<button class="btn btn-primary block" id="adOn">Conectar AllDebrid</button>'}
-      ${on ? `<label class="check" style="margin-top:14px"><input type="checkbox" id="avOn" ${avEnabled() ? 'checked' : ''}> Comprobar si está cacheado</label>
-        <p class="muted" style="margin:4px 0 0">Estado en Biblioteca y en las fichas, Cachear, buscar por título y seguir lo pedido a PeLis. Pregunta a tus addons, y PeLis bloquea la configuración (también en Nuvio) si recibe demasiadas consultas.</p>` : ''}
     </div>`;
 }
 function adSettingsBind() {
@@ -536,8 +534,6 @@ function adSettingsBind() {
     showMsg('AllDebrid desconectado en este móvil. La clave sigue existiendo en alldebrid.com/apikeys; puedes borrarla allí.', 'ok');
     viewSettings();
   };
-  const av = document.getElementById('avOn');
-  if (av) av.onchange = () => { store.set('avOn', av.checked); showMsg(av.checked ? 'Comprobación activada.' : 'Comprobación desactivada: la app ya no pregunta a tus addons.', 'ok'); };
   const p = document.getElementById('adPermS');
   if (p) p.onclick = async () => { await Notification.requestPermission(); viewSettings(); };
 }

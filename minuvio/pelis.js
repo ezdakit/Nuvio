@@ -9,9 +9,9 @@
 // necesario y abre la página de PeLis.
 //
 // · Pedir en PeLis: en la ficha, cuando no hay nada en castellano (❌).
-// · Seguir lo pedido (store 'pelisFollow'): al abrir la app (cada 2 h como mucho)
-//   mira los catálogos "Últimas añadidas" de PeLis y comprueba los streams de lo
-//   seguido; cuando aparece, avisa como un cacheo terminado (pendiente de "Visto").
+// · Seguir lo pedido (store 'pelisFollow'): lista en la pestaña Debrid; se comprueba
+//   a mano desde la ficha (la app no consulta nada por su cuenta) y, cuando aparece,
+//   deja de seguirse.
 // · Aportar a PeLis: desde un magnet listo en Debrid, con el magnet, la ficha de
 //   TMDB, la calidad y el audio deducidos del nombre del archivo.
 // ---------------------------------------------------------------------------
@@ -33,47 +33,7 @@ function pelisFollow(f) {
   all[f.key] = { ...f, since: Date.now(), checked: 0 };
   store.set('pelisFollow', all);
 }
-function pelisUnfollow(key) { const all = pelisFollows(); delete all[key]; store.set('pelisFollow', all); }
-
-let pelisChecking = false;
-async function pelisCheckFollowed({ force = false } = {}) {
-  const list = Object.values(pelisFollows());
-  if (!list.length || pelisChecking || !adKey() || !avEnabled()) return;
-  if (!force && Date.now() - (store.get('pelisLastCheck') || 0) < 2 * 3600e3) return;
-  pelisChecking = true;
-  store.set('pelisLastCheck', Date.now());
-  try {
-    if (!(await pelisBase())) return;
-    // Lo recién añadido a PeLis (IDs de TMDB): si aparece algo seguido, se comprueba ya.
-    const added = await pelisAdded();
-    const found = [];
-    for (const f of list) {
-      // Lo que está en "añadidas", o cada 12 h aunque no esté (puede haber entrado antes).
-      if (!added.has(String(f.tmdb)) && Date.now() - (f.checked || 0) < 12 * 3600e3) continue;
-      const sid = f.type === 'movie' ? f.imdb : `${f.imdb}:${f.s}:${f.ep || 1}`;
-      let r;
-      try { r = await avGet(f.type === 'movie' ? 'movie' : 'series', sid, { fresh: true, bg: true }); } catch { continue; }
-      if (r.partial) continue; // PeLis en pausa: se mira la próxima vez
-      const all = pelisFollows();
-      if (all[f.key]) { all[f.key].checked = Date.now(); store.set('pelisFollow', all); }
-      if (r.sum.st !== 'none') found.push({ f, st: r.sum.st });
-    }
-    if (found.length) {
-      const h = adHist();
-      for (const { f, st } of found) {
-        const id = `pelis:${f.key}`;
-        h[id] = { id, kind: 'pelis', n: `${f.name}${f.s ? ` (T${f.s})` : ''}`, st: 'ready', at: Math.floor(Date.now() / 1000), ack: false,
-          msg: st === 'ok' ? 'Ya está en PeLis, y cacheado' : 'Ya está en PeLis (sin cachear)' };
-        pelisUnfollow(f.key);
-      }
-      store.set('debridHist', h);
-      drawTabs();
-      adDrawPending();
-      adNotify(adPending(), true);
-      if (activeSection === 'debrid') pelisDrawFollows();
-    }
-  } finally { pelisChecking = false; }
-}
+function pelisUnfollow(key) { const all = pelisFollows(); delete all[key]; store.set('pelisFollow', all); pelisDrawFollows(); }
 
 // Tarjeta de la pestaña Debrid con lo pedido que se sigue.
 function pelisDrawFollows() {
@@ -83,19 +43,16 @@ function pelisDrawFollows() {
   $f.innerHTML = list.length ? `
     <div class="card">
       <h3 class="row-title">Pedido a PeLis <span class="muted">· ${list.length}</span></h3>
-      <p class="muted" style="margin:0 0 6px">Te avisaré cuando aparezca. Se comprueba al abrir la app (cada 2 h como mucho).</p>
+      <p class="muted" style="margin:0 0 6px">Toca uno para abrir su ficha y comprobar si ya está en PeLis (la app no lo consulta por su cuenta). Cuando aparezca, deja de seguirse solo.</p>
       <ul class="ad-plist">${list.map(f => `
-        <li><span>📮</span><div class="grow"><div class="t">${esc(f.name)}</div><div class="muted">${esc(f.what)} · desde ${esc(fmtWhen(Math.floor(f.since / 1000)))}</div></div>
+        <li data-open="${esc(f.key)}"><span>📮</span><div class="grow"><div class="t">${esc(f.name)}</div><div class="muted">${esc(f.what)} · desde ${esc(fmtWhen(Math.floor(f.since / 1000)))}</div></div>
           <button class="btn btn-secondary btn-sm" data-unf="${esc(f.key)}">Dejar de seguir</button></li>`).join('')}</ul>
-      <button class="btn btn-secondary block" id="pelisNow">Comprobar ahora</button>
     </div>` : '';
-  $f.querySelectorAll('[data-unf]').forEach(b => b.onclick = () => { pelisUnfollow(b.dataset.unf); pelisDrawFollows(); });
-  const now = document.getElementById('pelisNow');
-  if (now) now.onclick = async () => {
-    now.disabled = true; now.textContent = 'Comprobando…';
-    await pelisCheckFollowed({ force: true });
-    if (document.getElementById('pelisNow')) { pelisDrawFollows(); showMsg(Object.keys(pelisFollows()).length ? 'Todavía no ha aparecido.' : '', 'info'); }
-  };
+  $f.querySelectorAll('[data-unf]').forEach(b => b.onclick = ev => { ev.stopPropagation(); pelisUnfollow(b.dataset.unf); pelisDrawFollows(); });
+  $f.querySelectorAll('[data-open]').forEach(li => li.onclick = () => {
+    const f = pelisFollows()[li.dataset.open];
+    if (f) openItemSheet({ id: f.imdb, type: f.type === 'movie' ? 'movie' : 'series', name: f.name }, 'catalog');
+  });
 }
 
 // ---------- Pedir en PeLis (desde la ficha) ----------

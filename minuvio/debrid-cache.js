@@ -12,26 +12,26 @@
 // En series se mira la temporada completa: la del siguiente episodio por ver
 // (según el historial de Nuvio) o, si no se ha empezado, la primera.
 //
-// · Biblioteca: el estado en cada póster (se consulta al aparecer en pantalla y
-//   se guarda un rato en el móvil, store 'adAvail').
-// · Ficha (en cualquier pestaña): streams en castellano y botón "Cachear", que
-//   llama a la dirección del propio addon (lo mismo que hace Nuvio al pulsar el
-//   stream), o sube el hash a AllDebrid si el addon lo da. Avisa si tiene 0 fuentes.
+// · Solo se consulta desde la ficha y al pulsar un botón: la app nunca pregunta a los
+//   addons por su cuenta (PeLis bloqueó 24 h la configuración cuando la Biblioteca se
+//   comprobaba sola). Lo comprobado se guarda en el móvil (store 'adAvail2') y la
+//   Biblioteca lo muestra en cada póster.
+// · Ficha: "Comprobar si está cacheado", streams en castellano y botón "Cachear", que
+//   llama a la dirección del propio addon (lo mismo que hace Nuvio al pulsar el stream),
+//   o sube el hash a AllDebrid si el addon lo da. Avisa si tiene 0 fuentes. En series,
+//   solo se consultan los episodios cuyo estado no siga vigente.
 // · Pestaña Debrid: buscar por título cualquier película o serie.
 //
 // Las reglas de cada addon están en avClassify: si cambian su formato, se ajusta ahí.
 // ---------------------------------------------------------------------------
 
-// Cuándo se vuelve a consultar (para gastar lo mínimo del límite de PeLis):
-// · Cacheado: una vez cada 30 días (por si AllDebrid lo ha sacado de su caché), o con "Volver a comprobar".
-// · Lo demás: cada vez más espaciado mientras no cambie (horas), y al momento si
-//   PeLis lo añade (catálogos "Últimas añadidas") o si termina el cacheo que se
-//   lanzó con "Cachear" (entonces pasa a cacheado sin preguntar a nadie).
-// · Resumen de temporada: se rehace a las 12 h, pero solo pregunta por los
-//   episodios que lo necesiten (p. ej. uno recién emitido).
-// Interruptor (Ajustes): sin él, la app no pregunta nada a los addons por su cuenta.
-// Desactivado por defecto: PeLis bloqueó 24 h la configuración por exceso de consultas.
-const avEnabled = () => store.get('avOn') === true;
+// Vigencia de lo guardado: al pulsar "Comprobar" en una serie solo se consultan los
+// episodios cuyo estado ya no vale. Cacheado: 30 días. Lo demás, cada vez más espaciado
+// mientras no cambie. Lo lanzado con "Cachear" pasa a cacheado al terminar el magnet,
+// sin preguntar a nadie. "Volver a comprobar" lo consulta todo.
+// La app nunca pregunta a los addons por su cuenta: solo desde la ficha y al pulsar un botón
+// (PeLis bloqueó 24 h la configuración cuando la Biblioteca se comprobaba sola).
+const avEnabled = () => true;
 
 const AV_NEXT = { ok: [720], wait: [12, 24, 48, 96], none: [72, 168], err: [1] };
 const AV_SEASON_TTL = 12 * 3600e3;
@@ -175,13 +175,26 @@ function avSave(key, sum, extra = {}) {
   delete c[key];
   c[key] = { ...sum, k: prev && prev.st === sum.st ? (prev.k || 0) + 1 : 0, tm: extra.tm ?? prev?.tm };
   store.set(AV_KEY, c); saveStoreSoon(AV_KEY, 6000);
+  avRepaint(key);
+}
+// Actualiza el póster de la biblioteca que haya debajo de la ficha.
+function avRepaint(key) {
+  const m = key.match(/^(movie|S)\|(tt\d+)$/);
+  if (!m) return;
+  const type = m[1] === 'movie' ? 'movie' : 'series';
+  const sum = avStore()[key];
+  $view.querySelectorAll(`.poster[data-cid="${m[2]}"]`).forEach(p => {
+    p.querySelector('.av')?.remove();
+    const h = avBadgeHtml(sum, type);
+    if (h) p.insertAdjacentHTML('afterbegin', h);
+  });
 }
 function avSetTm(key, tm) { const c = avStore(); if (c[key] && tm && c[key].tm !== tm) { c[key].tm = tm; store.set(AV_KEY, c); } }
 // Cacheado sin preguntar: al terminar en AllDebrid lo que se lanzó con "Cachear".
 function avMarkOk(key) {
   const c = avStore();
   c[key] = { ...(c[key] || { n: 1, o: 0, oc: 0 }), st: 'ok', c: Math.max(1, c[key]?.c || 0), t: Date.now(), k: 0 };
-  store.set(AV_KEY, c); avMemo.delete(key);
+  store.set(AV_KEY, c); avMemo.delete(key); avRepaint(key);
 }
 // Se llama desde el historial de Debrid cuando un magnet pasa a listo.
 function avOnMagnetReady(e) {
@@ -195,35 +208,6 @@ function avLinkMagnet(id, key, seriesKey) {
   if (!e) return;
   e.av = [key, seriesKey || null];
   store.set('debridHist', h);
-}
-// Lo que PeLis ha añadido hace poco: vuelve a mirarse lo que no estaba (cada 2 h como mucho).
-let avAddedMemo = { t: 0, ids: null };
-async function pelisAdded() {
-  if (avAddedMemo.ids && Date.now() - avAddedMemo.t < 30 * 60e3) return avAddedMemo.ids;
-  const base = await pelisBase();
-  if (!base) return new Set();
-  const ids = new Set();
-  for (const [t, id] of [['movie', 'added-movies'], ['series', 'added-series']]) {
-    try { for (const m of (await (await fetch(`${base}/catalog/${t}/${id}.json`)).json()).metas || []) ids.add(String(m.id).replace(/^tmdb:/, '')); } catch {}
-  }
-  avAddedMemo = { t: Date.now(), ids };
-  return ids;
-}
-async function avApplyAdded() {
-  if (Date.now() - (store.get('avAddedAt') || 0) < 2 * 3600e3) return;
-  store.set('avAddedAt', Date.now());
-  const ids = await pelisAdded().catch(() => null);
-  if (!ids?.size) return;
-  const c = avStore(); let n = 0;
-  for (const [k, v] of Object.entries(c)) {
-    if (!v.tm || !ids.has(String(v.tm))) continue;
-    if (k.startsWith('S|')) {
-      const imdb = k.slice(2);
-      v.t = 0; n++;
-      for (const [k2, v2] of Object.entries(c)) if (k2.startsWith(`series|${imdb}:`) && v2.st !== 'ok') { v2.t = 0; v2.k = 0; }
-    } else if (v.st !== 'ok') { v.t = 0; v.k = 0; n++; }
-  }
-  if (n) store.set(AV_KEY, c);
 }
 function avForget(key) { const c = avStore(); if (c[key]) { delete c[key]; store.set(AV_KEY, c); } }
 try { if (store.get('adAvail')) store.set('adAvail', null); } catch {}
@@ -246,24 +230,6 @@ async function avGet(type, sid, { fresh = false, needStreams = false, bg = false
   avMemo.set(key, { t: Date.now(), streams });
   avSave(key, sum);
   return { sum, streams };
-}
-// Biblioteca: espera a que haya hueco en el límite (sigue solo mientras se está en Biblioteca).
-async function avWaitBudget() {
-  for (;;) {
-    if (activeSection !== 'biblioteca' || !adKey()) throw new Error('stop');
-    const lim = (await avAddons()).filter(avLimited);
-    const busy = lim.find(a => !avCanAsk(a, true));
-    if (!busy) return;
-    avStatus(`⏸️ ${busy.name} en pausa por su límite de consultas (60 cada 10 min, contando las de Nuvio): sigo en ${avWaitMin(busy)} min.`);
-    await sleep(30000);
-  }
-}
-// Línea de estado en Biblioteca mientras se comprueba (vacía cuando no hay nada pendiente).
-function avStatus(text) {
-  const $s = document.getElementById('avStatus');
-  if (!$s) return;
-  $s.textContent = text || '';
-  $s.classList.toggle('hidden', !text);
 }
 
 // ---------- Series: qué temporada mirar ----------
@@ -318,7 +284,6 @@ async function avSeasonCheck(imdb, plan, { fresh = false, onEp, bg = false } = {
   let i = 0, partial = null;
   const worker = async () => {
     while (i < todo.length) {
-      if (bg) await avWaitBudget();
       const ep = todo[i++];
       let res;
       try { res = await avGet('series', `${imdb}:${plan.s}:${ep.e}`, { fresh, bg }); } catch (e) { res = { sum: { st: 'err' }, error: e.message }; if (e.limit) partial = e.message; }
@@ -329,7 +294,6 @@ async function avSeasonCheck(imdb, plan, { fresh = false, onEp, bg = false } = {
   };
   await Promise.all(bg ? [worker()] : [worker(), worker()]);
   out.partial = partial;
-  if (!partial && out.err < out.aired) avSave(`S|${imdb}`, { st: out.ok === out.aired && out.aired ? 'ok' : out.ok || out.wait ? 'wait' : 'none', ...out, t: Date.now() }, { tm: plan.tm });
   return out;
 }
 
@@ -343,67 +307,16 @@ function avBadgeHtml(sum, type) {
   if (sum.st === 'none') return `<span class="av av-none">❌ T${sum.s}</span>`;
   return `<span class="av av-wait">⏳ ${sum.ok}/${sum.aired}</span>`;
 }
-function avPaint(cid, type, sum) {
-  $view.querySelectorAll(`.poster[data-cid="${CSS.escape(cid)}"]`).forEach(p => {
-    p.querySelector('.av')?.remove();
-    const h = avBadgeHtml(sum, type);
-    if (h) p.insertAdjacentHTML('afterbegin', h);
-  });
-}
-const avQueue = [];
-const avQueued = new Set();
-let avWorkers = 0;
-async function avRunQueue() {
-  if (avWorkers >= 1) return;
-  avWorkers++;
-  try {
-    while (avQueue.length) {
-      const { id, type } = avQueue.shift();
-      if (activeSection !== 'biblioteca' || !adKey()) { avQueue.length = 0; avQueued.clear(); break; }
-      avStatus(`Comprobando si está cacheado… quedan ${avQueue.length + 1}`);
-      try {
-        let sum;
-        if (type === 'movie') {
-          await avWaitBudget();
-          const r = await avGet('movie', id, { bg: true }); sum = r.partial ? null : r.sum;
-          refFromImdb(id).then(ref => avSetTm(`movie|${id}`, ref?.id)).catch(() => {});
-        }
-        else { const plan = await avSeriesPlan(id); sum = plan ? await avSeasonCheck(id, plan, { bg: true }) : null; if (sum?.partial) sum = null; }
-        if (sum) avPaint(id, type, sum.aired != null ? { ...sum, st: sum.ok === sum.aired && sum.aired ? 'ok' : sum.ok || sum.wait ? 'wait' : 'none' } : sum);
-      } catch (e) { if (e.message === 'stop') { avQueue.length = 0; avQueued.clear(); break; } /* sin respuesta: se reintenta al volver */ }
-      avQueued.delete(id);
-    }
-  } finally { avWorkers--; if (!avQueue.length) avStatus(''); }
-}
-let avObserver = null;
-// Tras pintar la biblioteca: el estado guardado se muestra al momento; lo caducado se
-// consulta cuando el póster aparece en pantalla.
+// Tras pintar la biblioteca: el estado guardado en cada póster.
 function avWatchPosters() {
-  avObserver?.disconnect();
-  if (!adKey() || !avEnabled()) return;
-  $view.insertAdjacentHTML('afterbegin', '<p class="muted av-status hidden" id="avStatus"></p>');
-  avApplyAdded().catch(() => {});
-  if (avWorkers) avStatus(`Comprobando si está cacheado…`);
-  avObserver = new IntersectionObserver(entries => {
-    for (const en of entries) {
-      if (!en.isIntersecting) continue;
-      avObserver.unobserve(en.target);
-      const m = metasOnScreen[Number(en.target.dataset.i)];
-      if (!m || !/^tt\d+$/.test(m.id) || avQueued.has(m.id)) continue;
-      const type = m.type === 'movie' ? 'movie' : 'series';
-      if (avFresh(avStore()[type === 'movie' ? `movie|${m.id}` : `S|${m.id}`])) continue;
-      avQueued.add(m.id);
-      avQueue.push({ id: m.id, type });
-      avRunQueue();
-    }
-  }, { rootMargin: '200px' });
+  if (!adKey()) return;
+  // Solo lo ya comprobado desde las fichas: la Biblioteca no consulta nada.
   $view.querySelectorAll('.poster[data-i]').forEach(p => {
     const m = metasOnScreen[Number(p.dataset.i)];
     if (!m) return;
     const type = m.type === 'movie' ? 'movie' : 'series';
     const sum = avStore()[type === 'movie' ? `movie|${m.id}` : `S|${m.id}`];
     if (sum) p.insertAdjacentHTML('afterbegin', avBadgeHtml(sum, type));
-    avObserver.observe(p);
   });
 }
 
@@ -453,13 +366,22 @@ async function avMovieBox($box, imdb, fresh = false, load = false) {
   const stored = avStore()[key];
   const memo = avMemo.get(key);
   let res;
-  if (!fresh && !load && !(memo && Date.now() - memo.t < AV_MEMO) && avFresh(stored)) res = { sum: stored, streams: null };
+  if (!fresh && !load && !(memo && Date.now() - memo.t < AV_MEMO)) {
+    if (!stored) {
+      $box.innerHTML = `<p class="sheet-label">AllDebrid</p><button class="btn btn-secondary block" data-av="load">Comprobar si está cacheado</button>`;
+      $box.querySelector('[data-av="load"]').onclick = () => avMovieBox($box, imdb, false, true);
+      return;
+    }
+    res = { sum: stored, streams: null };
+  }
   else {
     $box.innerHTML = `${avHead()}<p class="muted av-note"><span class="spinner small inline"></span> Consultando tus addons…</p>`;
     $box.querySelector('[data-av="re"]').onclick = () => avMovieBox($box, imdb, true);
     try { res = await avGet('movie', imdb, { fresh, needStreams: true }); }
     catch (e) { if ($box.isConnected) $box.querySelector('.av-note').textContent = `⚠️ ${e.message}`; return; }
     refFromImdb(imdb).then(ref => avSetTm(key, ref?.id)).catch(() => {});
+    // Seguido en PeLis y ya aparece: se deja de seguir.
+    if (res.sum.st !== 'none' && !res.partial && pelisFollows()[pelisKey('movie', imdb)]) { pelisUnfollow(pelisKey('movie', imdb)); res.found = true; }
   }
   if (!$box.isConnected) return;
   const ctx = {};
@@ -470,8 +392,8 @@ async function avMovieBox($box, imdb, fresh = false, load = false) {
   if (!$box.isConnected) return;
   const list = res.streams ? avStreamList(res.streams, ctx)
     : `<p class="muted av-note">Comprobado ${esc(fmtWhen(Math.floor(res.sum.t / 1000)))}${res.sum.st === 'ok' ? ' (lo cacheado se vuelve a mirar cada 30 días)' : ''}.</p>
-       ${res.sum.st !== 'none' ? `<button class="btn btn-secondary block" data-av="load">${res.sum.st === 'wait' ? 'Ver streams y cachear' : 'Ver streams'}</button>` : ''}<div class="av-out"></div>`;
-  $box.innerHTML = `${avHead()}${res.partial ? `<p class="msg info ad-up">⚠️ ${esc(res.partial)}</p>` : ''}<p class="av-sum">${esc(avSumText(res.sum, 'Película'))}</p>${ask}${list}${avOtherText(res.sum)}`;
+       <button class="btn btn-secondary block" data-av="load">${res.sum.st === 'wait' ? 'Ver streams y cachear' : res.sum.st === 'ok' ? 'Ver streams' : 'Comprobar de nuevo'}</button><div class="av-out"></div>`;
+  $box.innerHTML = `${avHead()}${res.partial ? `<p class="msg info ad-up">⚠️ ${esc(res.partial)}</p>` : ''}${res.found ? '<p class="msg ok ad-up">📮 Ya está en PeLis lo que pediste.</p>' : ''}<p class="av-sum">${esc(avSumText(res.sum, 'Película'))}</p>${ask}${list}${avOtherText(res.sum)}`;
   $box.querySelector('[data-av="re"]').onclick = () => avMovieBox($box, imdb, true);
   const $load = $box.querySelector('[data-av="load"]');
   if ($load) $load.onclick = () => avMovieBox($box, imdb, false, true);
@@ -481,26 +403,32 @@ async function avMovieBox($box, imdb, fresh = false, load = false) {
   if ($ask) $ask.onclick = () => pelisAskPanel($ask, { type: 'movie', imdb, name: $box.dataset.name || imdb, onFollow: () => avMovieBox($box, imdb) });
 }
 
-async function avSeriesBox($box, imdb, season, fresh = false) {
+// mode: 'view' (solo lo guardado, sin consultar), 'check' (consulta los episodios sin estado
+// vigente) o 'force' (todos: "Volver a comprobar").
+async function avSeriesBox($box, imdb, season, mode = 'view') {
   $box.innerHTML = `${avHead()}<p class="muted av-note"><span class="spinner small inline"></span> Buscando la temporada…</p>`;
   let plan;
   try { plan = await avSeriesPlan(imdb, season); } catch (e) { plan = null; }
   if (!$box.isConnected) return;
   if (!plan) { $box.innerHTML = `${avHead()}<p class="muted av-note">⚠️ No encuentro las temporadas de esta serie en TMDB.</p>`; return; }
   const aired = plan.eps.filter(x => x.aired);
+  const stored = avStore();
+  const sidOf = x => `${imdb}:${plan.s}:${x.e}`;
+  const stale = aired.filter(x => !avFresh(stored[`series|${sidOf(x)}`]));
   $box.innerHTML = `${avHead()}
     ${plan.seasons.length > 1 ? `<div class="chips av-seasons">${plan.seasons.map(s => `<button class="chip-f ${s.n === plan.s ? 'on' : ''}" data-s="${s.n}">T${s.n}</button>`).join('')}</div>` : ''}
-    <p class="av-sum" id="avSum">Temporada ${plan.s}: comprobando ${aired.length} ${aired.length === 1 ? 'episodio' : 'episodios'}…</p>
+    <p class="av-sum" id="avSum"></p>
     ${plan.picked ? `<p class="muted av-note">${plan.eps.some(x => x.seen) ? 'La temporada que estás viendo.' : 'La primera temporada con episodios sin ver.'}</p>` : ''}
+    <button class="btn btn-secondary block hidden" id="avCheck"></button>
     <ul class="ad-plist av-eps">${plan.eps.map(x => `
-      <li data-e="${x.e}" class="${x.aired ? '' : 'av-off'}"><span class="av-st">${x.aired ? '<span class="spinner small inline"></span>' : '🗓️'}</span>
+      <li data-e="${x.e}" class="${x.aired ? '' : 'av-off'}"><span class="av-st">${x.aired ? '·' : '🗓️'}</span>
         <div class="grow"><div class="t">E${pad2(x.e)}${x.name ? ` · ${esc(x.name)}` : ''}${x.seen ? ' <span class="muted">· visto</span>' : ''}</div>
-          <div class="muted av-epinfo">${x.aired ? '' : 'Sin emitir'}</div><div class="av-epdetail hidden"></div></div>
+          <div class="muted av-epinfo">${x.aired ? 'Sin comprobar' : 'Sin emitir'}</div><div class="av-epdetail hidden"></div></div>
         <span class="av-act"></span></li>`).join('')}</ul>
     <div class="av-ask"></div>
     <button class="btn btn-primary block hidden" id="avAll"></button>
     <div class="av-out"></div>`;
-  $box.querySelector('[data-av="re"]').onclick = () => avSeriesBox($box, imdb, plan.s, true);
+  $box.querySelector('[data-av="re"]').onclick = () => avSeriesBox($box, imdb, plan.s, 'force');
   $box.querySelectorAll('[data-s]').forEach(b => b.onclick = () => avSeriesBox($box, imdb, Number(b.dataset.s)));
   const results = {};
   const drawEp = (ep, res) => {
@@ -512,10 +440,33 @@ async function avSeriesBox($box, imdb, season, fresh = false) {
     $li.querySelector('.av-epinfo').textContent = (s.st === 'ok' ? `Cacheado · ${s.c} en castellano` : s.st === 'wait' ? `${s.n} en castellano, sin cachear` : s.st === 'none' ? 'Sin streams en castellano' : (res.error ? 'Sin consultar (límite del addon)' : 'Sin respuesta')) + (res.partial && s.st !== 'ok' ? ' · sin PeLis (límite)' : '');
     $li.querySelector('.av-act').innerHTML = s.st === 'wait' ? '<button class="btn btn-secondary btn-sm" data-epc="1">Cachear</button>' : '';
   };
-  const out = await avSeasonCheck(imdb, plan, { fresh, onEp: drawEp });
-  if (!$box.isConnected) return;
-  if (out.partial) avOut($box, `⚠️ ${out.partial}`, 'info');
-  document.getElementById('avSum').textContent = out.aired ? `Temporada ${plan.s}: ${out.ok}/${out.aired} cacheados${out.aired < out.total ? ` (${out.total - out.aired} sin emitir)` : ''}` : `Temporada ${plan.s}: aún sin emitir`;
+  // Lo guardado, sin consultar.
+  for (const x of aired) { const st = stored[`series|${sidOf(x)}`]; if (st) drawEp(x, { sum: st }); }
+  let partial = null;
+  if (mode !== 'view' && aired.length) {
+    $box.querySelector('#avSum').innerHTML = `<span class="spinner small inline"></span> Consultando ${mode === 'force' ? aired.length : stale.length} ${(mode === 'force' ? aired.length : stale.length) === 1 ? 'episodio' : 'episodios'}…`;
+    const out = await avSeasonCheck(imdb, { ...plan, eps: mode === 'force' ? plan.eps : stale }, { fresh: mode === 'force', onEp: drawEp });
+    if (!$box.isConnected) return;
+    partial = out.partial;
+    if (partial) avOut($box, `⚠️ ${partial}`, 'info');
+  }
+  const cnt = { ok: 0, wait: 0, none: 0, unk: 0 };
+  for (const x of aired) { const st = results[x.e]?.sum.st; if (st in cnt) cnt[st]++; else cnt.unk++; }
+  if (!cnt.unk && aired.length && !partial) avSave(`S|${imdb}`, { st: cnt.ok === aired.length ? 'ok' : cnt.ok || cnt.wait ? 'wait' : 'none', ok: cnt.ok, wait: cnt.wait, none: cnt.none, err: 0, aired: aired.length, total: plan.eps.length, s: plan.s, t: Date.now() }, { tm: plan.tm });
+  document.getElementById('avSum').textContent = !aired.length ? `Temporada ${plan.s}: aún sin emitir`
+    : `Temporada ${plan.s}: ${cnt.ok}/${aired.length} cacheados${cnt.unk ? ` · ${cnt.unk} sin comprobar` : ''}${aired.length < plan.eps.length ? ` (${plan.eps.length - aired.length} sin emitir)` : ''}`;
+  // Comprobar a mano: solo los episodios sin estado vigente (lo cacheado vale 30 días).
+  const todo = aired.filter(x => !avFresh(avStore()[`series|${sidOf(x)}`]));
+  const $chk = document.getElementById('avCheck');
+  if (todo.length) {
+    $chk.textContent = `Comprobar si está cacheado (${todo.length} ${todo.length === 1 ? 'episodio' : 'episodios'})`;
+    $chk.classList.remove('hidden');
+    $chk.onclick = () => avSeriesBox($box, imdb, plan.s, 'check');
+  }
+  const out = { aired: aired.length, partial };
+  // Seguido en PeLis y ya aparece: se deja de seguir.
+  const pkey = pelisKey('series', imdb, plan.s);
+  if (mode !== 'view' && pelisFollows()[pkey] && !partial && (cnt.ok || cnt.wait)) { pelisUnfollow(pkey); avOut($box, '📮 Ya está en PeLis lo que pediste.', 'ok'); }
   // Episodios sin nada en castellano: pedirlos en PeLis.
   const noneEps = plan.eps.filter(x => results[x.e]?.sum.st === 'none');
   if (noneEps.length && !out.partial && await pelisBase() && $box.isConnected) {
