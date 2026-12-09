@@ -323,7 +323,7 @@ function avWatchPosters() {
 // FICHA: streams y "Cachear"
 // ===========================================================================
 // $box: contenedor en la ficha. type: 'movie' | 'series'.
-async function avFillSheet($box, { imdb, type }) {
+async function avFillSheet($box, { imdb, type, name }) {
   if (!$box || !adKey()) return;
   $box.classList.remove('hidden');
   $box.classList.add('av-box');
@@ -331,6 +331,7 @@ async function avFillSheet($box, { imdb, type }) {
     $box.innerHTML = `<p class="sheet-label">AllDebrid</p><p class="muted" style="margin:0">Sin ID de IMDb: tus addons no pueden buscarlo.</p>`;
     return;
   }
+  $box.dataset.name = name || '';
   if (type === 'movie') return avMovieBox($box, imdb);
   return avSeriesBox($box, imdb);
 }
@@ -366,9 +367,17 @@ async function avMovieBox($box, imdb, fresh = false) {
   catch (e) { if ($box.isConnected) $box.querySelector('.av-note').textContent = `⚠️ ${e.message}`; return; }
   if (!$box.isConnected) return;
   const ctx = {};
-  $box.innerHTML = `${avHead()}${res.partial ? `<p class="msg info ad-up">⚠️ ${esc(res.partial)}</p>` : ''}<p class="av-sum">${esc(avSumText(res.sum, 'Película'))}</p>${avStreamList(res.streams, ctx)}${avOtherText(res.sum)}`;
+  // Nada en castellano: pedirlo en PeLis (o, si ya se pidió, cuándo).
+  const pkey = pelisKey('movie', imdb);
+  const ask = res.sum.st === 'none' && !res.partial && await pelisBase()
+    ? pelisFollowLine(pkey) || '<button class="btn btn-secondary block" data-av="ask">Pedir en PeLis</button>' : '';
+  if (!$box.isConnected) return;
+  $box.innerHTML = `${avHead()}${res.partial ? `<p class="msg info ad-up">⚠️ ${esc(res.partial)}</p>` : ''}<p class="av-sum">${esc(avSumText(res.sum, 'Película'))}</p>${ask}${avStreamList(res.streams, ctx)}${avOtherText(res.sum)}`;
   $box.querySelector('[data-av="re"]').onclick = () => avMovieBox($box, imdb, true);
   avBindCache($box, ctx, `movie|${imdb}`);
+  pelisBindFollowLine($box, () => avMovieBox($box, imdb));
+  const $ask = $box.querySelector('[data-av="ask"]');
+  if ($ask) $ask.onclick = () => pelisAskPanel($ask, { type: 'movie', imdb, name: $box.dataset.name || imdb, onFollow: () => avMovieBox($box, imdb) });
 }
 
 async function avSeriesBox($box, imdb, season, fresh = false) {
@@ -387,6 +396,7 @@ async function avSeriesBox($box, imdb, season, fresh = false) {
         <div class="grow"><div class="t">E${pad2(x.e)}${x.name ? ` · ${esc(x.name)}` : ''}${x.seen ? ' <span class="muted">· visto</span>' : ''}</div>
           <div class="muted av-epinfo">${x.aired ? '' : 'Sin emitir'}</div><div class="av-epdetail hidden"></div></div>
         <span class="av-act"></span></li>`).join('')}</ul>
+    <div class="av-ask"></div>
     <button class="btn btn-primary block hidden" id="avAll"></button>
     <div class="av-out"></div>`;
   $box.querySelector('[data-av="re"]').onclick = () => avSeriesBox($box, imdb, plan.s, true);
@@ -405,6 +415,18 @@ async function avSeriesBox($box, imdb, season, fresh = false) {
   if (!$box.isConnected) return;
   if (out.partial) avOut($box, `⚠️ ${out.partial}`, 'info');
   document.getElementById('avSum').textContent = out.aired ? `Temporada ${plan.s}: ${out.ok}/${out.aired} cacheados${out.aired < out.total ? ` (${out.total - out.aired} sin emitir)` : ''}` : `Temporada ${plan.s}: aún sin emitir`;
+  // Episodios sin nada en castellano: pedirlos en PeLis.
+  const noneEps = plan.eps.filter(x => results[x.e]?.sum.st === 'none');
+  if (noneEps.length && !out.partial && await pelisBase() && $box.isConnected) {
+    const pkey = pelisKey('series', imdb, plan.s);
+    const what = noneEps.length === out.aired ? `Temporada ${plan.s} completa` : `Temporada ${plan.s}: ${noneEps.map(x => `E${pad2(x.e)}`).join(', ')}`;
+    const $ask = $box.querySelector('.av-ask');
+    $ask.innerHTML = pelisFollowLine(pkey) || `<button class="btn btn-secondary block" data-av="ask">Pedir en PeLis (${noneEps.length === out.aired ? `T${plan.s} completa` : `${noneEps.length} ${noneEps.length === 1 ? 'episodio' : 'episodios'}`})</button>`;
+    const redraw = () => avSeriesBox($box, imdb, plan.s);
+    pelisBindFollowLine($ask, redraw);
+    const b = $ask.querySelector('[data-av="ask"]');
+    if (b) b.onclick = () => pelisAskPanel(b, { type: 'series', imdb, s: plan.s, ep: noneEps[0].e, what, name: $box.dataset.name || imdb, onFollow: redraw });
+  }
   const missing = plan.eps.filter(x => results[x.e]?.sum.st === 'wait');
   const $all = document.getElementById('avAll');
   if (missing.length > 1) { $all.textContent = `Cachear los que faltan (${missing.length})`; $all.classList.remove('hidden'); }

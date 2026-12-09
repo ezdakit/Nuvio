@@ -150,6 +150,13 @@
   .av-sum { margin:0 0 4px; font-weight:700; }
   .av-note { margin:4px 0; font-size:13px; }
   .av-eps li { cursor:pointer; flex-wrap:wrap; }
+  .pelis-panel { margin:8px 0; padding:12px; border-radius:var(--r); background:var(--bg); border:1px solid var(--line); }
+  .pelis-fields { list-style:none; margin:0; padding:0; }
+  .pelis-fields li { display:flex; gap:8px; align-items:center; padding:6px 0; border-top:1px solid var(--line); font-size:14px; }
+  .pelis-fields li:first-child { border-top:0; }
+  .pelis-fields li > span { flex:none; width:78px; }
+  .pelis-fields li > b { flex:1; min-width:0; word-break:break-all; }
+  .results li.sel { outline:2px solid var(--accent); border-radius:10px; }
   .av-eps li.av-off { opacity:.55; cursor:default; }
   .av-epdetail { margin-top:6px; }
   .av-box .confirm { margin:6px 0 8px; }
@@ -192,6 +199,7 @@
 <div id="sheet" class="hidden"></div>
 <script src="debrid.js"></script>
 <script src="debrid-cache.js"></script>
+<script src="pelis.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

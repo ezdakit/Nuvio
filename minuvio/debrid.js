@@ -124,7 +124,7 @@ function adUpdateHist(list) {
   }
   // Borrados en AllDebrid: fuera del historial.
   const ids = new Set(list.map(m => String(m.id)));
-  for (const id of Object.keys(h)) if (!ids.has(id)) delete h[id];
+  for (const id of Object.keys(h)) if (!ids.has(id) && !id.startsWith('pelis:')) delete h[id]; // los avisos de PeLis no son magnets
   store.set('debridHist', h);
   store.set('debridInit', true);
   return fresh;
@@ -157,10 +157,10 @@ async function adNotify(pending, renotify) {
   const reg = await navigator.serviceWorker?.getRegistration();
   if (!reg) return;
   const one = pending.length === 1 ? pending[0] : null;
-  const title = one ? (one.st === 'ready' ? `${one.n} ya está cacheado` : `Ha fallado: ${one.n}`)
-    : `${pending.length} cacheos terminados`;
-  const body = one ? (one.st === 'ready' ? 'Listo en AllDebrid.' : one.msg || 'Error en AllDebrid.')
-    : pending.slice(0, 5).map(e => `${e.st === 'ready' ? '✅' : '⚠️'} ${e.n}`).join('\n');
+  const title = one ? (one.kind === 'pelis' ? `${one.n} ya está en PeLis` : one.st === 'ready' ? `${one.n} ya está cacheado` : `Ha fallado: ${one.n}`)
+    : `${pending.length} avisos de Debrid`;
+  const body = one ? (one.kind === 'pelis' ? one.msg : one.st === 'ready' ? 'Listo en AllDebrid.' : one.msg || 'Error en AllDebrid.')
+    : pending.slice(0, 5).map(e => `${e.kind === 'pelis' ? '📮' : e.st === 'ready' ? '✅' : '⚠️'} ${e.n}`).join('\n');
   reg.showNotification(title, {
     body, tag: 'minuvio-debrid', renotify: !!renotify,
     icon: 'icons/icon-192.png', badge: 'icons/icon-192.png',
@@ -192,10 +192,10 @@ let adStarted = false;
 function debridStart() {
   if (adStarted) return;
   adStarted = true;
-  adCheck({ onOpen: true });
+  adCheck({ onOpen: true }).then(() => pelisCheckFollowed());
   clearInterval(adBackgroundTimer);
   adBackgroundTimer = setInterval(() => { if (document.visibilityState === 'visible') adCheck(); }, 60000);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') adCheck({ onOpen: true }); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') adCheck({ onOpen: true }).then(() => pelisCheckFollowed()); });
 }
 
 // ---------- Pestaña Debrid ----------
@@ -217,6 +217,7 @@ async function viewDebrid() {
   render(`
     <div id="adPend"></div>
     ${avSearchCard()}
+    <div id="pelisFollows"></div>
     ${canNotify && Notification.permission === 'default' ? `
     <div class="notice">
       <p style="margin:0 0 8px">Activa los avisos para enterarte cuando termine un cacheo (al abrir la app o mientras está abierta).</p>
@@ -244,6 +245,7 @@ async function viewDebrid() {
 
   adDrawPending();
   document.getElementById('avSearch').onclick = () => viewAvSearch();
+  pelisDrawFollows();
   const perm = document.getElementById('adPerm');
   if (perm) perm.onclick = async () => {
     const r = await Notification.requestPermission();
@@ -298,8 +300,8 @@ function adDrawPending() {
     <div class="card ad-pending">
       <h3 class="row-title">Terminados sin ver <span class="muted">· ${pend.length}</span></h3>
       <ul class="ad-plist">${pend.map(e => `
-        <li><span>${e.st === 'ready' ? '✅' : '⚠️'}</span><div class="grow"><div class="t">${esc(e.n)}</div>
-          <div class="muted">${e.st === 'ready' ? 'Cacheado' : esc(e.msg || 'Error')} · ${esc(fmtWhen(e.at))}</div></div>
+        <li><span>${e.kind === 'pelis' ? '📮' : e.st === 'ready' ? '✅' : '⚠️'}</span><div class="grow"><div class="t">${esc(e.n)}</div>
+          <div class="muted">${e.kind === 'pelis' ? esc(e.msg) : e.st === 'ready' ? 'Cacheado' : esc(e.msg || 'Error')} · ${esc(fmtWhen(e.at))}</div></div>
           <button class="btn btn-secondary btn-sm" data-ack="${esc(e.id)}">Visto</button></li>`).join('')}</ul>
       ${pend.length > 1 ? '<button class="btn btn-primary block" id="adAckAll">Marcar todo como visto</button>' : ''}
     </div>` : '';
@@ -334,6 +336,7 @@ function adDrawList() {
       <div class="muted">${esc(info)}</div>
       <div class="ad-actions btn-row">
         ${adFailed(m) ? '<button class="btn btn-secondary btn-sm" data-act="restart">Reintentar</button>' : ''}
+        ${adReady(m) && m.hash ? '<button class="btn btn-secondary btn-sm" data-act="pelis">Aportar a PeLis</button>' : ''}
         <button class="btn btn-danger-soft btn-sm" data-act="delete">Borrar</button>
       </div>
       <div class="ad-confirm hidden"></div>
@@ -349,6 +352,7 @@ async function adListClick(ev) {
   const act = ev.target.closest('[data-act]')?.dataset.act;
   const $c = $it.querySelector('.ad-confirm');
   if (!act) { if (!ev.target.closest('.ad-confirm')) $it.classList.toggle('open'); return; }
+  if (act === 'pelis') return viewPelisContribute(m);
   if (act === 'restart') {
     ev.target.disabled = true;
     try { await adApi('/v4/magnet/restart', { id }); showMsg(`Reintentando: ${m?.filename || ''}`, 'ok'); adRefresh(); }

@@ -1099,7 +1099,7 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
     showFaNotice($f.href, title, en);
   };
   // ¿Está cacheado en AllDebrid? (debrid-cache.js; solo con AllDebrid conectado)
-  avFillSheet(document.getElementById('avBox'), { imdb, type: meta.type === 'movie' || ref?.type === 'movie' ? 'movie' : 'series' });
+  avFillSheet(document.getElementById('avBox'), { imdb, type: meta.type === 'movie' || ref?.type === 'movie' ? 'movie' : 'series', name: title });
   if (mode === 'library') return;
   // Añadir a la biblioteca del perfil activo sin salir de la ficha (lo de debajo no se pierde).
   const $add = document.getElementById('add');
