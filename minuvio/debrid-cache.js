@@ -23,13 +23,13 @@
 // ---------------------------------------------------------------------------
 
 // Cuándo se vuelve a consultar (para gastar lo mínimo del límite de PeLis):
-// · Cacheado: nunca, salvo con "Volver a comprobar".
+// · Cacheado: una vez cada 30 días (por si AllDebrid lo ha sacado de su caché), o con "Volver a comprobar".
 // · Lo demás: cada vez más espaciado mientras no cambie (horas), y al momento si
 //   PeLis lo añade (catálogos "Últimas añadidas") o si termina el cacheo que se
 //   lanzó con "Cachear" (entonces pasa a cacheado sin preguntar a nadie).
 // · Resumen de temporada: se rehace a las 12 h, pero solo pregunta por los
 //   episodios que lo necesiten (p. ej. uno recién emitido).
-const AV_NEXT = { wait: [12, 24, 48, 96], none: [72, 168], err: [1] };
+const AV_NEXT = { ok: [720], wait: [12, 24, 48, 96], none: [72, 168], err: [1] };
 const AV_SEASON_TTL = 12 * 3600e3;
 const AV_MEMO = 10 * 60e3;       // streams completos (solo en memoria)
 const AV_ICON = { ok: '✅', wait: '⏳', none: '❌', err: '⚠️' };
@@ -162,7 +162,6 @@ const avStore = () => store.get(AV_KEY) || {};
 function avFresh(sum) {
   if (!sum) return false;
   if (sum.aired != null) return Date.now() - sum.t < AV_SEASON_TTL; // resumen de una temporada
-  if (sum.st === 'ok') return true;
   const steps = AV_NEXT[sum.st] || [2];
   return Date.now() - sum.t < steps[Math.min(sum.k || 0, steps.length - 1)] * 3600e3;
 }
@@ -466,7 +465,7 @@ async function avMovieBox($box, imdb, fresh = false, load = false) {
     ? pelisFollowLine(pkey) || '<button class="btn btn-secondary block" data-av="ask">Pedir en PeLis</button>' : '';
   if (!$box.isConnected) return;
   const list = res.streams ? avStreamList(res.streams, ctx)
-    : `<p class="muted av-note">Comprobado ${esc(fmtWhen(Math.floor(res.sum.t / 1000)))}${res.sum.st === 'ok' ? ' (lo cacheado no se vuelve a mirar)' : ''}.</p>
+    : `<p class="muted av-note">Comprobado ${esc(fmtWhen(Math.floor(res.sum.t / 1000)))}${res.sum.st === 'ok' ? ' (lo cacheado se vuelve a mirar cada 30 días)' : ''}.</p>
        ${res.sum.st !== 'none' ? `<button class="btn btn-secondary block" data-av="load">${res.sum.st === 'wait' ? 'Ver streams y cachear' : 'Ver streams'}</button>` : ''}<div class="av-out"></div>`;
   $box.innerHTML = `${avHead()}${res.partial ? `<p class="msg info ad-up">⚠️ ${esc(res.partial)}</p>` : ''}<p class="av-sum">${esc(avSumText(res.sum, 'Película'))}</p>${ask}${list}${avOtherText(res.sum)}`;
   $box.querySelector('[data-av="re"]').onclick = () => avMovieBox($box, imdb, true);
