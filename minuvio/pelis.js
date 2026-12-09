@@ -38,7 +38,7 @@ function pelisUnfollow(key) { const all = pelisFollows(); delete all[key]; store
 let pelisChecking = false;
 async function pelisCheckFollowed({ force = false } = {}) {
   const list = Object.values(pelisFollows());
-  if (!list.length || pelisChecking || !adKey()) return;
+  if (!list.length || pelisChecking || !adKey() || !avEnabled()) return;
   if (!force && Date.now() - (store.get('pelisLastCheck') || 0) < 2 * 3600e3) return;
   pelisChecking = true;
   store.set('pelisLastCheck', Date.now());
@@ -79,7 +79,7 @@ async function pelisCheckFollowed({ force = false } = {}) {
 function pelisDrawFollows() {
   const $f = document.getElementById('pelisFollows');
   if (!$f) return;
-  const list = Object.values(pelisFollows()).sort((a, b) => b.since - a.since);
+  const list = avEnabled() ? Object.values(pelisFollows()).sort((a, b) => b.since - a.since) : [];
   $f.innerHTML = list.length ? `
     <div class="card">
       <h3 class="row-title">Pedido a PeLis <span class="muted">· ${list.length}</span></h3>

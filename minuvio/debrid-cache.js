@@ -29,6 +29,10 @@
 //   lanzó con "Cachear" (entonces pasa a cacheado sin preguntar a nadie).
 // · Resumen de temporada: se rehace a las 12 h, pero solo pregunta por los
 //   episodios que lo necesiten (p. ej. uno recién emitido).
+// Interruptor (Ajustes): sin él, la app no pregunta nada a los addons por su cuenta.
+// Desactivado por defecto: PeLis bloqueó 24 h la configuración por exceso de consultas.
+const avEnabled = () => store.get('avOn') === true;
+
 const AV_NEXT = { ok: [720], wait: [12, 24, 48, 96], none: [72, 168], err: [1] };
 const AV_SEASON_TTL = 12 * 3600e3;
 const AV_MEMO = 10 * 60e3;       // streams completos (solo en memoria)
@@ -376,7 +380,7 @@ let avObserver = null;
 // consulta cuando el póster aparece en pantalla.
 function avWatchPosters() {
   avObserver?.disconnect();
-  if (!adKey()) return;
+  if (!adKey() || !avEnabled()) return;
   $view.insertAdjacentHTML('afterbegin', '<p class="muted av-status hidden" id="avStatus"></p>');
   avApplyAdded().catch(() => {});
   if (avWorkers) avStatus(`Comprobando si está cacheado…`);
@@ -408,7 +412,7 @@ function avWatchPosters() {
 // ===========================================================================
 // $box: contenedor en la ficha. type: 'movie' | 'series'.
 async function avFillSheet($box, { imdb, type, name }) {
-  if (!$box || !adKey()) return;
+  if (!$box || !adKey() || !avEnabled()) return;
   $box.classList.remove('hidden');
   $box.classList.add('av-box');
   if (!imdb) {
@@ -694,6 +698,7 @@ async function avCacheSeason($box, imdb, plan, missing, redraw) {
 // PESTAÑA DEBRID: buscar por título
 // ===========================================================================
 function avSearchCard() {
+  if (!avEnabled()) return '';
   return `<button class="btn btn-soft block" id="avSearch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>¿Está cacheado? Buscar por título</button>`;
 }
 // Capa sobre Debrid: atrás vuelve a la lista de magnets.
