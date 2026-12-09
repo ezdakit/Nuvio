@@ -39,7 +39,7 @@ const SECTIONS = [
   { id: 'biblioteca', label: 'Biblioteca', icon: ICONS.biblioteca, view: () => viewLibrary() },
   { id: 'historial', label: 'Historial', icon: ICONS.historial, view: () => viewHistory() },
   { id: 'anadir', label: 'Añadir', icon: ICONS.anadir, view: () => viewAdd() },
-  { id: 'ajustes', label: 'Ajustes', icon: ICONS.ajustes, view: () => viewSettings() },
+  { id: 'ajustes', label: 'Ajustes', icon: ICONS.ajustes, view: () => viewSettings(), tab: false }, // en la cabecera
 ];
 
 // ---------- Estado guardado en el móvil ----------
@@ -69,6 +69,7 @@ function clearCaches() {
   catalogsCache = { profile: null };
   libraryCache = { profile: null };
   rowsCache.clear();
+  recsCache = { key: null, list: null };
 }
 if (!store.get('map')) store.set('map', {});       // ID FilmAffinity → ficha TMDB elegida
 if (!store.get('faLinks')) store.set('faLinks', {}); // ID IMDb → ID FilmAffinity (de Wikidata)
@@ -79,6 +80,10 @@ const $msg = document.getElementById('msg');
 const $tabs = document.getElementById('tabs');
 const $sheet = document.getElementById('sheet');
 const $profileChip = document.getElementById('profileChip');
+document.getElementById('gear').innerHTML = ICONS.ajustes;
+// El indicador de perfil y el engranaje llevan a Ajustes (donde se cambia el perfil).
+$profileChip.onclick = () => go('#/ajustes');
+document.getElementById('gear').onclick = () => go('#/ajustes');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function showMsg(text, kind = 'err') { $msg.innerHTML = text ? `<div class="msg ${kind}">${esc(text)}</div>` : ''; }
 function render(html) { $view.innerHTML = html; window.scrollTo(0, 0); }
@@ -120,7 +125,8 @@ window.addEventListener('popstate', ev => {
 });
 let activeSection = null;
 function drawTabs() {
-  $tabs.innerHTML = SECTIONS.map(s =>
+  document.getElementById('gear')?.classList.toggle('active', activeSection === 'ajustes');
+  $tabs.innerHTML = SECTIONS.filter(s => s.tab !== false).map(s =>
     `<a href="#/${s.id}" class="${s.id === activeSection ? 'active' : ''}"><span class="ic">${s.icon}</span>${esc(s.label)}</a>`).join('');
 }
 function setSection(id) { activeSection = id; drawTabs(); }
@@ -143,6 +149,7 @@ function route() {
   setSection(s.id);
   if (s.id === 'catalogos' && arg !== undefined) return viewCatalog(decodeURIComponent(arg));
   if (s.id === 'biblioteca' && arg) return viewLibraryAll(arg === 'peliculas' ? 'movie' : 'series');
+  if (s.id === 'historial' && arg === 'recomendaciones') return viewRecsAll();
   s.view();
 }
 window.addEventListener('hashchange', route);
@@ -632,18 +639,18 @@ async function historyMeta(g) {
     out = { name: r.title || r.name, poster: r.poster_path ? `${IMG}w185${r.poster_path}` : null };
   }
   out = out || { name: null, poster: null };
-  cache[key] = out; saveMetaCacheSoon();
+  cache[key] = out; saveStoreSoon('metaCache', 1500);
   return out;
 }
-// Se guarda una sola vez por tanda (antes se reescribía todo en cada título) y con tope.
-let metaSaveTimer = null;
-function saveMetaCacheSoon() {
-  clearTimeout(metaSaveTimer);
-  metaSaveTimer = setTimeout(() => {
-    const c = store.get('metaCache') || {};
+// Cachés del móvil: se guardan una sola vez por tanda (no en cada título) y con tope de entradas.
+const saveTimers = {};
+function saveStoreSoon(name, max) {
+  clearTimeout(saveTimers[name]);
+  saveTimers[name] = setTimeout(() => {
+    const c = store.get(name) || {};
     const keys = Object.keys(c);
-    if (keys.length > 1500) keys.slice(0, keys.length - 1500).forEach(k => delete c[k]);
-    store.set('metaCache', c);
+    if (keys.length > max) keys.slice(0, keys.length - max).forEach(k => delete c[k]);
+    store.set(name, c);
   }, 800);
 }
 
@@ -657,7 +664,15 @@ async function viewHistory() {
   const groups = historyGroups(rows);
   if (!groups.length) return render(`<div class="card"><p style="margin:0 0 6px"><b>${esc(profileName(profile))}</b> no tiene historial en Nuvio.</p><p class="muted" style="margin:0">Si este perfil guarda lo visto en Trakt, se gestiona allí y no aparece en MiNuvio.</p></div>`);
   historyState = { groups, shown: 0, metas: [] };
-  render(`<p class="muted" style="margin:0 0 10px">${groups.length} títulos vistos en ${esc(profileName(profile))}</p><div id="hist"></div><div id="histMore"></div>`);
+  metasOnScreen = [];
+  render(`
+    <section class="row" id="recsRow">
+      <h3 class="row-title">Recomendado para ti <span class="muted count"></span> <a class="see-all hidden" href="#/historial/recomendaciones">Ver todas ›</a></h3>
+      <div class="strip"><div class="spinner small"></div></div>
+    </section>
+    <h3 class="row-title">Visto <span class="muted">· ${groups.length} títulos</span></h3>
+    <div id="hist"></div><div id="histMore"></div>`);
+  fillRecsRow(profile, groups);
   const keepScroll = pendingScroll;
   const $h = document.getElementById('hist');
   $h.onclick = ev => {
@@ -706,6 +721,84 @@ function showMoreHistory() {
       if (!$h.isConnected) return;
     }
   })();
+}
+
+// ---------- "Recomendado para ti": recomendaciones de TMDB combinadas a partir del historial ----------
+// 1) Los 15 títulos vistos más recientes, con más peso lo reciente y las series con muchos episodios.
+// 2) Recomendaciones de TMDB de cada uno. 3) Puntos por aparecer muchas veces y arriba en cada lista.
+// 4) Fuera lo ya visto. Cada resultado guarda "porque viste…" (los títulos que más le aportan).
+let recsCache = { key: null, list: null };
+if (!store.get('refCache')) store.set('refCache', {});
+async function refOfHistory(g) {
+  const cache = store.get('refCache');
+  const key = `${g.type}|${g.id}`;
+  if (key in cache) return cache[key];
+  let ref = null;
+  const tm = String(g.id).match(/^tmdb:(\d+)/);
+  if (/^tt\d+/.test(g.id)) ref = await refFromImdb(g.id).catch(() => null);
+  else if (tm) ref = { type: g.type === 'movie' ? 'movie' : 'tv', id: tm[1] };
+  cache[key] = ref; saveStoreSoon('refCache', 3000);
+  return ref;
+}
+async function computeRecs(groups) {
+  const sources = groups.slice(0, 15);
+  const recent = groups.slice(0, 80);
+  // Referencias de TMDB de lo visto (para excluirlo) y de las fuentes.
+  const refs = await Promise.all(recent.map(g => refOfHistory(g)));
+  const seen = new Set(refs.filter(Boolean).map(r => `${r.type}|${r.id}`));
+  const score = new Map();
+  await Promise.all(sources.map(async (g, i) => {
+    const ref = refs[i];
+    if (!ref) return;
+    const w = (1 - i / 20) * (g.type === 'movie' ? 1 : Math.min(1 + g.eps.size / 10, 2));
+    let list = [];
+    try { list = (await tmdb(`${ref.type}/${ref.id}/recommendations`)).results || []; } catch { return; }
+    list.slice(0, 20).forEach((r, rank) => {
+      const key = `${ref.type}|${r.id}`;
+      if (seen.has(key)) return;
+      const pts = w * (1 - rank / 25);
+      const e = score.get(key) || { meta: tmdbToMeta(r, ref.type), pts: 0, from: new Map() };
+      e.pts += pts;
+      e.from.set(g.name, (e.from.get(g.name) || 0) + pts);
+      score.set(key, e);
+    });
+  }));
+  return [...score.values()].sort((a, b) => b.pts - a.pts).slice(0, 40).map(e => {
+    const names = [...e.from.entries()].sort((a, b) => b[1] - a[1]).map(([n]) => n);
+    const extra = names.length > 2 ? ` y ${names.length - 2} más` : '';
+    return { ...e.meta, reason: `Porque viste ${names.slice(0, 2).map(n => `«${n}»`).join(' y ')}${extra}` };
+  });
+}
+async function getRecs(profile, groups) {
+  const key = `${profile}|${groups.length}|${groups[0]?.last || 0}`;
+  if (recsCache.key !== key) recsCache = { key, list: await computeRecs(groups) };
+  return recsCache.list;
+}
+async function fillRecsRow(profile, groups) {
+  const $row = document.getElementById('recsRow');
+  let list;
+  try { list = await getRecs(profile, groups); } catch (e) { list = null; }
+  if (!$row?.isConnected) return;
+  const $strip = $row.querySelector('.strip');
+  if (!list) { $strip.innerHTML = '<p class="muted">No se han podido cargar las recomendaciones.</p>'; return; }
+  if (!list.length) { $strip.innerHTML = '<p class="muted">Aún no hay recomendaciones para lo que has visto.</p>'; return; }
+  $row.querySelector('.count').textContent = `· ${list.length}`;
+  $row.querySelector('.see-all').classList.remove('hidden');
+  $strip.innerHTML = list.slice(0, 20).map(m => posterHtml(m, metasOnScreen.push(m) - 1)).join('');
+}
+async function viewRecsAll() {
+  const profile = activeProfile();
+  loading('Buscando recomendaciones…');
+  let list;
+  try { list = await getRecs(profile, historyGroups(await pullHistory(profile))); } catch (e) { return onError(e); }
+  metasOnScreen = [];
+  render(`
+    <button class="btn btn-secondary btn-sm back" id="back">‹ Historial</button>
+    <h2 class="title">Recomendado para ti <span class="muted count">· ${list.length}</span></h2>
+    <p class="muted" style="margin:-6px 0 12px">Según lo último que has visto en ${esc(profileName(profile))} (recomendaciones de TMDB).</p>
+    <div class="grid" id="grid">${list.map(m => posterHtml(m, metasOnScreen.push(m) - 1)).join('')}</div>`);
+  document.getElementById('back').onclick = () => goBackTo('#/historial');
+  restoreScroll();
 }
 
 // ===========================================================================
@@ -898,6 +991,7 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
           <h2 id="sheetTitle">${esc(meta.name || '…')}</h2>
           <span class="badge">${typeLabel(meta.type)}</span><span id="yearBadge">${year ? `<span class="badge">${esc(year)}</span>` : ''}</span><span id="extra">${meta.type === 'movie' ? '' : '<span class="badge">…</span>'}</span>
           <p class="muted" id="orig" style="margin:6px 0 0"></p>
+          ${meta.reason ? `<p class="muted reason">${esc(meta.reason)}</p>` : ''}
         </div>
       </div>
       <p class="overview" id="ov">${esc(meta.description || '')}</p>
