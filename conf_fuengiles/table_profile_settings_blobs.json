@@ -509,6 +509,7 @@
               "tt11041332",
               "tt1196946",
               "tt1327801",
+              "tt1358522",
               "tt21952924",
               "tt26598805",
               "tt27792190",
@@ -540,7 +541,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-07T18:09:08.489581+00:00",
+    "updated_at": "2026-12-08T20:53:49.635835+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -914,7 +915,40 @@
             "value": true
           }
         },
-        "track_preference": {},
+        "track_preference": {
+          "audio_lang|tt27995113": {
+            "type": "string",
+            "value": "es"
+          },
+          "audio_name|tt27995113": {
+            "type": "string",
+            "value": "Español (E-AC-3 5.1)"
+          },
+          "audio_track_id|tt27995113": {
+            "type": "string",
+            "value": "2"
+          },
+          "sub_is_forced|tt27995113": {
+            "type": "string",
+            "value": "false"
+          },
+          "sub_lang|tt27995113": {
+            "type": "string",
+            "value": "en"
+          },
+          "sub_name|tt27995113": {
+            "type": "string",
+            "value": "en"
+          },
+          "sub_track_id|tt27995113": {
+            "type": "string",
+            "value": "10"
+          },
+          "sub_type|tt27995113": {
+            "type": "string",
+            "value": "INTERNAL"
+          }
+        },
         "trailer_settings": {
           "trailer_play_in_background": {
             "type": "boolean",
@@ -925,7 +959,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-05T04:31:17.308018+00:00",
+    "updated_at": "2026-12-08T20:21:04.858316+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {

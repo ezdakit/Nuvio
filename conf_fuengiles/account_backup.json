@@ -3,13 +3,13 @@
     "addons": 4,
     "collections": 5,
     "home_catalog_settings": 5,
-    "library_items": 31,
+    "library_items": 35,
     "plugins": 0,
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
     "watch_progress": 56,
-    "watched_items": 164
+    "watched_items": 166
   },
   "data": {
     "addons": [
@@ -17495,6 +17495,87 @@
     ],
     "library_items": [
       {
+        "added_at": 1796775703191,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/imDgNfzjdoCpi5dZWwqxuPehCYf.jpg",
+        "content_id": "tt2279864",
+        "content_type": "movie",
+        "created_at": "2026-12-09T00:21:41.268427+00:00",
+        "description": "Tras una pelea con su jefe, Nathan se despide y vende sus acciones de la compañía de automóviles eléctricos justo antes de que se convirtiera en un negocio multimillonario. Vapuleado por la opinión pública como un fracasado, decide entonces cambiar de identidad y mudarse a una isla.",
+        "genres": [
+          "Comedia",
+          "Película de TV"
+        ],
+        "imdb_rating": 6.1,
+        "name": "Clear history",
+        "poster": "https://image.tmdb.org/t/p/w500/ihWtbwCwtdUD8Fl6gmqEoRRboKf.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 1,
+        "release_info": "2013",
+        "updated_at": "2026-12-09T00:21:41.268427+00:00"
+      },
+      {
+        "added_at": 1796775520963,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/lXO7fIOQtqJZaMCpqgH8Mp4Ko4N.jpg",
+        "content_id": "tt6212496",
+        "content_type": "movie",
+        "created_at": "2026-12-09T00:18:39.038859+00:00",
+        "description": "Una humorista en apuros regresa a Texas para ver a su gato enfermo y enfrentarse a un pasado conflictivo. Y todo ello quedándose en casa de su ex y su nueva novia.",
+        "genres": [
+          "Comedia"
+        ],
+        "imdb_rating": 6.1,
+        "name": "Mr. Roosevelt",
+        "poster": "https://image.tmdb.org/t/p/w500/cm5glzIq5F3OiYw6SZbD0P8cllz.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 1,
+        "release_info": "2017",
+        "updated_at": "2026-12-09T00:18:39.038859+00:00"
+      },
+      {
+        "added_at": 1796775407635,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/aVqKpp6ulwldIZSu160i9MTuocQ.jpg",
+        "content_id": "tt9669176",
+        "content_type": "movie",
+        "created_at": "2026-12-09T00:16:45.789896+00:00",
+        "description": "Accident Man está de regreso, y esta vez debe vencer a los mejores asesinos del mundo para proteger al desagradecido hijo de un jefe de la mafia, salvar la vida de su único amigo y reavivar su relación con su figura paterna maníaca.",
+        "genres": [
+          "Acción",
+          "Comedia",
+          "Crimen"
+        ],
+        "imdb_rating": 6.8,
+        "name": "Accident Man: De vacaciones",
+        "poster": "https://image.tmdb.org/t/p/w500/b5otfV0DzbtLlPIoZTpJd7pkWh8.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 1,
+        "release_info": "2022",
+        "updated_at": "2026-12-09T00:16:45.789896+00:00"
+      },
+      {
+        "added_at": 1796763656494,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/oMeCp8jXpSyI41vHsjMkFfIJReh.jpg",
+        "content_id": "tt0368479",
+        "content_type": "series",
+        "created_at": "2026-12-08T21:00:58.22911+00:00",
+        "description": "Serie de TV de 156 episodios (2003-2010). De la unidad del FBI denominada \"Cold Cases\" (\"casos fríos\") forman parte los detectives de Philadelphia Lilly Rush (Kathryn Morris) y John Stillman (John Finn). Esta sección se ocupa de volver a investigar casos archivados por falta de pruebas cinco, diez o incluso cincuenta años después.",
+        "genres": [
+          "Crimen",
+          "Drama",
+          "Misterio"
+        ],
+        "imdb_rating": 7.7,
+        "name": "Caso abierto",
+        "poster": "https://image.tmdb.org/t/p/w500/66z2Z9x0iwebUYoIQiwl2G8V8vj.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 1,
+        "release_info": "2003",
+        "updated_at": "2026-12-08T21:00:58.22911+00:00"
+      },
+      {
         "added_at": 1796687667909,
         "addon_base_url": null,
         "background": "https://image.tmdb.org/t/p/w1280/xr4kXYVKrwUOnkJ6cKLCe5V3HSF.jpg",
@@ -18621,6 +18702,7 @@
                   "tt11041332",
                   "tt1196946",
                   "tt1327801",
+                  "tt1358522",
                   "tt21952924",
                   "tt26598805",
                   "tt27792190",
@@ -18652,7 +18734,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-07T18:09:08.489581+00:00"
+        "updated_at": "2026-12-08T20:53:49.635835+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:32.444865+00:00",
@@ -19020,7 +19102,40 @@
                 "value": true
               }
             },
-            "track_preference": {},
+            "track_preference": {
+              "audio_lang|tt27995113": {
+                "type": "string",
+                "value": "es"
+              },
+              "audio_name|tt27995113": {
+                "type": "string",
+                "value": "Español (E-AC-3 5.1)"
+              },
+              "audio_track_id|tt27995113": {
+                "type": "string",
+                "value": "2"
+              },
+              "sub_is_forced|tt27995113": {
+                "type": "string",
+                "value": "false"
+              },
+              "sub_lang|tt27995113": {
+                "type": "string",
+                "value": "en"
+              },
+              "sub_name|tt27995113": {
+                "type": "string",
+                "value": "en"
+              },
+              "sub_track_id|tt27995113": {
+                "type": "string",
+                "value": "10"
+              },
+              "sub_type|tt27995113": {
+                "type": "string",
+                "value": "INTERNAL"
+              }
+            },
             "trailer_settings": {
               "trailer_play_in_background": {
                 "type": "boolean",
@@ -19031,7 +19146,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-05T04:31:17.308018+00:00"
+        "updated_at": "2026-12-08T20:21:04.858316+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:34.317292+00:00",
@@ -20253,6 +20368,18 @@
     ],
     "watch_progress": [
       {
+        "content_id": "tt2279864",
+        "content_type": "movie",
+        "duration": 1800000,
+        "episode": null,
+        "last_watched": 1796775751649,
+        "position": 18867,
+        "profile_id": 1,
+        "progress_key": "tt2279864",
+        "season": null,
+        "video_id": "tt2279864"
+      },
+      {
         "content_id": "tt31842126",
         "content_type": "series",
         "duration": 3200183,
@@ -20289,42 +20416,6 @@
         "video_id": "tt31842126:1:1"
       },
       {
-        "content_id": "tt47816221",
-        "content_type": "series",
-        "duration": 2557632,
-        "episode": 1,
-        "last_watched": 1796677949179,
-        "position": 275668,
-        "profile_id": 1,
-        "progress_key": "tt47816221_s1e1",
-        "season": 1,
-        "video_id": "tt47816221:1:1"
-      },
-      {
-        "content_id": "tt38961437",
-        "content_type": "series",
-        "duration": 3220503,
-        "episode": 1,
-        "last_watched": 1796677615751,
-        "position": 2007758,
-        "profile_id": 1,
-        "progress_key": "tt38961437_s1e1",
-        "season": 1,
-        "video_id": "tt38961437:1:1"
-      },
-      {
-        "content_id": "tt2375692",
-        "content_type": "series",
-        "duration": 3895913,
-        "episode": 1,
-        "last_watched": 1796672536523,
-        "position": 363563,
-        "profile_id": 1,
-        "progress_key": "tt2375692_s1e1",
-        "season": 1,
-        "video_id": "tt2375692:1:1"
-      },
-      {
         "content_id": "tt1358522",
         "content_type": "series",
         "duration": 3643946,
@@ -20335,30 +20426,6 @@
         "progress_key": "tt1358522_s1e1",
         "season": 1,
         "video_id": "tt1358522:1:1"
-      },
-      {
-        "content_id": "tt28535715",
-        "content_type": "movie",
-        "duration": 6376480,
-        "episode": null,
-        "last_watched": 1796666913095,
-        "position": 3169,
-        "profile_id": 1,
-        "progress_key": "tt28535715",
-        "season": null,
-        "video_id": "tt28535715"
-      },
-      {
-        "content_id": "tt1049413",
-        "content_type": "movie",
-        "duration": 5797952,
-        "episode": null,
-        "last_watched": 1796610362574,
-        "position": 3245733,
-        "profile_id": 1,
-        "progress_key": "tt1049413",
-        "season": null,
-        "video_id": "tt1049413"
       },
       {
         "content_id": "tt33270224",
@@ -20601,11 +20668,47 @@
         "video_id": "tt26598805:1:1"
       },
       {
+        "content_id": "tt43140642",
+        "content_type": "movie",
+        "duration": 1370210,
+        "episode": null,
+        "last_watched": 1796763098238,
+        "position": 78641,
+        "profile_id": 2,
+        "progress_key": "tt43140642",
+        "season": null,
+        "video_id": "tt43140642"
+      },
+      {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "duration": 2968256,
+        "episode": 3,
+        "last_watched": 1796762164189,
+        "position": 2968256,
+        "profile_id": 2,
+        "progress_key": "tt27995113_s2e3",
+        "season": 2,
+        "video_id": "tt27995113:2:3"
+      },
+      {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "duration": 3250880,
+        "episode": 2,
+        "last_watched": 1796757860172,
+        "position": 3250880,
+        "profile_id": 2,
+        "progress_key": "tt27995113_s2e2",
+        "season": 2,
+        "video_id": "tt27995113:2:2"
+      },
+      {
         "content_id": "tt27995113",
         "content_type": "series",
         "duration": 3011648,
         "episode": 1,
-        "last_watched": 1796690149508,
+        "last_watched": 1796754477071,
         "position": 3011648,
         "profile_id": 2,
         "progress_key": "tt27995113_s2e1",
@@ -20719,6 +20822,18 @@
         "progress_key": "tt16995302",
         "season": null,
         "video_id": "tt16995302"
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "duration": 2793248,
+        "episode": 14,
+        "last_watched": 1796778630650,
+        "position": 824844,
+        "profile_id": 4,
+        "progress_key": "tt1327801_s1e14",
+        "season": 1,
+        "video_id": "tt1327801:1:14"
       },
       {
         "content_id": "tt1327801",
@@ -22349,12 +22464,32 @@
       {
         "content_id": "tt27995113",
         "content_type": "series",
+        "created_at": "2026-12-08T20:36:04.964992+00:00",
+        "episode": 3,
+        "profile_id": 2,
+        "season": 2,
+        "title": "Palomas negras",
+        "watched_at": 1796762164189
+      },
+      {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "created_at": "2026-12-08T19:24:20.929404+00:00",
+        "episode": 2,
+        "profile_id": 2,
+        "season": 2,
+        "title": "Palomas negras",
+        "watched_at": 1796757860172
+      },
+      {
+        "content_id": "tt27995113",
+        "content_type": "series",
         "created_at": "2026-12-08T00:35:53.060571+00:00",
         "episode": 1,
         "profile_id": 2,
         "season": 2,
         "title": "Palomas negras",
-        "watched_at": 1796690149508
+        "watched_at": 1796754477071
       },
       {
         "content_id": "tt27995113",
@@ -22568,7 +22703,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-08T06:37:47.256424+00:00",
+  "exported_at": "2026-12-09T06:38:00.118345+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [

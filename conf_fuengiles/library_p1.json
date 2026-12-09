@@ -1,5 +1,98 @@
 [
   {
+    "added_at": 1796775703191,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/w1280/imDgNfzjdoCpi5dZWwqxuPehCYf.jpg",
+    "content_id": "tt2279864",
+    "content_type": "movie",
+    "created_at": "2026-12-09T00:21:41.268427+00:00",
+    "description": "Tras una pelea con su jefe, Nathan se despide y vende sus acciones de la compañía de automóviles eléctricos justo antes de que se convirtiera en un negocio multimillonario. Vapuleado por la opinión pública como un fracasado, decide entonces cambiar de identidad y mudarse a una isla.",
+    "genres": [
+      "Comedia",
+      "Película de TV"
+    ],
+    "id": "e544a618-c5c5-419c-a3c5-0efbb578c9cb",
+    "imdb_rating": 6.1,
+    "logo": "https://image.tmdb.org/t/p/w500/1KfIs1DVQUe2CFeEKG9Q6zor4rc.png",
+    "name": "Clear history",
+    "poster": "https://image.tmdb.org/t/p/w500/ihWtbwCwtdUD8Fl6gmqEoRRboKf.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 1,
+    "release_info": "2013",
+    "updated_at": "2026-12-09T00:21:41.268427+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1796775520963,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/w1280/lXO7fIOQtqJZaMCpqgH8Mp4Ko4N.jpg",
+    "content_id": "tt6212496",
+    "content_type": "movie",
+    "created_at": "2026-12-09T00:18:39.038859+00:00",
+    "description": "Una humorista en apuros regresa a Texas para ver a su gato enfermo y enfrentarse a un pasado conflictivo. Y todo ello quedándose en casa de su ex y su nueva novia.",
+    "genres": [
+      "Comedia"
+    ],
+    "id": "60828611-c44b-499c-a73f-7787b046a55f",
+    "imdb_rating": 6.1,
+    "logo": "https://image.tmdb.org/t/p/w500/lhVT0dDlRw9nKcFMJiKSXNtktIZ.png",
+    "name": "Mr. Roosevelt",
+    "poster": "https://image.tmdb.org/t/p/w500/cm5glzIq5F3OiYw6SZbD0P8cllz.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 1,
+    "release_info": "2017",
+    "updated_at": "2026-12-09T00:18:39.038859+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1796775407635,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/w1280/aVqKpp6ulwldIZSu160i9MTuocQ.jpg",
+    "content_id": "tt9669176",
+    "content_type": "movie",
+    "created_at": "2026-12-09T00:16:45.789896+00:00",
+    "description": "Accident Man está de regreso, y esta vez debe vencer a los mejores asesinos del mundo para proteger al desagradecido hijo de un jefe de la mafia, salvar la vida de su único amigo y reavivar su relación con su figura paterna maníaca.",
+    "genres": [
+      "Acción",
+      "Comedia",
+      "Crimen"
+    ],
+    "id": "f5cc80f8-a5b7-43e2-b52b-d58c914e40d3",
+    "imdb_rating": 6.8,
+    "logo": "https://image.tmdb.org/t/p/w500/3K11r5Rf0vgG7ux7KsdKrpDAyfW.png",
+    "name": "Accident Man: De vacaciones",
+    "poster": "https://image.tmdb.org/t/p/w500/b5otfV0DzbtLlPIoZTpJd7pkWh8.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 1,
+    "release_info": "2022",
+    "updated_at": "2026-12-09T00:16:45.789896+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1796763656494,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/w1280/oMeCp8jXpSyI41vHsjMkFfIJReh.jpg",
+    "content_id": "tt0368479",
+    "content_type": "series",
+    "created_at": "2026-12-08T21:00:58.22911+00:00",
+    "description": "Serie de TV de 156 episodios (2003-2010). De la unidad del FBI denominada \"Cold Cases\" (\"casos fríos\") forman parte los detectives de Philadelphia Lilly Rush (Kathryn Morris) y John Stillman (John Finn). Esta sección se ocupa de volver a investigar casos archivados por falta de pruebas cinco, diez o incluso cincuenta años después.",
+    "genres": [
+      "Crimen",
+      "Drama",
+      "Misterio"
+    ],
+    "id": "6b434b6b-71ba-4503-b5ea-5ac1ebbe556c",
+    "imdb_rating": 7.7,
+    "logo": null,
+    "name": "Caso abierto",
+    "poster": "https://image.tmdb.org/t/p/w500/66z2Z9x0iwebUYoIQiwl2G8V8vj.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 1,
+    "release_info": "2003",
+    "updated_at": "2026-12-08T21:00:58.22911+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
     "added_at": 1796687667909,
     "addon_base_url": null,
     "background": "https://image.tmdb.org/t/p/w1280/xr4kXYVKrwUOnkJ6cKLCe5V3HSF.jpg",
