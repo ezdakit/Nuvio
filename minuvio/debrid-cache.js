@@ -181,9 +181,18 @@ async function avWaitBudget() {
   for (;;) {
     if (activeSection !== 'biblioteca' || !adKey()) throw new Error('stop');
     const lim = (await avAddons()).filter(avLimited);
-    if (lim.every(a => avCanAsk(a, true))) return;
+    const busy = lim.find(a => !avCanAsk(a, true));
+    if (!busy) return;
+    avStatus(`⏸️ ${busy.name} en pausa por su límite de consultas (60 cada 10 min, contando las de Nuvio): sigo en ${avWaitMin(busy)} min.`);
     await sleep(30000);
   }
+}
+// Línea de estado en Biblioteca mientras se comprueba (vacía cuando no hay nada pendiente).
+function avStatus(text) {
+  const $s = document.getElementById('avStatus');
+  if (!$s) return;
+  $s.textContent = text || '';
+  $s.classList.toggle('hidden', !text);
 }
 
 // ---------- Series: qué temporada mirar ----------
@@ -280,6 +289,7 @@ async function avRunQueue() {
     while (avQueue.length) {
       const { id, type } = avQueue.shift();
       if (activeSection !== 'biblioteca' || !adKey()) { avQueue.length = 0; avQueued.clear(); break; }
+      avStatus(`Comprobando si está cacheado… quedan ${avQueue.length + 1}`);
       try {
         let sum;
         if (type === 'movie') { await avWaitBudget(); const r = await avGet('movie', id, { bg: true }); sum = r.partial ? null : r.sum; }
@@ -288,7 +298,7 @@ async function avRunQueue() {
       } catch (e) { if (e.message === 'stop') { avQueue.length = 0; avQueued.clear(); break; } /* sin respuesta: se reintenta al volver */ }
       avQueued.delete(id);
     }
-  } finally { avWorkers--; }
+  } finally { avWorkers--; if (!avQueue.length) avStatus(''); }
 }
 let avObserver = null;
 // Tras pintar la biblioteca: el estado guardado se muestra al momento; lo caducado se
@@ -296,6 +306,8 @@ let avObserver = null;
 function avWatchPosters() {
   avObserver?.disconnect();
   if (!adKey()) return;
+  $view.insertAdjacentHTML('afterbegin', '<p class="muted av-status hidden" id="avStatus"></p>');
+  if (avWorkers) avStatus(`Comprobando si está cacheado…`);
   avObserver = new IntersectionObserver(entries => {
     for (const en of entries) {
       if (!en.isIntersecting) continue;
