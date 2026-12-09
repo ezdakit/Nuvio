@@ -143,6 +143,17 @@
   .ad-item.open .ad-actions { display:flex; }
   .bar { height:6px; border-radius:3px; background:var(--bg); overflow:hidden; margin-top:8px; }
   .bar span { display:block; height:100%; background:var(--accent); border-radius:3px; transition:width .4s; }
+  .poster { position:relative; }
+  .av { position:absolute; top:5px; right:5px; z-index:1; padding:2px 6px; border-radius:8px; background:rgba(12,13,17,.85); font-size:11px; font-weight:700; color:#fff; pointer-events:none; }
+  .av-head { display:flex; align-items:center; justify-content:space-between; }
+  .link { border:0; background:none; color:var(--accent); font:600 13px var(--font); padding:4px 0; cursor:pointer; }
+  .av-sum { margin:0 0 4px; font-weight:700; }
+  .av-note { margin:4px 0; font-size:13px; }
+  .av-eps li { cursor:pointer; flex-wrap:wrap; }
+  .av-eps li.av-off { opacity:.55; cursor:default; }
+  .av-epdetail { margin-top:6px; }
+  .av-box .confirm { margin:6px 0 8px; }
+  .spinner.inline { display:inline-block; width:14px; height:14px; margin:0 4px -2px 0; border-width:2px; }
   .ad-plist { list-style:none; margin:0; padding:0; }
   .ad-plist li { display:flex; gap:10px; align-items:center; padding:8px 0; border-top:1px solid var(--line); }
   .ad-plist li:first-child { border-top:0; }
@@ -180,7 +191,7 @@
 <nav id="tabs"></nav>
 <div id="sheet" class="hidden"></div>
 <script src="debrid.js"></script>
+<script src="debrid-cache.js"></script>
 <script src="app.js"></script>
-<script src="debrid-test.js"></script>
 </body>
 </html>

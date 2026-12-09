@@ -5,7 +5,7 @@
 //  · Gestiona los toques en las notificaciones de Debrid (botón "Visto").
 const CACHE = 'minuvio-dev'; // la publicación lo sustituye por el commit
 const KEEP = [CACHE, 'minuvio-acks', 'minuvio-share']; // cachés que no se borran al actualizar
-const SHELL = ['./', 'index.html', 'app.js', 'debrid.js', 'debrid-test.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const SHELL = ['./', 'index.html', 'app.js', 'debrid.js', 'debrid-cache.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 const scoped = p => new URL(p, self.registration.scope).href;
 
 self.addEventListener('install', e => {

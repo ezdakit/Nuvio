@@ -158,7 +158,6 @@ function route() {
   if (s.id === 'biblioteca' && arg) return viewLibraryAll(arg === 'peliculas' ? 'movie' : 'series');
   if (s.id === 'historial' && arg === 'series') return viewRecsAll('series');
   if (s.id === 'historial' && arg === 'peliculas') return viewRecsAll('movie');
-  if (s.id === 'ajustes' && arg === 'debrid') return viewDebridTest().catch(onError); // prueba técnica (debrid-test.js)
   s.view();
 }
 window.addEventListener('hashchange', route);
@@ -507,6 +506,7 @@ async function viewLibrary() {
         ? groups[r.type].slice(0, 20).map(m => posterHtml(m, metasOnScreen.push(m) - 1)).join('')
         : `<p class="muted">No hay ${r.title.toLowerCase()} en la biblioteca de ${esc(profileName(profile))}.</p>`}</div>
     </section>`).join(''));
+  avWatchPosters(); // ¿está cacheado? (debrid-cache.js)
   restoreScroll();
 }
 
@@ -522,6 +522,7 @@ async function viewLibraryAll(type) {
     <button class="btn btn-secondary btn-sm back" id="back">‹ Biblioteca</button>
     <h2 class="title">${row.title} <span class="muted count">· ${list.length}</span></h2>
     <div class="grid" id="grid">${list.map(m => posterHtml(m, metasOnScreen.push(m) - 1)).join('')}</div>`);
+  avWatchPosters();
   restoreScroll();
   document.getElementById('back').onclick = () => goBackTo('#/biblioteca');
 }
@@ -1020,6 +1021,7 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
       <div id="openNotice" class="notice hidden"></div>
       <div class="services" id="openIn">${SERVICES.map(sv => `
         <a class="service" data-sv="${sv.id}" target="_blank" rel="noopener" href="${esc(serviceUrl(sv.id, { title: meta.name, type: meta.type === 'movie' ? 'movie' : 'tv', imdb: (String(meta.id).match(/^tt\d+/) || [])[0] }))}"><img src="${favicon(sv.domain)}" alt=""><span>${esc(sv.name)}</span></a>`).join('')}</div>
+      <div id="avBox" class="hidden"></div>
       <button class="btn btn-secondary block hidden" id="recs">Si te gustó esta…</button>
       ${mode === 'library' ? `
       ${(store.get('profiles') || []).length > 1 ? `
@@ -1096,6 +1098,8 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
     ev.preventDefault();
     showFaNotice($f.href, title, en);
   };
+  // ¿Está cacheado en AllDebrid? (debrid-cache.js; solo con AllDebrid conectado)
+  avFillSheet(document.getElementById('avBox'), { imdb, type: meta.type === 'movie' || ref?.type === 'movie' ? 'movie' : 'series' });
   if (mode === 'library') return;
   // Añadir a la biblioteca del perfil activo sin salir de la ficha (lo de debajo no se pierde).
   const $add = document.getElementById('add');
@@ -1436,7 +1440,6 @@ function viewSettings(note) {
       <button class="btn btn-secondary block" id="reload">Recargar perfiles y catálogos</button>
     </div>` : ''}
     ${logged && profileIsValid() ? adSettingsCard() : ''}
-    ${logged && profileIsValid() ? `<a class="btn btn-secondary block" href="#/ajustes/debrid">Prueba debrid (técnica)</a>` : ''}
     ${logged ? `<button class="btn btn-danger-soft block" id="logout">Cerrar sesión de Nuvio</button>` : ''}`);
 
   document.getElementById('save').onclick = async () => {

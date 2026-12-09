@@ -216,6 +216,7 @@ async function viewDebrid() {
   const canNotify = 'Notification' in window;
   render(`
     <div id="adPend"></div>
+    ${avSearchCard()}
     ${canNotify && Notification.permission === 'default' ? `
     <div class="notice">
       <p style="margin:0 0 8px">Activa los avisos para enterarte cuando termine un cacheo (al abrir la app o mientras está abierta).</p>
@@ -242,6 +243,7 @@ async function viewDebrid() {
     <ul class="ad-list" id="adList"><div class="spinner small"></div></ul>`);
 
   adDrawPending();
+  document.getElementById('avSearch').onclick = () => viewAvSearch();
   const perm = document.getElementById('adPerm');
   if (perm) perm.onclick = async () => {
     const r = await Notification.requestPermission();
