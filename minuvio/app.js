@@ -151,6 +151,7 @@ function route() {
   if (s.id === 'biblioteca' && arg) return viewLibraryAll(arg === 'peliculas' ? 'movie' : 'series');
   if (s.id === 'historial' && arg === 'series') return viewRecsAll('series');
   if (s.id === 'historial' && arg === 'peliculas') return viewRecsAll('movie');
+  if (s.id === 'ajustes' && arg === 'debrid') return viewDebridTest().catch(onError); // prueba técnica (debrid-test.js)
   s.view();
 }
 window.addEventListener('hashchange', route);
@@ -1426,6 +1427,7 @@ function viewSettings(note) {
       <button class="btn btn-primary block" id="changeProfile">Cambiar de perfil</button>
       <button class="btn btn-secondary block" id="reload">Recargar perfiles y catálogos</button>
     </div>` : ''}
+    ${logged && profileIsValid() ? `<a class="btn btn-secondary block" href="#/ajustes/debrid">Prueba debrid (técnica)</a>` : ''}
     ${logged ? `<button class="btn btn-danger-soft block" id="logout">Cerrar sesión de Nuvio</button>` : ''}`);
 
   document.getElementById('save').onclick = async () => {

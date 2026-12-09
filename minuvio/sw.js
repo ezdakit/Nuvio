@@ -1,7 +1,7 @@
 // Service worker mínimo: guarda la interfaz para que abra rápido.
 // Solo gestiona archivos de la propia app; las llamadas a Nuvio, TMDB y Wikidata van siempre a la red.
 const CACHE = 'minuvio-dev';
-const SHELL = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const SHELL = ['./', 'index.html', 'app.js', 'debrid-test.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
