@@ -1440,6 +1440,7 @@ function viewSettings(note) {
       <button class="btn btn-secondary block" id="reload">Recargar perfiles y catálogos</button>
     </div>` : ''}
     ${logged && profileIsValid() ? adSettingsCard() : ''}
+    ${logged && profileIsValid() ? '<div id="pelisCfg"></div>' : ''}
     ${logged ? `<button class="btn btn-danger-soft block" id="logout">Cerrar sesión de Nuvio</button>` : ''}`);
 
   document.getElementById('save').onclick = async () => {
@@ -1472,6 +1473,7 @@ function viewSettings(note) {
     catch (e) { onError(e); }
   };
   adSettingsBind();
+  pelisSettingsFill(); // enlace a la configuración de PeLis (pelis.js)
   const lo = document.getElementById('logout');
   if (lo) lo.onclick = () => { store.set('session', null); drawProfileChip(); showMsg('Sesión cerrada.', 'ok'); viewSettings(); };
 }

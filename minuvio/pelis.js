@@ -24,6 +24,28 @@ async function pelisBase() {
 const tmdbUrl = (type, id) => `https://www.themoviedb.org/${type === 'movie' ? 'movie' : 'tv'}/${id}`;
 async function copyText(t) { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } }
 
+// ---------- Ajustes: abrir la configuración de PeLis ----------
+// Todas las instancias de PeLis del perfil (también las desactivadas, p. ej. la de reserva).
+async function pelisSettingsFill() {
+  const $c = document.getElementById('pelisCfg');
+  if (!$c) return;
+  let list = [];
+  try {
+    const profile = activeProfile();
+    const prof = (store.get('profiles') || []).find(p => p.index === profile);
+    const addonProfile = prof?.usesPrimaryAddons ? PRIMARY_PROFILE : profile;
+    const rows = await table(`addons?select=url,name,enabled,sort_order&profile_id=eq.${addonProfile}&order=sort_order`);
+    list = rows.filter(a => /pelis-addon|pelis/i.test(`${a.url} ${a.name || ''}`)).map(a => ({ base: addonBase(a.url), name: a.name || 'PeLis', on: a.enabled !== false }));
+  } catch { return; }
+  if (!list.length || !document.getElementById('pelisCfg')) return;
+  $c.innerHTML = `<div class="card">
+      <label style="margin-top:0">PeLis</label>
+      <p class="muted" style="margin:4px 0 8px">Abre la configuración del addon instalado en tu perfil de Nuvio (servicios debrid, resoluciones, catálogos, solicitudes y aportes). Su dirección lleva tu código de usuario: no la compartas.</p>
+      ${list.map((a, i) => `<button class="btn ${a.on ? 'btn-secondary' : 'btn-soft'} block" data-pcfg="${i}">Configurar ${esc(a.name)}${list.length > 1 ? (a.on ? ' (activa)' : ' (desactivada)') : ''}</button>`).join('')}
+    </div>`;
+  $c.querySelectorAll('[data-pcfg]').forEach(b => b.onclick = () => window.open(`${list[Number(b.dataset.pcfg)].base}/configure`, '_blank', 'noopener'));
+}
+
 // ---------- Seguir lo pedido ----------
 // pelisFollow: { key: { key, imdb, tmdb, type, s, what, name, since, checked } }
 const pelisFollows = () => store.get('pelisFollow') || {};
