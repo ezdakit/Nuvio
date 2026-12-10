@@ -1,5 +1,19 @@
 [
   {
+    "content_id": "tt0412142",
+    "content_type": "series",
+    "duration": 1800000,
+    "episode": 2,
+    "id": "398e5d71-3c6a-4c1b-bea0-46c8a63c433d",
+    "last_watched": 1796825234000,
+    "position": 88732,
+    "profile_id": 1,
+    "progress_key": "tt0412142_s1e2",
+    "season": 1,
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "video_id": "tt0412142:1:2"
+  },
+  {
     "content_id": "tt2279864",
     "content_type": "movie",
     "duration": 1800000,

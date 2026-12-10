@@ -8,7 +8,7 @@
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 56,
+    "watch_progress": 57,
     "watched_items": 166
   },
   "data": {
@@ -20368,6 +20368,18 @@
     ],
     "watch_progress": [
       {
+        "content_id": "tt0412142",
+        "content_type": "series",
+        "duration": 1800000,
+        "episode": 2,
+        "last_watched": 1796825234000,
+        "position": 88732,
+        "profile_id": 1,
+        "progress_key": "tt0412142_s1e2",
+        "season": 1,
+        "video_id": "tt0412142:1:2"
+      },
+      {
         "content_id": "tt2279864",
         "content_type": "movie",
         "duration": 1800000,
@@ -20826,10 +20838,10 @@
       {
         "content_id": "tt1327801",
         "content_type": "series",
-        "duration": 2793248,
+        "duration": 1800000,
         "episode": 14,
-        "last_watched": 1796778630650,
-        "position": 824844,
+        "last_watched": 1796860433468,
+        "position": 830265,
         "profile_id": 4,
         "progress_key": "tt1327801_s1e14",
         "season": 1,
@@ -22703,7 +22715,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-09T06:38:00.118345+00:00",
+  "exported_at": "2026-12-10T06:38:09.622229+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [
