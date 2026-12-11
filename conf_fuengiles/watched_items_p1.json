@@ -2,6 +2,30 @@
   {
     "content_id": "tt31842126",
     "content_type": "series",
+    "created_at": "2026-12-10T19:51:54.99217+00:00",
+    "episode": 3,
+    "id": "aee26ee7-c823-4128-b919-2c70c47223d3",
+    "profile_id": 1,
+    "season": 1,
+    "title": "The Good Daughter",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796932313417
+  },
+  {
+    "content_id": "tt0412142",
+    "content_type": "series",
+    "created_at": "2026-12-10T15:19:27.628036+00:00",
+    "episode": 2,
+    "id": "3e739e88-6e8f-448b-a05c-691927c8d04e",
+    "profile_id": 1,
+    "season": 1,
+    "title": "House",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796915966272
+  },
+  {
+    "content_id": "tt31842126",
+    "content_type": "series",
     "created_at": "2026-12-07T22:50:21.468802+00:00",
     "episode": 2,
     "id": "6c57851a-2ac8-418d-9da7-f4bb840b23ce",

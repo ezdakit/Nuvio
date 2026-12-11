@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "content_id": "tt32338669",
+    "content_type": "movie",
+    "created_at": "2026-12-10T17:00:34.389456+00:00",
+    "episode": null,
+    "id": "086bb4ab-011f-4468-b562-a22bb7e5a220",
+    "profile_id": 3,
+    "season": null,
+    "title": "El motín",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796922032883
+  }
+]

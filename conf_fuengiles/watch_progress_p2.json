@@ -1,5 +1,19 @@
 [
   {
+    "content_id": "tt3747572",
+    "content_type": "series",
+    "duration": 2758112,
+    "episode": 1,
+    "id": "9899140f-a57e-4267-99f4-b703188b8b40",
+    "last_watched": 1796930206926,
+    "position": 99491,
+    "profile_id": 2,
+    "progress_key": "tt3747572_s1e1",
+    "season": 1,
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "video_id": "tt3747572:1:1"
+  },
+  {
     "content_id": "tt43140642",
     "content_type": "movie",
     "duration": 1370210,

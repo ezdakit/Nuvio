@@ -20,6 +20,8 @@
     "poster_shape": "POSTER",
     "profile_id": 4,
     "release_info": "1968",
+    "status": "plantowatch",
+    "status_updated_at": 0,
     "updated_at": "2026-12-04T22:36:29.663558+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
@@ -43,6 +45,8 @@
     "poster_shape": "POSTER",
     "profile_id": 4,
     "release_info": "1962",
+    "status": "plantowatch",
+    "status_updated_at": 0,
     "updated_at": "2026-12-04T22:36:02.367579+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
@@ -67,6 +71,8 @@
     "poster_shape": "POSTER",
     "profile_id": 4,
     "release_info": "1996",
+    "status": "plantowatch",
+    "status_updated_at": 0,
     "updated_at": "2026-12-04T22:35:21.094285+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
@@ -91,6 +97,8 @@
     "poster_shape": "POSTER",
     "profile_id": 4,
     "release_info": "1996",
+    "status": "plantowatch",
+    "status_updated_at": 0,
     "updated_at": "2026-12-04T22:34:37.217418+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
@@ -114,6 +122,8 @@
     "poster_shape": "POSTER",
     "profile_id": 4,
     "release_info": "1976",
+    "status": "plantowatch",
+    "status_updated_at": 0,
     "updated_at": "2026-12-04T22:32:37.024937+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
@@ -138,6 +148,8 @@
     "poster_shape": "POSTER",
     "profile_id": 4,
     "release_info": "1960",
+    "status": "plantowatch",
+    "status_updated_at": 0,
     "updated_at": "2026-12-04T22:32:22.630252+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
@@ -161,6 +173,8 @@
     "poster_shape": "POSTER",
     "profile_id": 4,
     "release_info": "2019",
+    "status": "plantowatch",
+    "status_updated_at": 0,
     "updated_at": "2026-12-04T22:32:11.993246+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
@@ -181,6 +195,8 @@
     "poster_shape": "POSTER",
     "profile_id": 4,
     "release_info": "1979",
+    "status": "plantowatch",
+    "status_updated_at": 0,
     "updated_at": "2026-12-04T22:31:09.740895+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
@@ -201,6 +217,8 @@
     "poster_shape": "POSTER",
     "profile_id": 4,
     "release_info": "2014",
+    "status": "plantowatch",
+    "status_updated_at": 0,
     "updated_at": "2026-12-04T22:30:48.129042+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
@@ -223,6 +241,8 @@
     "poster_shape": "POSTER",
     "profile_id": 4,
     "release_info": "2026",
+    "status": "plantowatch",
+    "status_updated_at": 0,
     "updated_at": "2026-12-04T22:22:39.366067+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   }

@@ -637,6 +637,20 @@
                   "voteCountGte": 10,
                   "watchRegion": "ES",
                   "withGenres": "28|12",
+                  "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Lo más popular",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 10,
+                  "watchRegion": "ES",
+                  "withGenres": "28|12",
                   "withWatchProviders": "8|1796"
                 },
                 "mediaType": "MOVIE",
@@ -756,6 +770,20 @@
             "hideTitle": false,
             "id": "4100bf4f-f05e-5713-90b6-596e9776819f",
             "sources": [
+              {
+                "filters": {
+                  "voteCountGte": 10,
+                  "watchRegion": "ES",
+                  "withGenres": "35",
+                  "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Lo más popular",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
               {
                 "filters": {
                   "voteCountGte": 10,
@@ -885,6 +913,20 @@
                   "voteCountGte": 10,
                   "watchRegion": "ES",
                   "withGenres": "18",
+                  "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Lo más popular",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 10,
+                  "watchRegion": "ES",
+                  "withGenres": "18",
                   "withWatchProviders": "8|1796"
                 },
                 "mediaType": "MOVIE",
@@ -1004,6 +1046,20 @@
             "hideTitle": false,
             "id": "e2097c5b-9328-5825-96f5-2373786da82b",
             "sources": [
+              {
+                "filters": {
+                  "voteCountGte": 10,
+                  "watchRegion": "ES",
+                  "withGenres": "10749",
+                  "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Lo más popular",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
               {
                 "filters": {
                   "voteCountGte": 10,
@@ -1133,6 +1189,20 @@
                   "voteCountGte": 10,
                   "watchRegion": "ES",
                   "withGenres": "53|80|9648",
+                  "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Lo más popular",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 10,
+                  "watchRegion": "ES",
+                  "withGenres": "53|80|9648",
                   "withWatchProviders": "8|1796"
                 },
                 "mediaType": "MOVIE",
@@ -1252,6 +1322,20 @@
             "hideTitle": false,
             "id": "8b9322c4-f8bc-5d26-9860-0720eb55f5c7",
             "sources": [
+              {
+                "filters": {
+                  "voteCountGte": 10,
+                  "watchRegion": "ES",
+                  "withGenres": "27",
+                  "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Lo más popular",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
               {
                 "filters": {
                   "voteCountGte": 10,
@@ -1381,6 +1465,20 @@
                   "voteCountGte": 10,
                   "watchRegion": "ES",
                   "withGenres": "878|14",
+                  "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Lo más popular",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 10,
+                  "watchRegion": "ES",
+                  "withGenres": "878|14",
                   "withWatchProviders": "8|1796"
                 },
                 "mediaType": "MOVIE",
@@ -1500,6 +1598,20 @@
             "hideTitle": false,
             "id": "616b0df9-15ec-5ce6-b61b-fda3f0e80d93",
             "sources": [
+              {
+                "filters": {
+                  "voteCountGte": 10,
+                  "watchRegion": "ES",
+                  "withGenres": "16",
+                  "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Lo más popular",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
               {
                 "filters": {
                   "voteCountGte": 10,
@@ -1629,6 +1741,20 @@
                   "voteCountGte": 10,
                   "watchRegion": "ES",
                   "withGenres": "10751",
+                  "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Lo más popular",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 10,
+                  "watchRegion": "ES",
+                  "withGenres": "10751",
                   "withWatchProviders": "8|1796"
                 },
                 "mediaType": "MOVIE",
@@ -1753,6 +1879,20 @@
                   "voteCountGte": 10,
                   "watchRegion": "ES",
                   "withGenres": "99",
+                  "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Lo más popular",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 10,
+                  "watchRegion": "ES",
+                  "withGenres": "99",
                   "withWatchProviders": "8|1796"
                 },
                 "mediaType": "MOVIE",
@@ -1872,6 +2012,20 @@
             "hideTitle": false,
             "id": "a934e3af-17cc-59b4-85f6-8e48e8a2a50b",
             "sources": [
+              {
+                "filters": {
+                  "voteCountGte": 10,
+                  "watchRegion": "ES",
+                  "withGenres": "36|10752|37",
+                  "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188"
+                },
+                "mediaType": "MOVIE",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Lo más popular",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
               {
                 "filters": {
                   "voteCountGte": 10,
@@ -2011,6 +2165,20 @@
                   "voteCountGte": 10,
                   "watchRegion": "ES",
                   "withGenres": "10759",
+                  "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Lo más popular",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 10,
+                  "watchRegion": "ES",
+                  "withGenres": "10759",
                   "withWatchProviders": "8|1796"
                 },
                 "mediaType": "TV",
@@ -2130,6 +2298,20 @@
             "hideTitle": false,
             "id": "eb39f780-41b9-5a97-a72a-70a45b13097f",
             "sources": [
+              {
+                "filters": {
+                  "voteCountGte": 10,
+                  "watchRegion": "ES",
+                  "withGenres": "35",
+                  "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Lo más popular",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
               {
                 "filters": {
                   "voteCountGte": 10,
@@ -2259,6 +2441,20 @@
                   "voteCountGte": 10,
                   "watchRegion": "ES",
                   "withGenres": "18",
+                  "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Lo más popular",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 10,
+                  "watchRegion": "ES",
+                  "withGenres": "18",
                   "withWatchProviders": "8|1796"
                 },
                 "mediaType": "TV",
@@ -2378,6 +2574,20 @@
             "hideTitle": false,
             "id": "d2e83741-e55e-58b4-aa9b-11e89eb76ddd",
             "sources": [
+              {
+                "filters": {
+                  "voteCountGte": 10,
+                  "watchRegion": "ES",
+                  "withGenres": "80|9648",
+                  "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Lo más popular",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
               {
                 "filters": {
                   "voteCountGte": 10,
@@ -2507,6 +2717,20 @@
                   "voteCountGte": 10,
                   "watchRegion": "ES",
                   "withGenres": "10765",
+                  "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Lo más popular",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 10,
+                  "watchRegion": "ES",
+                  "withGenres": "10765",
                   "withWatchProviders": "8|1796"
                 },
                 "mediaType": "TV",
@@ -2626,6 +2850,20 @@
             "hideTitle": false,
             "id": "5f948f0b-7374-580a-a81e-c1be40882d53",
             "sources": [
+              {
+                "filters": {
+                  "voteCountGte": 10,
+                  "watchRegion": "ES",
+                  "withGenres": "16",
+                  "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Lo más popular",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
               {
                 "filters": {
                   "voteCountGte": 10,
@@ -2755,6 +2993,20 @@
                   "voteCountGte": 10,
                   "watchRegion": "ES",
                   "withGenres": "10751|10762",
+                  "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Lo más popular",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 10,
+                  "watchRegion": "ES",
+                  "withGenres": "10751|10762",
                   "withWatchProviders": "8|1796"
                 },
                 "mediaType": "TV",
@@ -2874,6 +3126,20 @@
             "hideTitle": false,
             "id": "90e931de-4956-58db-a49f-0cd432b444d8",
             "sources": [
+              {
+                "filters": {
+                  "voteCountGte": 10,
+                  "watchRegion": "ES",
+                  "withGenres": "99",
+                  "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Lo más popular",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
               {
                 "filters": {
                   "voteCountGte": 10,
@@ -3003,6 +3269,20 @@
                   "voteCountGte": 10,
                   "watchRegion": "ES",
                   "withGenres": "10764",
+                  "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Lo más popular",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
+              {
+                "filters": {
+                  "voteCountGte": 10,
+                  "watchRegion": "ES",
+                  "withGenres": "10764",
                   "withWatchProviders": "8|1796"
                 },
                 "mediaType": "TV",
@@ -3122,6 +3402,20 @@
             "hideTitle": false,
             "id": "911a50a2-42c4-5496-979d-c2a1246cdd51",
             "sources": [
+              {
+                "filters": {
+                  "voteCountGte": 10,
+                  "watchRegion": "ES",
+                  "withGenres": "10768",
+                  "withWatchProviders": "8|1796|119|2100|337|350|1899|63|64|2|3|10|35|68|149|1773|62|456|300|11|393|283|190|475|223|344|188"
+                },
+                "mediaType": "TV",
+                "provider": "tmdb",
+                "sortBy": "popularity.desc",
+                "title": "Lo más popular",
+                "tmdbId": null,
+                "tmdbSourceType": "DISCOVER"
+              },
               {
                 "filters": {
                   "voteCountGte": 10,
@@ -3248,6 +3542,6 @@
       }
     ],
     "profile_id": 3,
-    "updated_at": "2026-12-07T09:47:50.706425+00:00"
+    "updated_at": "2026-12-10T19:06:51.036543+00:00"
   }
 ]

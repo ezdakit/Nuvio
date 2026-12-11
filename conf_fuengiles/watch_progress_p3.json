@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "content_id": "tt32338669",
+    "content_type": "movie",
+    "duration": 5703840,
+    "episode": null,
+    "id": "f3e26b08-1d3f-4b70-9d0f-d3931fd9d13e",
+    "last_watched": 1796922032883,
+    "position": 5703840,
+    "profile_id": 3,
+    "progress_key": "tt32338669",
+    "season": null,
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "video_id": "tt32338669"
+  }
+]
