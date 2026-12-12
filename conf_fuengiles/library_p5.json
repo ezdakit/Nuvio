@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "added_at": 1796998267865,
+    "addon_base_url": "https://pelis-addon.com/q83y…[oculto 24]",
+    "background": "https://image.tmdb.org/t/p/w1280/zSF3Rp1n4NRwI0tn91WXBJQxnXa.jpg",
+    "content_id": "tt16995302",
+    "content_type": "movie",
+    "created_at": "2026-12-11T14:11:08.583555+00:00",
+    "description": "Cuando una elfa rebelde y con sed de venganza roba el icónico saco rojo de Papá Noel, la Navidad se ve amenazada. Con la noche más importante del año a la vuelta de la esquina, Papá Noel recluta a un ladrón de su \"lista de los malos\", quien rápidamente reúne a un equipo de inadaptados con habilidades delictivas que, con un poco de ayuda de elfos y renos, darán el golpe más insólito de sus vidas.",
+    "genres": [
+      "Familia",
+      "Comedia",
+      "Acción",
+      "Fantasía"
+    ],
+    "id": "900f6695-b21a-43a8-bc43-3f86fa3dec58",
+    "imdb_rating": 5.8,
+    "logo": null,
+    "name": "En busca del saco mágico",
+    "poster": "https://images.metahub.space/poster/small/tt16995302/img",
+    "poster_shape": "POSTER",
+    "profile_id": 5,
+    "release_info": "2026",
+    "status": "plantowatch",
+    "status_updated_at": 0,
+    "updated_at": "2026-12-11T14:11:08.583555+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  }
+]
