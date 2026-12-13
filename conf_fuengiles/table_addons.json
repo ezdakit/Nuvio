@@ -1,46 +1,68 @@
 [
   {
-    "created_at": "2026-12-05T02:28:35.431844+00:00",
+    "created_at": "2026-12-13T02:35:18.569143+00:00",
     "enabled": true,
-    "id": "ae50dfe0-ddcb-4e5d-a28a-0152dd29b8b9",
+    "id": "552a0f28-ea38-4c57-9f48-f95665a5e5ae",
+    "name": "The Movie Database Addon",
+    "profile_id": 1,
+    "sort_order": 1,
+    "updated_at": "2026-12-13T02:35:46.324147+00:00",
+    "url": "https://tmdb.elfhosted.com/N4IgTgDgJgRgsgUygSwIYBUCeEEGcQBcoEA9rgC4JiHlgCuCANCADYkDmJhAZqi7kxAxUAYwDWUMCQg8+AgL7Ny00hSq4xCTIRAglKspTC4AwiQB23ZO0LFDVLDh2qjAWigJedFuT0gKmCwIOgC2JB5g5n7kABZ0ITDmqMgsAEKoUOwIAApkyOTIFjrKEK5g1jG+SnEJSSnpmQgAysgAXsEE-iF8LNE1iclpLHTUBLz8CIog5CGwAIIQyADSWjoAHGsA7KiomwAsIiLca8IArAinAJwim6fcpwCMUHsv3AgPCKh+EFIAbsgeACSsxggKgxXowWYLFQ5nYdFQWR0eFcAFEmn4KGBPiFkHDCABtAC6zBEqHIfA4+AIBNAAOKIIAdDDKBRotgOiAwv8oSAkiFOQAZcl4cgAAgASgggqgBPhmLgYiQAO6A8wACRIApokMUdPBnRmsGZIrZSg5OgE5Twfn5QtN4qlMrlmKVqo1Wo6tAYepA9MNTNoCHMKHx5qcnW5yF5dp06GxIbxNgVbrVmu1BG9k0Y+oZxqDibD0wtnSt0flfNQGZA8eDoeT-lTHozWd9-umgek7IjXJIPNtVc5uQg3lQ1BTKrTnp1PpzfoNHfzXfDnLLNuYsc6w9H48bk+bXt1c-bRpgjMwn135BLvf7G8HOgAmpfXfv04fZ7mA8aL2Pu6uqHLAdq2fP8J3dd8Z2zL9FzPGE4QRJEV1CPto2A+0EMRXlFTfadMyPGDTxNTCkOLHs1wrTcQGFEjsKbSD8J9EkQBiAEEDVEw8QQbp0ERCEGD8MkKDMOhzF8AhTnAuYsglckkzVABxYNsWpaZIT8YNUBgIJpIQWSCnxTpxgEV9lV0-SkwAdXyGJgVgCzDJAYzsNoZARHIKV2EKcwADEUiMHRnL8FAvIpFgnU+AQ-J8KgoPkIA/manifest.json",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "created_at": "2026-12-13T02:35:18.569143+00:00",
+    "enabled": true,
+    "id": "f6a29b38-8969-4eb2-802a-b4adc4bb8f2b",
+    "name": "OpenSubtitles v3",
+    "profile_id": 1,
+    "sort_order": 5,
+    "updated_at": "2026-12-13T02:35:28.787823+00:00",
+    "url": "https://opensubtitles-v3.strem.io/manifest.json",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "created_at": "2026-12-13T02:35:18.569143+00:00",
+    "enabled": true,
+    "id": "574a81d7-6060-4212-986f-662d24285625",
+    "name": "Peerflix AD",
+    "profile_id": 1,
+    "sort_order": 4,
+    "updated_at": "2026-12-13T02:35:32.168333+00:00",
+    "url": "https://addon.peerflix.mov/enc_…[oculto 344]/manifest.json",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "created_at": "2026-12-13T02:35:18.569143+00:00",
+    "enabled": true,
+    "id": "4f9f5a68-ac40-493b-8feb-98593eeeb7f1",
+    "name": "PeLis",
+    "profile_id": 1,
+    "sort_order": 2,
+    "updated_at": "2026-12-13T02:35:38.898059+00:00",
+    "url": "https://pelis-addon.com/q83y…[oculto 24]/manifest.json",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "created_at": "2026-12-13T02:35:18.569143+00:00",
+    "enabled": false,
+    "id": "881c6b23-a09d-44e6-a7a3-b769cbd100ab",
     "name": "Cinemeta",
     "profile_id": 1,
     "sort_order": 0,
-    "updated_at": "2026-12-05T02:28:35.431844+00:00",
-    "url": "https://v3-cinemeta.strem.io",
+    "updated_at": "2026-12-13T02:35:58.565136+00:00",
+    "url": "https://v3-cinemeta.strem.io/manifest.json",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
-    "created_at": "2026-12-05T02:28:35.431844+00:00",
+    "created_at": "2026-12-13T01:02:20.452567+00:00",
     "enabled": true,
-    "id": "70a9f418-d5b9-4a24-b571-aacdb62746f0",
-    "name": "PeLis",
-    "profile_id": 1,
-    "sort_order": 1,
-    "updated_at": "2026-12-05T02:28:35.431844+00:00",
-    "url": "https://pelis-addon.com/q83y…[oculto 24]",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
-  },
-  {
-    "created_at": "2026-12-05T02:28:35.431844+00:00",
-    "enabled": true,
-    "id": "408ad885-1897-448e-b887-47a17b9d79b4",
-    "name": "Peerflix AD",
-    "profile_id": 1,
-    "sort_order": 2,
-    "updated_at": "2026-12-05T02:28:35.431844+00:00",
-    "url": "https://addon.peerflix.mov/enc_…[oculto 344]",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
-  },
-  {
-    "created_at": "2026-12-05T02:28:35.431844+00:00",
-    "enabled": true,
-    "id": "e9cd09dd-b0e7-4e24-8681-65dbb103d2df",
-    "name": "OpenSubtitles v3",
+    "id": "b9ad42af-3959-4858-8073-7c28aba9502e",
+    "name": "Nebula Hub «beta»",
     "profile_id": 1,
     "sort_order": 3,
-    "updated_at": "2026-12-05T02:28:35.431844+00:00",
-    "url": "https://opensubtitles-v3.strem.io",
+    "updated_at": "2026-12-13T02:35:35.397776+00:00",
+    "url": "https://stremio.nebula.dns.army/addon/7b0c…[oculto 32]/manifest.json",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   }
 ]

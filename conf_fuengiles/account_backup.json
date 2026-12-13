@@ -1,53 +1,71 @@
 {
   "counts": {
-    "addons": 4,
+    "addons": 6,
     "collections": 5,
     "home_catalog_settings": 5,
-    "library_items": 39,
+    "library_items": 43,
     "plugins": 0,
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 67,
-    "watched_items": 173
+    "watch_progress": 76,
+    "watched_items": 181
   },
   "data": {
     "addons": [
       {
-        "created_at": "2026-12-05T02:28:35.431844+00:00",
-        "enabled": true,
+        "created_at": "2026-12-13T02:35:18.569143+00:00",
+        "enabled": false,
         "name": "Cinemeta",
         "profile_id": 1,
         "sort_order": 0,
-        "updated_at": "2026-12-05T02:28:35.431844+00:00",
-        "url": "https://v3-cinemeta.strem.io"
+        "updated_at": "2026-12-13T02:35:58.565136+00:00",
+        "url": "https://v3-cinemeta.strem.io/manifest.json"
       },
       {
-        "created_at": "2026-12-05T02:28:35.431844+00:00",
+        "created_at": "2026-12-13T02:35:18.569143+00:00",
+        "enabled": true,
+        "name": "The Movie Database Addon",
+        "profile_id": 1,
+        "sort_order": 1,
+        "updated_at": "2026-12-13T02:35:46.324147+00:00",
+        "url": "https://tmdb.elfhosted.com/N4IgTgDgJgRgsgUygSwIYBUCeEEGcQBcoEA9rgC4JiHlgCuCANCADYkDmJhAZqi7kxAxUAYwDWUMCQg8+AgL7Ny00hSq4xCTIRAglKspTC4AwiQB23ZO0LFDVLDh2qjAWigJedFuT0gKmCwIOgC2JB5g5n7kABZ0ITDmqMgsAEKoUOwIAApkyOTIFjrKEK5g1jG+SnEJSSnpmQgAysgAXsEE-iF8LNE1iclpLHTUBLz8CIog5CGwAIIQyADSWjoAHGsA7KiomwAsIiLca8IArAinAJwim6fcpwCMUHsv3AgPCKh+EFIAbsgeACSsxggKgxXowWYLFQ5nYdFQWR0eFcAFEmn4KGBPiFkHDCABtAC6zBEqHIfA4+AIBNAAOKIIAdDDKBRotgOiAwv8oSAkiFOQAZcl4cgAAgASgggqgBPhmLgYiQAO6A8wACRIApokMUdPBnRmsGZIrZSg5OgE5Twfn5QtN4qlMrlmKVqo1Wo6tAYepA9MNTNoCHMKHx5qcnW5yF5dp06GxIbxNgVbrVmu1BG9k0Y+oZxqDibD0wtnSt0flfNQGZA8eDoeT-lTHozWd9-umgek7IjXJIPNtVc5uQg3lQ1BTKrTnp1PpzfoNHfzXfDnLLNuYsc6w9H48bk+bXt1c-bRpgjMwn135BLvf7G8HOgAmpfXfv04fZ7mA8aL2Pu6uqHLAdq2fP8J3dd8Z2zL9FzPGE4QRJEV1CPto2A+0EMRXlFTfadMyPGDTxNTCkOLHs1wrTcQGFEjsKbSD8J9EkQBiAEEDVEw8QQbp0ERCEGD8MkKDMOhzF8AhTnAuYsglckkzVABxYNsWpaZIT8YNUBgIJpIQWSCnxTpxgEV9lV0-SkwAdXyGJgVgCzDJAYzsNoZARHIKV2EKcwADEUiMHRnL8FAvIpFgnU+AQ-J8KgoPkIA/manifest.json"
+      },
+      {
+        "created_at": "2026-12-13T02:35:18.569143+00:00",
         "enabled": true,
         "name": "PeLis",
         "profile_id": 1,
-        "sort_order": 1,
-        "updated_at": "2026-12-05T02:28:35.431844+00:00",
-        "url": "https://pelis-addon.com/q83y…[oculto 24]"
+        "sort_order": 2,
+        "updated_at": "2026-12-13T02:35:38.898059+00:00",
+        "url": "https://pelis-addon.com/q83y…[oculto 24]/manifest.json"
       },
       {
-        "created_at": "2026-12-05T02:28:35.431844+00:00",
+        "created_at": "2026-12-13T01:02:20.452567+00:00",
+        "enabled": true,
+        "name": "Nebula Hub «beta»",
+        "profile_id": 1,
+        "sort_order": 3,
+        "updated_at": "2026-12-13T02:35:35.397776+00:00",
+        "url": "https://stremio.nebula.dns.army/addon/7b0c…[oculto 32]/manifest.json"
+      },
+      {
+        "created_at": "2026-12-13T02:35:18.569143+00:00",
         "enabled": true,
         "name": "Peerflix AD",
         "profile_id": 1,
-        "sort_order": 2,
-        "updated_at": "2026-12-05T02:28:35.431844+00:00",
-        "url": "https://addon.peerflix.mov/enc_…[oculto 344]"
+        "sort_order": 4,
+        "updated_at": "2026-12-13T02:35:32.168333+00:00",
+        "url": "https://addon.peerflix.mov/enc_…[oculto 344]/manifest.json"
       },
       {
-        "created_at": "2026-12-05T02:28:35.431844+00:00",
+        "created_at": "2026-12-13T02:35:18.569143+00:00",
         "enabled": true,
         "name": "OpenSubtitles v3",
         "profile_id": 1,
-        "sort_order": 3,
-        "updated_at": "2026-12-05T02:28:35.431844+00:00",
-        "url": "https://opensubtitles-v3.strem.io"
+        "sort_order": 5,
+        "updated_at": "2026-12-13T02:35:28.787823+00:00",
+        "url": "https://opensubtitles-v3.strem.io/manifest.json"
       }
     ],
     "collections": [
@@ -17797,7 +17815,6 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "key": "community.pelis.spanish.4d38acc56b1d:movie:new-movies",
               "order": 0,
               "type": "movie"
             },
@@ -17808,7 +17825,6 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "key": "community.pelis.spanish.4d38acc56b1d:movie:added-movies",
               "order": 1,
               "type": "movie"
             },
@@ -17819,7 +17835,6 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "key": "community.pelis.spanish.4d38acc56b1d:series:new-series",
               "order": 2,
               "type": "series"
             },
@@ -17830,7 +17845,6 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
-              "key": "community.pelis.spanish.4d38acc56b1d:series:added-series",
               "order": 3,
               "type": "series"
             },
@@ -17841,97 +17855,8 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": true,
-              "key": "collection_ca5a537c-0824-5184-9e71-965ebfe44469",
               "order": 4,
               "type": ""
-            },
-            {
-              "addon_id": "com.linvo.cinemeta",
-              "catalog_id": "top",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "com.linvo.cinemeta:movie:top",
-              "order": 5,
-              "type": "movie"
-            },
-            {
-              "addon_id": "com.linvo.cinemeta",
-              "catalog_id": "top",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "com.linvo.cinemeta:series:top",
-              "order": 6,
-              "type": "series"
-            },
-            {
-              "addon_id": "com.linvo.cinemeta",
-              "catalog_id": "year",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "com.linvo.cinemeta:movie:year",
-              "order": 7,
-              "type": "movie"
-            },
-            {
-              "addon_id": "com.linvo.cinemeta",
-              "catalog_id": "year",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "com.linvo.cinemeta:series:year",
-              "order": 8,
-              "type": "series"
-            },
-            {
-              "addon_id": "com.linvo.cinemeta",
-              "catalog_id": "imdbRating",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "com.linvo.cinemeta:movie:imdbRating",
-              "order": 9,
-              "type": "movie"
-            },
-            {
-              "addon_id": "com.linvo.cinemeta",
-              "catalog_id": "imdbRating",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "com.linvo.cinemeta:series:imdbRating",
-              "order": 10,
-              "type": "series"
-            },
-            {
-              "addon_id": "com.linvo.cinemeta",
-              "catalog_id": "last-videos",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "com.linvo.cinemeta:series:last-videos",
-              "order": 11,
-              "type": "series"
-            },
-            {
-              "addon_id": "com.linvo.cinemeta",
-              "catalog_id": "calendar-videos",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": false,
-              "is_collection": false,
-              "key": "com.linvo.cinemeta:series:calendar-videos",
-              "order": 12,
-              "type": "series"
             },
             {
               "addon_id": "",
@@ -17940,8 +17865,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": true,
-              "key": "collection_6741d482-6a99-5c60-93a9-48515967431e",
-              "order": 13,
+              "order": 5,
               "type": ""
             },
             {
@@ -17951,14 +17875,543 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": true,
-              "key": "collection_e709d4a4-89d5-5b75-85be-9f9f09b74842",
-              "order": 14,
+              "order": 6,
               "type": ""
+            },
+            {
+              "addon_id": "tmdb-addon",
+              "catalog_id": "tmdb.latest",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "order": 7,
+              "type": "movie"
+            },
+            {
+              "addon_id": "tmdb-addon",
+              "catalog_id": "tmdb.latest",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "order": 8,
+              "type": "series"
+            },
+            {
+              "addon_id": "tmdb-addon",
+              "catalog_id": "tmdb.trending",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "order": 9,
+              "type": "movie"
+            },
+            {
+              "addon_id": "tmdb-addon",
+              "catalog_id": "tmdb.trending",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "order": 10,
+              "type": "series"
+            },
+            {
+              "addon_id": "tmdb-addon",
+              "catalog_id": "tmdb.top",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "order": 11,
+              "type": "movie"
+            },
+            {
+              "addon_id": "tmdb-addon",
+              "catalog_id": "tmdb.top",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "order": 12,
+              "type": "series"
+            },
+            {
+              "addon_id": "tmdb-addon",
+              "catalog_id": "tmdb.year",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "order": 13,
+              "type": "movie"
+            },
+            {
+              "addon_id": "tmdb-addon",
+              "catalog_id": "tmdb.year",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "order": 14,
+              "type": "series"
+            },
+            {
+              "addon_id": "tmdb-addon",
+              "catalog_id": "tmdb.language",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "order": 15,
+              "type": "movie"
+            },
+            {
+              "addon_id": "tmdb-addon",
+              "catalog_id": "tmdb.language",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "order": 16,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-tendencia",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 17,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-tendencia",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 18,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-estrenos",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 19,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-estrenos",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 20,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-parati",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 21,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-parati",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 22,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-nuevos",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 23,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-nuevos",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 24,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-populares",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 25,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-populares",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 26,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-valoradas",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 27,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-valoradas",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 28,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-m-accion",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 29,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-m-comedia",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 30,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-m-terror",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 31,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-m-suspense",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 32,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-m-scifi",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 33,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-m-drama",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 34,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-m-crimen",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 35,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-m-aventura",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 36,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-m-animacion",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 37,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-m-fantasia",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 38,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-m-romance",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 39,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-m-familiares",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 40,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-m-anime",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 41,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-m-documentales",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 42,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-m-belicas",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 43,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-m-musicales",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 44,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-m-western",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 45,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-s-drama",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 46,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-s-crimen",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 47,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-s-comedia",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 48,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-s-accion",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 49,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-s-scifi",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 50,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-s-animacion",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 51,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-s-anime",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 52,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-s-infantiles",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 53,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-s-documentales",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 54,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-s-telenovelas",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 55,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-s-belicas",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 56,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-s-western",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 57,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-todo",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 58,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-todo",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "order": 59,
+              "type": "series"
             }
           ],
           "show_catalog_type": true
         },
-        "updated_at": "2026-12-06T00:50:21.02551+00:00"
+        "updated_at": "2026-12-13T02:40:38.533237+00:00"
       },
       {
         "platform": "home_catalog_shared",
@@ -18671,6 +19124,73 @@
     ],
     "library_items": [
       {
+        "added_at": 1797126023826,
+        "addon_base_url": "https://stremio.nebula.dns.army/addon/7b0c…[oculto 32]",
+        "background": "https://image.tmdb.org/t/p/w1280/uXY6k8Gd45cTGzlz5s0A2ejDBXa.jpg",
+        "content_id": "tt6794990",
+        "content_type": "series",
+        "created_at": "2026-12-13T01:40:27.841923+00:00",
+        "description": "Mientras persigue a un asesino en serie, una agente del FBI desaparece y es dada por muerta, dejando solos a su marido, también agente, y a su hijo de 3 años. Pero 6 años después reaparece para sorpresa de todos. Sin recordar nada de lo sucedido desde su secuestro, tiene que adaptarse a una nueva realidad en la que su marido ha rehecho su vida con otra mujer y su hijo no la conoce. Además, una nueva serie de asesinatos hacen pensar a algunos de sus compañeros que ella podría ser la autora.",
+        "genres": [
+          "Crimen",
+          "Drama",
+          "Misterio"
+        ],
+        "imdb_rating": 7.1,
+        "name": "Absentia",
+        "poster": "https://images.metahub.space/poster/small/tt6794990/img",
+        "poster_shape": "POSTER",
+        "profile_id": 1,
+        "release_info": "2017–2020",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-13T01:40:27.841923+00:00"
+      },
+      {
+        "added_at": 1797117348298,
+        "addon_base_url": "https://pelis-addon.com/q83y…[oculto 24]",
+        "background": "https://image.tmdb.org/t/p/w1280/4DqrbOv2NFHh0J5W4y4e2FYN2sr.jpg",
+        "content_id": "tmdb:1623160",
+        "content_type": "movie",
+        "created_at": "2026-12-12T23:15:49.338501+00:00",
+        "description": "Un frenético thriller donde nada es lo que parece.",
+        "genres": [
+          "Suspense"
+        ],
+        "imdb_rating": null,
+        "name": "En nombre de otro",
+        "poster": "https://postersplus.slokker.cc/poster?tmdb_id=1623160&imdb_id=tt38973703&stremio_id=tmdb%3A1623160&type=movie&shape=poster&pc=stremio_tv_nuvio&tg=off&bgr=custom&bgo=0.2&bgh=0.15&vpct=1&vpcb=1&vcb=0.30&vcs=muted&sm=notch&_vcb=1.00&_vcs=shade&_sm=sash&bp=top_left&fti=1&rdm=2&nsfsr=0.075&nsyo=0.95&soo10=1&mw=lb:.99,tk:.01&tw=tk:.8,rt:.2&ll=es-es&lbr=0.12&lba=1&rsd=0&sbsw=2.00&sbsh=1.20&sp=default2,-watchlist,-trending,-trending_broad,-cast,-returning,-airing,-premiere,-cancelled,-ended,-physical,-streaming,-cinema,-production,-renewed&_sp=default2,-watchlist,-trending,-trending_broad,-cast&bdm=0",
+        "poster_shape": "POSTER",
+        "profile_id": 1,
+        "release_info": "2026",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-12T23:15:49.338501+00:00"
+      },
+      {
+        "added_at": 1797100346124,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/AvW9iAzyN1fAatrqz0z00cacXZs.jpg",
+        "content_id": "tt16528504",
+        "content_type": "series",
+        "created_at": "2026-12-12T18:32:24.962507+00:00",
+        "description": "Ambientada en los extravagantes años 30, reúne a artistas surrealistas de renombre mundial, incluidos los jóvenes Dalí y Magritte, que se encuentran atrapados en una lujosa mansión con un misterioso asesino en serie suelto.",
+        "genres": [
+          "Crimen",
+          "Drama",
+          "Misterio"
+        ],
+        "imdb_rating": 5,
+        "name": "Esto no es un misterioso asesinato",
+        "poster": "https://image.tmdb.org/t/p/w500/5N1TuJorGi0avy16ORWkjNbHkeq.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 1,
+        "release_info": "2025",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-12T18:32:24.962507+00:00"
+      },
+      {
         "added_at": 1796939129562,
         "addon_base_url": null,
         "background": "https://image.tmdb.org/t/p/w1280/k0BY5D4Ya6NHhsvNYMmaabpvUtS.jpg",
@@ -19288,6 +19808,29 @@
         "updated_at": "2026-12-06T21:30:25.968414+00:00"
       },
       {
+        "added_at": 1797128402625,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/hW9NOFs8xUevb90KQYHhbifp9Po.jpg",
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "created_at": "2026-12-13T02:20:03.810367+00:00",
+        "description": "La serie se desarrolla en Wisteria Lane, zona residencial situada en la imaginaria ciudad de Fairview, Eagle State. Trata de las vidas de cinco amas de casa, a través de sus vidas domésticas a la vez que se revelan varios misterios acerca de sus maridos, amigos y vecinos. El tono y estilo de la serie combina elementos de drama, comedia, misterio, telenovelas y sátira. Los personajes han sido criticados por grupos religiosos por carencia moral.",
+        "genres": [
+          "Misterio",
+          "Drama",
+          "Comedia"
+        ],
+        "imdb_rating": 7.883,
+        "name": "Mujeres desesperadas",
+        "poster": "https://image.tmdb.org/t/p/w500/qRKr6HuROaBuyMzeBOn69gAjJXU.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 4,
+        "release_info": "2004",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-13T02:20:03.810367+00:00"
+      },
+      {
         "added_at": 1796423789223,
         "addon_base_url": "",
         "background": "https://image.tmdb.org/t/p/w1280/qszuXKhzYR24oRpsmh7eZaPbvL8.jpg",
@@ -19723,6 +20266,14 @@
               }
             },
             "layout_settings": {
+              "always_show_landscape_clearlogo": {
+                "type": "boolean",
+                "value": true
+              },
+              "card_depth_enabled": {
+                "type": "boolean",
+                "value": true
+              },
               "discover_location": {
                 "type": "string",
                 "value": "OFF"
@@ -19783,13 +20334,17 @@
                 "type": "boolean",
                 "value": true
               },
+              "poster_card_corner_radius_dp": {
+                "type": "int",
+                "value": 4
+              },
               "poster_card_height_dp": {
                 "type": "int",
-                "value": 189
+                "value": 210
               },
               "poster_card_width_dp": {
                 "type": "int",
-                "value": 126
+                "value": 140
               },
               "selected_layout": {
                 "type": "string",
@@ -19807,6 +20362,10 @@
                 "type": "string",
                 "value": "es"
               },
+              "preload_next_episode_sources": {
+                "type": "boolean",
+                "value": true
+              },
               "secondary_preferred_audio_language": {
                 "type": "string",
                 "value": "original"
@@ -19822,6 +20381,7 @@
               "stream_auto_play_selected_addons": {
                 "type": "string_set",
                 "value": [
+                  "Nebula Hub «beta»",
                   "PeLis"
                 ]
               },
@@ -19831,7 +20391,7 @@
               },
               "stream_auto_play_timeout_seconds": {
                 "type": "int",
-                "value": 6
+                "value": 8
               },
               "stream_reuse_last_link_enabled": {
                 "type": "boolean",
@@ -20068,7 +20628,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-08T20:53:49.635835+00:00"
+        "updated_at": "2026-12-13T02:11:28.779874+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:32.444865+00:00",
@@ -21702,12 +22262,48 @@
     ],
     "watch_progress": [
       {
+        "content_id": "tt38973703",
+        "content_type": "movie",
+        "duration": 7727943,
+        "episode": null,
+        "last_watched": 1797117323122,
+        "position": 22493,
+        "profile_id": 1,
+        "progress_key": "tt38973703",
+        "season": null,
+        "video_id": "tt38973703"
+      },
+      {
+        "content_id": "tt31842126",
+        "content_type": "series",
+        "duration": 3349335,
+        "episode": 6,
+        "last_watched": 1797116859341,
+        "position": 3349335,
+        "profile_id": 1,
+        "progress_key": "tt31842126_s1e6",
+        "season": 1,
+        "video_id": "tt31842126:1:6"
+      },
+      {
+        "content_id": "tt31842126",
+        "content_type": "series",
+        "duration": 3132119,
+        "episode": 5,
+        "last_watched": 1797112199689,
+        "position": 3132119,
+        "profile_id": 1,
+        "progress_key": "tt31842126_s1e5",
+        "season": 1,
+        "video_id": "tt31842126:1:5"
+      },
+      {
         "content_id": "tt31842126",
         "content_type": "series",
         "duration": 3051095,
         "episode": 4,
-        "last_watched": 1797034574404,
-        "position": 2252694,
+        "last_watched": 1797090149287,
+        "position": 3051095,
         "profile_id": 1,
         "progress_key": "tt31842126_s1e4",
         "season": 1,
@@ -21736,18 +22332,6 @@
         "progress_key": "tt0412142_s1e2",
         "season": 1,
         "video_id": "tt0412142:1:2"
-      },
-      {
-        "content_id": "tt2279864",
-        "content_type": "movie",
-        "duration": 1800000,
-        "episode": null,
-        "last_watched": 1796775751649,
-        "position": 18867,
-        "profile_id": 1,
-        "progress_key": "tt2279864",
-        "season": null,
-        "video_id": "tt2279864"
       },
       {
         "content_id": "tt31842126",
@@ -22254,6 +22838,90 @@
         "video_id": "tt32338669"
       },
       {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "duration": 2764480,
+        "episode": 5,
+        "last_watched": 1797141268309,
+        "position": 2764480,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s1e5",
+        "season": 1,
+        "video_id": "tt0098749:1:5"
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "duration": 2805600,
+        "episode": 4,
+        "last_watched": 1797138478305,
+        "position": 2805600,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s1e4",
+        "season": 1,
+        "video_id": "tt0098749:1:4"
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "duration": 2755616,
+        "episode": 3,
+        "last_watched": 1797136004090,
+        "position": 2755616,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s1e3",
+        "season": 1,
+        "video_id": "tt0098749:1:3"
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "duration": 2758816,
+        "episode": 2,
+        "last_watched": 1797133274886,
+        "position": 2758816,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s1e2",
+        "season": 1,
+        "video_id": "tt0098749:1:2"
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "duration": 5828031,
+        "episode": 1,
+        "last_watched": 1797131153028,
+        "position": 2758768,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s1e1",
+        "season": 1,
+        "video_id": "tt0098749:1:1"
+      },
+      {
+        "content_id": "tt18351090",
+        "content_type": "movie",
+        "duration": 6506528,
+        "episode": null,
+        "last_watched": 1797088873996,
+        "position": 1015986,
+        "profile_id": 4,
+        "progress_key": "tt18351090",
+        "season": null,
+        "video_id": "tt18351090"
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "duration": 2679200,
+        "episode": 18,
+        "last_watched": 1797087788475,
+        "position": 8479,
+        "profile_id": 4,
+        "progress_key": "tt1327801_s1e18",
+        "season": 1,
+        "video_id": "tt1327801:1:18"
+      },
+      {
         "content_id": "tt1327801",
         "content_type": "series",
         "duration": 2683040,
@@ -22507,6 +23175,46 @@
       }
     ],
     "watched_items": [
+      {
+        "content_id": "tt0099785",
+        "content_type": "movie",
+        "created_at": "2026-12-13T01:46:32.504336+00:00",
+        "episode": null,
+        "profile_id": 1,
+        "season": null,
+        "title": "Solo en casa",
+        "watched_at": 1797126388817
+      },
+      {
+        "content_id": "tt31842126",
+        "content_type": "series",
+        "created_at": "2026-12-12T23:07:39.973709+00:00",
+        "episode": 6,
+        "profile_id": 1,
+        "season": 1,
+        "title": "The Good Daughter",
+        "watched_at": 1797116859341
+      },
+      {
+        "content_id": "tt31842126",
+        "content_type": "series",
+        "created_at": "2026-12-12T21:50:00.268901+00:00",
+        "episode": 5,
+        "profile_id": 1,
+        "season": 1,
+        "title": "The Good Daughter",
+        "watched_at": 1797112199689
+      },
+      {
+        "content_id": "tt31842126",
+        "content_type": "series",
+        "created_at": "2026-12-12T15:42:29.961093+00:00",
+        "episode": 4,
+        "profile_id": 1,
+        "season": 1,
+        "title": "The Good Daughter",
+        "watched_at": 1797090149287
+      },
       {
         "content_id": "tt31842126",
         "content_type": "series",
@@ -24048,6 +24756,46 @@
         "watched_at": 1796922032883
       },
       {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "created_at": "2026-12-13T05:54:29.190632+00:00",
+        "episode": 5,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Sensación de vivir",
+        "watched_at": 1797141268309
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "created_at": "2026-12-13T05:07:59.296315+00:00",
+        "episode": 4,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Sensación de vivir",
+        "watched_at": 1797138478305
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "created_at": "2026-12-13T04:26:45.073193+00:00",
+        "episode": 3,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Sensación de vivir",
+        "watched_at": 1797136004090
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "created_at": "2026-12-13T03:41:15.749998+00:00",
+        "episode": 2,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Sensación de vivir",
+        "watched_at": 1797133274886
+      },
+      {
         "content_id": "tt1327801",
         "content_type": "series",
         "created_at": "2026-12-12T05:32:17.163851+00:00",
@@ -24239,7 +24987,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-12T06:38:08.187218+00:00",
+  "exported_at": "2026-12-13T06:38:20.061282+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [

@@ -1,5 +1,53 @@
 [
   {
+    "content_id": "tt0099785",
+    "content_type": "movie",
+    "created_at": "2026-12-13T01:46:32.504336+00:00",
+    "episode": null,
+    "id": "856142f5-933a-4f87-8aa0-77064ad2dca9",
+    "profile_id": 1,
+    "season": null,
+    "title": "Solo en casa",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797126388817
+  },
+  {
+    "content_id": "tt31842126",
+    "content_type": "series",
+    "created_at": "2026-12-12T23:07:39.973709+00:00",
+    "episode": 6,
+    "id": "91e8c100-2631-4a30-b9f7-72f408fb771e",
+    "profile_id": 1,
+    "season": 1,
+    "title": "The Good Daughter",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797116859341
+  },
+  {
+    "content_id": "tt31842126",
+    "content_type": "series",
+    "created_at": "2026-12-12T21:50:00.268901+00:00",
+    "episode": 5,
+    "id": "3edecdbe-4c66-42fb-8c26-8f9e996cea94",
+    "profile_id": 1,
+    "season": 1,
+    "title": "The Good Daughter",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797112199689
+  },
+  {
+    "content_id": "tt31842126",
+    "content_type": "series",
+    "created_at": "2026-12-12T15:42:29.961093+00:00",
+    "episode": 4,
+    "id": "c4f73348-ee81-4067-9e56-2d9c9dd50cd8",
+    "profile_id": 1,
+    "season": 1,
+    "title": "The Good Daughter",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797090149287
+  },
+  {
     "content_id": "tt31842126",
     "content_type": "series",
     "created_at": "2026-12-10T19:51:54.99217+00:00",

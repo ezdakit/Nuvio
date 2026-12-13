@@ -196,6 +196,14 @@
           }
         },
         "layout_settings": {
+          "always_show_landscape_clearlogo": {
+            "type": "boolean",
+            "value": true
+          },
+          "card_depth_enabled": {
+            "type": "boolean",
+            "value": true
+          },
           "discover_location": {
             "type": "string",
             "value": "OFF"
@@ -256,13 +264,17 @@
             "type": "boolean",
             "value": true
           },
+          "poster_card_corner_radius_dp": {
+            "type": "int",
+            "value": 4
+          },
           "poster_card_height_dp": {
             "type": "int",
-            "value": 189
+            "value": 210
           },
           "poster_card_width_dp": {
             "type": "int",
-            "value": 126
+            "value": 140
           },
           "selected_layout": {
             "type": "string",
@@ -280,6 +292,10 @@
             "type": "string",
             "value": "es"
           },
+          "preload_next_episode_sources": {
+            "type": "boolean",
+            "value": true
+          },
           "secondary_preferred_audio_language": {
             "type": "string",
             "value": "original"
@@ -295,6 +311,7 @@
           "stream_auto_play_selected_addons": {
             "type": "string_set",
             "value": [
+              "Nebula Hub «beta»",
               "PeLis"
             ]
           },
@@ -304,7 +321,7 @@
           },
           "stream_auto_play_timeout_seconds": {
             "type": "int",
-            "value": 6
+            "value": 8
           },
           "stream_reuse_last_link_enabled": {
             "type": "boolean",
@@ -541,7 +558,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-08T20:53:49.635835+00:00",
+    "updated_at": "2026-12-13T02:11:28.779874+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {

@@ -1,5 +1,31 @@
 [
   {
+    "added_at": 1797128402625,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/w1280/hW9NOFs8xUevb90KQYHhbifp9Po.jpg",
+    "content_id": "tt0410975",
+    "content_type": "series",
+    "created_at": "2026-12-13T02:20:03.810367+00:00",
+    "description": "La serie se desarrolla en Wisteria Lane, zona residencial situada en la imaginaria ciudad de Fairview, Eagle State. Trata de las vidas de cinco amas de casa, a través de sus vidas domésticas a la vez que se revelan varios misterios acerca de sus maridos, amigos y vecinos. El tono y estilo de la serie combina elementos de drama, comedia, misterio, telenovelas y sátira. Los personajes han sido criticados por grupos religiosos por carencia moral.",
+    "genres": [
+      "Misterio",
+      "Drama",
+      "Comedia"
+    ],
+    "id": "5af28937-8ca7-4ec2-bfd7-b9784a6eeb2a",
+    "imdb_rating": 7.883,
+    "logo": null,
+    "name": "Mujeres desesperadas",
+    "poster": "https://image.tmdb.org/t/p/w500/qRKr6HuROaBuyMzeBOn69gAjJXU.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 4,
+    "release_info": "2004",
+    "status": "plantowatch",
+    "status_updated_at": 0,
+    "updated_at": "2026-12-13T02:20:03.810367+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
     "added_at": 1796423789223,
     "addon_base_url": "",
     "background": "https://image.tmdb.org/t/p/w1280/qszuXKhzYR24oRpsmh7eZaPbvL8.jpg",
