@@ -190,9 +190,10 @@ jobs:
                  "\(.k)\(.v | mask)"; "i")
             # JWT sueltos
             | gsub("(?<j>eyJ[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,})"; "\(.j | mask)")
-            # Segmentos de ruta tipo token en URLs (código de Pelis, enc_ de Peerflix, configs de AIOStreams...)
+            # Segmentos de ruta tipo token en URLs (código de Pelis, enc_ de Peerflix, configs de AIOStreams,
+            # configs lz-string de tmdb.elfhosted.com con "+" y "$", que llevan la clave TMDB...)
             | if test("^https?://") and (test("^https?://image\\.tmdb\\.org/") | not) then
-                gsub("/(?<t>[A-Za-z0-9_-]{16,})(?=/|\\?|$)"; "/\(.t | mask)")
+                gsub("/(?<t>[A-Za-z0-9_+$%=~-]{16,})(?=/|\\?|$)"; "/\(.t | mask)")
               else . end;
 
           def ofuscar:
@@ -237,7 +238,7 @@ jobs:
           done
 
           # Comprobación final: ningún secreto conocido puede quedar en claro en la copia legible
-          if grep -rlE 'alldebrid=[A-Za-z0-9]{12,}|"api_key": *"[A-Za-z0-9]{20,}"|eyJ[A-Za-z0-9_-]{20,}\.' "$PUBLIC_DIR"/*.json; then
+          if grep -rlE 'alldebrid=[A-Za-z0-9]{12,}|"api_key": *"[A-Za-z0-9]{20,}"|eyJ[A-Za-z0-9_-]{20,}\.|/N4Ig[A-Za-z0-9_+$%=~-]{40,}' "$PUBLIC_DIR"/*.json; then
             echo "::error::Quedan secretos sin ofuscar en los ficheros anteriores. No se hace commit."
             exit 1
           fi
