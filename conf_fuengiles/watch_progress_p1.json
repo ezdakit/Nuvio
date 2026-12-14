@@ -1,12 +1,26 @@
 [
   {
+    "content_id": "tmdb:1595124",
+    "content_type": "movie",
+    "duration": 6087904,
+    "episode": null,
+    "id": "10c74433-4aff-47f8-8adf-8a392bb4099b",
+    "last_watched": 1797191400105,
+    "position": 6087904,
+    "profile_id": 1,
+    "progress_key": "tmdb:1595124",
+    "season": null,
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "video_id": "tmdb:1595124"
+  },
+  {
     "content_id": "tt38973703",
     "content_type": "movie",
     "duration": 7727943,
     "episode": null,
     "id": "658676ec-c3a3-458a-9631-93b44ea83315",
-    "last_watched": 1797117323122,
-    "position": 22493,
+    "last_watched": 1797180514626,
+    "position": 7727943,
     "profile_id": 1,
     "progress_key": "tt38973703",
     "season": null,

@@ -1,5 +1,29 @@
 [
   {
+    "content_id": "tmdb:1595124",
+    "content_type": "movie",
+    "created_at": "2026-12-13T19:50:02.0841+00:00",
+    "episode": null,
+    "id": "b3d6bbf2-327f-4416-8924-feff62f14afe",
+    "profile_id": 1,
+    "season": null,
+    "title": "Hermanastras",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797191400105
+  },
+  {
+    "content_id": "tt38973703",
+    "content_type": "movie",
+    "created_at": "2026-12-13T16:48:35.619849+00:00",
+    "episode": null,
+    "id": "6fac969b-99cf-404e-801c-cbeab053ad59",
+    "profile_id": 1,
+    "season": null,
+    "title": "En nombre de otro",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797180514626
+  },
+  {
     "content_id": "tt0099785",
     "content_type": "movie",
     "created_at": "2026-12-13T01:46:32.504336+00:00",

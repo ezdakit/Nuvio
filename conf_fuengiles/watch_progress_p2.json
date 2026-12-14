@@ -1,5 +1,19 @@
 [
   {
+    "content_id": "tmdb:1623160",
+    "content_type": "movie",
+    "duration": 7727943,
+    "episode": null,
+    "id": "4e0f5a88-3b52-470e-b058-4474dbe3ecff",
+    "last_watched": 1797189083122,
+    "position": 2894858,
+    "profile_id": 2,
+    "progress_key": "tmdb:1623160",
+    "season": null,
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "video_id": "tmdb:1623160"
+  },
+  {
     "content_id": "tt26657236",
     "content_type": "movie",
     "duration": 6637632,

@@ -8,8 +8,8 @@
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 76,
-    "watched_items": 181
+    "watch_progress": 87,
+    "watched_items": 192
   },
   "data": {
     "addons": [
@@ -29,7 +29,7 @@
         "profile_id": 1,
         "sort_order": 1,
         "updated_at": "2026-12-13T02:35:46.324147+00:00",
-        "url": "https://tmdb.elfhosted.com/N4IgTgDgJgRgsgUygSwIYBUCeEEGcQBcoEA9rgC4JiHlgCuCANCADYkDmJhAZqi7kxAxUAYwDWUMCQg8+AgL7Ny00hSq4xCTIRAglKspTC4AwiQB23ZO0LFDVLDh2qjAWigJedFuT0gKmCwIOgC2JB5g5n7kABZ0ITDmqMgsAEKoUOwIAApkyOTIFjrKEK5g1jG+SnEJSSnpmQgAysgAXsEE-iF8LNE1iclpLHTUBLz8CIog5CGwAIIQyADSWjoAHGsA7KiomwAsIiLca8IArAinAJwim6fcpwCMUHsv3AgPCKh+EFIAbsgeACSsxggKgxXowWYLFQ5nYdFQWR0eFcAFEmn4KGBPiFkHDCABtAC6zBEqHIfA4+AIBNAAOKIIAdDDKBRotgOiAwv8oSAkiFOQAZcl4cgAAgASgggqgBPhmLgYiQAO6A8wACRIApokMUdPBnRmsGZIrZSg5OgE5Twfn5QtN4qlMrlmKVqo1Wo6tAYepA9MNTNoCHMKHx5qcnW5yF5dp06GxIbxNgVbrVmu1BG9k0Y+oZxqDibD0wtnSt0flfNQGZA8eDoeT-lTHozWd9-umgek7IjXJIPNtVc5uQg3lQ1BTKrTnp1PpzfoNHfzXfDnLLNuYsc6w9H48bk+bXt1c-bRpgjMwn135BLvf7G8HOgAmpfXfv04fZ7mA8aL2Pu6uqHLAdq2fP8J3dd8Z2zL9FzPGE4QRJEV1CPto2A+0EMRXlFTfadMyPGDTxNTCkOLHs1wrTcQGFEjsKbSD8J9EkQBiAEEDVEw8QQbp0ERCEGD8MkKDMOhzF8AhTnAuYsglckkzVABxYNsWpaZIT8YNUBgIJpIQWSCnxTpxgEV9lV0-SkwAdXyGJgVgCzDJAYzsNoZARHIKV2EKcwADEUiMHRnL8FAvIpFgnU+AQ-J8KgoPkIA/manifest.json"
+        "url": "https://tmdb.elfhosted.com/N4Ig…[oculto 932]/manifest.json"
       },
       {
         "created_at": "2026-12-13T02:35:18.569143+00:00",
@@ -22262,12 +22262,24 @@
     ],
     "watch_progress": [
       {
+        "content_id": "tmdb:1595124",
+        "content_type": "movie",
+        "duration": 6087904,
+        "episode": null,
+        "last_watched": 1797191400105,
+        "position": 6087904,
+        "profile_id": 1,
+        "progress_key": "tmdb:1595124",
+        "season": null,
+        "video_id": "tmdb:1595124"
+      },
+      {
         "content_id": "tt38973703",
         "content_type": "movie",
         "duration": 7727943,
         "episode": null,
-        "last_watched": 1797117323122,
-        "position": 22493,
+        "last_watched": 1797180514626,
+        "position": 7727943,
         "profile_id": 1,
         "progress_key": "tt38973703",
         "season": null,
@@ -22610,6 +22622,18 @@
         "video_id": "tt26598805:1:1"
       },
       {
+        "content_id": "tmdb:1623160",
+        "content_type": "movie",
+        "duration": 7727943,
+        "episode": null,
+        "last_watched": 1797189083122,
+        "position": 2894858,
+        "profile_id": 2,
+        "progress_key": "tmdb:1623160",
+        "season": null,
+        "video_id": "tmdb:1623160"
+      },
+      {
         "content_id": "tt26657236",
         "content_type": "movie",
         "duration": 6637632,
@@ -22838,6 +22862,126 @@
         "video_id": "tt32338669"
       },
       {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "duration": 2679200,
+        "episode": 20,
+        "last_watched": 1797201592814,
+        "position": 109016,
+        "profile_id": 4,
+        "progress_key": "tt1327801_s1e20",
+        "season": 1,
+        "video_id": "tt1327801:1:20"
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "duration": 2679200,
+        "episode": 19,
+        "last_watched": 1797201311257,
+        "position": 2679200,
+        "profile_id": 4,
+        "progress_key": "tt1327801_s1e19",
+        "season": 1,
+        "video_id": "tt1327801:1:19"
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "duration": 2679200,
+        "episode": 18,
+        "last_watched": 1797199456911,
+        "position": 2679200,
+        "profile_id": 4,
+        "progress_key": "tt1327801_s1e18",
+        "season": 1,
+        "video_id": "tt1327801:1:18"
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "duration": 2805536,
+        "episode": 8,
+        "last_watched": 1797163638465,
+        "position": 2805536,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s1e8",
+        "season": 1,
+        "video_id": "tt0098749:1:8"
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "duration": 2738528,
+        "episode": 7,
+        "last_watched": 1797160793705,
+        "position": 2738528,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s1e7",
+        "season": 1,
+        "video_id": "tt0098749:1:7"
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "duration": 2822208,
+        "episode": 6,
+        "last_watched": 1797158233062,
+        "position": 2822208,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s1e6",
+        "season": 1,
+        "video_id": "tt0098749:1:6"
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "duration": 2629248,
+        "episode": 4,
+        "last_watched": 1797156854300,
+        "position": 2629248,
+        "profile_id": 4,
+        "progress_key": "tt0410975_s1e4",
+        "season": 1,
+        "video_id": "tt0410975:1:4"
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "duration": 2608314,
+        "episode": 3,
+        "last_watched": 1797154201545,
+        "position": 2608314,
+        "profile_id": 4,
+        "progress_key": "tt0410975_s1e3",
+        "season": 1,
+        "video_id": "tt0410975:1:3"
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "duration": 2607189,
+        "episode": 2,
+        "last_watched": 1797151738390,
+        "position": 2607189,
+        "profile_id": 4,
+        "progress_key": "tt0410975_s1e2",
+        "season": 1,
+        "video_id": "tt0410975:1:2"
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "duration": 2609024,
+        "episode": 1,
+        "last_watched": 1797143921432,
+        "position": 2609024,
+        "profile_id": 4,
+        "progress_key": "tt0410975_s1e1",
+        "season": 1,
+        "video_id": "tt0410975:1:1"
+      },
+      {
         "content_id": "tt0098749",
         "content_type": "series",
         "duration": 2764480,
@@ -22908,18 +23052,6 @@
         "progress_key": "tt18351090",
         "season": null,
         "video_id": "tt18351090"
-      },
-      {
-        "content_id": "tt1327801",
-        "content_type": "series",
-        "duration": 2679200,
-        "episode": 18,
-        "last_watched": 1797087788475,
-        "position": 8479,
-        "profile_id": 4,
-        "progress_key": "tt1327801_s1e18",
-        "season": 1,
-        "video_id": "tt1327801:1:18"
       },
       {
         "content_id": "tt1327801",
@@ -23175,6 +23307,26 @@
       }
     ],
     "watched_items": [
+      {
+        "content_id": "tmdb:1595124",
+        "content_type": "movie",
+        "created_at": "2026-12-13T19:50:02.0841+00:00",
+        "episode": null,
+        "profile_id": 1,
+        "season": null,
+        "title": "Hermanastras",
+        "watched_at": 1797191400105
+      },
+      {
+        "content_id": "tt38973703",
+        "content_type": "movie",
+        "created_at": "2026-12-13T16:48:35.619849+00:00",
+        "episode": null,
+        "profile_id": 1,
+        "season": null,
+        "title": "En nombre de otro",
+        "watched_at": 1797180514626
+      },
       {
         "content_id": "tt0099785",
         "content_type": "movie",
@@ -24756,6 +24908,96 @@
         "watched_at": 1796922032883
       },
       {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "created_at": "2026-12-13T22:35:12.133361+00:00",
+        "episode": 19,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Glee",
+        "watched_at": 1797201311257
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "created_at": "2026-12-13T22:04:17.786056+00:00",
+        "episode": 18,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Glee",
+        "watched_at": 1797199456911
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "created_at": "2026-12-13T12:07:19.452444+00:00",
+        "episode": 8,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Sensación de vivir",
+        "watched_at": 1797163638465
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "created_at": "2026-12-13T11:19:54.616492+00:00",
+        "episode": 7,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Sensación de vivir",
+        "watched_at": 1797160793705
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "created_at": "2026-12-13T10:37:13.917254+00:00",
+        "episode": 6,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Sensación de vivir",
+        "watched_at": 1797158233062
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "created_at": "2026-12-13T10:14:15.121994+00:00",
+        "episode": 4,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Mujeres desesperadas",
+        "watched_at": 1797156854300
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "created_at": "2026-12-13T09:30:02.282364+00:00",
+        "episode": 3,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Mujeres desesperadas",
+        "watched_at": 1797154201545
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "created_at": "2026-12-13T08:48:59.135193+00:00",
+        "episode": 2,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Mujeres desesperadas",
+        "watched_at": 1797151738390
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "created_at": "2026-12-13T06:38:42.199076+00:00",
+        "episode": 1,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Mujeres desesperadas",
+        "watched_at": 1797143921432
+      },
+      {
         "content_id": "tt0098749",
         "content_type": "series",
         "created_at": "2026-12-13T05:54:29.190632+00:00",
@@ -24987,7 +25229,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-13T06:38:20.061282+00:00",
+  "exported_at": "2026-12-14T06:37:54.177849+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [
