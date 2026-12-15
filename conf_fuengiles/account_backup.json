@@ -3,13 +3,13 @@
     "addons": 6,
     "collections": 5,
     "home_catalog_settings": 5,
-    "library_items": 43,
+    "library_items": 45,
     "plugins": 0,
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 87,
-    "watched_items": 192
+    "watch_progress": 85,
+    "watched_items": 193
   },
   "data": {
     "addons": [
@@ -17815,6 +17815,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "community.pelis.spanish.4d38acc56b1d:movie:new-movies",
               "order": 0,
               "type": "movie"
             },
@@ -17825,6 +17826,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "community.pelis.spanish.4d38acc56b1d:movie:added-movies",
               "order": 1,
               "type": "movie"
             },
@@ -17835,6 +17837,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "community.pelis.spanish.4d38acc56b1d:series:new-series",
               "order": 2,
               "type": "series"
             },
@@ -17845,6 +17848,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "community.pelis.spanish.4d38acc56b1d:series:added-series",
               "order": 3,
               "type": "series"
             },
@@ -17855,6 +17859,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": true,
+              "key": "collection_ca5a537c-0824-5184-9e71-965ebfe44469",
               "order": 4,
               "type": ""
             },
@@ -17865,6 +17870,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": true,
+              "key": "collection_6741d482-6a99-5c60-93a9-48515967431e",
               "order": 5,
               "type": ""
             },
@@ -17875,6 +17881,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": true,
+              "key": "collection_e709d4a4-89d5-5b75-85be-9f9f09b74842",
               "order": 6,
               "type": ""
             },
@@ -17885,6 +17892,7 @@
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
+              "key": "tmdb-addon:movie:tmdb.latest",
               "order": 7,
               "type": "movie"
             },
@@ -17895,6 +17903,7 @@
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
+              "key": "tmdb-addon:series:tmdb.latest",
               "order": 8,
               "type": "series"
             },
@@ -17905,6 +17914,7 @@
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
+              "key": "tmdb-addon:movie:tmdb.trending",
               "order": 9,
               "type": "movie"
             },
@@ -17915,6 +17925,7 @@
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
+              "key": "tmdb-addon:series:tmdb.trending",
               "order": 10,
               "type": "series"
             },
@@ -17925,6 +17936,7 @@
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
+              "key": "tmdb-addon:movie:tmdb.top",
               "order": 11,
               "type": "movie"
             },
@@ -17935,6 +17947,7 @@
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
+              "key": "tmdb-addon:series:tmdb.top",
               "order": 12,
               "type": "series"
             },
@@ -17945,6 +17958,7 @@
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
+              "key": "tmdb-addon:movie:tmdb.year",
               "order": 13,
               "type": "movie"
             },
@@ -17955,6 +17969,7 @@
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
+              "key": "tmdb-addon:series:tmdb.year",
               "order": 14,
               "type": "series"
             },
@@ -17965,6 +17980,7 @@
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
+              "key": "tmdb-addon:movie:tmdb.language",
               "order": 15,
               "type": "movie"
             },
@@ -17975,6 +17991,7 @@
               "custom_title": "",
               "enabled": false,
               "is_collection": false,
+              "key": "tmdb-addon:series:tmdb.language",
               "order": 16,
               "type": "series"
             },
@@ -17985,6 +18002,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-tendencia",
               "order": 17,
               "type": "movie"
             },
@@ -17995,6 +18013,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-tendencia",
               "order": 18,
               "type": "series"
             },
@@ -18005,6 +18024,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-estrenos",
               "order": 19,
               "type": "movie"
             },
@@ -18015,6 +18035,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-estrenos",
               "order": 20,
               "type": "series"
             },
@@ -18025,6 +18046,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-parati",
               "order": 21,
               "type": "movie"
             },
@@ -18035,6 +18057,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-parati",
               "order": 22,
               "type": "series"
             },
@@ -18045,6 +18068,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-nuevos",
               "order": 23,
               "type": "movie"
             },
@@ -18055,6 +18079,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-nuevos",
               "order": 24,
               "type": "series"
             },
@@ -18065,6 +18090,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-populares",
               "order": 25,
               "type": "movie"
             },
@@ -18075,6 +18101,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-populares",
               "order": 26,
               "type": "series"
             },
@@ -18085,6 +18112,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-valoradas",
               "order": 27,
               "type": "movie"
             },
@@ -18095,6 +18123,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-valoradas",
               "order": 28,
               "type": "series"
             },
@@ -18105,6 +18134,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-m-accion",
               "order": 29,
               "type": "movie"
             },
@@ -18115,6 +18145,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-m-comedia",
               "order": 30,
               "type": "movie"
             },
@@ -18125,6 +18156,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-m-terror",
               "order": 31,
               "type": "movie"
             },
@@ -18135,6 +18167,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-m-suspense",
               "order": 32,
               "type": "movie"
             },
@@ -18145,6 +18178,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-m-scifi",
               "order": 33,
               "type": "movie"
             },
@@ -18155,6 +18189,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-m-drama",
               "order": 34,
               "type": "movie"
             },
@@ -18165,6 +18200,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-m-crimen",
               "order": 35,
               "type": "movie"
             },
@@ -18175,6 +18211,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-m-aventura",
               "order": 36,
               "type": "movie"
             },
@@ -18185,6 +18222,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-m-animacion",
               "order": 37,
               "type": "movie"
             },
@@ -18195,6 +18233,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-m-fantasia",
               "order": 38,
               "type": "movie"
             },
@@ -18205,6 +18244,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-m-romance",
               "order": 39,
               "type": "movie"
             },
@@ -18215,6 +18255,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-m-familiares",
               "order": 40,
               "type": "movie"
             },
@@ -18225,6 +18266,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-m-anime",
               "order": 41,
               "type": "movie"
             },
@@ -18235,6 +18277,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-m-documentales",
               "order": 42,
               "type": "movie"
             },
@@ -18245,6 +18288,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-m-belicas",
               "order": 43,
               "type": "movie"
             },
@@ -18255,6 +18299,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-m-musicales",
               "order": 44,
               "type": "movie"
             },
@@ -18265,6 +18310,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-m-western",
               "order": 45,
               "type": "movie"
             },
@@ -18275,6 +18321,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-s-drama",
               "order": 46,
               "type": "series"
             },
@@ -18285,6 +18332,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-s-crimen",
               "order": 47,
               "type": "series"
             },
@@ -18295,6 +18343,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-s-comedia",
               "order": 48,
               "type": "series"
             },
@@ -18305,6 +18354,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-s-accion",
               "order": 49,
               "type": "series"
             },
@@ -18315,6 +18365,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-s-scifi",
               "order": 50,
               "type": "series"
             },
@@ -18325,6 +18376,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-s-animacion",
               "order": 51,
               "type": "series"
             },
@@ -18335,6 +18387,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-s-anime",
               "order": 52,
               "type": "series"
             },
@@ -18345,6 +18398,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-s-infantiles",
               "order": 53,
               "type": "series"
             },
@@ -18355,6 +18409,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-s-documentales",
               "order": 54,
               "type": "series"
             },
@@ -18365,6 +18420,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-s-telenovelas",
               "order": 55,
               "type": "series"
             },
@@ -18375,6 +18431,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-s-belicas",
               "order": 56,
               "type": "series"
             },
@@ -18385,6 +18442,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-s-western",
               "order": 57,
               "type": "series"
             },
@@ -18395,6 +18453,7 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-todo",
               "order": 58,
               "type": "movie"
             },
@@ -18405,13 +18464,14 @@
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-todo",
               "order": 59,
               "type": "series"
             }
           ],
           "show_catalog_type": true
         },
-        "updated_at": "2026-12-13T02:40:38.533237+00:00"
+        "updated_at": "2026-12-14T19:02:28.58937+00:00"
       },
       {
         "platform": "home_catalog_shared",
@@ -19449,6 +19509,50 @@
         "status": "watching",
         "status_updated_at": 0,
         "updated_at": "2026-11-29T22:22:49.377072+00:00"
+      },
+      {
+        "added_at": 1797290587618,
+        "addon_base_url": "https://stremio.nebula.dns.army/addon/7b0c…[oculto 32]",
+        "background": "https://image.tmdb.org/t/p/w1280/zRKQW58MBEY078AxkHxEJzUskCl.jpg",
+        "content_id": "tmdb:438631",
+        "content_type": "movie",
+        "created_at": "2026-12-14T23:23:09.285819+00:00",
+        "description": "En un lejano futuro, la galaxia conocida es gobernada mediante un sistema feudal de casas nobles bajo el mandato del Emperador. Las alianzas y la política giran entorno a un pequeño planeta, Dune,  del que extrae la 'especia melange', la materia prima que permite los viajes espaciales. La Casa Atreides, bajo el mandato del Duque Leto Atreides recibe el encargo de custodiar el planeta, relevando en la encomienda a sus históricos enemigos, los Harkonnen. Paul Atreides, hijo del duque, se verá atrapado en las intrigas políticas mientras descubre el destino que le deparan los desiertos de Dune.",
+        "genres": [
+          "Ciencia ficción",
+          "Aventura"
+        ],
+        "imdb_rating": 8,
+        "name": "Dune",
+        "poster": "https://image.tmdb.org/t/p/w500/v1UxeZJhhAK3Ual6IU4qU73t1hA.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 2,
+        "release_info": "2021",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-14T23:23:09.285819+00:00"
+      },
+      {
+        "added_at": 1797290578382,
+        "addon_base_url": "https://stremio.nebula.dns.army/addon/7b0c…[oculto 32]",
+        "background": "https://image.tmdb.org/t/p/w1280/24Ov8wnusgnzXwjV1eDm0Lzo5da.jpg",
+        "content_id": "tmdb:693134",
+        "content_type": "movie",
+        "created_at": "2026-12-14T23:23:00.062141+00:00",
+        "description": "Sigue el viaje mítico de Paul Atreides mientras se une a Chani y los Fremen en una guerra de venganza contra los conspiradores que destruyeron a su familia. Al enfrentarse a una elección entre el amor de su vida y el destino del universo conocido, Paul se esfuerza por evitar un futuro terrible que solo él puede prever.",
+        "genres": [
+          "Ciencia ficción",
+          "Aventura"
+        ],
+        "imdb_rating": 8.4,
+        "name": "Dune: Parte dos",
+        "poster": "https://image.tmdb.org/t/p/w500/v2NN1TMK3ifuiEyawa3ukkcSOUQ.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 2,
+        "release_info": "2024",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-14T23:23:00.062141+00:00"
       },
       {
         "added_at": 1797038206157,
@@ -21009,25 +21113,29 @@
                 "type": "string",
                 "value": "2"
               },
-              "sub_is_forced|tt27995113": {
+              "sub_is_forced|tmdb:225385": {
                 "type": "string",
                 "value": "false"
               },
-              "sub_lang|tt27995113": {
+              "sub_lang|tmdb:225385": {
                 "type": "string",
-                "value": "en"
+                "value": "es"
               },
-              "sub_name|tt27995113": {
+              "sub_name|tmdb:225385": {
                 "type": "string",
-                "value": "en"
+                "value": "es"
               },
-              "sub_track_id|tt27995113": {
+              "sub_track_id|tmdb:225385": {
                 "type": "string",
-                "value": "10"
+                "value": "5"
+              },
+              "sub_type|tmdb:225385": {
+                "type": "string",
+                "value": "INTERNAL"
               },
               "sub_type|tt27995113": {
                 "type": "string",
-                "value": "INTERNAL"
+                "value": "DISABLED"
               }
             },
             "trailer_settings": {
@@ -21036,11 +21144,28 @@
                 "value": true
               }
             },
-            "trakt_settings": {}
+            "trakt_settings": {
+              "library_source_mode": {
+                "type": "string",
+                "value": "LOCAL"
+              },
+              "remembered_library_source_mode": {
+                "type": "string",
+                "value": "TRAKT"
+              },
+              "remembered_watch_progress_source": {
+                "type": "string",
+                "value": "TRAKT"
+              },
+              "watch_progress_source": {
+                "type": "string",
+                "value": "NUVIO_SYNC"
+              }
+            }
           },
           "version": 1
         },
-        "updated_at": "2026-12-08T20:21:04.858316+00:00"
+        "updated_at": "2026-12-14T23:24:15.591298+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:34.317292+00:00",
@@ -22622,6 +22747,30 @@
         "video_id": "tt26598805:1:1"
       },
       {
+        "content_id": "tmdb:225385",
+        "content_type": "series",
+        "duration": 3467072,
+        "episode": 4,
+        "last_watched": 1797290142158,
+        "position": 3467072,
+        "profile_id": 2,
+        "progress_key": "tmdb:225385_s2e4",
+        "season": 2,
+        "video_id": "tt27995113:2:4"
+      },
+      {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "duration": 3467072,
+        "episode": 4,
+        "last_watched": 1797286245273,
+        "position": 227341,
+        "profile_id": 2,
+        "progress_key": "tt27995113_s2e4",
+        "season": 2,
+        "video_id": "tt27995113:2:4"
+      },
+      {
         "content_id": "tmdb:1623160",
         "content_type": "movie",
         "duration": 7727943,
@@ -22634,30 +22783,6 @@
         "video_id": "tmdb:1623160"
       },
       {
-        "content_id": "tt26657236",
-        "content_type": "movie",
-        "duration": 6637632,
-        "episode": null,
-        "last_watched": 1797039394324,
-        "position": 114022,
-        "profile_id": 2,
-        "progress_key": "tt26657236",
-        "season": null,
-        "video_id": "tt26657236"
-      },
-      {
-        "content_id": "tt22750834",
-        "content_type": "series",
-        "duration": 2651584,
-        "episode": 1,
-        "last_watched": 1797038663334,
-        "position": 78339,
-        "profile_id": 2,
-        "progress_key": "tt22750834_s1e1",
-        "season": 1,
-        "video_id": "tt22750834:1:1"
-      },
-      {
         "content_id": "tt35822329",
         "content_type": "series",
         "duration": 2621696,
@@ -22668,30 +22793,6 @@
         "progress_key": "tt35822329_s1e1",
         "season": 1,
         "video_id": "tt35822329:1:1"
-      },
-      {
-        "content_id": "tt9253866",
-        "content_type": "series",
-        "duration": 2989504,
-        "episode": 1,
-        "last_watched": 1797037905344,
-        "position": 82663,
-        "profile_id": 2,
-        "progress_key": "tt9253866_s1e1",
-        "season": 1,
-        "video_id": "tt9253866:1:1"
-      },
-      {
-        "content_id": "tt27995113",
-        "content_type": "series",
-        "duration": 3467072,
-        "episode": 4,
-        "last_watched": 1797000779885,
-        "position": 90514,
-        "profile_id": 2,
-        "progress_key": "tt27995113_s2e4",
-        "season": 2,
-        "video_id": "tt27995113:2:4"
       },
       {
         "content_id": "tt3747572",
@@ -22866,8 +22967,8 @@
         "content_type": "series",
         "duration": 2679200,
         "episode": 20,
-        "last_watched": 1797201592814,
-        "position": 109016,
+        "last_watched": 1797284758055,
+        "position": 109024,
         "profile_id": 4,
         "progress_key": "tt1327801_s1e20",
         "season": 1,
@@ -24808,6 +24909,16 @@
         "watched_at": 1795989413721
       },
       {
+        "content_id": "tmdb:225385",
+        "content_type": "series",
+        "created_at": "2026-12-14T23:15:43.647096+00:00",
+        "episode": 4,
+        "profile_id": 2,
+        "season": 2,
+        "title": "Palomas negras",
+        "watched_at": 1797290142158
+      },
+      {
         "content_id": "tt27995113",
         "content_type": "series",
         "created_at": "2026-12-08T20:36:04.964992+00:00",
@@ -25229,7 +25340,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-14T06:37:54.177849+00:00",
+  "exported_at": "2026-12-15T06:37:59.759819+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [

@@ -1,5 +1,55 @@
 [
   {
+    "added_at": 1797290587618,
+    "addon_base_url": "https://stremio.nebula.dns.army/addon/7b0c…[oculto 32]",
+    "background": "https://image.tmdb.org/t/p/w1280/zRKQW58MBEY078AxkHxEJzUskCl.jpg",
+    "content_id": "tmdb:438631",
+    "content_type": "movie",
+    "created_at": "2026-12-14T23:23:09.285819+00:00",
+    "description": "En un lejano futuro, la galaxia conocida es gobernada mediante un sistema feudal de casas nobles bajo el mandato del Emperador. Las alianzas y la política giran entorno a un pequeño planeta, Dune,  del que extrae la 'especia melange', la materia prima que permite los viajes espaciales. La Casa Atreides, bajo el mandato del Duque Leto Atreides recibe el encargo de custodiar el planeta, relevando en la encomienda a sus históricos enemigos, los Harkonnen. Paul Atreides, hijo del duque, se verá atrapado en las intrigas políticas mientras descubre el destino que le deparan los desiertos de Dune.",
+    "genres": [
+      "Ciencia ficción",
+      "Aventura"
+    ],
+    "id": "1f500f84-8e7c-49c3-a4ba-91319e49a2bd",
+    "imdb_rating": 8,
+    "logo": null,
+    "name": "Dune",
+    "poster": "https://image.tmdb.org/t/p/w500/v1UxeZJhhAK3Ual6IU4qU73t1hA.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 2,
+    "release_info": "2021",
+    "status": "plantowatch",
+    "status_updated_at": 0,
+    "updated_at": "2026-12-14T23:23:09.285819+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1797290578382,
+    "addon_base_url": "https://stremio.nebula.dns.army/addon/7b0c…[oculto 32]",
+    "background": "https://image.tmdb.org/t/p/w1280/24Ov8wnusgnzXwjV1eDm0Lzo5da.jpg",
+    "content_id": "tmdb:693134",
+    "content_type": "movie",
+    "created_at": "2026-12-14T23:23:00.062141+00:00",
+    "description": "Sigue el viaje mítico de Paul Atreides mientras se une a Chani y los Fremen en una guerra de venganza contra los conspiradores que destruyeron a su familia. Al enfrentarse a una elección entre el amor de su vida y el destino del universo conocido, Paul se esfuerza por evitar un futuro terrible que solo él puede prever.",
+    "genres": [
+      "Ciencia ficción",
+      "Aventura"
+    ],
+    "id": "b164260e-ce2c-4802-bbbb-97f0179b8efc",
+    "imdb_rating": 8.4,
+    "logo": null,
+    "name": "Dune: Parte dos",
+    "poster": "https://image.tmdb.org/t/p/w500/v2NN1TMK3ifuiEyawa3ukkcSOUQ.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 2,
+    "release_info": "2024",
+    "status": "plantowatch",
+    "status_updated_at": 0,
+    "updated_at": "2026-12-14T23:23:00.062141+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
     "added_at": 1797038206157,
     "addon_base_url": "",
     "background": "https://image.tmdb.org/t/p/w1280/4R1iyHONulL1qZNBtWuVu1B9TE9.jpg",

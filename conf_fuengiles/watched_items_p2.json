@@ -1,5 +1,17 @@
 [
   {
+    "content_id": "tmdb:225385",
+    "content_type": "series",
+    "created_at": "2026-12-14T23:15:43.647096+00:00",
+    "episode": 4,
+    "id": "25ca434c-f744-40fc-93af-46c73df0edc9",
+    "profile_id": 2,
+    "season": 2,
+    "title": "Palomas negras",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797290142158
+  },
+  {
     "content_id": "tt27995113",
     "content_type": "series",
     "created_at": "2026-12-08T20:36:04.964992+00:00",

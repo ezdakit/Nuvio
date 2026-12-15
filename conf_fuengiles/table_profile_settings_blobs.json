@@ -945,25 +945,29 @@
             "type": "string",
             "value": "2"
           },
-          "sub_is_forced|tt27995113": {
+          "sub_is_forced|tmdb:225385": {
             "type": "string",
             "value": "false"
           },
-          "sub_lang|tt27995113": {
+          "sub_lang|tmdb:225385": {
             "type": "string",
-            "value": "en"
+            "value": "es"
           },
-          "sub_name|tt27995113": {
+          "sub_name|tmdb:225385": {
             "type": "string",
-            "value": "en"
+            "value": "es"
           },
-          "sub_track_id|tt27995113": {
+          "sub_track_id|tmdb:225385": {
             "type": "string",
-            "value": "10"
+            "value": "5"
+          },
+          "sub_type|tmdb:225385": {
+            "type": "string",
+            "value": "INTERNAL"
           },
           "sub_type|tt27995113": {
             "type": "string",
-            "value": "INTERNAL"
+            "value": "DISABLED"
           }
         },
         "trailer_settings": {
@@ -972,11 +976,28 @@
             "value": true
           }
         },
-        "trakt_settings": {}
+        "trakt_settings": {
+          "library_source_mode": {
+            "type": "string",
+            "value": "LOCAL"
+          },
+          "remembered_library_source_mode": {
+            "type": "string",
+            "value": "TRAKT"
+          },
+          "remembered_watch_progress_source": {
+            "type": "string",
+            "value": "TRAKT"
+          },
+          "watch_progress_source": {
+            "type": "string",
+            "value": "NUVIO_SYNC"
+          }
+        }
       },
       "version": 1
     },
-    "updated_at": "2026-12-08T20:21:04.858316+00:00",
+    "updated_at": "2026-12-14T23:24:15.591298+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
