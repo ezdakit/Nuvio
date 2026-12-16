@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "added_at": 1797359811711,
+    "addon_base_url": "https://tmdb.elfhosted.com/N4Ig…[oculto 932]",
+    "background": "https://image.tmdb.org/t/p/w1280/xhK9YCxNwnE0OB1SWvCY39heHQI.jpg",
+    "content_id": "tmdb:2734",
+    "content_type": "series",
+    "created_at": "2026-12-15T18:36:53.619178+00:00",
+    "description": "Una unidad especial de la policía de Nueva York se dedica a investigar delitos de carácter sexual: violaciones, pedofilia y malos tratos infantiles.",
+    "genres": [
+      "Crimen",
+      "Drama",
+      "Misterio"
+    ],
+    "id": "e8ea568d-ebe7-47aa-8cc5-d2762fd2f9f6",
+    "imdb_rating": 8.1,
+    "logo": null,
+    "name": "Ley y orden: Unidad de Víctimas Especiales",
+    "poster": "https://image.tmdb.org/t/p/w500/zvQDigyHIZMKWT8QciLn9xFtGAc.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 3,
+    "release_info": "1999-",
+    "status": "plantowatch",
+    "status_updated_at": 0,
+    "updated_at": "2026-12-15T18:36:53.619178+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  }
+]

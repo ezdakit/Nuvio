@@ -3,13 +3,13 @@
     "addons": 6,
     "collections": 5,
     "home_catalog_settings": 5,
-    "library_items": 45,
+    "library_items": 46,
     "plugins": 0,
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 85,
-    "watched_items": 193
+    "watch_progress": 92,
+    "watched_items": 200
   },
   "data": {
     "addons": [
@@ -19912,6 +19912,29 @@
         "updated_at": "2026-12-06T21:30:25.968414+00:00"
       },
       {
+        "added_at": 1797359811711,
+        "addon_base_url": "https://tmdb.elfhosted.com/N4Ig…[oculto 932]",
+        "background": "https://image.tmdb.org/t/p/w1280/xhK9YCxNwnE0OB1SWvCY39heHQI.jpg",
+        "content_id": "tmdb:2734",
+        "content_type": "series",
+        "created_at": "2026-12-15T18:36:53.619178+00:00",
+        "description": "Una unidad especial de la policía de Nueva York se dedica a investigar delitos de carácter sexual: violaciones, pedofilia y malos tratos infantiles.",
+        "genres": [
+          "Crimen",
+          "Drama",
+          "Misterio"
+        ],
+        "imdb_rating": 8.1,
+        "name": "Ley y orden: Unidad de Víctimas Especiales",
+        "poster": "https://image.tmdb.org/t/p/w500/zvQDigyHIZMKWT8QciLn9xFtGAc.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 3,
+        "release_info": "1999-",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-15T18:36:53.619178+00:00"
+      },
+      {
         "added_at": 1797128402625,
         "addon_base_url": null,
         "background": "https://image.tmdb.org/t/p/w1280/hW9NOFs8xUevb90KQYHhbifp9Po.jpg",
@@ -22951,6 +22974,54 @@
         "video_id": "tt27995113:1:6"
       },
       {
+        "content_id": "tmdb:2734",
+        "content_type": "series",
+        "duration": 2655069,
+        "episode": 25,
+        "last_watched": 1797378245812,
+        "position": 2655069,
+        "profile_id": 3,
+        "progress_key": "tmdb:2734_s5e25",
+        "season": 5,
+        "video_id": "tt0203259:5:25"
+      },
+      {
+        "content_id": "tmdb:2734",
+        "content_type": "series",
+        "duration": 2559224,
+        "episode": 24,
+        "last_watched": 1797374718415,
+        "position": 2559224,
+        "profile_id": 3,
+        "progress_key": "tmdb:2734_s5e24",
+        "season": 5,
+        "video_id": "tt0203259:5:24"
+      },
+      {
+        "content_id": "tmdb:447273",
+        "content_type": "movie",
+        "duration": 6682496,
+        "episode": null,
+        "last_watched": 1797366990652,
+        "position": 6682496,
+        "profile_id": 3,
+        "progress_key": "tmdb:447273",
+        "season": null,
+        "video_id": "tmdb:447273"
+      },
+      {
+        "content_id": "tmdb:2734",
+        "content_type": "series",
+        "duration": 2479686,
+        "episode": 23,
+        "last_watched": 1797357181117,
+        "position": 2479686,
+        "profile_id": 3,
+        "progress_key": "tmdb:2734_s5e23",
+        "season": 5,
+        "video_id": "tt0203259:5:23"
+      },
+      {
         "content_id": "tt32338669",
         "content_type": "movie",
         "duration": 5703840,
@@ -22966,9 +23037,45 @@
         "content_id": "tt1327801",
         "content_type": "series",
         "duration": 2679200,
+        "episode": 1,
+        "last_watched": 1797371024545,
+        "position": 1717644,
+        "profile_id": 4,
+        "progress_key": "tt1327801_s2e1",
+        "season": 2,
+        "video_id": "tt1327801:2:1"
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "duration": 2681120,
+        "episode": 22,
+        "last_watched": 1797368464000,
+        "position": 2681120,
+        "profile_id": 4,
+        "progress_key": "tt1327801_s1e22",
+        "season": 1,
+        "video_id": "tt1327801:1:22"
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "duration": 2595104,
+        "episode": 21,
+        "last_watched": 1797365977722,
+        "position": 2595104,
+        "profile_id": 4,
+        "progress_key": "tt1327801_s1e21",
+        "season": 1,
+        "video_id": "tt1327801:1:21"
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "duration": 2679200,
         "episode": 20,
-        "last_watched": 1797284758055,
-        "position": 109024,
+        "last_watched": 1797363602514,
+        "position": 2679200,
         "profile_id": 4,
         "progress_key": "tt1327801_s1e20",
         "season": 1,
@@ -25009,6 +25116,46 @@
         "watched_at": 1796595291514
       },
       {
+        "content_id": "tmdb:2734",
+        "content_type": "series",
+        "created_at": "2026-12-15T23:44:10.97881+00:00",
+        "episode": 25,
+        "profile_id": 3,
+        "season": 5,
+        "title": "Ley y orden: Unidad de Víctimas Especiales",
+        "watched_at": 1797378245812
+      },
+      {
+        "content_id": "tmdb:2734",
+        "content_type": "series",
+        "created_at": "2026-12-15T22:45:19.988363+00:00",
+        "episode": 24,
+        "profile_id": 3,
+        "season": 5,
+        "title": "Ley y orden: Unidad de Víctimas Especiales",
+        "watched_at": 1797374718415
+      },
+      {
+        "content_id": "tmdb:447273",
+        "content_type": "movie",
+        "created_at": "2026-12-15T20:36:33.307156+00:00",
+        "episode": null,
+        "profile_id": 3,
+        "season": null,
+        "title": "Blancanieves",
+        "watched_at": 1797366990652
+      },
+      {
+        "content_id": "tmdb:2734",
+        "content_type": "series",
+        "created_at": "2026-12-15T15:35:07.079166+00:00",
+        "episode": 23,
+        "profile_id": 3,
+        "season": 5,
+        "title": "Ley y orden: Unidad de Víctimas Especiales",
+        "watched_at": 1797357181117
+      },
+      {
         "content_id": "tt32338669",
         "content_type": "movie",
         "created_at": "2026-12-10T17:00:34.389456+00:00",
@@ -25017,6 +25164,36 @@
         "season": null,
         "title": "El motín",
         "watched_at": 1796922032883
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "created_at": "2026-12-15T21:01:08.802963+00:00",
+        "episode": 22,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Glee",
+        "watched_at": 1797368464000
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "created_at": "2026-12-15T20:19:42.360364+00:00",
+        "episode": 21,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Glee",
+        "watched_at": 1797365977722
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "created_at": "2026-12-15T19:40:07.296543+00:00",
+        "episode": 20,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Glee",
+        "watched_at": 1797363602514
       },
       {
         "content_id": "tt1327801",
@@ -25340,7 +25517,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-15T06:37:59.759819+00:00",
+  "exported_at": "2026-12-16T06:37:57.373627+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [

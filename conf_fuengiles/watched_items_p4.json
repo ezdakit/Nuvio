@@ -2,6 +2,42 @@
   {
     "content_id": "tt1327801",
     "content_type": "series",
+    "created_at": "2026-12-15T21:01:08.802963+00:00",
+    "episode": 22,
+    "id": "3ced8eab-ef6e-4fa6-8d4a-4130ee5143a9",
+    "profile_id": 4,
+    "season": 1,
+    "title": "Glee",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797368464000
+  },
+  {
+    "content_id": "tt1327801",
+    "content_type": "series",
+    "created_at": "2026-12-15T20:19:42.360364+00:00",
+    "episode": 21,
+    "id": "e8a43800-c774-4e02-8874-d6353710b7af",
+    "profile_id": 4,
+    "season": 1,
+    "title": "Glee",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797365977722
+  },
+  {
+    "content_id": "tt1327801",
+    "content_type": "series",
+    "created_at": "2026-12-15T19:40:07.296543+00:00",
+    "episode": 20,
+    "id": "5677f37a-f040-47f8-82ff-05ede576b178",
+    "profile_id": 4,
+    "season": 1,
+    "title": "Glee",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797363602514
+  },
+  {
+    "content_id": "tt1327801",
+    "content_type": "series",
     "created_at": "2026-12-13T22:35:12.133361+00:00",
     "episode": 19,
     "id": "ea5e80c2-4e1a-4f79-bcf4-bfd8d7c7d53c",

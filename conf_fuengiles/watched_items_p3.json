@@ -1,5 +1,53 @@
 [
   {
+    "content_id": "tmdb:2734",
+    "content_type": "series",
+    "created_at": "2026-12-15T23:44:10.97881+00:00",
+    "episode": 25,
+    "id": "cf8db845-0699-4fa2-a2f5-d69c436aaafb",
+    "profile_id": 3,
+    "season": 5,
+    "title": "Ley y orden: Unidad de Víctimas Especiales",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797378245812
+  },
+  {
+    "content_id": "tmdb:2734",
+    "content_type": "series",
+    "created_at": "2026-12-15T22:45:19.988363+00:00",
+    "episode": 24,
+    "id": "719c3aaf-c7ad-44a8-b399-ae41b12c0e6d",
+    "profile_id": 3,
+    "season": 5,
+    "title": "Ley y orden: Unidad de Víctimas Especiales",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797374718415
+  },
+  {
+    "content_id": "tmdb:447273",
+    "content_type": "movie",
+    "created_at": "2026-12-15T20:36:33.307156+00:00",
+    "episode": null,
+    "id": "39639cb1-5c3c-405b-891d-41b3fa966b4d",
+    "profile_id": 3,
+    "season": null,
+    "title": "Blancanieves",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797366990652
+  },
+  {
+    "content_id": "tmdb:2734",
+    "content_type": "series",
+    "created_at": "2026-12-15T15:35:07.079166+00:00",
+    "episode": 23,
+    "id": "7f5b1b25-5b16-4eba-ba29-cbd067114d92",
+    "profile_id": 3,
+    "season": 5,
+    "title": "Ley y orden: Unidad de Víctimas Especiales",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797357181117
+  },
+  {
     "content_id": "tt32338669",
     "content_type": "movie",
     "created_at": "2026-12-10T17:00:34.389456+00:00",
