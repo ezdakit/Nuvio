@@ -945,21 +945,41 @@
             "type": "string",
             "value": "2"
           },
+          "sub_is_forced|tmdb:218344": {
+            "type": "string",
+            "value": "false"
+          },
           "sub_is_forced|tmdb:225385": {
             "type": "string",
             "value": "false"
+          },
+          "sub_lang|tmdb:218344": {
+            "type": "string",
+            "value": "es"
           },
           "sub_lang|tmdb:225385": {
             "type": "string",
             "value": "es"
           },
+          "sub_name|tmdb:218344": {
+            "type": "string",
+            "value": "Castellano [Completos]"
+          },
           "sub_name|tmdb:225385": {
             "type": "string",
             "value": "es"
           },
+          "sub_track_id|tmdb:218344": {
+            "type": "string",
+            "value": "4"
+          },
           "sub_track_id|tmdb:225385": {
             "type": "string",
             "value": "5"
+          },
+          "sub_type|tmdb:218344": {
+            "type": "string",
+            "value": "INTERNAL"
           },
           "sub_type|tmdb:225385": {
             "type": "string",
@@ -997,7 +1017,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-14T23:24:15.591298+00:00",
+    "updated_at": "2026-12-16T22:14:44.250923+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {

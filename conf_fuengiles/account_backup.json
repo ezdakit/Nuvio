@@ -8,64 +8,64 @@
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 92,
-    "watched_items": 200
+    "watch_progress": 101,
+    "watched_items": 208
   },
   "data": {
     "addons": [
       {
-        "created_at": "2026-12-13T02:35:18.569143+00:00",
+        "created_at": "2026-12-16T20:03:14.028744+00:00",
         "enabled": false,
         "name": "Cinemeta",
         "profile_id": 1,
         "sort_order": 0,
-        "updated_at": "2026-12-13T02:35:58.565136+00:00",
-        "url": "https://v3-cinemeta.strem.io/manifest.json"
+        "updated_at": "2026-12-16T20:03:14.028744+00:00",
+        "url": "https://v3-cinemeta.strem.io"
       },
       {
-        "created_at": "2026-12-13T02:35:18.569143+00:00",
+        "created_at": "2026-12-16T20:03:14.028744+00:00",
         "enabled": true,
         "name": "The Movie Database Addon",
         "profile_id": 1,
         "sort_order": 1,
-        "updated_at": "2026-12-13T02:35:46.324147+00:00",
-        "url": "https://tmdb.elfhosted.com/N4Ig…[oculto 932]/manifest.json"
+        "updated_at": "2026-12-16T20:03:14.028744+00:00",
+        "url": "https://tmdb.elfhosted.com/N4Ig…[oculto 932]"
       },
       {
-        "created_at": "2026-12-13T02:35:18.569143+00:00",
+        "created_at": "2026-12-16T20:03:14.028744+00:00",
         "enabled": true,
         "name": "PeLis",
         "profile_id": 1,
         "sort_order": 2,
-        "updated_at": "2026-12-13T02:35:38.898059+00:00",
-        "url": "https://pelis-addon.com/q83y…[oculto 24]/manifest.json"
+        "updated_at": "2026-12-16T20:03:14.028744+00:00",
+        "url": "https://pelis-addon.com/q83y…[oculto 24]"
       },
       {
-        "created_at": "2026-12-13T01:02:20.452567+00:00",
+        "created_at": "2026-12-16T20:03:14.028744+00:00",
         "enabled": true,
         "name": "Nebula Hub «beta»",
         "profile_id": 1,
         "sort_order": 3,
-        "updated_at": "2026-12-13T02:35:35.397776+00:00",
-        "url": "https://stremio.nebula.dns.army/addon/7b0c…[oculto 32]/manifest.json"
+        "updated_at": "2026-12-16T20:03:14.028744+00:00",
+        "url": "https://stremio.nebula.dns.army/addon/7b0c…[oculto 32]"
       },
       {
-        "created_at": "2026-12-13T02:35:18.569143+00:00",
+        "created_at": "2026-12-16T20:03:14.028744+00:00",
         "enabled": true,
         "name": "Peerflix AD",
         "profile_id": 1,
         "sort_order": 4,
-        "updated_at": "2026-12-13T02:35:32.168333+00:00",
-        "url": "https://addon.peerflix.mov/enc_…[oculto 344]/manifest.json"
+        "updated_at": "2026-12-16T20:03:14.028744+00:00",
+        "url": "https://addon.peerflix.mov/enc_…[oculto 344]"
       },
       {
-        "created_at": "2026-12-13T02:35:18.569143+00:00",
+        "created_at": "2026-12-16T20:03:14.028744+00:00",
         "enabled": true,
         "name": "OpenSubtitles v3",
         "profile_id": 1,
         "sort_order": 5,
-        "updated_at": "2026-12-13T02:35:28.787823+00:00",
-        "url": "https://opensubtitles-v3.strem.io/manifest.json"
+        "updated_at": "2026-12-16T20:03:14.028744+00:00",
+        "url": "https://opensubtitles-v3.strem.io"
       }
     ],
     "collections": [
@@ -21136,21 +21136,41 @@
                 "type": "string",
                 "value": "2"
               },
+              "sub_is_forced|tmdb:218344": {
+                "type": "string",
+                "value": "false"
+              },
               "sub_is_forced|tmdb:225385": {
                 "type": "string",
                 "value": "false"
+              },
+              "sub_lang|tmdb:218344": {
+                "type": "string",
+                "value": "es"
               },
               "sub_lang|tmdb:225385": {
                 "type": "string",
                 "value": "es"
               },
+              "sub_name|tmdb:218344": {
+                "type": "string",
+                "value": "Castellano [Completos]"
+              },
               "sub_name|tmdb:225385": {
                 "type": "string",
                 "value": "es"
               },
+              "sub_track_id|tmdb:218344": {
+                "type": "string",
+                "value": "4"
+              },
               "sub_track_id|tmdb:225385": {
                 "type": "string",
                 "value": "5"
+              },
+              "sub_type|tmdb:218344": {
+                "type": "string",
+                "value": "INTERNAL"
               },
               "sub_type|tmdb:225385": {
                 "type": "string",
@@ -21188,7 +21208,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-14T23:24:15.591298+00:00"
+        "updated_at": "2026-12-16T22:14:44.250923+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:34.317292+00:00",
@@ -22410,6 +22430,18 @@
     ],
     "watch_progress": [
       {
+        "content_id": "tmdb:10133",
+        "content_type": "movie",
+        "duration": 5739776,
+        "episode": null,
+        "last_watched": 1797448734048,
+        "position": 134763,
+        "profile_id": 1,
+        "progress_key": "tmdb:10133",
+        "season": null,
+        "video_id": "tmdb:10133"
+      },
+      {
         "content_id": "tmdb:1595124",
         "content_type": "movie",
         "duration": 6087904,
@@ -22770,6 +22802,78 @@
         "video_id": "tt26598805:1:1"
       },
       {
+        "content_id": "tmdb:218344",
+        "content_type": "series",
+        "duration": 3446976,
+        "episode": 1,
+        "last_watched": 1797459336846,
+        "position": 161891,
+        "profile_id": 2,
+        "progress_key": "tmdb:218344_s1e1",
+        "season": 1,
+        "video_id": "tt14466018:1:1"
+      },
+      {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "duration": 3240000,
+        "episode": 6,
+        "last_watched": 1797458121260,
+        "position": 3240000,
+        "profile_id": 2,
+        "progress_key": "tt27995113_s2e6",
+        "season": 2,
+        "video_id": "tt27995113:2:6"
+      },
+      {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "duration": 2820000,
+        "episode": 5,
+        "last_watched": 1797458118472,
+        "position": 2820000,
+        "profile_id": 2,
+        "progress_key": "tt27995113_s2e5",
+        "season": 2,
+        "video_id": "tt27995113:2:5"
+      },
+      {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "duration": 3480000,
+        "episode": 4,
+        "last_watched": 1797458114622,
+        "position": 3480000,
+        "profile_id": 2,
+        "progress_key": "tt27995113_s2e4",
+        "season": 2,
+        "video_id": "tt27995113:2:4"
+      },
+      {
+        "content_id": "tmdb:225385",
+        "content_type": "series",
+        "duration": 3242048,
+        "episode": 6,
+        "last_watched": 1797457820014,
+        "position": 3242048,
+        "profile_id": 2,
+        "progress_key": "tmdb:225385_s2e6",
+        "season": 2,
+        "video_id": "tt27995113:2:6"
+      },
+      {
+        "content_id": "tmdb:225385",
+        "content_type": "series",
+        "duration": 2803136,
+        "episode": 5,
+        "last_watched": 1797454710140,
+        "position": 2803136,
+        "profile_id": 2,
+        "progress_key": "tmdb:225385_s2e5",
+        "season": 2,
+        "video_id": "tt27995113:2:5"
+      },
+      {
         "content_id": "tmdb:225385",
         "content_type": "series",
         "duration": 3467072,
@@ -22778,18 +22882,6 @@
         "position": 3467072,
         "profile_id": 2,
         "progress_key": "tmdb:225385_s2e4",
-        "season": 2,
-        "video_id": "tt27995113:2:4"
-      },
-      {
-        "content_id": "tt27995113",
-        "content_type": "series",
-        "duration": 3467072,
-        "episode": 4,
-        "last_watched": 1797286245273,
-        "position": 227341,
-        "profile_id": 2,
-        "progress_key": "tt27995113_s2e4",
         "season": 2,
         "video_id": "tt27995113:2:4"
       },
@@ -22978,7 +23070,7 @@
         "content_type": "series",
         "duration": 2655069,
         "episode": 25,
-        "last_watched": 1797378245812,
+        "last_watched": 1797452137013,
         "position": 2655069,
         "profile_id": 3,
         "progress_key": "tmdb:2734_s5e25",
@@ -23036,10 +23128,46 @@
       {
         "content_id": "tt1327801",
         "content_type": "series",
+        "duration": 2681120,
+        "episode": 4,
+        "last_watched": 1797450346511,
+        "position": 745156,
+        "profile_id": 4,
+        "progress_key": "tt1327801_s2e4",
+        "season": 2,
+        "video_id": "tt1327801:2:4"
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "duration": 2679200,
+        "episode": 3,
+        "last_watched": 1797431121955,
+        "position": 2679200,
+        "profile_id": 4,
+        "progress_key": "tt1327801_s2e3",
+        "season": 2,
+        "video_id": "tt1327801:2:3"
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "duration": 2675360,
+        "episode": 2,
+        "last_watched": 1797427739961,
+        "position": 2675360,
+        "profile_id": 4,
+        "progress_key": "tt1327801_s2e2",
+        "season": 2,
+        "video_id": "tt1327801:2:2"
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
         "duration": 2679200,
         "episode": 1,
-        "last_watched": 1797371024545,
-        "position": 1717644,
+        "last_watched": 1797425068888,
+        "position": 2679200,
         "profile_id": 4,
         "progress_key": "tt1327801_s2e1",
         "season": 2,
@@ -25016,6 +25144,56 @@
         "watched_at": 1795989413721
       },
       {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "created_at": "2026-12-16T21:55:24.300033+00:00",
+        "episode": 6,
+        "profile_id": 2,
+        "season": 2,
+        "title": "Palomas negras",
+        "watched_at": 1797458121260
+      },
+      {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "created_at": "2026-12-16T21:55:21.503415+00:00",
+        "episode": 5,
+        "profile_id": 2,
+        "season": 2,
+        "title": "Palomas negras",
+        "watched_at": 1797458118472
+      },
+      {
+        "content_id": "tt27995113",
+        "content_type": "series",
+        "created_at": "2026-12-16T21:55:17.636039+00:00",
+        "episode": 4,
+        "profile_id": 2,
+        "season": 2,
+        "title": "Palomas negras",
+        "watched_at": 1797458114622
+      },
+      {
+        "content_id": "tmdb:225385",
+        "content_type": "series",
+        "created_at": "2026-12-16T21:50:23.087114+00:00",
+        "episode": 6,
+        "profile_id": 2,
+        "season": 2,
+        "title": "Palomas negras",
+        "watched_at": 1797457820014
+      },
+      {
+        "content_id": "tmdb:225385",
+        "content_type": "series",
+        "created_at": "2026-12-16T20:58:33.110857+00:00",
+        "episode": 5,
+        "profile_id": 2,
+        "season": 2,
+        "title": "Palomas negras",
+        "watched_at": 1797454710140
+      },
+      {
         "content_id": "tmdb:225385",
         "content_type": "series",
         "created_at": "2026-12-14T23:15:43.647096+00:00",
@@ -25123,7 +25301,7 @@
         "profile_id": 3,
         "season": 5,
         "title": "Ley y orden: Unidad de Víctimas Especiales",
-        "watched_at": 1797378245812
+        "watched_at": 1797452137013
       },
       {
         "content_id": "tmdb:2734",
@@ -25164,6 +25342,36 @@
         "season": null,
         "title": "El motín",
         "watched_at": 1796922032883
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "created_at": "2026-12-16T14:25:23.778255+00:00",
+        "episode": 3,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Glee",
+        "watched_at": 1797431121955
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "created_at": "2026-12-16T13:29:01.71023+00:00",
+        "episode": 2,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Glee",
+        "watched_at": 1797427739961
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "created_at": "2026-12-16T12:44:30.636716+00:00",
+        "episode": 1,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Glee",
+        "watched_at": 1797425068888
       },
       {
         "content_id": "tt1327801",
@@ -25517,7 +25725,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-16T06:37:57.373627+00:00",
+  "exported_at": "2026-12-17T06:38:21.004744+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [
