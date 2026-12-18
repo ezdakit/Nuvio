@@ -1,0 +1,80 @@
+name: Unificar vistos IMDb/TMDB
+
+# Nuvio guarda lo visto con el ID de la ficha desde la que se abrió el título:
+# tt… (IMDb: Cinemeta, biblioteca antigua, catálogos con IDs de IMDb) o tmdb:…
+# (addon de TMDB). La ficha de una serie solo marca los episodios con su mismo ID,
+# así que un título puede salir a medias según desde dónde se abra.
+#
+# Este workflow copia cada "visto" al otro ID del mismo título. Solo AÑADE
+# registros al historial: no borra nada ni toca el progreso ni la biblioteca.
+# El script está en ids/unificar_vistos.py.
+#
+# En un pull request que lo cambie se lanza solo, siempre en modo prueba.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Solo mostrar los cambios, sin escribir en Nuvio"
+        type: boolean
+        default: true
+      confirm:
+        description: "Para aplicar de verdad escribe: UNIFICAR VISTOS"
+        type: string
+        default: ""
+      profiles:
+        description: "Perfiles: 'todos' o lista separada por comas"
+        type: string
+        default: "todos"
+  pull_request:
+    paths:
+      - ids/**
+      - .github/workflows/nuvio-unify-watched.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nuvio-write
+  cancel-in-progress: false
+
+jobs:
+  unify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NUVIO_URL: https://api.nuvio.tv
+      # Fuera de una ejecución manual con dry_run desmarcado, siempre es simulación
+      DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run == false) && 'false' || 'true' }}
+      CONFIRM: ${{ inputs.confirm }}
+      PROFILES: ${{ inputs.profiles || 'todos' }}
+      NUVIO_EMAIL: ${{ secrets.NUVIO_EMAIL }}
+      NUVIO_PASSWORD: ${{ secrets.NUVIO_PASSWORD }}
+      NUVIO_PUBLISHABLE_KEY: ${{ secrets.NUVIO_PUBLISHABLE_KEY }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Unificar
+        shell: bash
+        env:
+          OUT_DIR: ${{ runner.temp }}/unificar
+        run: |
+          set -Eeuo pipefail
+          if [[ "$DRY_RUN" != "true" && "$CONFIRM" != "UNIFICAR VISTOS" ]]; then
+            echo "::error::Para aplicar los cambios escribe confirm=UNIFICAR VISTOS (o deja dry_run activado)."
+            exit 1
+          fi
+          case "$PROFILES" in
+            todos|TODOS|all) ;;
+            *) [[ "$PROFILES" =~ ^[1-6](,[1-6])*$ ]] || { echo "::error::profiles debe ser 'todos' o números de 1 a 6 separados por comas"; exit 1; } ;;
+          esac
+          python3 -I ids/unificar_vistos.py
+
+      - name: Guardar informe
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: unificar-vistos
+          path: ${{ runner.temp }}/unificar/
+          retention-days: 7
