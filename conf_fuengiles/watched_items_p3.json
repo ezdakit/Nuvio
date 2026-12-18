@@ -1,5 +1,17 @@
 [
   {
+    "content_id": "tt0203259",
+    "content_type": "series",
+    "created_at": "2026-12-18T18:54:21.22553+00:00",
+    "episode": 25,
+    "id": "769bde99-d73b-4a71-a108-d31c6a4e3f52",
+    "profile_id": 3,
+    "season": 5,
+    "title": "Ley y orden: Unidad de Víctimas Especiales",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797452137013
+  },
+  {
     "content_id": "tmdb:2734",
     "content_type": "series",
     "created_at": "2026-12-15T23:44:10.97881+00:00",
@@ -10,6 +22,18 @@
     "title": "Ley y orden: Unidad de Víctimas Especiales",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
     "watched_at": 1797452137013
+  },
+  {
+    "content_id": "tt0203259",
+    "content_type": "series",
+    "created_at": "2026-12-18T18:54:21.22553+00:00",
+    "episode": 24,
+    "id": "7e129c88-a745-454b-adcf-b2d8b1a826fc",
+    "profile_id": 3,
+    "season": 5,
+    "title": "Ley y orden: Unidad de Víctimas Especiales",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797374718415
   },
   {
     "content_id": "tmdb:2734",
@@ -24,6 +48,18 @@
     "watched_at": 1797374718415
   },
   {
+    "content_id": "tt6208148",
+    "content_type": "movie",
+    "created_at": "2026-12-18T18:54:21.22553+00:00",
+    "episode": null,
+    "id": "60683332-2491-4578-a71a-e9f7ed839958",
+    "profile_id": 3,
+    "season": null,
+    "title": "Blancanieves",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797366990652
+  },
+  {
     "content_id": "tmdb:447273",
     "content_type": "movie",
     "created_at": "2026-12-15T20:36:33.307156+00:00",
@@ -36,6 +72,18 @@
     "watched_at": 1797366990652
   },
   {
+    "content_id": "tt0203259",
+    "content_type": "series",
+    "created_at": "2026-12-18T18:54:21.22553+00:00",
+    "episode": 23,
+    "id": "18b3ad9d-5d42-4591-86c5-daeb2bad05a6",
+    "profile_id": 3,
+    "season": 5,
+    "title": "Ley y orden: Unidad de Víctimas Especiales",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797357181117
+  },
+  {
     "content_id": "tmdb:2734",
     "content_type": "series",
     "created_at": "2026-12-15T15:35:07.079166+00:00",
@@ -46,6 +94,18 @@
     "title": "Ley y orden: Unidad de Víctimas Especiales",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
     "watched_at": 1797357181117
+  },
+  {
+    "content_id": "tmdb:1288445",
+    "content_type": "movie",
+    "created_at": "2026-12-18T18:54:21.22553+00:00",
+    "episode": null,
+    "id": "ebe2728a-8244-43e4-af9f-b9698c163eb8",
+    "profile_id": 3,
+    "season": null,
+    "title": "El motín",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1796922032883
   },
   {
     "content_id": "tt32338669",
