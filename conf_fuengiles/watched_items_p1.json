@@ -1,5 +1,41 @@
 [
   {
+    "content_id": "tmdb:303630",
+    "content_type": "series",
+    "created_at": "2026-12-18T18:26:19.086258+00:00",
+    "episode": 3,
+    "id": "2361d8cb-641a-4a5f-a452-fa21c803e20b",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Cupertino",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797618378605
+  },
+  {
+    "content_id": "tmdb:303630",
+    "content_type": "series",
+    "created_at": "2026-12-18T17:46:06.279333+00:00",
+    "episode": 2,
+    "id": "f5c79ff0-480c-4f6d-a054-8d2c9a66cf98",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Cupertino",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797615965921
+  },
+  {
+    "content_id": "tmdb:292741",
+    "content_type": "series",
+    "created_at": "2026-12-18T16:58:27.290149+00:00",
+    "episode": 9,
+    "id": "698ae742-bd82-4da6-bd44-e85bde5e0f36",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Nocturno",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797613106878
+  },
+  {
     "content_id": "tmdb:292741",
     "content_type": "series",
     "created_at": "2026-12-17T21:42:11.611412+00:00",

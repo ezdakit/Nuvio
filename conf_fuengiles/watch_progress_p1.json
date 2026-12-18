@@ -1,5 +1,47 @@
 [
   {
+    "content_id": "tmdb:303630",
+    "content_type": "series",
+    "duration": 2450560,
+    "episode": 3,
+    "id": "65bc8a29-9f35-4f05-a362-3064602328d1",
+    "last_watched": 1797618378605,
+    "position": 2450560,
+    "profile_id": 1,
+    "progress_key": "tmdb:303630_s1e3",
+    "season": 1,
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "video_id": "tt33270224:1:3"
+  },
+  {
+    "content_id": "tmdb:303630",
+    "content_type": "series",
+    "duration": 2442807,
+    "episode": 2,
+    "id": "709ee2be-a27d-426f-adca-3a27b9d56271",
+    "last_watched": 1797615965921,
+    "position": 2442807,
+    "profile_id": 1,
+    "progress_key": "tmdb:303630_s1e2",
+    "season": 1,
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "video_id": "tt33270224:1:2"
+  },
+  {
+    "content_id": "tmdb:292741",
+    "content_type": "series",
+    "duration": 2434974,
+    "episode": 9,
+    "id": "738e07d3-4416-47f4-960a-33186228453c",
+    "last_watched": 1797613106878,
+    "position": 2434974,
+    "profile_id": 1,
+    "progress_key": "tmdb:292741_s1e9",
+    "season": 1,
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "video_id": "tt26598805:1:9"
+  },
+  {
     "content_id": "tmdb:292741",
     "content_type": "series",
     "duration": 2528984,
