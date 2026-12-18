@@ -164,6 +164,8 @@ def main():
 
         print(f"\n===== Perfil {p}: {len(watched)} vistos, {len(items)} por copiar al otro ID =====")
         # Agrupado por título (algunos registros llevan el nombre del episodio)
+        nombre = {x.get("content_id"): x.get("title") for x in watched
+                  if x.get("season") is None and x.get("title")}
         resumen = {}
         for it in items:
             src = alt[(it["content_type"], it["content_id"])]
@@ -172,7 +174,7 @@ def main():
             if it.get("season") is not None:
                 r["eps"].append(f"T{it['season']}E{it['episode']}")
         for (src, dst), r in sorted(resumen.items(), key=lambda kv: min(kv[1]["t"]).lower()):
-            title = min(r["t"], key=lambda t: (len(t), t)) if len(set(r["t"])) > 1 else r["t"][0]
+            title = nombre.get(src) or (min(r["t"], key=lambda t: (len(t), t)) if len(set(r["t"])) > 1 else r["t"][0])
             if r["eps"]:
                 extra = ", ".join(sorted(r["eps"], key=lambda e: tuple(map(int, e[1:].split("E")))))
             else:
