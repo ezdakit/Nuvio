@@ -163,14 +163,21 @@ def main():
         total += len(items)
 
         print(f"\n===== Perfil {p}: {len(watched)} vistos, {len(items)} por copiar al otro ID =====")
+        # Agrupado por título (algunos registros llevan el nombre del episodio)
         resumen = {}
         for it in items:
             src = alt[(it["content_type"], it["content_id"])]
-            r = resumen.setdefault((it.get("title") or "?", src, it["content_id"]), [])
+            r = resumen.setdefault((src, it["content_id"]), {"t": [], "eps": [], "type": it["content_type"]})
+            r["t"].append(it.get("title") or "?")
             if it.get("season") is not None:
-                r.append(f"T{it['season']}E{it['episode']}")
-        for (title, src, dst), eps in sorted(resumen.items()):
-            print(f"  {title}: {src} -> {dst}" + (f"  ({', '.join(eps)})" if eps else "  (película)"))
+                r["eps"].append(f"T{it['season']}E{it['episode']}")
+        for (src, dst), r in sorted(resumen.items(), key=lambda kv: min(kv[1]["t"]).lower()):
+            title = min(r["t"], key=lambda t: (len(t), t)) if len(set(r["t"])) > 1 else r["t"][0]
+            if r["eps"]:
+                extra = ", ".join(sorted(r["eps"], key=lambda e: tuple(map(int, e[1:].split("E")))))
+            else:
+                extra = "película" if r["type"] == "movie" else "serie entera"
+            print(f"  {title}: {src} -> {dst}  ({extra})")
 
         if not items:
             continue
