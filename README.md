@@ -11,6 +11,7 @@ Copia de seguridad y mantenimiento de la configuración de una cuenta de [Nuvio]
 | `.github/workflows/nuvio-clean.yml` | **Limpiar configuración Nuvio**: quita restos de addons y colecciones que ya no existen. |
 | `.github/workflows/nuvio-clone-settings.yml` | **Copiar ajustes entre perfiles**: copia los ajustes del perfil principal a los demás perfiles. |
 | `.github/workflows/nuvio-copy-to-account.yml` | **Copiar perfil principal a otra cuenta**: copia el perfil principal de esta cuenta al perfil principal de la cuenta de otra persona. |
+| `.github/workflows/nuvio-unify-watched.yml` | **Unificar vistos IMDb/TMDB**: copia cada episodio o película vista al otro ID del mismo título (`tt…` ↔ `tmdb:…`), para que salga marcado venga de la ficha que venga. Solo añade registros. Script en `ids/`. |
 | `.github/workflows/pages-minuvio.yml` | **Publicar PWA MiNuvio**: publica la carpeta `minuvio/` en GitHub Pages cada vez que cambia. |
 | `minuvio/` | **MiNuvio**: la app web (PWA) para el móvil. Ver [MiNuvio](#6-minuvio-app-para-el-móvil). |
 | `cleanup/` | Filtros `jq` que usa el workflow de limpieza. |
