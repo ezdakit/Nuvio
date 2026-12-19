@@ -2,6 +2,18 @@
   {
     "content_id": "tt0098749",
     "content_type": "series",
+    "created_at": "2026-12-19T10:26:58.875175+00:00",
+    "episode": 19,
+    "id": "0da8ab57-527a-40cd-8c74-fea39fa1ec23",
+    "profile_id": 4,
+    "season": 1,
+    "title": "Sensación de vivir",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797672178350
+  },
+  {
+    "content_id": "tt0098749",
+    "content_type": "series",
     "created_at": "2026-12-19T05:49:06.342417+00:00",
     "episode": 18,
     "id": "e1ff9f3c-d468-433e-a893-5a3c426ade62",
@@ -84,18 +96,6 @@
     "watched_at": 1797625523953
   },
   {
-    "content_id": "tmdb:2025",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 11,
-    "id": "a6e5d2b0-11b4-459d-bfb8-ab1c9716538e",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Sensación de vivir",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797561608061
-  },
-  {
     "content_id": "tt0098749",
     "content_type": "series",
     "created_at": "2026-12-18T02:40:08.290021+00:00",
@@ -106,18 +106,6 @@
     "title": "Sensación de vivir",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
     "watched_at": 1797561608061
-  },
-  {
-    "content_id": "tmdb:2025",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 10,
-    "id": "47c38095-36c8-4e91-b7f8-11d0016e976c",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Sensación de vivir",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797559129460
   },
   {
     "content_id": "tt0098749",
@@ -132,18 +120,6 @@
     "watched_at": 1797559129460
   },
   {
-    "content_id": "tmdb:2025",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 9,
-    "id": "67983dc9-a0e0-4358-95af-11a3e734e642",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Sensación de vivir",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797532632790
-  },
-  {
     "content_id": "tt0098749",
     "content_type": "series",
     "created_at": "2026-12-17T18:37:14.961232+00:00",
@@ -154,18 +130,6 @@
     "title": "Sensación de vivir",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
     "watched_at": 1797532632790
-  },
-  {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 3,
-    "id": "5edbb3c3-c55a-4e9d-9f2c-a8e0e891c7db",
-    "profile_id": 4,
-    "season": 2,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797431121955
   },
   {
     "content_id": "tt1327801",
@@ -180,18 +144,6 @@
     "watched_at": 1797431121955
   },
   {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 2,
-    "id": "a4a9064d-83d6-497b-9ab6-146798b17ce9",
-    "profile_id": 4,
-    "season": 2,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797427739961
-  },
-  {
     "content_id": "tt1327801",
     "content_type": "series",
     "created_at": "2026-12-16T13:29:01.71023+00:00",
@@ -202,18 +154,6 @@
     "title": "Glee",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
     "watched_at": 1797427739961
-  },
-  {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 1,
-    "id": "21132610-3668-4891-aa9c-cb45410f3368",
-    "profile_id": 4,
-    "season": 2,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797425068888
   },
   {
     "content_id": "tt1327801",
@@ -228,18 +168,6 @@
     "watched_at": 1797425068888
   },
   {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 22,
-    "id": "4c3ea329-467e-433a-b282-f9ba30f0873a",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797368464000
-  },
-  {
     "content_id": "tt1327801",
     "content_type": "series",
     "created_at": "2026-12-15T21:01:08.802963+00:00",
@@ -250,18 +178,6 @@
     "title": "Glee",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
     "watched_at": 1797368464000
-  },
-  {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 21,
-    "id": "4798f0c7-0f58-4979-9a7d-716f0387270c",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797365977722
   },
   {
     "content_id": "tt1327801",
@@ -276,18 +192,6 @@
     "watched_at": 1797365977722
   },
   {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 20,
-    "id": "5265b99c-2f90-44e1-93fa-c5113b29157f",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797363602514
-  },
-  {
     "content_id": "tt1327801",
     "content_type": "series",
     "created_at": "2026-12-15T19:40:07.296543+00:00",
@@ -298,18 +202,6 @@
     "title": "Glee",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
     "watched_at": 1797363602514
-  },
-  {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 19,
-    "id": "7dfd9aef-e1cd-4758-b29b-d703ca642f19",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797201311257
   },
   {
     "content_id": "tt1327801",
@@ -324,18 +216,6 @@
     "watched_at": 1797201311257
   },
   {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 18,
-    "id": "26dedea0-7a27-42c1-ae69-69c87a0561df",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797199456911
-  },
-  {
     "content_id": "tt1327801",
     "content_type": "series",
     "created_at": "2026-12-13T22:04:17.786056+00:00",
@@ -346,18 +226,6 @@
     "title": "Glee",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
     "watched_at": 1797199456911
-  },
-  {
-    "content_id": "tmdb:2025",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 8,
-    "id": "d9cfa333-8d70-4839-b95d-c12e0741e586",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Sensación de vivir",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797163638465
   },
   {
     "content_id": "tt0098749",
@@ -372,18 +240,6 @@
     "watched_at": 1797163638465
   },
   {
-    "content_id": "tmdb:2025",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 7,
-    "id": "9a678c95-a78e-4152-b4f6-870adbcd6d05",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Sensación de vivir",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797160793705
-  },
-  {
     "content_id": "tt0098749",
     "content_type": "series",
     "created_at": "2026-12-13T11:19:54.616492+00:00",
@@ -394,18 +250,6 @@
     "title": "Sensación de vivir",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
     "watched_at": 1797160793705
-  },
-  {
-    "content_id": "tmdb:2025",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 6,
-    "id": "730b05c0-6724-49b2-b5f8-4102c9e1de70",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Sensación de vivir",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797158233062
   },
   {
     "content_id": "tt0098749",
@@ -420,18 +264,6 @@
     "watched_at": 1797158233062
   },
   {
-    "content_id": "tmdb:693",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 4,
-    "id": "23899d8d-3632-4042-82f2-3009eb64ede3",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Mujeres desesperadas",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797156854300
-  },
-  {
     "content_id": "tt0410975",
     "content_type": "series",
     "created_at": "2026-12-13T10:14:15.121994+00:00",
@@ -442,18 +274,6 @@
     "title": "Mujeres desesperadas",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
     "watched_at": 1797156854300
-  },
-  {
-    "content_id": "tmdb:693",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 3,
-    "id": "e3315745-d0a2-46a7-8c05-ff691477ee30",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Mujeres desesperadas",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797154201545
   },
   {
     "content_id": "tt0410975",
@@ -468,18 +288,6 @@
     "watched_at": 1797154201545
   },
   {
-    "content_id": "tmdb:693",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 2,
-    "id": "9a4cfc66-96c9-414c-8cff-f905f9592c51",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Mujeres desesperadas",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797151738390
-  },
-  {
     "content_id": "tt0410975",
     "content_type": "series",
     "created_at": "2026-12-13T08:48:59.135193+00:00",
@@ -490,18 +298,6 @@
     "title": "Mujeres desesperadas",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
     "watched_at": 1797151738390
-  },
-  {
-    "content_id": "tmdb:693",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 1,
-    "id": "06bf6cd9-f020-4e5c-aaea-9ab85824f4ee",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Mujeres desesperadas",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797143921432
   },
   {
     "content_id": "tt0410975",
@@ -516,18 +312,6 @@
     "watched_at": 1797143921432
   },
   {
-    "content_id": "tmdb:2025",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 5,
-    "id": "8c9d46f2-cebe-47c2-92b2-fd594a95c298",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Sensación de vivir",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797141268309
-  },
-  {
     "content_id": "tt0098749",
     "content_type": "series",
     "created_at": "2026-12-13T05:54:29.190632+00:00",
@@ -538,18 +322,6 @@
     "title": "Sensación de vivir",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
     "watched_at": 1797141268309
-  },
-  {
-    "content_id": "tmdb:2025",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 4,
-    "id": "bed50760-0a17-487b-a44a-21c170aed067",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Sensación de vivir",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797138478305
   },
   {
     "content_id": "tt0098749",
@@ -564,18 +336,6 @@
     "watched_at": 1797138478305
   },
   {
-    "content_id": "tmdb:2025",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 3,
-    "id": "a9270204-2a7e-4b61-a033-c061cc7e8953",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Sensación de vivir",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797136004090
-  },
-  {
     "content_id": "tt0098749",
     "content_type": "series",
     "created_at": "2026-12-13T04:26:45.073193+00:00",
@@ -586,18 +346,6 @@
     "title": "Sensación de vivir",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
     "watched_at": 1797136004090
-  },
-  {
-    "content_id": "tmdb:2025",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 2,
-    "id": "edb26584-59b4-4105-b7fc-e06aac1cba50",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Sensación de vivir",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797133274886
   },
   {
     "content_id": "tt0098749",
@@ -612,18 +360,6 @@
     "watched_at": 1797133274886
   },
   {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 17,
-    "id": "d22c1fd7-4c7b-44b9-aea5-8449a985ff2c",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797053536681
-  },
-  {
     "content_id": "tt1327801",
     "content_type": "series",
     "created_at": "2026-12-12T05:32:17.163851+00:00",
@@ -634,18 +370,6 @@
     "title": "Glee",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
     "watched_at": 1797053536681
-  },
-  {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 16,
-    "id": "3030efcb-e966-4f4f-863f-d1b2d741458f",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797050787676
   },
   {
     "content_id": "tt1327801",
@@ -660,18 +384,6 @@
     "watched_at": 1797050787676
   },
   {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 15,
-    "id": "2ec916db-038c-4eaf-b1a5-f50ef4deabac",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797048627734
-  },
-  {
     "content_id": "tt1327801",
     "content_type": "series",
     "created_at": "2026-12-12T04:10:28.102726+00:00",
@@ -682,18 +394,6 @@
     "title": "Glee",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
     "watched_at": 1797048627734
-  },
-  {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 14,
-    "id": "05a2517f-7c7e-44b0-8026-31774396fa89",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1796913182543
   },
   {
     "content_id": "tt1327801",
@@ -708,18 +408,6 @@
     "watched_at": 1796913182543
   },
   {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 13,
-    "id": "b6fc7270-6906-4692-8170-2aaf3814c67a",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1796703534870
-  },
-  {
     "content_id": "tt1327801",
     "content_type": "series",
     "created_at": "2026-12-08T04:18:55.09945+00:00",
@@ -730,18 +418,6 @@
     "title": "Glee",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
     "watched_at": 1796703534870
-  },
-  {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 12,
-    "id": "07fddd8a-c34a-4cce-8ab5-b6f14872f659",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1796700797738
   },
   {
     "content_id": "tt1327801",
@@ -756,18 +432,6 @@
     "watched_at": 1796700797738
   },
   {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 11,
-    "id": "09b16425-4e52-49a7-94fe-f515dcbe44db",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1796698247585
-  },
-  {
     "content_id": "tt1327801",
     "content_type": "series",
     "created_at": "2026-12-08T02:50:47.845911+00:00",
@@ -780,18 +444,6 @@
     "watched_at": 1796698247585
   },
   {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 10,
-    "id": "97c31c7c-2a24-40a6-a9eb-82a242d306bf",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1796695680280
-  },
-  {
     "content_id": "tt1327801",
     "content_type": "series",
     "created_at": "2026-12-08T02:08:00.43124+00:00",
@@ -802,18 +454,6 @@
     "title": "Glee",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
     "watched_at": 1796695680280
-  },
-  {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 9,
-    "id": "48e95001-edd6-45e1-92f4-ba1e10e53134",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1796693173093
   },
   {
     "content_id": "tt1327801",
@@ -840,35 +480,11 @@
     "watched_at": 1796573083565
   },
   {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 8,
-    "id": "1b7c49ee-99ab-4cfc-9621-e69401ebefa7",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1796573083565
-  },
-  {
     "content_id": "tt1327801",
     "content_type": "series",
     "created_at": "2026-12-06T14:37:32.887815+00:00",
     "episode": 7,
     "id": "db00705d-6da2-4303-b70f-78aef65e6710",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1796567852566
-  },
-  {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 7,
-    "id": "270c791f-2f88-458c-9646-5d809c97c3ec",
     "profile_id": 4,
     "season": 1,
     "title": "Glee",
@@ -888,35 +504,11 @@
     "watched_at": 1796565217643
   },
   {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 6,
-    "id": "80b6d8dc-c4fe-43ed-ba99-19a160f70dee",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1796565217643
-  },
-  {
     "content_id": "tt1327801",
     "content_type": "series",
     "created_at": "2026-12-06T12:49:35.094176+00:00",
     "episode": 5,
     "id": "2425510b-ed8a-4ae6-8137-bb8e9848c867",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1796561374753
-  },
-  {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 5,
-    "id": "4b70c42d-8248-47e1-a4ee-a25cca2ddc20",
     "profile_id": 4,
     "season": 1,
     "title": "Glee",
@@ -936,35 +528,11 @@
     "watched_at": 1796559390327
   },
   {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 4,
-    "id": "200d5c86-05c3-4226-a96c-0f119a893c78",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1796559390327
-  },
-  {
     "content_id": "tt1327801",
     "content_type": "series",
     "created_at": "2026-12-06T11:12:58.445326+00:00",
     "episode": 3,
     "id": "2656794c-1494-4336-a728-609dd9974301",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1796555578087
-  },
-  {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 3,
-    "id": "a983706e-d83f-481c-92c6-55bc232371c9",
     "profile_id": 4,
     "season": 1,
     "title": "Glee",
@@ -984,35 +552,11 @@
     "watched_at": 1796551944897
   },
   {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 2,
-    "id": "213f132c-2448-45d9-b802-a2a4adfb6a60",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1796551944897
-  },
-  {
     "content_id": "tt1327801",
     "content_type": "series",
     "created_at": "2026-12-06T09:13:40.395529+00:00",
     "episode": 1,
     "id": "e1770183-83e6-4c83-be34-000ed6d11411",
-    "profile_id": 4,
-    "season": 1,
-    "title": "Glee",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1796548420092
-  },
-  {
-    "content_id": "tmdb:1417",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 1,
-    "id": "08a8788b-a7c0-4712-a310-c7c939bace47",
     "profile_id": 4,
     "season": 1,
     "title": "Glee",
@@ -1032,35 +576,11 @@
     "watched_at": 1796432275522
   },
   {
-    "content_id": "tmdb:2190",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": 1,
-    "id": "efcc102a-ef75-4bbb-a398-27f4ecff560a",
-    "profile_id": 4,
-    "season": 29,
-    "title": "South Park",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1796432275522
-  },
-  {
     "content_id": "tt1981677",
     "content_type": "movie",
     "created_at": "2026-12-05T00:23:27.258877+00:00",
     "episode": null,
     "id": "60007354-a91b-493c-9f0b-6d066795282b",
-    "profile_id": 4,
-    "season": null,
-    "title": "Dando la nota",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1796430207081
-  },
-  {
-    "content_id": "tmdb:114150",
-    "content_type": "movie",
-    "created_at": "2026-12-18T18:54:21.438768+00:00",
-    "episode": null,
-    "id": "bccb035b-d7fd-486a-bf71-e16e6ae85b43",
     "profile_id": 4,
     "season": null,
     "title": "Dando la nota",
