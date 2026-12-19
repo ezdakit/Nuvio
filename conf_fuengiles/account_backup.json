@@ -8,8 +8,8 @@
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 114,
-    "watched_items": 427
+    "watch_progress": 117,
+    "watched_items": 431
   },
   "data": {
     "addons": [
@@ -23200,10 +23200,46 @@
       {
         "content_id": "tt0098749",
         "content_type": "series",
+        "duration": 2804992,
+        "episode": 18,
+        "last_watched": 1797659345831,
+        "position": 2804992,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s1e18",
+        "season": 1,
+        "video_id": "tt0098749:1:18"
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "duration": 2809216,
+        "episode": 17,
+        "last_watched": 1797656716105,
+        "position": 2809216,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s1e17",
+        "season": 1,
+        "video_id": "tt0098749:1:17"
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "duration": 2808320,
+        "episode": 16,
+        "last_watched": 1797654273704,
+        "position": 2808320,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s1e16",
+        "season": 1,
+        "video_id": "tt0098749:1:16"
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
         "duration": 2808992,
         "episode": 15,
-        "last_watched": 1797631681021,
-        "position": 575758,
+        "last_watched": 1797651910956,
+        "position": 2808992,
         "profile_id": 4,
         "progress_key": "tt0098749_s1e15",
         "season": 1,
@@ -27222,6 +27258,46 @@
       {
         "content_id": "tt0098749",
         "content_type": "series",
+        "created_at": "2026-12-19T05:49:06.342417+00:00",
+        "episode": 18,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Sensación de vivir",
+        "watched_at": 1797659345831
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "created_at": "2026-12-19T05:05:16.62119+00:00",
+        "episode": 17,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Sensación de vivir",
+        "watched_at": 1797656716105
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "created_at": "2026-12-19T04:24:34.283199+00:00",
+        "episode": 16,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Sensación de vivir",
+        "watched_at": 1797654273704
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "created_at": "2026-12-19T03:45:11.503765+00:00",
+        "episode": 15,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Sensación de vivir",
+        "watched_at": 1797651910956
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
         "created_at": "2026-12-18T21:38:53.649769+00:00",
         "episode": 14,
         "profile_id": 4,
@@ -28071,7 +28147,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-19T00:58:32.580854+00:00",
+  "exported_at": "2026-12-19T06:38:27.339765+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [
