@@ -1,13 +1,10 @@
-name: Unificar vistos IMDb/TMDB
+name: Reparar vistos (IDs de Cinemeta)
 
-# Nuvio guarda lo visto con el ID de la ficha desde la que se abrió el título:
-# tt… (IMDb: Cinemeta, biblioteca antigua, catálogos con IDs de IMDb) o tmdb:…
-# (addon de TMDB). La ficha de una serie solo marca los episodios con su mismo ID,
-# así que un título puede salir a medias según desde dónde se abra.
-#
-# Este workflow copia cada "visto" al otro ID del mismo título. Solo AÑADE
-# registros al historial: no borra nada ni toca el progreso ni la biblioteca.
-# El script está en ids/unificar_vistos.py.
+# Deja el historial y el progreso de cada perfil con IDs de IMDb (tt…), los de
+# Cinemeta: deshace los duplicados que creó "Unificar vistos" y pasa a tt… lo que
+# se guardó con tmdb:… desde el addon de TMDB. Antes de borrar un tmdb:… se
+# asegura de que existe el mismo registro con tt…. No toca la biblioteca.
+# El script está en ids/reparar_vistos.py.
 #
 # En un pull request que lo cambie se lanza solo, siempre en modo prueba.
 
@@ -19,7 +16,7 @@ on:
         type: boolean
         default: true
       confirm:
-        description: "Para aplicar de verdad escribe: UNIFICAR VISTOS"
+        description: "Para aplicar de verdad escribe: REPARAR VISTOS"
         type: string
         default: ""
       profiles:
@@ -29,7 +26,7 @@ on:
   pull_request:
     paths:
       - ids/**
-      - .github/workflows/nuvio-unify-watched.yml
+      - .github/workflows/nuvio-fix-watched.yml
 
 permissions:
   contents: read
@@ -39,7 +36,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  unify:
+  fix:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -55,26 +52,26 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Unificar
+      - name: Reparar
         shell: bash
         env:
-          OUT_DIR: ${{ runner.temp }}/unificar
+          OUT_DIR: ${{ runner.temp }}/reparar
         run: |
           set -Eeuo pipefail
-          if [[ "$DRY_RUN" != "true" && "$CONFIRM" != "UNIFICAR VISTOS" ]]; then
-            echo "::error::Para aplicar los cambios escribe confirm=UNIFICAR VISTOS (o deja dry_run activado)."
+          if [[ "$DRY_RUN" != "true" && "$CONFIRM" != "REPARAR VISTOS" ]]; then
+            echo "::error::Para aplicar los cambios escribe confirm=REPARAR VISTOS (o deja dry_run activado)."
             exit 1
           fi
           case "$PROFILES" in
             todos|TODOS|all) ;;
             *) [[ "$PROFILES" =~ ^[1-6](,[1-6])*$ ]] || { echo "::error::profiles debe ser 'todos' o números de 1 a 6 separados por comas"; exit 1; } ;;
           esac
-          python3 -I ids/unificar_vistos.py
+          python3 -I ids/reparar_vistos.py
 
       - name: Guardar informe
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: unificar-vistos
-          path: ${{ runner.temp }}/unificar/
+          name: reparar-vistos
+          path: ${{ runner.temp }}/reparar/
           retention-days: 7
