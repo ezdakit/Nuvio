@@ -8,64 +8,64 @@
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 110,
-    "watched_items": 424
+    "watch_progress": 114,
+    "watched_items": 427
   },
   "data": {
     "addons": [
       {
-        "created_at": "2026-12-16T20:03:14.028744+00:00",
-        "enabled": false,
+        "created_at": "2026-12-19T00:56:43.430705+00:00",
+        "enabled": true,
         "name": "Cinemeta",
         "profile_id": 1,
         "sort_order": 0,
-        "updated_at": "2026-12-16T20:03:14.028744+00:00",
-        "url": "https://v3-cinemeta.strem.io"
+        "updated_at": "2026-12-19T00:56:43.430705+00:00",
+        "url": "https://v3-cinemeta.strem.io/manifest.json"
       },
       {
-        "created_at": "2026-12-16T20:03:14.028744+00:00",
-        "enabled": true,
+        "created_at": "2026-12-19T00:56:43.430705+00:00",
+        "enabled": false,
         "name": "The Movie Database Addon",
         "profile_id": 1,
         "sort_order": 1,
-        "updated_at": "2026-12-16T20:03:14.028744+00:00",
-        "url": "https://tmdb.elfhosted.com/N4Ig…[oculto 932]"
+        "updated_at": "2026-12-19T00:56:45.684075+00:00",
+        "url": "https://tmdb.elfhosted.com/N4Ig…[oculto 932]/manifest.json"
       },
       {
-        "created_at": "2026-12-16T20:03:14.028744+00:00",
+        "created_at": "2026-12-19T00:56:43.430705+00:00",
         "enabled": true,
         "name": "PeLis",
         "profile_id": 1,
         "sort_order": 2,
-        "updated_at": "2026-12-16T20:03:14.028744+00:00",
-        "url": "https://pelis-addon.com/q83y…[oculto 24]"
+        "updated_at": "2026-12-19T00:56:43.430705+00:00",
+        "url": "https://pelis-addon.com/q83y…[oculto 24]/manifest.json"
       },
       {
-        "created_at": "2026-12-16T20:03:14.028744+00:00",
+        "created_at": "2026-12-19T00:56:43.430705+00:00",
         "enabled": true,
         "name": "Nebula Hub «beta»",
         "profile_id": 1,
         "sort_order": 3,
-        "updated_at": "2026-12-16T20:03:14.028744+00:00",
-        "url": "https://stremio.nebula.dns.army/addon/7b0c…[oculto 32]"
+        "updated_at": "2026-12-19T00:56:43.430705+00:00",
+        "url": "https://stremio.nebula.dns.army/addon/7b0c…[oculto 32]/manifest.json"
       },
       {
-        "created_at": "2026-12-16T20:03:14.028744+00:00",
+        "created_at": "2026-12-19T00:56:43.430705+00:00",
         "enabled": true,
         "name": "Peerflix AD",
         "profile_id": 1,
         "sort_order": 4,
-        "updated_at": "2026-12-16T20:03:14.028744+00:00",
-        "url": "https://addon.peerflix.mov/enc_…[oculto 344]"
+        "updated_at": "2026-12-19T00:56:43.430705+00:00",
+        "url": "https://addon.peerflix.mov/enc_…[oculto 344]/manifest.json"
       },
       {
-        "created_at": "2026-12-16T20:03:14.028744+00:00",
+        "created_at": "2026-12-19T00:56:43.430705+00:00",
         "enabled": true,
         "name": "OpenSubtitles v3",
         "profile_id": 1,
         "sort_order": 5,
-        "updated_at": "2026-12-16T20:03:14.028744+00:00",
-        "url": "https://opensubtitles-v3.strem.io"
+        "updated_at": "2026-12-19T00:56:43.430705+00:00",
+        "url": "https://opensubtitles-v3.strem.io/manifest.json"
       }
     ],
     "collections": [
@@ -23200,6 +23200,54 @@
       {
         "content_id": "tt0098749",
         "content_type": "series",
+        "duration": 2808992,
+        "episode": 15,
+        "last_watched": 1797631681021,
+        "position": 575758,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s1e15",
+        "season": 1,
+        "video_id": "tt0098749:1:15"
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "duration": 2806112,
+        "episode": 14,
+        "last_watched": 1797629933165,
+        "position": 2806112,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s1e14",
+        "season": 1,
+        "video_id": "tt0098749:1:14"
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "duration": 2808320,
+        "episode": 13,
+        "last_watched": 1797627614869,
+        "position": 2808320,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s1e13",
+        "season": 1,
+        "video_id": "tt0098749:1:13"
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "duration": 2811456,
+        "episode": 12,
+        "last_watched": 1797625523953,
+        "position": 2811456,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s1e12",
+        "season": 1,
+        "video_id": "tt0098749:1:12"
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
         "duration": 2808736,
         "episode": 11,
         "last_watched": 1797561608061,
@@ -27172,6 +27220,36 @@
         "watched_at": 1796922032883
       },
       {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "created_at": "2026-12-18T21:38:53.649769+00:00",
+        "episode": 14,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Sensación de vivir",
+        "watched_at": 1797629933165
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "created_at": "2026-12-18T21:00:15.432465+00:00",
+        "episode": 13,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Sensación de vivir",
+        "watched_at": 1797627614869
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "created_at": "2026-12-18T20:25:24.382879+00:00",
+        "episode": 12,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Sensación de vivir",
+        "watched_at": 1797625523953
+      },
+      {
         "content_id": "tmdb:2025",
         "content_type": "series",
         "created_at": "2026-12-18T18:54:21.438768+00:00",
@@ -27993,7 +28071,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-18T18:55:00.665081+00:00",
+  "exported_at": "2026-12-19T00:58:32.580854+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [
