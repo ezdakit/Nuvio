@@ -1,5 +1,29 @@
 [
   {
+    "content_id": "tmdb:2025",
+    "content_type": "series",
+    "created_at": "2026-12-19T11:44:31.874552+00:00",
+    "episode": 21,
+    "id": "b3d4e548-fd1f-472e-94af-62dde17ddf57",
+    "profile_id": 4,
+    "season": 1,
+    "title": "Sensación de vivir",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797680671263
+  },
+  {
+    "content_id": "tmdb:2025",
+    "content_type": "series",
+    "created_at": "2026-12-19T10:37:25.549884+00:00",
+    "episode": 20,
+    "id": "288febc9-7841-4c77-9abd-b6450a3afa89",
+    "profile_id": 4,
+    "season": 1,
+    "title": "Sensación de vivir",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797676644920
+  },
+  {
     "content_id": "tt0098749",
     "content_type": "series",
     "created_at": "2026-12-19T10:26:58.875175+00:00",

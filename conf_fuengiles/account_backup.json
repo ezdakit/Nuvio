@@ -3,13 +3,13 @@
     "addons": 6,
     "collections": 5,
     "home_catalog_settings": 5,
-    "library_items": 46,
+    "library_items": 48,
     "plugins": 0,
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 117,
-    "watched_items": 220
+    "watch_progress": 132,
+    "watched_items": 260
   },
   "data": {
     "addons": [
@@ -19184,6 +19184,49 @@
     ],
     "library_items": [
       {
+        "added_at": 1797721063699,
+        "addon_base_url": "https://v3-cinemeta.strem.io",
+        "background": "https://images.metahub.space/background/medium/tt2649356/img",
+        "content_id": "tt2649356",
+        "content_type": "series",
+        "created_at": "2026-12-19T22:57:44.441858+00:00",
+        "description": null,
+        "genres": [],
+        "imdb_rating": null,
+        "name": "Sharp Objects",
+        "poster": "https://images.metahub.space/poster/small/tt2649356/img",
+        "poster_shape": "POSTER",
+        "profile_id": 1,
+        "release_info": "2018",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-19T22:57:44.441858+00:00"
+      },
+      {
+        "added_at": 1797713180016,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/zBfnpI8883yeQkXK2kpLavHv9Yw.jpg",
+        "content_id": "tt10332508",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:46:21.333111+00:00",
+        "description": "Un hombre de las cavernas forma un vínculo con un dinosaurio mientras luchan por sobrevivir en un mundo hostil.",
+        "genres": [
+          "Drama",
+          "Animación",
+          "Action & Adventure",
+          "Sci-Fi & Fantasy"
+        ],
+        "imdb_rating": 8.6,
+        "name": "Primal",
+        "poster": "https://image.tmdb.org/t/p/w500/evxTYlsABHvKkLBtwYqlW3HYnHw.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 1,
+        "release_info": "2019",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-19T20:46:21.333111+00:00"
+      },
+      {
         "added_at": 1797126023826,
         "addon_base_url": "https://stremio.nebula.dns.army/addon/7b0c…[oculto 32]",
         "background": "https://image.tmdb.org/t/p/w1280/uXY6k8Gd45cTGzlz5s0A2ejDBXa.jpg",
@@ -20649,13 +20692,29 @@
                 "type": "string",
                 "value": "subsense-srt-opensubtitles-spa-0"
               },
+              "sub_addon_id|tt45368240": {
+                "type": "string",
+                "value": "14206626"
+              },
               "sub_addon_name|tt0248654": {
                 "type": "string",
                 "value": "SubSense"
               },
+              "sub_addon_name|tt45368240": {
+                "type": "string",
+                "value": "OpenSubtitles v3"
+              },
               "sub_addon_url|tt0248654": {
                 "type": "string",
                 "value": "https://dl.opensubtitles.org/en/download/src-api/vrf-19c80c52/file/1951969100.srt"
+              },
+              "sub_addon_url|tt45368240": {
+                "type": "string",
+                "value": "https://subs5.strem.io/en/download/sube…[oculto 24]/src-api/file/1962766706"
+              },
+              "sub_is_forced|tt2649356": {
+                "type": "string",
+                "value": "false"
               },
               "sub_is_forced|tt26598805": {
                 "type": "string",
@@ -20669,6 +20728,10 @@
                 "type": "string",
                 "value": "es"
               },
+              "sub_lang|tt2649356": {
+                "type": "string",
+                "value": "es"
+              },
               "sub_lang|tt26598805": {
                 "type": "string",
                 "value": "es"
@@ -20677,6 +20740,14 @@
                 "type": "string",
                 "value": "es"
               },
+              "sub_lang|tt45368240": {
+                "type": "string",
+                "value": "es"
+              },
+              "sub_name|tt2649356": {
+                "type": "string",
+                "value": "Completos"
+              },
               "sub_name|tt26598805": {
                 "type": "string",
                 "value": "es"
@@ -20684,6 +20755,10 @@
               "sub_name|tt28535715": {
                 "type": "string",
                 "value": "es"
+              },
+              "sub_track_id|tt2649356": {
+                "type": "string",
+                "value": "4"
               },
               "sub_track_id|tt26598805": {
                 "type": "string",
@@ -20697,6 +20772,10 @@
                 "type": "string",
                 "value": "ADDON"
               },
+              "sub_type|tt2649356": {
+                "type": "string",
+                "value": "INTERNAL"
+              },
               "sub_type|tt26598805": {
                 "type": "string",
                 "value": "INTERNAL"
@@ -20704,6 +20783,14 @@
               "sub_type|tt28535715": {
                 "type": "string",
                 "value": "INTERNAL"
+              },
+              "sub_type|tt33451014": {
+                "type": "string",
+                "value": "DISABLED"
+              },
+              "sub_type|tt45368240": {
+                "type": "string",
+                "value": "ADDON"
               }
             },
             "trailer_settings": {
@@ -20755,7 +20842,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-13T02:11:28.779874+00:00"
+        "updated_at": "2026-12-19T23:22:00.580132+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:32.444865+00:00",
@@ -22430,6 +22517,162 @@
     ],
     "watch_progress": [
       {
+        "content_id": "tt10332508",
+        "content_type": "series",
+        "duration": 1246897,
+        "episode": 1,
+        "last_watched": 1797725225437,
+        "position": 635060,
+        "profile_id": 1,
+        "progress_key": "tt10332508_s1e1",
+        "season": 1,
+        "video_id": "tt10332508:1:1"
+      },
+      {
+        "content_id": "tt10332508",
+        "content_type": "series",
+        "duration": 1430458,
+        "episode": 10,
+        "last_watched": 1797724538004,
+        "position": 1430458,
+        "profile_id": 1,
+        "progress_key": "tt10332508_s2e10",
+        "season": 2,
+        "video_id": "tt10332508:2:10"
+      },
+      {
+        "content_id": "tt10332508",
+        "content_type": "series",
+        "duration": 1362904,
+        "episode": 1,
+        "last_watched": 1797724443647,
+        "position": 204809,
+        "profile_id": 1,
+        "progress_key": "tt10332508_s3e1",
+        "season": 3,
+        "video_id": "tt10332508:3:1"
+      },
+      {
+        "content_id": "tt2649356",
+        "content_type": "series",
+        "duration": 3744783,
+        "episode": 1,
+        "last_watched": 1797724048942,
+        "position": 3744783,
+        "profile_id": 1,
+        "progress_key": "tt2649356_s1e1",
+        "season": 1,
+        "video_id": "tt2649356:1:1"
+      },
+      {
+        "content_id": "tt18270542",
+        "content_type": "movie",
+        "duration": 7171072,
+        "episode": null,
+        "last_watched": 1797719290884,
+        "position": 783602,
+        "profile_id": 1,
+        "progress_key": "tt18270542",
+        "season": null,
+        "video_id": "tt18270542"
+      },
+      {
+        "content_id": "tt31937954",
+        "content_type": "series",
+        "duration": 2803634,
+        "episode": 2,
+        "last_watched": 1797718324786,
+        "position": 83530,
+        "profile_id": 1,
+        "progress_key": "tt31937954_s1e2",
+        "season": 1,
+        "video_id": "tt31937954:1:2"
+      },
+      {
+        "content_id": "tt31937954",
+        "content_type": "series",
+        "duration": 2870492,
+        "episode": 1,
+        "last_watched": 1797717129358,
+        "position": 2870492,
+        "profile_id": 1,
+        "progress_key": "tt31937954_s1e1",
+        "season": 1,
+        "video_id": "tt31937954:1:1"
+      },
+      {
+        "content_id": "tt16528504",
+        "content_type": "series",
+        "duration": 3342112,
+        "episode": 1,
+        "last_watched": 1797712254153,
+        "position": 3342112,
+        "profile_id": 1,
+        "progress_key": "tt16528504_s1e1",
+        "season": 1,
+        "video_id": "tt16528504:1:1"
+      },
+      {
+        "content_id": "tt14371256",
+        "content_type": "movie",
+        "duration": 6978432,
+        "episode": null,
+        "last_watched": 1797708295143,
+        "position": 6978432,
+        "profile_id": 1,
+        "progress_key": "tt14371256",
+        "season": null,
+        "video_id": "tt14371256"
+      },
+      {
+        "content_id": "tt36482679",
+        "content_type": "movie",
+        "duration": 5286336,
+        "episode": null,
+        "last_watched": 1797701912446,
+        "position": 2128,
+        "profile_id": 1,
+        "progress_key": "tt36482679",
+        "season": null,
+        "video_id": "tt36482679"
+      },
+      {
+        "content_id": "tt33451014",
+        "content_type": "movie",
+        "duration": 8130528,
+        "episode": null,
+        "last_watched": 1797701860065,
+        "position": 382254,
+        "profile_id": 1,
+        "progress_key": "tt33451014",
+        "season": null,
+        "video_id": "tt33451014"
+      },
+      {
+        "content_id": "tt34382912",
+        "content_type": "movie",
+        "duration": 5406272,
+        "episode": null,
+        "last_watched": 1797701255915,
+        "position": 437144,
+        "profile_id": 1,
+        "progress_key": "tt34382912",
+        "season": null,
+        "video_id": "tt34382912"
+      },
+      {
+        "content_id": "tt45368240",
+        "content_type": "movie",
+        "duration": 10462592,
+        "episode": null,
+        "last_watched": 1797700112248,
+        "position": 12999,
+        "profile_id": 1,
+        "progress_key": "tt45368240",
+        "season": null,
+        "video_id": "tt45368240"
+      },
+      {
         "content_id": "tt33270224",
         "content_type": "series",
         "duration": 2450560,
@@ -23164,10 +23407,34 @@
       {
         "content_id": "tmdb:2025",
         "content_type": "series",
+        "duration": 2777216,
+        "episode": 22,
+        "last_watched": 1797699852450,
+        "position": 433516,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s1e22",
+        "season": 1,
+        "video_id": "tt0098749:1:22"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "duration": 2778400,
+        "episode": 21,
+        "last_watched": 1797680671263,
+        "position": 2778400,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s1e21",
+        "season": 1,
+        "video_id": "tt0098749:1:21"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
         "duration": 2684064,
         "episode": 20,
-        "last_watched": 1797676048539,
-        "position": 1569568,
+        "last_watched": 1797676644920,
+        "position": 2684064,
         "profile_id": 4,
         "progress_key": "tmdb:2025_s1e20",
         "season": 1,
@@ -23835,6 +24102,386 @@
       }
     ],
     "watched_items": [
+      {
+        "content_id": "tt10332508",
+        "content_type": "series",
+        "created_at": "2026-12-19T23:55:41.280979+00:00",
+        "episode": 10,
+        "profile_id": 1,
+        "season": 2,
+        "title": "Primal",
+        "watched_at": 1797724538004
+      },
+      {
+        "content_id": "tt2649356",
+        "content_type": "series",
+        "created_at": "2026-12-19T23:47:32.207017+00:00",
+        "episode": 1,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Heridas abiertas",
+        "watched_at": 1797724048942
+      },
+      {
+        "content_id": "tt31937954",
+        "content_type": "series",
+        "created_at": "2026-12-19T21:52:10.313762+00:00",
+        "episode": 1,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Mujeres imperfectas",
+        "watched_at": 1797717129358
+      },
+      {
+        "content_id": "tt32132630",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:50:33.123977+00:00",
+        "episode": 1,
+        "profile_id": 1,
+        "season": 1,
+        "title": "El misterio de Cemetery Road",
+        "watched_at": 1797713432387
+      },
+      {
+        "content_id": "tt32132630",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:50:33.123977+00:00",
+        "episode": 2,
+        "profile_id": 1,
+        "season": 1,
+        "title": "El misterio de Cemetery Road",
+        "watched_at": 1797713432387
+      },
+      {
+        "content_id": "tt32132630",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:50:33.123977+00:00",
+        "episode": 3,
+        "profile_id": 1,
+        "season": 1,
+        "title": "El misterio de Cemetery Road",
+        "watched_at": 1797713432387
+      },
+      {
+        "content_id": "tt32132630",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:50:33.123977+00:00",
+        "episode": 4,
+        "profile_id": 1,
+        "season": 1,
+        "title": "El misterio de Cemetery Road",
+        "watched_at": 1797713432387
+      },
+      {
+        "content_id": "tt32132630",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:50:33.123977+00:00",
+        "episode": 5,
+        "profile_id": 1,
+        "season": 1,
+        "title": "El misterio de Cemetery Road",
+        "watched_at": 1797713432387
+      },
+      {
+        "content_id": "tt32132630",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:50:33.123977+00:00",
+        "episode": 6,
+        "profile_id": 1,
+        "season": 1,
+        "title": "El misterio de Cemetery Road",
+        "watched_at": 1797713432387
+      },
+      {
+        "content_id": "tt32132630",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:50:33.123977+00:00",
+        "episode": 7,
+        "profile_id": 1,
+        "season": 1,
+        "title": "El misterio de Cemetery Road",
+        "watched_at": 1797713432387
+      },
+      {
+        "content_id": "tt32132630",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:50:33.123977+00:00",
+        "episode": 8,
+        "profile_id": 1,
+        "season": 1,
+        "title": "El misterio de Cemetery Road",
+        "watched_at": 1797713432387
+      },
+      {
+        "content_id": "tt22202452",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:50:28.722277+00:00",
+        "episode": 1,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Pluribus",
+        "watched_at": 1797713428007
+      },
+      {
+        "content_id": "tt22202452",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:50:28.722277+00:00",
+        "episode": 2,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Pluribus",
+        "watched_at": 1797713428007
+      },
+      {
+        "content_id": "tt22202452",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:50:28.722277+00:00",
+        "episode": 3,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Pluribus",
+        "watched_at": 1797713428007
+      },
+      {
+        "content_id": "tt22202452",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:50:28.722277+00:00",
+        "episode": 4,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Pluribus",
+        "watched_at": 1797713428007
+      },
+      {
+        "content_id": "tt22202452",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:50:28.722277+00:00",
+        "episode": 5,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Pluribus",
+        "watched_at": 1797713428007
+      },
+      {
+        "content_id": "tt22202452",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:50:28.722277+00:00",
+        "episode": 6,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Pluribus",
+        "watched_at": 1797713428007
+      },
+      {
+        "content_id": "tt22202452",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:50:28.722277+00:00",
+        "episode": 7,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Pluribus",
+        "watched_at": 1797713428007
+      },
+      {
+        "content_id": "tt22202452",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:50:28.722277+00:00",
+        "episode": 8,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Pluribus",
+        "watched_at": 1797713428007
+      },
+      {
+        "content_id": "tt22202452",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:50:28.722277+00:00",
+        "episode": 9,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Pluribus",
+        "watched_at": 1797713428007
+      },
+      {
+        "content_id": "tt35946742",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:49:15.256138+00:00",
+        "episode": 1,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Satisfacción garantizada",
+        "watched_at": 1797713354570
+      },
+      {
+        "content_id": "tt35946742",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:49:15.256138+00:00",
+        "episode": 2,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Satisfacción garantizada",
+        "watched_at": 1797713354570
+      },
+      {
+        "content_id": "tt35946742",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:49:15.256138+00:00",
+        "episode": 3,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Satisfacción garantizada",
+        "watched_at": 1797713354570
+      },
+      {
+        "content_id": "tt35946742",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:49:15.256138+00:00",
+        "episode": 4,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Satisfacción garantizada",
+        "watched_at": 1797713354570
+      },
+      {
+        "content_id": "tt35946742",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:49:15.256138+00:00",
+        "episode": 5,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Satisfacción garantizada",
+        "watched_at": 1797713354570
+      },
+      {
+        "content_id": "tt35946742",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:49:15.256138+00:00",
+        "episode": 6,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Satisfacción garantizada",
+        "watched_at": 1797713354570
+      },
+      {
+        "content_id": "tt35946742",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:49:15.256138+00:00",
+        "episode": 7,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Satisfacción garantizada",
+        "watched_at": 1797713354570
+      },
+      {
+        "content_id": "tt35946742",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:49:15.256138+00:00",
+        "episode": 8,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Satisfacción garantizada",
+        "watched_at": 1797713354570
+      },
+      {
+        "content_id": "tt35946742",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:49:15.256138+00:00",
+        "episode": 9,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Satisfacción garantizada",
+        "watched_at": 1797713354570
+      },
+      {
+        "content_id": "tt35946742",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:49:15.256138+00:00",
+        "episode": 10,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Satisfacción garantizada",
+        "watched_at": 1797713354570
+      },
+      {
+        "content_id": "tt6037988",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:48:51.491206+00:00",
+        "episode": 1,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Causa abierta",
+        "watched_at": 1797713330736
+      },
+      {
+        "content_id": "tt6037988",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:48:51.491206+00:00",
+        "episode": 2,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Causa abierta",
+        "watched_at": 1797713330736
+      },
+      {
+        "content_id": "tt6037988",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:48:51.491206+00:00",
+        "episode": 3,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Causa abierta",
+        "watched_at": 1797713330736
+      },
+      {
+        "content_id": "tt6037988",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:48:51.491206+00:00",
+        "episode": 4,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Causa abierta",
+        "watched_at": 1797713330736
+      },
+      {
+        "content_id": "tt6037988",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:48:51.491206+00:00",
+        "episode": 5,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Causa abierta",
+        "watched_at": 1797713330736
+      },
+      {
+        "content_id": "tt6037988",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:48:51.491206+00:00",
+        "episode": 6,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Causa abierta",
+        "watched_at": 1797713330736
+      },
+      {
+        "content_id": "tt16528504",
+        "content_type": "series",
+        "created_at": "2026-12-19T20:30:54.972682+00:00",
+        "episode": 1,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Esto no es un misterioso asesinato",
+        "watched_at": 1797712254153
+      },
+      {
+        "content_id": "tt14371256",
+        "content_type": "movie",
+        "created_at": "2026-12-19T19:24:55.86398+00:00",
+        "episode": null,
+        "profile_id": 1,
+        "season": null,
+        "title": "Klara y el Sol",
+        "watched_at": 1797708295143
+      },
       {
         "content_id": "tt33270224",
         "content_type": "series",
@@ -25546,6 +26193,26 @@
         "watched_at": 1796922032883
       },
       {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-19T11:44:31.874552+00:00",
+        "episode": 21,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Sensación de vivir",
+        "watched_at": 1797680671263
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-19T10:37:25.549884+00:00",
+        "episode": 20,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Sensación de vivir",
+        "watched_at": 1797676644920
+      },
+      {
         "content_id": "tt0098749",
         "content_type": "series",
         "created_at": "2026-12-19T10:26:58.875175+00:00",
@@ -26037,7 +26704,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-19T10:28:00.681988+00:00",
+  "exported_at": "2026-12-20T06:38:19.023808+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [

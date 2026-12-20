@@ -452,13 +452,29 @@
             "type": "string",
             "value": "subsense-srt-opensubtitles-spa-0"
           },
+          "sub_addon_id|tt45368240": {
+            "type": "string",
+            "value": "14206626"
+          },
           "sub_addon_name|tt0248654": {
             "type": "string",
             "value": "SubSense"
           },
+          "sub_addon_name|tt45368240": {
+            "type": "string",
+            "value": "OpenSubtitles v3"
+          },
           "sub_addon_url|tt0248654": {
             "type": "string",
             "value": "https://dl.opensubtitles.org/en/download/src-api/vrf-19c80c52/file/1951969100.srt"
+          },
+          "sub_addon_url|tt45368240": {
+            "type": "string",
+            "value": "https://subs5.strem.io/en/download/sube…[oculto 24]/src-api/file/1962766706"
+          },
+          "sub_is_forced|tt2649356": {
+            "type": "string",
+            "value": "false"
           },
           "sub_is_forced|tt26598805": {
             "type": "string",
@@ -472,6 +488,10 @@
             "type": "string",
             "value": "es"
           },
+          "sub_lang|tt2649356": {
+            "type": "string",
+            "value": "es"
+          },
           "sub_lang|tt26598805": {
             "type": "string",
             "value": "es"
@@ -480,6 +500,14 @@
             "type": "string",
             "value": "es"
           },
+          "sub_lang|tt45368240": {
+            "type": "string",
+            "value": "es"
+          },
+          "sub_name|tt2649356": {
+            "type": "string",
+            "value": "Completos"
+          },
           "sub_name|tt26598805": {
             "type": "string",
             "value": "es"
@@ -487,6 +515,10 @@
           "sub_name|tt28535715": {
             "type": "string",
             "value": "es"
+          },
+          "sub_track_id|tt2649356": {
+            "type": "string",
+            "value": "4"
           },
           "sub_track_id|tt26598805": {
             "type": "string",
@@ -500,6 +532,10 @@
             "type": "string",
             "value": "ADDON"
           },
+          "sub_type|tt2649356": {
+            "type": "string",
+            "value": "INTERNAL"
+          },
           "sub_type|tt26598805": {
             "type": "string",
             "value": "INTERNAL"
@@ -507,6 +543,14 @@
           "sub_type|tt28535715": {
             "type": "string",
             "value": "INTERNAL"
+          },
+          "sub_type|tt33451014": {
+            "type": "string",
+            "value": "DISABLED"
+          },
+          "sub_type|tt45368240": {
+            "type": "string",
+            "value": "ADDON"
           }
         },
         "trailer_settings": {
@@ -558,7 +602,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-13T02:11:28.779874+00:00",
+    "updated_at": "2026-12-19T23:22:00.580132+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
