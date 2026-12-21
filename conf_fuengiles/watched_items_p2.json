@@ -1,5 +1,29 @@
 [
   {
+    "content_id": "tt38973703",
+    "content_type": "movie",
+    "created_at": "2026-12-20T21:07:59.374246+00:00",
+    "episode": null,
+    "id": "44e56242-5037-4967-9d30-f287297cdada",
+    "profile_id": 2,
+    "season": null,
+    "title": "En nombre de otro",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797800876571
+  },
+  {
+    "content_id": "tt41939482",
+    "content_type": "series",
+    "created_at": "2026-12-20T19:14:55.545172+00:00",
+    "episode": 1,
+    "id": "0f951084-8e6f-41f1-95db-4a4e50e7890d",
+    "profile_id": 2,
+    "season": 1,
+    "title": "Joya sagrada",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797794092937
+  },
+  {
     "content_id": "tt27995113",
     "content_type": "series",
     "created_at": "2026-12-16T21:55:24.300033+00:00",

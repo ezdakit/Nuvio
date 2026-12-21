@@ -8,8 +8,8 @@
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 132,
-    "watched_items": 260
+    "watch_progress": 137,
+    "watched_items": 267
   },
   "data": {
     "addons": [
@@ -20746,7 +20746,7 @@
               },
               "sub_name|tt2649356": {
                 "type": "string",
-                "value": "Completos"
+                "value": "es"
               },
               "sub_name|tt26598805": {
                 "type": "string",
@@ -20758,7 +20758,7 @@
               },
               "sub_track_id|tt2649356": {
                 "type": "string",
-                "value": "4"
+                "value": "3"
               },
               "sub_track_id|tt26598805": {
                 "type": "string",
@@ -20842,7 +20842,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-19T23:22:00.580132+00:00"
+        "updated_at": "2026-12-20T22:31:59.009406+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:32.444865+00:00",
@@ -21223,6 +21223,18 @@
                 "type": "string",
                 "value": "2"
               },
+              "sub_addon_id|tt41939482": {
+                "type": "string",
+                "value": "14235409"
+              },
+              "sub_addon_name|tt41939482": {
+                "type": "string",
+                "value": "OpenSubtitles v3"
+              },
+              "sub_addon_url|tt41939482": {
+                "type": "string",
+                "value": "https://subs5.strem.io/en/download/sube…[oculto 24]/src-api/file/1962794469"
+              },
               "sub_is_forced|tmdb:218344": {
                 "type": "string",
                 "value": "false"
@@ -21238,6 +21250,10 @@
               "sub_lang|tmdb:225385": {
                 "type": "string",
                 "value": "es"
+              },
+              "sub_lang|tt41939482": {
+                "type": "string",
+                "value": "en"
               },
               "sub_name|tmdb:218344": {
                 "type": "string",
@@ -21266,6 +21282,10 @@
               "sub_type|tt27995113": {
                 "type": "string",
                 "value": "DISABLED"
+              },
+              "sub_type|tt41939482": {
+                "type": "string",
+                "value": "ADDON"
               }
             },
             "trailer_settings": {
@@ -21295,7 +21315,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-16T22:14:44.250923+00:00"
+        "updated_at": "2026-12-20T19:52:56.02772+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:34.317292+00:00",
@@ -22517,6 +22537,30 @@
     ],
     "watch_progress": [
       {
+        "content_id": "tt2649356",
+        "content_type": "series",
+        "duration": 3319149,
+        "episode": 2,
+        "last_watched": 1797808302389,
+        "position": 3319149,
+        "profile_id": 1,
+        "progress_key": "tt2649356_s1e2",
+        "season": 1,
+        "video_id": "tt2649356:1:2"
+      },
+      {
+        "content_id": "tt2649356",
+        "content_type": "series",
+        "duration": 3744783,
+        "episode": 1,
+        "last_watched": 1797805170228,
+        "position": 3744783,
+        "profile_id": 1,
+        "progress_key": "tt2649356_s1e1",
+        "season": 1,
+        "video_id": "tt2649356:1:1"
+      },
+      {
         "content_id": "tt10332508",
         "content_type": "series",
         "duration": 1246897,
@@ -22551,18 +22595,6 @@
         "progress_key": "tt10332508_s3e1",
         "season": 3,
         "video_id": "tt10332508:3:1"
-      },
-      {
-        "content_id": "tt2649356",
-        "content_type": "series",
-        "duration": 3744783,
-        "episode": 1,
-        "last_watched": 1797724048942,
-        "position": 3744783,
-        "profile_id": 1,
-        "progress_key": "tt2649356_s1e1",
-        "season": 1,
-        "video_id": "tt2649356:1:1"
       },
       {
         "content_id": "tt18270542",
@@ -23105,12 +23137,24 @@
         "video_id": "tt26598805:1:1"
       },
       {
+        "content_id": "tt38973703",
+        "content_type": "movie",
+        "duration": 7727840,
+        "episode": null,
+        "last_watched": 1797800876571,
+        "position": 7727840,
+        "profile_id": 2,
+        "progress_key": "tt38973703",
+        "season": null,
+        "video_id": "tt38973703"
+      },
+      {
         "content_id": "tt41939482",
         "content_type": "series",
         "duration": 4514552,
         "episode": 1,
-        "last_watched": 1797610448541,
-        "position": 1694531,
+        "last_watched": 1797794092937,
+        "position": 4514552,
         "profile_id": 2,
         "progress_key": "tt41939482_s1e1",
         "season": 1,
@@ -23175,18 +23219,6 @@
         "progress_key": "tt27995113_s2e4",
         "season": 2,
         "video_id": "tt27995113:2:4"
-      },
-      {
-        "content_id": "tt38973703",
-        "content_type": "movie",
-        "duration": 7727943,
-        "episode": null,
-        "last_watched": 1797189083122,
-        "position": 2894858,
-        "profile_id": 2,
-        "progress_key": "tt38973703",
-        "season": null,
-        "video_id": "tt38973703"
       },
       {
         "content_id": "tt3747572",
@@ -23407,10 +23439,58 @@
       {
         "content_id": "tmdb:2025",
         "content_type": "series",
+        "duration": 2745159,
+        "episode": 4,
+        "last_watched": 1797798308721,
+        "position": 1108044,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e4",
+        "season": 2,
+        "video_id": "tmdb:2025:2:4"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "duration": 2777399,
+        "episode": 3,
+        "last_watched": 1797796978029,
+        "position": 2777399,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e3",
+        "season": 2,
+        "video_id": "tmdb:2025:2:3"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "duration": 2773812,
+        "episode": 2,
+        "last_watched": 1797794266431,
+        "position": 2773812,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e2",
+        "season": 2,
+        "video_id": "tmdb:2025:2:2"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "duration": 2726265,
+        "episode": 1,
+        "last_watched": 1797791717831,
+        "position": 2726265,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e1",
+        "season": 2,
+        "video_id": "tmdb:2025:2:1"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
         "duration": 2777216,
         "episode": 22,
-        "last_watched": 1797699852450,
-        "position": 433516,
+        "last_watched": 1797788838999,
+        "position": 2777216,
         "profile_id": 4,
         "progress_key": "tmdb:2025_s1e22",
         "season": 1,
@@ -24103,14 +24183,14 @@
     ],
     "watched_items": [
       {
-        "content_id": "tt10332508",
+        "content_id": "tt2649356",
         "content_type": "series",
-        "created_at": "2026-12-19T23:55:41.280979+00:00",
-        "episode": 10,
+        "created_at": "2026-12-20T23:11:43.222571+00:00",
+        "episode": 2,
         "profile_id": 1,
-        "season": 2,
-        "title": "Primal",
-        "watched_at": 1797724538004
+        "season": 1,
+        "title": "Heridas abiertas",
+        "watched_at": 1797808302389
       },
       {
         "content_id": "tt2649356",
@@ -24120,7 +24200,17 @@
         "profile_id": 1,
         "season": 1,
         "title": "Heridas abiertas",
-        "watched_at": 1797724048942
+        "watched_at": 1797805170228
+      },
+      {
+        "content_id": "tt10332508",
+        "content_type": "series",
+        "created_at": "2026-12-19T23:55:41.280979+00:00",
+        "episode": 10,
+        "profile_id": 1,
+        "season": 2,
+        "title": "Primal",
+        "watched_at": 1797724538004
       },
       {
         "content_id": "tt31937954",
@@ -26023,6 +26113,26 @@
         "watched_at": 1795989413721
       },
       {
+        "content_id": "tt38973703",
+        "content_type": "movie",
+        "created_at": "2026-12-20T21:07:59.374246+00:00",
+        "episode": null,
+        "profile_id": 2,
+        "season": null,
+        "title": "En nombre de otro",
+        "watched_at": 1797800876571
+      },
+      {
+        "content_id": "tt41939482",
+        "content_type": "series",
+        "created_at": "2026-12-20T19:14:55.545172+00:00",
+        "episode": 1,
+        "profile_id": 2,
+        "season": 1,
+        "title": "Joya sagrada",
+        "watched_at": 1797794092937
+      },
+      {
         "content_id": "tt27995113",
         "content_type": "series",
         "created_at": "2026-12-16T21:55:24.300033+00:00",
@@ -26191,6 +26301,46 @@
         "season": null,
         "title": "El motín",
         "watched_at": 1796922032883
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-20T20:02:58.519923+00:00",
+        "episode": 3,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1797796978029
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-20T19:17:46.875123+00:00",
+        "episode": 2,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1797794266431
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-20T18:35:18.276162+00:00",
+        "episode": 1,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1797791717831
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-20T17:47:19.386221+00:00",
+        "episode": 22,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Sensación de vivir",
+        "watched_at": 1797788838999
       },
       {
         "content_id": "tmdb:2025",
@@ -26704,7 +26854,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-20T06:38:19.023808+00:00",
+  "exported_at": "2026-12-21T06:38:05.51538+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [

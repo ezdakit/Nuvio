@@ -1,5 +1,33 @@
 [
   {
+    "content_id": "tt2649356",
+    "content_type": "series",
+    "duration": 3319149,
+    "episode": 2,
+    "id": "273c238e-5140-43ba-a028-3ac15700e560",
+    "last_watched": 1797808302389,
+    "position": 3319149,
+    "profile_id": 1,
+    "progress_key": "tt2649356_s1e2",
+    "season": 1,
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "video_id": "tt2649356:1:2"
+  },
+  {
+    "content_id": "tt2649356",
+    "content_type": "series",
+    "duration": 3744783,
+    "episode": 1,
+    "id": "9d28ba8d-2257-4c61-a36e-f6940437f2a2",
+    "last_watched": 1797805170228,
+    "position": 3744783,
+    "profile_id": 1,
+    "progress_key": "tt2649356_s1e1",
+    "season": 1,
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "video_id": "tt2649356:1:1"
+  },
+  {
     "content_id": "tt10332508",
     "content_type": "series",
     "duration": 1246897,
@@ -40,20 +68,6 @@
     "season": 3,
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
     "video_id": "tt10332508:3:1"
-  },
-  {
-    "content_id": "tt2649356",
-    "content_type": "series",
-    "duration": 3744783,
-    "episode": 1,
-    "id": "9d28ba8d-2257-4c61-a36e-f6940437f2a2",
-    "last_watched": 1797724048942,
-    "position": 3744783,
-    "profile_id": 1,
-    "progress_key": "tt2649356_s1e1",
-    "season": 1,
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "video_id": "tt2649356:1:1"
   },
   {
     "content_id": "tt18270542",

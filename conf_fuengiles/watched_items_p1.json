@@ -1,15 +1,15 @@
 [
   {
-    "content_id": "tt10332508",
+    "content_id": "tt2649356",
     "content_type": "series",
-    "created_at": "2026-12-19T23:55:41.280979+00:00",
-    "episode": 10,
-    "id": "8b77cf3c-4293-4a1b-ae77-f79a5b01b171",
+    "created_at": "2026-12-20T23:11:43.222571+00:00",
+    "episode": 2,
+    "id": "7373d035-4624-4467-acd1-6eb3dae90fe1",
     "profile_id": 1,
-    "season": 2,
-    "title": "Primal",
+    "season": 1,
+    "title": "Heridas abiertas",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797724538004
+    "watched_at": 1797808302389
   },
   {
     "content_id": "tt2649356",
@@ -21,7 +21,19 @@
     "season": 1,
     "title": "Heridas abiertas",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797724048942
+    "watched_at": 1797805170228
+  },
+  {
+    "content_id": "tt10332508",
+    "content_type": "series",
+    "created_at": "2026-12-19T23:55:41.280979+00:00",
+    "episode": 10,
+    "id": "8b77cf3c-4293-4a1b-ae77-f79a5b01b171",
+    "profile_id": 1,
+    "season": 2,
+    "title": "Primal",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1797724538004
   },
   {
     "content_id": "tt31937954",

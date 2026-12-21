@@ -506,7 +506,7 @@
           },
           "sub_name|tt2649356": {
             "type": "string",
-            "value": "Completos"
+            "value": "es"
           },
           "sub_name|tt26598805": {
             "type": "string",
@@ -518,7 +518,7 @@
           },
           "sub_track_id|tt2649356": {
             "type": "string",
-            "value": "4"
+            "value": "3"
           },
           "sub_track_id|tt26598805": {
             "type": "string",
@@ -602,7 +602,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-19T23:22:00.580132+00:00",
+    "updated_at": "2026-12-20T22:31:59.009406+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -989,6 +989,18 @@
             "type": "string",
             "value": "2"
           },
+          "sub_addon_id|tt41939482": {
+            "type": "string",
+            "value": "14235409"
+          },
+          "sub_addon_name|tt41939482": {
+            "type": "string",
+            "value": "OpenSubtitles v3"
+          },
+          "sub_addon_url|tt41939482": {
+            "type": "string",
+            "value": "https://subs5.strem.io/en/download/sube…[oculto 24]/src-api/file/1962794469"
+          },
           "sub_is_forced|tmdb:218344": {
             "type": "string",
             "value": "false"
@@ -1004,6 +1016,10 @@
           "sub_lang|tmdb:225385": {
             "type": "string",
             "value": "es"
+          },
+          "sub_lang|tt41939482": {
+            "type": "string",
+            "value": "en"
           },
           "sub_name|tmdb:218344": {
             "type": "string",
@@ -1032,6 +1048,10 @@
           "sub_type|tt27995113": {
             "type": "string",
             "value": "DISABLED"
+          },
+          "sub_type|tt41939482": {
+            "type": "string",
+            "value": "ADDON"
           }
         },
         "trailer_settings": {
@@ -1061,7 +1081,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-16T22:14:44.250923+00:00",
+    "updated_at": "2026-12-20T19:52:56.02772+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
