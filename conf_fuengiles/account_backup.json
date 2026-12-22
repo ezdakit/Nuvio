@@ -8,8 +8,8 @@
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 137,
-    "watched_items": 267
+    "watch_progress": 146,
+    "watched_items": 276
   },
   "data": {
     "addons": [
@@ -20712,10 +20712,6 @@
                 "type": "string",
                 "value": "https://subs5.strem.io/en/download/sube…[oculto 24]/src-api/file/1962766706"
               },
-              "sub_is_forced|tt2649356": {
-                "type": "string",
-                "value": "false"
-              },
               "sub_is_forced|tt26598805": {
                 "type": "string",
                 "value": "false"
@@ -20725,10 +20721,6 @@
                 "value": "false"
               },
               "sub_lang|tt0248654": {
-                "type": "string",
-                "value": "es"
-              },
-              "sub_lang|tt2649356": {
                 "type": "string",
                 "value": "es"
               },
@@ -20744,10 +20736,6 @@
                 "type": "string",
                 "value": "es"
               },
-              "sub_name|tt2649356": {
-                "type": "string",
-                "value": "es"
-              },
               "sub_name|tt26598805": {
                 "type": "string",
                 "value": "es"
@@ -20755,10 +20743,6 @@
               "sub_name|tt28535715": {
                 "type": "string",
                 "value": "es"
-              },
-              "sub_track_id|tt2649356": {
-                "type": "string",
-                "value": "3"
               },
               "sub_track_id|tt26598805": {
                 "type": "string",
@@ -20774,7 +20758,7 @@
               },
               "sub_type|tt2649356": {
                 "type": "string",
-                "value": "INTERNAL"
+                "value": "DISABLED"
               },
               "sub_type|tt26598805": {
                 "type": "string",
@@ -20842,7 +20826,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-20T22:31:59.009406+00:00"
+        "updated_at": "2026-12-21T22:40:48.624342+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:32.444865+00:00",
@@ -22539,9 +22523,33 @@
       {
         "content_id": "tt2649356",
         "content_type": "series",
+        "duration": 3145943,
+        "episode": 3,
+        "last_watched": 1797898602168,
+        "position": 3145943,
+        "profile_id": 1,
+        "progress_key": "tt2649356_s1e3",
+        "season": 1,
+        "video_id": "tt2649356:1:3"
+      },
+      {
+        "content_id": "tt2649356",
+        "content_type": "series",
+        "duration": 2934682,
+        "episode": 4,
+        "last_watched": 1797896776158,
+        "position": 46849,
+        "profile_id": 1,
+        "progress_key": "tt2649356_s1e4",
+        "season": 1,
+        "video_id": "tt2649356:1:4"
+      },
+      {
+        "content_id": "tt2649356",
+        "content_type": "series",
         "duration": 3319149,
         "episode": 2,
-        "last_watched": 1797808302389,
+        "last_watched": 1797892007263,
         "position": 3319149,
         "profile_id": 1,
         "progress_key": "tt2649356_s1e2",
@@ -23439,10 +23447,94 @@
       {
         "content_id": "tmdb:2025",
         "content_type": "series",
+        "duration": 2739611,
+        "episode": 11,
+        "last_watched": 1797913090944,
+        "position": 2739611,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e11",
+        "season": 2,
+        "video_id": "tmdb:2025:2:11"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "duration": 2727516,
+        "episode": 10,
+        "last_watched": 1797911137447,
+        "position": 2727516,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e10",
+        "season": 2,
+        "video_id": "tmdb:2025:2:10"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "duration": 2721152,
+        "episode": 9,
+        "last_watched": 1797908385285,
+        "position": 2721152,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e9",
+        "season": 2,
+        "video_id": "tmdb:2025:2:9"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "duration": 2675881,
+        "episode": 8,
+        "last_watched": 1797906046415,
+        "position": 2675881,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e8",
+        "season": 2,
+        "video_id": "tmdb:2025:2:8"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "duration": 2746048,
+        "episode": 7,
+        "last_watched": 1797904865099,
+        "position": 2746048,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e7",
+        "season": 2,
+        "video_id": "tmdb:2025:2:7"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "duration": 2746285,
+        "episode": 6,
+        "last_watched": 1797902936815,
+        "position": 2746285,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e6",
+        "season": 2,
+        "video_id": "tmdb:2025:2:6"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "duration": 2745952,
+        "episode": 5,
+        "last_watched": 1797900854420,
+        "position": 2745952,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e5",
+        "season": 2,
+        "video_id": "tmdb:2025:2:5"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
         "duration": 2745159,
         "episode": 4,
-        "last_watched": 1797798308721,
-        "position": 1108044,
+        "last_watched": 1797898288722,
+        "position": 2745159,
         "profile_id": 4,
         "progress_key": "tmdb:2025_s2e4",
         "season": 2,
@@ -24185,12 +24277,22 @@
       {
         "content_id": "tt2649356",
         "content_type": "series",
+        "created_at": "2026-12-21T23:13:56.429745+00:00",
+        "episode": 3,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Heridas abiertas",
+        "watched_at": 1797898602168
+      },
+      {
+        "content_id": "tt2649356",
+        "content_type": "series",
         "created_at": "2026-12-20T23:11:43.222571+00:00",
         "episode": 2,
         "profile_id": 1,
         "season": 1,
         "title": "Heridas abiertas",
-        "watched_at": 1797808302389
+        "watched_at": 1797892007263
       },
       {
         "content_id": "tt2649356",
@@ -26305,6 +26407,86 @@
       {
         "content_id": "tmdb:2025",
         "content_type": "series",
+        "created_at": "2026-12-22T04:18:11.755983+00:00",
+        "episode": 11,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1797913090944
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-22T03:45:38.309987+00:00",
+        "episode": 10,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1797911137447
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-22T02:59:46.244554+00:00",
+        "episode": 9,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1797908385285
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-22T02:20:47.414731+00:00",
+        "episode": 8,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1797906046415
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-22T02:01:05.994602+00:00",
+        "episode": 7,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1797904865099
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-22T01:28:57.756923+00:00",
+        "episode": 6,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1797902936815
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-22T00:54:15.262922+00:00",
+        "episode": 5,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1797900854420
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-22T00:11:29.532036+00:00",
+        "episode": 4,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1797898288722
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
         "created_at": "2026-12-20T20:02:58.519923+00:00",
         "episode": 3,
         "profile_id": 4,
@@ -26854,7 +27036,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-21T06:38:05.51538+00:00",
+  "exported_at": "2026-12-22T06:38:04.857549+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [
