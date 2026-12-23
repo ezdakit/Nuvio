@@ -895,8 +895,56 @@ async function catalogPage(cat, skip = 0) {
 }
 
 function posterHtml(m, idx, attr = 'i') {
-  const img = m.poster ? `<img loading="lazy" src="${esc(m.poster)}" alt="">` : `<div class="ph">${esc(m.name)}</div>`;
-  return `<div class="poster" data-${attr}="${idx}" data-cid="${esc(m.id)}">${img}<div class="cap">${esc(m.name)}</div></div>`;
+  // Sin carátula en el addon: se busca en TMDB al llegar a ella (posterSeen).
+  const img = m.poster ? `<img loading="lazy" src="${esc(m.poster)}" alt="">` : `<img data-none="1" alt="">`;
+  return `<div class="poster" data-${attr}="${idx}" data-cid="${esc(m.id)}" data-type="${m.type === 'movie' ? 'movie' : 'series'}">${img}<div class="cap">${esc(m.name)}</div></div>`;
+}
+
+// Carátulas de repuesto. Algunos addons (PeLis) no mandan la carátula de TMDB, sino la de un
+// servidor de terceros que puede fallar o no contestar. En ese caso se usa la de TMDB y, si
+// tampoco hay, el nombre del título.
+const POSTER_WAIT = 6000; // ms que se espera a una carátula visible antes de cambiarla
+const slowHosts = new Set(); // servidores que no han contestado: no se vuelven a esperar
+const hostOf = u => { try { return new URL(u, location.href).host; } catch { return ''; } };
+async function posterFallback(img) {
+  if (img.dataset.fb) { // ya era la de repuesto
+    if (img.dataset.fb === 'tmdb') posterName(img);
+    return;
+  }
+  img.dataset.fb = 'wait';
+  const p = img.closest('.poster');
+  let url = null;
+  try { url = (await historyMeta({ type: p.dataset.type, id: p.dataset.cid })).poster; } catch { /* sin TMDB: el nombre */ }
+  if (!url) return posterName(img);
+  img.dataset.fb = 'tmdb';
+  img.src = url.replace('/w185/', '/w342/');
+}
+function posterName(img) {
+  const $ph = document.createElement('div');
+  $ph.className = 'ph';
+  $ph.textContent = img.closest('.poster')?.querySelector('.cap')?.textContent || '';
+  img.replaceWith($ph);
+}
+const posterSeen = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target: img }) => {
+  if (!isIntersecting) return;
+  posterSeen.unobserve(img);
+  if (img.dataset.none) return posterFallback(img);
+  if (img.complete && img.naturalWidth) return;
+  const host = hostOf(img.src);
+  if (slowHosts.has(host)) return posterFallback(img);
+  setTimeout(() => {
+    if (!img.isConnected || img.dataset.fb || img.complete) return;
+    slowHosts.add(host);
+    posterFallback(img);
+  }, POSTER_WAIT);
+}), { rootMargin: '200px' });
+for (const $box of [$view, $sheet]) {
+  // «error» no sube por el árbol: se escucha en la fase de captura.
+  $box.addEventListener('error', ev => { if (ev.target.matches?.('.poster img')) posterFallback(ev.target); }, true);
+  new MutationObserver(muts => muts.forEach(mu => mu.addedNodes.forEach(n => {
+    if (n.nodeType === 1) (n.matches('.poster') ? [n] : [...n.querySelectorAll('.poster')])
+      .forEach(p => { const img = p.querySelector('img'); if (img) posterSeen.observe(img); });
+  }))).observe($box, { childList: true, subtree: true });
 }
 
 // Un único oyente para los pósters de cualquier pantalla (antes se añadía uno por visita
@@ -1007,7 +1055,7 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
     <div class="panel">
       <div class="sheet-top">${opts.back ? `<button class="sheet-back" id="sback">‹ ${esc(opts.back.label)}</button>` : ''}<div class="grip"></div><button class="sheet-x" id="x" aria-label="Cerrar">✕</button></div>
       <div class="hero">
-        ${meta.poster ? `<img src="${esc(meta.poster)}" alt="">` : '<img id="heroImg" class="hidden" alt="">'}
+        <img id="heroImg" ${meta.poster ? `src="${esc(meta.poster)}"` : 'class="hidden"'} alt="">
         <div>
           <h2 id="sheetTitle">${esc(meta.name || '…')}</h2>
           <span class="badge">${typeLabel(meta.type)}</span><span id="yearBadge">${year ? `<span class="badge">${esc(year)}</span>` : ''}</span><span id="extra">${meta.type === 'movie' ? '' : '<span class="badge">…</span>'}</span>
@@ -1073,7 +1121,10 @@ async function openItemSheet(meta, mode = 'catalog', opts = {}) {
     document.getElementById('extra').innerHTML = seriesBadges(info.series);
     if (!meta.description && info.item.description) document.getElementById('ov').textContent = info.item.description;
     const $hi = document.getElementById('heroImg');
-    if ($hi && info.item.poster) { $hi.src = info.item.poster; $hi.classList.remove('hidden'); }
+    if ($hi && info.item.poster && !$hi.naturalWidth) { // sin carátula, o no ha cargado
+      $hi.src = info.item.poster;
+      $hi.classList.remove('hidden');
+    }
   }
   if (ref) {
     const $r = document.getElementById('recs');
