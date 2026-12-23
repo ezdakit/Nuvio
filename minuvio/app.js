@@ -896,7 +896,7 @@ async function catalogPage(cat, skip = 0) {
 
 function posterHtml(m, idx, attr = 'i') {
   // Sin carátula en el addon: se busca en TMDB al llegar a ella (posterSeen).
-  const img = m.poster ? `<img loading="lazy" src="${esc(m.poster)}" alt="">` : `<img src="${BLANK}" data-none="1" alt="">`;
+  const img = m.poster ? `<img loading="lazy" src="${esc(m.poster)}" alt="">` : `<img data-none="1" alt="">`;
   return `<div class="poster" data-${attr}="${idx}" data-cid="${esc(m.id)}" data-type="${m.type === 'movie' ? 'movie' : 'series'}">${img}<div class="cap">${esc(m.name)}</div></div>`;
 }
 
