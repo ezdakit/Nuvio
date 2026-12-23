@@ -8,8 +8,8 @@
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 146,
-    "watched_items": 276
+    "watch_progress": 158,
+    "watched_items": 288
   },
   "data": {
     "addons": [
@@ -22523,6 +22523,18 @@
       {
         "content_id": "tt2649356",
         "content_type": "series",
+        "duration": 2934682,
+        "episode": 4,
+        "last_watched": 1797978816044,
+        "position": 2934682,
+        "profile_id": 1,
+        "progress_key": "tt2649356_s1e4",
+        "season": 1,
+        "video_id": "tt2649356:1:4"
+      },
+      {
+        "content_id": "tt2649356",
+        "content_type": "series",
         "duration": 3145943,
         "episode": 3,
         "last_watched": 1797898602168,
@@ -22531,18 +22543,6 @@
         "progress_key": "tt2649356_s1e3",
         "season": 1,
         "video_id": "tt2649356:1:3"
-      },
-      {
-        "content_id": "tt2649356",
-        "content_type": "series",
-        "duration": 2934682,
-        "episode": 4,
-        "last_watched": 1797896776158,
-        "position": 46849,
-        "profile_id": 1,
-        "progress_key": "tt2649356_s1e4",
-        "season": 1,
-        "video_id": "tt2649356:1:4"
       },
       {
         "content_id": "tt2649356",
@@ -23447,6 +23447,150 @@
       {
         "content_id": "tmdb:2025",
         "content_type": "series",
+        "duration": 2774976,
+        "episode": 23,
+        "last_watched": 1798006852249,
+        "position": 1268936,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e23",
+        "season": 2,
+        "video_id": "tmdb:2025:2:23"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "duration": 2747578,
+        "episode": 22,
+        "last_watched": 1798005079397,
+        "position": 2747578,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e22",
+        "season": 2,
+        "video_id": "tmdb:2025:2:22"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "duration": 2715456,
+        "episode": 21,
+        "last_watched": 1798002358189,
+        "position": 2715456,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e21",
+        "season": 2,
+        "video_id": "tmdb:2025:2:21"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "duration": 2775022,
+        "episode": 20,
+        "last_watched": 1797999507236,
+        "position": 2775022,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e20",
+        "season": 2,
+        "video_id": "tmdb:2025:2:20"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "duration": 2778525,
+        "episode": 19,
+        "last_watched": 1797996831940,
+        "position": 2778525,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e19",
+        "season": 2,
+        "video_id": "tmdb:2025:2:19"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "duration": 4106727,
+        "episode": 18,
+        "last_watched": 1797993999031,
+        "position": 4106727,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e18",
+        "season": 2,
+        "video_id": "tmdb:2025:2:18"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "duration": 2751968,
+        "episode": 17,
+        "last_watched": 1797989667894,
+        "position": 2751968,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e17",
+        "season": 2,
+        "video_id": "tmdb:2025:2:17"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "duration": 2746976,
+        "episode": 16,
+        "last_watched": 1797987164388,
+        "position": 2746976,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e16",
+        "season": 2,
+        "video_id": "tmdb:2025:2:16"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "duration": 2738976,
+        "episode": 15,
+        "last_watched": 1797984722105,
+        "position": 2738976,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e15",
+        "season": 2,
+        "video_id": "tmdb:2025:2:15"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "duration": 2749163,
+        "episode": 14,
+        "last_watched": 1797982296581,
+        "position": 2749163,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e14",
+        "season": 2,
+        "video_id": "tmdb:2025:2:14"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "duration": 2747953,
+        "episode": 13,
+        "last_watched": 1797979928009,
+        "position": 2747953,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e13",
+        "season": 2,
+        "video_id": "tmdb:2025:2:13"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "duration": 2745951,
+        "episode": 12,
+        "last_watched": 1797977353805,
+        "position": 2745951,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e12",
+        "season": 2,
+        "video_id": "tmdb:2025:2:12"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
         "duration": 2739611,
         "episode": 11,
         "last_watched": 1797913090944,
@@ -24274,6 +24418,16 @@
       }
     ],
     "watched_items": [
+      {
+        "content_id": "tt2649356",
+        "content_type": "series",
+        "created_at": "2026-12-22T22:33:39.65854+00:00",
+        "episode": 4,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Heridas abiertas",
+        "watched_at": 1797978816044
+      },
       {
         "content_id": "tt2649356",
         "content_type": "series",
@@ -26407,6 +26561,116 @@
       {
         "content_id": "tmdb:2025",
         "content_type": "series",
+        "created_at": "2026-12-23T05:51:20.749879+00:00",
+        "episode": 22,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1798005079397
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-23T05:05:59.533734+00:00",
+        "episode": 21,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1798002358189
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-23T04:18:28.553331+00:00",
+        "episode": 20,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1797999507236
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-23T03:33:53.234934+00:00",
+        "episode": 19,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1797996831940
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-23T02:46:40.250424+00:00",
+        "episode": 18,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1797993999031
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-23T01:34:29.060897+00:00",
+        "episode": 17,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1797989667894
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-23T00:52:45.616642+00:00",
+        "episode": 16,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1797987164388
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-23T00:12:03.316763+00:00",
+        "episode": 15,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1797984722105
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-22T23:31:37.6794+00:00",
+        "episode": 14,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1797982296581
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-22T22:52:09.189369+00:00",
+        "episode": 13,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1797979928009
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "created_at": "2026-12-22T22:09:15.159245+00:00",
+        "episode": 12,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1797977353805
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
         "created_at": "2026-12-22T04:18:11.755983+00:00",
         "episode": 11,
         "profile_id": 4,
@@ -27036,7 +27300,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-22T06:38:04.857549+00:00",
+  "exported_at": "2026-12-23T06:37:53.839716+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [
