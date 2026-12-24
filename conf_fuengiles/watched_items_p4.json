@@ -1,5 +1,65 @@
 [
   {
+    "content_id": "tt0410975",
+    "content_type": "series",
+    "created_at": "2026-12-24T02:55:58.335425+00:00",
+    "episode": 7,
+    "id": "e57eaf13-5864-4e8b-acc9-942e5b739b58",
+    "profile_id": 4,
+    "season": 1,
+    "title": "Mujeres desesperadas",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798080956798
+  },
+  {
+    "content_id": "tt0410975",
+    "content_type": "series",
+    "created_at": "2026-12-24T02:13:51.318931+00:00",
+    "episode": 6,
+    "id": "53e0e6fc-924b-45ba-b1ab-4436a9e7ff50",
+    "profile_id": 4,
+    "season": 1,
+    "title": "Mujeres desesperadas",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798078429706
+  },
+  {
+    "content_id": "tt0410975",
+    "content_type": "series",
+    "created_at": "2026-12-24T01:35:41.7685+00:00",
+    "episode": 5,
+    "id": "107f9867-d66d-4285-b193-4429f5f173f6",
+    "profile_id": 4,
+    "season": 1,
+    "title": "Mujeres desesperadas",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798076140155
+  },
+  {
+    "content_id": "tt1327801",
+    "content_type": "series",
+    "created_at": "2026-12-24T00:39:26.695373+00:00",
+    "episode": 5,
+    "id": "50ff8b12-b9db-4d2c-ba26-84035f70d606",
+    "profile_id": 4,
+    "season": 2,
+    "title": "Glee",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798072765230
+  },
+  {
+    "content_id": "tt1327801",
+    "content_type": "series",
+    "created_at": "2026-12-23T23:37:16.732771+00:00",
+    "episode": 4,
+    "id": "2835ce4b-a20f-49d9-b56b-633ef5600966",
+    "profile_id": 4,
+    "season": 2,
+    "title": "Glee",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798069035228
+  },
+  {
     "content_id": "tmdb:2025",
     "content_type": "series",
     "created_at": "2026-12-23T05:51:20.749879+00:00",

@@ -1,5 +1,27 @@
 [
   {
+    "added_at": 1798073698161,
+    "addon_base_url": "https://v3-cinemeta.strem.io",
+    "background": "https://images.metahub.space/background/medium/tt0073629/img",
+    "content_id": "tt0073629",
+    "content_type": "movie",
+    "created_at": "2026-12-24T00:55:00.001121+00:00",
+    "description": null,
+    "genres": [],
+    "id": "b3ee0540-df31-4dbd-93da-fdc0a703f1ba",
+    "imdb_rating": null,
+    "logo": null,
+    "name": "The Rocky Horror Picture Show",
+    "poster": "https://images.metahub.space/poster/small/tt0073629/img",
+    "poster_shape": "POSTER",
+    "profile_id": 4,
+    "release_info": "1975",
+    "status": "plantowatch",
+    "status_updated_at": 0,
+    "updated_at": "2026-12-24T00:55:00.001121+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
     "added_at": 1797128402625,
     "addon_base_url": null,
     "background": "https://image.tmdb.org/t/p/w1280/hW9NOFs8xUevb90KQYHhbifp9Po.jpg",

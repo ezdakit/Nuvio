@@ -3,13 +3,13 @@
     "addons": 6,
     "collections": 5,
     "home_catalog_settings": 5,
-    "library_items": 48,
+    "library_items": 52,
     "plugins": 0,
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 158,
-    "watched_items": 288
+    "watch_progress": 169,
+    "watched_items": 295
   },
   "data": {
     "addons": [
@@ -19184,6 +19184,50 @@
     ],
     "library_items": [
       {
+        "added_at": 1798070302800,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/8YpyZsbpaEMBbMXbobxXPFEmQwq.jpg",
+        "content_id": "tt37522545",
+        "content_type": "series",
+        "created_at": "2026-12-23T23:58:23.239673+00:00",
+        "description": "Un oso aparece muerto misteriosamente en el Valle de Arán durante el confinamiento por la pandemia del coronavirus. A partir de ese suceso, se inicia una investigación judicial sin precedentes en España, en la que la muerte del animal es tratada como un asesinato. Este hecho saca a la luz profundas tensiones entre los habitantes del valle, el ecologismo y las políticas europeas. Pues los sospechosos son los habitantes del lugar, donde solo unos pocos lucharán por evitar que el conflicto estalle con consecuencias irreparables.",
+        "genres": [
+          "Misterio",
+          "Drama",
+          "Crimen"
+        ],
+        "imdb_rating": 6,
+        "name": "Matar a un oso",
+        "poster": "https://image.tmdb.org/t/p/w500/bRtvuNPAfmDeIVSEvbL6vCqwvCp.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 1,
+        "release_info": "2026",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-23T23:58:23.239673+00:00"
+      },
+      {
+        "added_at": 1798041833898,
+        "addon_base_url": "https://stremio.nebula.dns.army/addon/7b0c…[oculto 32]",
+        "background": "https://image.tmdb.org/t/p/w1280/rKL1oWbuC1rfMCg6sSsWlqHPPem.jpg",
+        "content_id": "tt27792190",
+        "content_type": "series",
+        "created_at": "2026-12-23T16:03:55.654596+00:00",
+        "description": "Ruby Bell, una estudiante becada, se convierte en testigo de un secreto explosivo en la escuela privada de Maxton Hall. Este inconveniente hará que James Beaufort, un heredero millonario tremendamente arrogante, se vea obligado a lidiar con ella. Y es que para bien o para mal, James está decidido a silenciarla, pero su enfrentamiento enciende una chispa inesperada entre ambos.",
+        "genres": [
+          "Drama"
+        ],
+        "imdb_rating": 7.5,
+        "name": "Maxton Hall: Un mundo entre nosotros",
+        "poster": "https://images.metahub.space/poster/small/tt27792190/img",
+        "poster_shape": "POSTER",
+        "profile_id": 1,
+        "release_info": "2024–2026",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-23T16:03:55.654596+00:00"
+      },
+      {
         "added_at": 1797721063699,
         "addon_base_url": "https://v3-cinemeta.strem.io",
         "background": "https://images.metahub.space/background/medium/tt2649356/img",
@@ -19201,30 +19245,6 @@
         "status": "plantowatch",
         "status_updated_at": 0,
         "updated_at": "2026-12-19T22:57:44.441858+00:00"
-      },
-      {
-        "added_at": 1797713180016,
-        "addon_base_url": null,
-        "background": "https://image.tmdb.org/t/p/w1280/zBfnpI8883yeQkXK2kpLavHv9Yw.jpg",
-        "content_id": "tt10332508",
-        "content_type": "series",
-        "created_at": "2026-12-19T20:46:21.333111+00:00",
-        "description": "Un hombre de las cavernas forma un vínculo con un dinosaurio mientras luchan por sobrevivir en un mundo hostil.",
-        "genres": [
-          "Drama",
-          "Animación",
-          "Action & Adventure",
-          "Sci-Fi & Fantasy"
-        ],
-        "imdb_rating": 8.6,
-        "name": "Primal",
-        "poster": "https://image.tmdb.org/t/p/w500/evxTYlsABHvKkLBtwYqlW3HYnHw.jpg",
-        "poster_shape": "POSTER",
-        "profile_id": 1,
-        "release_info": "2019",
-        "status": "plantowatch",
-        "status_updated_at": 0,
-        "updated_at": "2026-12-19T20:46:21.333111+00:00"
       },
       {
         "added_at": 1797126023826,
@@ -19356,29 +19376,6 @@
         "status": "plantowatch",
         "status_updated_at": 0,
         "updated_at": "2026-12-09T00:18:39.038859+00:00"
-      },
-      {
-        "added_at": 1796775407635,
-        "addon_base_url": null,
-        "background": "https://image.tmdb.org/t/p/w1280/aVqKpp6ulwldIZSu160i9MTuocQ.jpg",
-        "content_id": "tt9669176",
-        "content_type": "movie",
-        "created_at": "2026-12-09T00:16:45.789896+00:00",
-        "description": "Accident Man está de regreso, y esta vez debe vencer a los mejores asesinos del mundo para proteger al desagradecido hijo de un jefe de la mafia, salvar la vida de su único amigo y reavivar su relación con su figura paterna maníaca.",
-        "genres": [
-          "Acción",
-          "Comedia",
-          "Crimen"
-        ],
-        "imdb_rating": 6.8,
-        "name": "Accident Man: De vacaciones",
-        "poster": "https://image.tmdb.org/t/p/w500/b5otfV0DzbtLlPIoZTpJd7pkWh8.jpg",
-        "poster_shape": "POSTER",
-        "profile_id": 1,
-        "release_info": "2022",
-        "status": "plantowatch",
-        "status_updated_at": 0,
-        "updated_at": "2026-12-09T00:16:45.789896+00:00"
       },
       {
         "added_at": 1796763656494,
@@ -19552,6 +19549,96 @@
         "status": "watching",
         "status_updated_at": 0,
         "updated_at": "2026-11-29T22:22:49.377072+00:00"
+      },
+      {
+        "added_at": 1798071898937,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/zBfnpI8883yeQkXK2kpLavHv9Yw.jpg",
+        "content_id": "tt10332508",
+        "content_type": "series",
+        "created_at": "2026-12-24T00:24:59.376018+00:00",
+        "description": "Un hombre de las cavernas forma un vínculo con un dinosaurio mientras luchan por sobrevivir en un mundo hostil.",
+        "genres": [
+          "Drama",
+          "Animación",
+          "Action & Adventure",
+          "Sci-Fi & Fantasy"
+        ],
+        "imdb_rating": 8.6,
+        "name": "Primal",
+        "poster": "https://image.tmdb.org/t/p/w500/evxTYlsABHvKkLBtwYqlW3HYnHw.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 2,
+        "release_info": "2019",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-24T00:24:59.376018+00:00"
+      },
+      {
+        "added_at": 1798071880500,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/aVqKpp6ulwldIZSu160i9MTuocQ.jpg",
+        "content_id": "tt9669176",
+        "content_type": "movie",
+        "created_at": "2026-12-24T00:24:40.872886+00:00",
+        "description": "Accident Man está de regreso, y esta vez debe vencer a los mejores asesinos del mundo para proteger al desagradecido hijo de un jefe de la mafia, salvar la vida de su único amigo y reavivar su relación con su figura paterna maníaca.",
+        "genres": [
+          "Acción",
+          "Comedia",
+          "Crimen"
+        ],
+        "imdb_rating": 6.8,
+        "name": "Accident Man: De vacaciones",
+        "poster": "https://image.tmdb.org/t/p/w500/b5otfV0DzbtLlPIoZTpJd7pkWh8.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 2,
+        "release_info": "2022",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-24T00:24:40.872886+00:00"
+      },
+      {
+        "added_at": 1798071804457,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/Ag8tSoa5uLQ6W9m3YR1qS0FAUyh.jpg",
+        "content_id": "tt46683025",
+        "content_type": "series",
+        "created_at": "2026-12-24T00:23:24.827574+00:00",
+        "description": "Un policía de Nueva Orleans investiga el asesinato del dueño de un cementerio de mascotas y descubre un pasado que aún persigue a la comunidad.",
+        "genres": [
+          "Documental"
+        ],
+        "imdb_rating": 6.7,
+        "name": "Los crímenes del cementerio de animales: una historia de terror",
+        "poster": "https://image.tmdb.org/t/p/w500/mqJ2SwlEHBzAFykQXt820xmyUMF.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 2,
+        "release_info": "2026",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-24T00:23:24.827574+00:00"
+      },
+      {
+        "added_at": 1798071758729,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/mvUAo9ACgmLpS4Ofc2IwD4n7WCt.jpg",
+        "content_id": "tt1182345",
+        "content_type": "movie",
+        "created_at": "2026-12-24T00:22:39.086425+00:00",
+        "description": "La película cuenta la historia de Sam Bell, un astronauta que se encuentra cerca de finalizar su contrato con Lunar, empresa para la que ha trabajado durante tres años viviendo en Selene, una base lunar desde la que ha estado extrayendo gas de la mina Helium 3, a causa de la terrible crisis energética que está pasando la Tierra. Dos semanas antes de su regreso a casa con su mujer y su hija, Sam comienza a tener extrañas visiones y a sentirse extraño, pero no será hasta la llegada de sus sustituto cuando Sam vea sus sospechas en cuanto a los verdaderos propósitos de Lunar hechos realidad, pues algo más que su contrato va a expirar en breve.",
+        "genres": [
+          "Ciencia ficción",
+          "Drama"
+        ],
+        "imdb_rating": 7.6,
+        "name": "Moon",
+        "poster": "https://image.tmdb.org/t/p/w500/nGqJXp5nfLyd12T7YIhcFatOFxz.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 2,
+        "release_info": "2009",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-24T00:22:39.086425+00:00"
       },
       {
         "added_at": 1797290587618,
@@ -19795,28 +19882,6 @@
         "updated_at": "2026-12-07T16:02:20.336438+00:00"
       },
       {
-        "added_at": 1796658403755,
-        "addon_base_url": null,
-        "background": "https://image.tmdb.org/t/p/w1280/ABuIGbnT6uQtHULIst9DiR7pyG.jpg",
-        "content_id": "tt13309170",
-        "content_type": "movie",
-        "created_at": "2026-12-07T15:46:43.430017+00:00",
-        "description": "Mientras lucha en un viaje de mochilero en solitario en Tailandia, la influencer de las redes sociales Madison conoce a CW, quien viaja con facilidad y le muestra una forma de vida más desinhibida, pero el interés de CW en ella da un giro más oscuro.",
-        "genres": [
-          "Terror",
-          "Suspense"
-        ],
-        "imdb_rating": 6.2,
-        "name": "Influencer",
-        "poster": "https://image.tmdb.org/t/p/w500/oFrKqO3oDq6O05KYfCKsgE1HjVZ.jpg",
-        "poster_shape": "POSTER",
-        "profile_id": 2,
-        "release_info": "2023",
-        "status": "plantowatch",
-        "status_updated_at": 0,
-        "updated_at": "2026-12-07T15:46:43.430017+00:00"
-      },
-      {
         "added_at": 1796658357635,
         "addon_base_url": null,
         "background": "https://image.tmdb.org/t/p/w1280/tNYExvyQluc5zj6eQdQj8KKsCFB.jpg",
@@ -19976,6 +20041,25 @@
         "status": "plantowatch",
         "status_updated_at": 0,
         "updated_at": "2026-12-15T18:36:53.619178+00:00"
+      },
+      {
+        "added_at": 1798073698161,
+        "addon_base_url": "https://v3-cinemeta.strem.io",
+        "background": "https://images.metahub.space/background/medium/tt0073629/img",
+        "content_id": "tt0073629",
+        "content_type": "movie",
+        "created_at": "2026-12-24T00:55:00.001121+00:00",
+        "description": null,
+        "genres": [],
+        "imdb_rating": null,
+        "name": "The Rocky Horror Picture Show",
+        "poster": "https://images.metahub.space/poster/small/tt0073629/img",
+        "poster_shape": "POSTER",
+        "profile_id": 4,
+        "release_info": "1975",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-24T00:55:00.001121+00:00"
       },
       {
         "added_at": 1797128402625,
@@ -20797,7 +20881,6 @@
                   "tt1358522",
                   "tt21952924",
                   "tt26598805",
-                  "tt27792190",
                   "tt27995113",
                   "tt31262522",
                   "tt31510819",
@@ -20826,7 +20909,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-21T22:40:48.624342+00:00"
+        "updated_at": "2026-12-23T16:04:27.34213+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:32.444865+00:00",
@@ -21279,6 +21362,12 @@
               }
             },
             "trakt_settings": {
+              "dismissed_next_up_keys": {
+                "type": "string_set",
+                "value": [
+                  "tt41939482"
+                ]
+              },
               "library_source_mode": {
                 "type": "string",
                 "value": "LOCAL"
@@ -21299,7 +21388,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-20T19:52:56.02772+00:00"
+        "updated_at": "2026-12-23T18:50:11.970541+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:34.317292+00:00",
@@ -22523,6 +22612,54 @@
       {
         "content_id": "tt2649356",
         "content_type": "series",
+        "duration": 3568812,
+        "episode": 6,
+        "last_watched": 1798069210584,
+        "position": 1509758,
+        "profile_id": 1,
+        "progress_key": "tt2649356_s1e6",
+        "season": 1,
+        "video_id": "tt2649356:1:6"
+      },
+      {
+        "content_id": "tt2649356",
+        "content_type": "series",
+        "duration": 3100848,
+        "episode": 5,
+        "last_watched": 1798065920306,
+        "position": 3100848,
+        "profile_id": 1,
+        "progress_key": "tt2649356_s1e5",
+        "season": 1,
+        "video_id": "tt2649356:1:5"
+      },
+      {
+        "content_id": "tt27792190",
+        "content_type": "series",
+        "duration": 2427875,
+        "episode": 1,
+        "last_watched": 1798051432860,
+        "position": 177225,
+        "profile_id": 1,
+        "progress_key": "tt27792190_s3e1",
+        "season": 3,
+        "video_id": "tt27792190:3:1"
+      },
+      {
+        "content_id": "tt27792190",
+        "content_type": "series",
+        "duration": 2831424,
+        "episode": 1,
+        "last_watched": 1798041896076,
+        "position": 15795,
+        "profile_id": 1,
+        "progress_key": "tt27792190_s1e1",
+        "season": 1,
+        "video_id": "tt27792190:1:1"
+      },
+      {
+        "content_id": "tt2649356",
+        "content_type": "series",
         "duration": 2934682,
         "episode": 4,
         "last_watched": 1797978816044,
@@ -23145,6 +23282,30 @@
         "video_id": "tt26598805:1:1"
       },
       {
+        "content_id": "tt36833584",
+        "content_type": "movie",
+        "duration": 6629568,
+        "episode": null,
+        "last_watched": 1798072787088,
+        "position": 2850291,
+        "profile_id": 2,
+        "progress_key": "tt36833584",
+        "season": null,
+        "video_id": "tt36833584"
+      },
+      {
+        "content_id": "tt13309170",
+        "content_type": "movie",
+        "duration": 5303800,
+        "episode": null,
+        "last_watched": 1798058724756,
+        "position": 5303800,
+        "profile_id": 2,
+        "progress_key": "tt13309170",
+        "season": null,
+        "video_id": "tt13309170"
+      },
+      {
         "content_id": "tt38973703",
         "content_type": "movie",
         "duration": 7727840,
@@ -23445,12 +23606,84 @@
         "video_id": "tt32338669"
       },
       {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "duration": 2611029,
+        "episode": 7,
+        "last_watched": 1798080956798,
+        "position": 2611029,
+        "profile_id": 4,
+        "progress_key": "tt0410975_s1e7",
+        "season": 1,
+        "video_id": "tt0410975:1:7"
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "duration": 2628352,
+        "episode": 6,
+        "last_watched": 1798078429706,
+        "position": 2628352,
+        "profile_id": 4,
+        "progress_key": "tt0410975_s1e6",
+        "season": 1,
+        "video_id": "tt0410975:1:6"
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "duration": 2607355,
+        "episode": 5,
+        "last_watched": 1798076140155,
+        "position": 2607355,
+        "profile_id": 4,
+        "progress_key": "tt0410975_s1e5",
+        "season": 1,
+        "video_id": "tt0410975:1:5"
+      },
+      {
+        "content_id": "tt0073629",
+        "content_type": "movie",
+        "duration": 5920918,
+        "episode": null,
+        "last_watched": 1798073687342,
+        "position": 713933,
+        "profile_id": 4,
+        "progress_key": "tt0073629",
+        "season": null,
+        "video_id": "tt0073629"
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "duration": 2657312,
+        "episode": 5,
+        "last_watched": 1798072765230,
+        "position": 2657312,
+        "profile_id": 4,
+        "progress_key": "tt1327801_s2e5",
+        "season": 2,
+        "video_id": "tt1327801:2:5"
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "duration": 2681120,
+        "episode": 4,
+        "last_watched": 1798069035228,
+        "position": 2681120,
+        "profile_id": 4,
+        "progress_key": "tt1327801_s2e4",
+        "season": 2,
+        "video_id": "tt1327801:2:4"
+      },
+      {
         "content_id": "tmdb:2025",
         "content_type": "series",
         "duration": 2774976,
         "episode": 23,
-        "last_watched": 1798006852249,
-        "position": 1268936,
+        "last_watched": 1798033437593,
+        "position": 1268948,
         "profile_id": 4,
         "progress_key": "tmdb:2025_s2e23",
         "season": 2,
@@ -23887,18 +24120,6 @@
         "progress_key": "tt0098749_s1e10",
         "season": 1,
         "video_id": "tt0098749:1:10"
-      },
-      {
-        "content_id": "tt1327801",
-        "content_type": "series",
-        "duration": 2681120,
-        "episode": 4,
-        "last_watched": 1797543337782,
-        "position": 1555334,
-        "profile_id": 4,
-        "progress_key": "tt1327801_s2e4",
-        "season": 2,
-        "video_id": "tt1327801:2:4"
       },
       {
         "content_id": "tt0098749",
@@ -24418,6 +24639,16 @@
       }
     ],
     "watched_items": [
+      {
+        "content_id": "tt2649356",
+        "content_type": "series",
+        "created_at": "2026-12-23T22:45:22.429352+00:00",
+        "episode": 5,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Heridas abiertas",
+        "watched_at": 1798065920306
+      },
       {
         "content_id": "tt2649356",
         "content_type": "series",
@@ -26369,6 +26600,16 @@
         "watched_at": 1795989413721
       },
       {
+        "content_id": "tt13309170",
+        "content_type": "movie",
+        "created_at": "2026-12-23T20:45:26.144544+00:00",
+        "episode": null,
+        "profile_id": 2,
+        "season": null,
+        "title": "Influencer",
+        "watched_at": 1798058724756
+      },
+      {
         "content_id": "tt38973703",
         "content_type": "movie",
         "created_at": "2026-12-20T21:07:59.374246+00:00",
@@ -26557,6 +26798,56 @@
         "season": null,
         "title": "El motín",
         "watched_at": 1796922032883
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "created_at": "2026-12-24T02:55:58.335425+00:00",
+        "episode": 7,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Mujeres desesperadas",
+        "watched_at": 1798080956798
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "created_at": "2026-12-24T02:13:51.318931+00:00",
+        "episode": 6,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Mujeres desesperadas",
+        "watched_at": 1798078429706
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "created_at": "2026-12-24T01:35:41.7685+00:00",
+        "episode": 5,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Mujeres desesperadas",
+        "watched_at": 1798076140155
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "created_at": "2026-12-24T00:39:26.695373+00:00",
+        "episode": 5,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Glee",
+        "watched_at": 1798072765230
+      },
+      {
+        "content_id": "tt1327801",
+        "content_type": "series",
+        "created_at": "2026-12-23T23:37:16.732771+00:00",
+        "episode": 4,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Glee",
+        "watched_at": 1798069035228
       },
       {
         "content_id": "tmdb:2025",
@@ -27300,7 +27591,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-23T06:37:53.839716+00:00",
+  "exported_at": "2026-12-24T06:38:13.36943+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [

@@ -1,5 +1,17 @@
 [
   {
+    "content_id": "tt13309170",
+    "content_type": "movie",
+    "created_at": "2026-12-23T20:45:26.144544+00:00",
+    "episode": null,
+    "id": "f5beffc7-5b09-4dd5-a254-3b06d076fb09",
+    "profile_id": 2,
+    "season": null,
+    "title": "Influencer",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798058724756
+  },
+  {
     "content_id": "tt38973703",
     "content_type": "movie",
     "created_at": "2026-12-20T21:07:59.374246+00:00",
