@@ -1,5 +1,41 @@
 [
   {
+    "content_id": "tt36482679",
+    "content_type": "movie",
+    "created_at": "2026-12-25T01:57:30.993139+00:00",
+    "episode": null,
+    "id": "6816639f-9a30-4d35-9cde-95fb1266ef1f",
+    "profile_id": 2,
+    "season": null,
+    "title": "El único carterista vivo de Nueva York",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798163849355
+  },
+  {
+    "content_id": "tt46683025",
+    "content_type": "series",
+    "created_at": "2026-12-24T14:56:14.570551+00:00",
+    "episode": 1,
+    "id": "8564a2ab-fe84-4868-8949-c2e881189288",
+    "profile_id": 2,
+    "season": 1,
+    "title": "Los crímenes del cementerio de animales: una historia de terror",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798124172960
+  },
+  {
+    "content_id": "tt36833584",
+    "content_type": "movie",
+    "created_at": "2026-12-24T08:22:41.553002+00:00",
+    "episode": null,
+    "id": "67a362fb-6fb0-4825-9aa5-6949bd791fa5",
+    "profile_id": 2,
+    "season": null,
+    "title": "Influencers",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798100556883
+  },
+  {
     "content_id": "tt13309170",
     "content_type": "movie",
     "created_at": "2026-12-23T20:45:26.144544+00:00",

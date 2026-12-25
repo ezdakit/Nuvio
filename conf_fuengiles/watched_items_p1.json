@@ -2,6 +2,42 @@
   {
     "content_id": "tt2649356",
     "content_type": "series",
+    "created_at": "2026-12-24T18:58:39.751113+00:00",
+    "episode": 8,
+    "id": "372036e3-c3b8-4d93-bdb9-b5d4954cadb7",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Heridas abiertas",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798138718006
+  },
+  {
+    "content_id": "tt2649356",
+    "content_type": "series",
+    "created_at": "2026-12-24T17:59:52.853423+00:00",
+    "episode": 7,
+    "id": "d02492e1-012c-4078-b3e0-dce548bbec58",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Heridas abiertas",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798135191074
+  },
+  {
+    "content_id": "tt2649356",
+    "content_type": "series",
+    "created_at": "2026-12-24T17:04:05.181363+00:00",
+    "episode": 6,
+    "id": "6f924dd0-66a4-4f69-8001-cc5f1fa987fd",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Heridas abiertas",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798131843522
+  },
+  {
+    "content_id": "tt2649356",
+    "content_type": "series",
     "created_at": "2026-12-23T22:45:22.429352+00:00",
     "episode": 5,
     "id": "96d4b985-3abd-4fb8-8654-b0252148e87b",

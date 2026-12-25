@@ -3,13 +3,13 @@
     "addons": 6,
     "collections": 5,
     "home_catalog_settings": 5,
-    "library_items": 52,
+    "library_items": 51,
     "plugins": 0,
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 169,
-    "watched_items": 295
+    "watch_progress": 179,
+    "watched_items": 305
   },
   "data": {
     "addons": [
@@ -19882,28 +19882,6 @@
         "updated_at": "2026-12-07T16:02:20.336438+00:00"
       },
       {
-        "added_at": 1796658357635,
-        "addon_base_url": null,
-        "background": "https://image.tmdb.org/t/p/w1280/tNYExvyQluc5zj6eQdQj8KKsCFB.jpg",
-        "content_id": "tt36833584",
-        "content_type": "movie",
-        "created_at": "2026-12-07T15:45:57.482067+00:00",
-        "description": "En los pintorescos paisajes del sur de Francia, la inquietante obsesión de una joven por el asesinato y la suplantación de identidad arrastra su vida hacia una espiral de caos.",
-        "genres": [
-          "Terror",
-          "Suspense"
-        ],
-        "imdb_rating": 6.2,
-        "name": "Influencers",
-        "poster": "https://image.tmdb.org/t/p/w500/kFloagfwJtYys7hG6XOVWdwLycB.jpg",
-        "poster_shape": "POSTER",
-        "profile_id": 2,
-        "release_info": "2025",
-        "status": "plantowatch",
-        "status_updated_at": 0,
-        "updated_at": "2026-12-07T15:45:57.482067+00:00"
-      },
-      {
         "added_at": 1796605492658,
         "addon_base_url": null,
         "background": "https://image.tmdb.org/t/p/w1280/mCj3LbCPZo1ZMSKWSyjIJ8iQqsM.jpg",
@@ -22612,14 +22590,62 @@
       {
         "content_id": "tt2649356",
         "content_type": "series",
+        "duration": 2965868,
+        "episode": 8,
+        "last_watched": 1798138718006,
+        "position": 2965868,
+        "profile_id": 1,
+        "progress_key": "tt2649356_s1e8",
+        "season": 1,
+        "video_id": "tt2649356:1:8"
+      },
+      {
+        "content_id": "tt2649356",
+        "content_type": "series",
+        "duration": 3202880,
+        "episode": 7,
+        "last_watched": 1798135191074,
+        "position": 3202880,
+        "profile_id": 1,
+        "progress_key": "tt2649356_s1e7",
+        "season": 1,
+        "video_id": "tt2649356:1:7"
+      },
+      {
+        "content_id": "tt2649356",
+        "content_type": "series",
         "duration": 3568812,
         "episode": 6,
-        "last_watched": 1798069210584,
-        "position": 1509758,
+        "last_watched": 1798131843522,
+        "position": 3568812,
         "profile_id": 1,
         "progress_key": "tt2649356_s1e6",
         "season": 1,
         "video_id": "tt2649356:1:6"
+      },
+      {
+        "content_id": "tt37593192",
+        "content_type": "movie",
+        "duration": 6172864,
+        "episode": null,
+        "last_watched": 1798121598684,
+        "position": 2111690,
+        "profile_id": 1,
+        "progress_key": "tt37593192",
+        "season": null,
+        "video_id": "tt37593192"
+      },
+      {
+        "content_id": "tt2321555",
+        "content_type": "movie",
+        "duration": 6530496,
+        "episode": null,
+        "last_watched": 1798118974294,
+        "position": 539252,
+        "profile_id": 1,
+        "progress_key": "tt2321555",
+        "season": null,
+        "video_id": "tt2321555"
       },
       {
         "content_id": "tt2649356",
@@ -23282,12 +23308,36 @@
         "video_id": "tt26598805:1:1"
       },
       {
+        "content_id": "tt36482679",
+        "content_type": "movie",
+        "duration": 5286336,
+        "episode": null,
+        "last_watched": 1798163849355,
+        "position": 5286336,
+        "profile_id": 2,
+        "progress_key": "tt36482679",
+        "season": null,
+        "video_id": "tt36482679"
+      },
+      {
+        "content_id": "tt46683025",
+        "content_type": "series",
+        "duration": 2724064,
+        "episode": 1,
+        "last_watched": 1798124172960,
+        "position": 2724064,
+        "profile_id": 2,
+        "progress_key": "tt46683025_s1e1",
+        "season": 1,
+        "video_id": "tt46683025:1:1"
+      },
+      {
         "content_id": "tt36833584",
         "content_type": "movie",
-        "duration": 6629568,
+        "duration": 6339322,
         "episode": null,
-        "last_watched": 1798072787088,
-        "position": 2850291,
+        "last_watched": 1798100556883,
+        "position": 6339322,
         "profile_id": 2,
         "progress_key": "tt36833584",
         "season": null,
@@ -23604,6 +23654,54 @@
         "progress_key": "tt32338669",
         "season": null,
         "video_id": "tt32338669"
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "duration": 2607564,
+        "episode": 11,
+        "last_watched": 1798179683722,
+        "position": 2607564,
+        "profile_id": 4,
+        "progress_key": "tt0410975_s1e11",
+        "season": 1,
+        "video_id": "tt0410975:1:11"
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "duration": 2608481,
+        "episode": 10,
+        "last_watched": 1798175915771,
+        "position": 2608481,
+        "profile_id": 4,
+        "progress_key": "tt0410975_s1e10",
+        "season": 1,
+        "video_id": "tt0410975:1:10"
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "duration": 2629824,
+        "episode": 9,
+        "last_watched": 1798173115910,
+        "position": 2629824,
+        "profile_id": 4,
+        "progress_key": "tt0410975_s1e9",
+        "season": 1,
+        "video_id": "tt0410975:1:9"
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "duration": 2609899,
+        "episode": 8,
+        "last_watched": 1798170385504,
+        "position": 2609899,
+        "profile_id": 4,
+        "progress_key": "tt0410975_s1e8",
+        "season": 1,
+        "video_id": "tt0410975:1:8"
       },
       {
         "content_id": "tt0410975",
@@ -24639,6 +24737,36 @@
       }
     ],
     "watched_items": [
+      {
+        "content_id": "tt2649356",
+        "content_type": "series",
+        "created_at": "2026-12-24T18:58:39.751113+00:00",
+        "episode": 8,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Heridas abiertas",
+        "watched_at": 1798138718006
+      },
+      {
+        "content_id": "tt2649356",
+        "content_type": "series",
+        "created_at": "2026-12-24T17:59:52.853423+00:00",
+        "episode": 7,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Heridas abiertas",
+        "watched_at": 1798135191074
+      },
+      {
+        "content_id": "tt2649356",
+        "content_type": "series",
+        "created_at": "2026-12-24T17:04:05.181363+00:00",
+        "episode": 6,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Heridas abiertas",
+        "watched_at": 1798131843522
+      },
       {
         "content_id": "tt2649356",
         "content_type": "series",
@@ -26600,6 +26728,36 @@
         "watched_at": 1795989413721
       },
       {
+        "content_id": "tt36482679",
+        "content_type": "movie",
+        "created_at": "2026-12-25T01:57:30.993139+00:00",
+        "episode": null,
+        "profile_id": 2,
+        "season": null,
+        "title": "El único carterista vivo de Nueva York",
+        "watched_at": 1798163849355
+      },
+      {
+        "content_id": "tt46683025",
+        "content_type": "series",
+        "created_at": "2026-12-24T14:56:14.570551+00:00",
+        "episode": 1,
+        "profile_id": 2,
+        "season": 1,
+        "title": "Los crímenes del cementerio de animales: una historia de terror",
+        "watched_at": 1798124172960
+      },
+      {
+        "content_id": "tt36833584",
+        "content_type": "movie",
+        "created_at": "2026-12-24T08:22:41.553002+00:00",
+        "episode": null,
+        "profile_id": 2,
+        "season": null,
+        "title": "Influencers",
+        "watched_at": 1798100556883
+      },
+      {
         "content_id": "tt13309170",
         "content_type": "movie",
         "created_at": "2026-12-23T20:45:26.144544+00:00",
@@ -26798,6 +26956,46 @@
         "season": null,
         "title": "El motín",
         "watched_at": 1796922032883
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "created_at": "2026-12-25T06:21:24.028177+00:00",
+        "episode": 11,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Mujeres desesperadas",
+        "watched_at": 1798179683722
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "created_at": "2026-12-25T05:18:36.065608+00:00",
+        "episode": 10,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Mujeres desesperadas",
+        "watched_at": 1798175915771
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "created_at": "2026-12-25T04:31:56.26593+00:00",
+        "episode": 9,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Mujeres desesperadas",
+        "watched_at": 1798173115910
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "created_at": "2026-12-25T03:46:27.443562+00:00",
+        "episode": 8,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Mujeres desesperadas",
+        "watched_at": 1798170385504
       },
       {
         "content_id": "tt0410975",
@@ -27591,7 +27789,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-24T06:38:13.36943+00:00",
+  "exported_at": "2026-12-25T06:38:30.07949+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [

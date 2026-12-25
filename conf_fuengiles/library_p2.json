@@ -376,31 +376,6 @@
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
-    "added_at": 1796658357635,
-    "addon_base_url": null,
-    "background": "https://image.tmdb.org/t/p/w1280/tNYExvyQluc5zj6eQdQj8KKsCFB.jpg",
-    "content_id": "tt36833584",
-    "content_type": "movie",
-    "created_at": "2026-12-07T15:45:57.482067+00:00",
-    "description": "En los pintorescos paisajes del sur de Francia, la inquietante obsesión de una joven por el asesinato y la suplantación de identidad arrastra su vida hacia una espiral de caos.",
-    "genres": [
-      "Terror",
-      "Suspense"
-    ],
-    "id": "8cf835aa-b35b-43b5-bd2c-254c16148aa0",
-    "imdb_rating": 6.2,
-    "logo": "https://image.tmdb.org/t/p/w500/qwZEyFagCku5BISsU0awpySYFyS.png",
-    "name": "Influencers",
-    "poster": "https://image.tmdb.org/t/p/w500/kFloagfwJtYys7hG6XOVWdwLycB.jpg",
-    "poster_shape": "POSTER",
-    "profile_id": 2,
-    "release_info": "2025",
-    "status": "plantowatch",
-    "status_updated_at": 0,
-    "updated_at": "2026-12-07T15:45:57.482067+00:00",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
-  },
-  {
     "added_at": 1796605492658,
     "addon_base_url": null,
     "background": "https://image.tmdb.org/t/p/w1280/mCj3LbCPZo1ZMSKWSyjIJ8iQqsM.jpg",
