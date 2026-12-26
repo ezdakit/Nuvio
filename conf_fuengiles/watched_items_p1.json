@@ -1,5 +1,53 @@
 [
   {
+    "content_id": "tt36482679",
+    "content_type": "movie",
+    "created_at": "2026-12-26T01:52:00.314602+00:00",
+    "episode": null,
+    "id": "b11d6909-cf0f-4b65-9e1b-3599e187d640",
+    "profile_id": 1,
+    "season": null,
+    "title": "El único carterista vivo de Nueva York",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798249914826
+  },
+  {
+    "content_id": "tt26598805",
+    "content_type": "series",
+    "created_at": "2026-12-26T00:04:36.63443+00:00",
+    "episode": 10,
+    "id": "a3c3181b-52b2-40dd-8c13-1b6adc456947",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Nocturno",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798243470824
+  },
+  {
+    "content_id": "tt26598805",
+    "content_type": "series",
+    "created_at": "2026-12-18T18:54:20.804818+00:00",
+    "episode": 9,
+    "id": "c7ba0443-71a6-4539-b94f-eb1ba87cc158",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Nocturno",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798241195290
+  },
+  {
+    "content_id": "tt37522545",
+    "content_type": "series",
+    "created_at": "2026-12-25T21:47:57.284093+00:00",
+    "episode": 1,
+    "id": "4b916b14-5734-47a5-9001-c73932666c6a",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Matar a un oso",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798235272417
+  },
+  {
     "content_id": "tt2649356",
     "content_type": "series",
     "created_at": "2026-12-24T18:58:39.751113+00:00",
@@ -562,18 +610,6 @@
     "title": "Cupertino",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
     "watched_at": 1797615965921
-  },
-  {
-    "content_id": "tt26598805",
-    "content_type": "series",
-    "created_at": "2026-12-18T18:54:20.804818+00:00",
-    "episode": 9,
-    "id": "c7ba0443-71a6-4539-b94f-eb1ba87cc158",
-    "profile_id": 1,
-    "season": 1,
-    "title": "Nocturno",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1797613106878
   },
   {
     "content_id": "tt26598805",

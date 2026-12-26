@@ -1,5 +1,19 @@
 [
   {
+    "content_id": "tt26420234",
+    "content_type": "movie",
+    "duration": 6316435,
+    "episode": null,
+    "id": "b7c51c0b-6e52-4a02-a7bf-2b24fa0d5ec3",
+    "last_watched": 1798247555201,
+    "position": 3433818,
+    "profile_id": 2,
+    "progress_key": "tt26420234",
+    "season": null,
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "video_id": "tt26420234"
+  },
+  {
     "content_id": "tt36482679",
     "content_type": "movie",
     "duration": 5286336,

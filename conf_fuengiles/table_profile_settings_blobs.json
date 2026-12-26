@@ -556,7 +556,6 @@
               "tt1327801",
               "tt1358522",
               "tt21952924",
-              "tt26598805",
               "tt27995113",
               "tt31262522",
               "tt31510819",
@@ -585,7 +584,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-23T16:04:27.34213+00:00",
+    "updated_at": "2026-12-25T23:15:13.083183+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -1829,7 +1828,28 @@
             "value": true
           }
         },
-        "track_preference": {},
+        "track_preference": {
+          "sub_is_forced|tt0410975": {
+            "type": "string",
+            "value": "false"
+          },
+          "sub_lang|tt0410975": {
+            "type": "string",
+            "value": "es"
+          },
+          "sub_name|tt0410975": {
+            "type": "string",
+            "value": "es"
+          },
+          "sub_track_id|tt0410975": {
+            "type": "string",
+            "value": "4"
+          },
+          "sub_type|tt0410975": {
+            "type": "string",
+            "value": "INTERNAL"
+          }
+        },
         "trailer_settings": {
           "trailer_play_in_background": {
             "type": "boolean",
@@ -1857,7 +1877,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-05T04:32:13.642392+00:00",
+    "updated_at": "2026-12-25T06:55:15.73466+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
