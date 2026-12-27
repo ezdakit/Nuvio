@@ -9,8 +9,8 @@
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 208,
-    "watched_items": 332
+    "watch_progress": 209,
+    "watched_items": 333
   },
   "data": {
     "addons": [
@@ -23133,6 +23133,18 @@
     ],
     "watch_progress": [
       {
+        "content_id": "tt8463714",
+        "content_type": "series",
+        "duration": 3354044,
+        "episode": 1,
+        "last_watched": 1798397064746,
+        "position": 3354044,
+        "profile_id": 1,
+        "progress_key": "tt8463714_s1e1",
+        "season": 1,
+        "video_id": "tt8463714:1:1"
+      },
+      {
         "content_id": "tt34691287",
         "content_type": "movie",
         "duration": 6424640,
@@ -23143,18 +23155,6 @@
         "progress_key": "tt34691287",
         "season": null,
         "video_id": "tt34691287"
-      },
-      {
-        "content_id": "tt8463714",
-        "content_type": "series",
-        "duration": 3354044,
-        "episode": 1,
-        "last_watched": 1798334444877,
-        "position": 93747,
-        "profile_id": 1,
-        "progress_key": "tt8463714_s1e1",
-        "season": 1,
-        "video_id": "tt8463714:1:1"
       },
       {
         "content_id": "tt30249123",
@@ -24465,6 +24465,30 @@
         "video_id": "tt32338669"
       },
       {
+        "content_id": "tt39384188",
+        "content_type": "movie",
+        "duration": 5846720,
+        "episode": null,
+        "last_watched": 1798397951615,
+        "position": 149326,
+        "profile_id": 4,
+        "progress_key": "tt39384188",
+        "season": null,
+        "video_id": "tt39384188"
+      },
+      {
+        "content_id": "tmdb:2025",
+        "content_type": "series",
+        "duration": 2774976,
+        "episode": 23,
+        "last_watched": 1798397744663,
+        "position": 1463185,
+        "profile_id": 4,
+        "progress_key": "tmdb:2025_s2e23",
+        "season": 2,
+        "video_id": "tmdb:2025:2:23"
+      },
+      {
         "content_id": "tt0410975",
         "content_type": "series",
         "duration": 2621024,
@@ -24667,18 +24691,6 @@
         "progress_key": "tt1327801_s2e4",
         "season": 2,
         "video_id": "tt1327801:2:4"
-      },
-      {
-        "content_id": "tmdb:2025",
-        "content_type": "series",
-        "duration": 2774976,
-        "episode": 23,
-        "last_watched": 1798033437593,
-        "position": 1268948,
-        "profile_id": 4,
-        "progress_key": "tmdb:2025_s2e23",
-        "season": 2,
-        "video_id": "tmdb:2025:2:23"
       },
       {
         "content_id": "tmdb:2025",
@@ -25630,6 +25642,16 @@
       }
     ],
     "watched_items": [
+      {
+        "content_id": "tt8463714",
+        "content_type": "series",
+        "created_at": "2026-12-27T18:44:25.7337+00:00",
+        "episode": 1,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Agatha Christie: El misterio de la guía de ferrocarriles",
+        "watched_at": 1798397064746
+      },
       {
         "content_id": "tt34691287",
         "content_type": "movie",
@@ -28952,7 +28974,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-27T18:02:25.581925+00:00",
+  "exported_at": "2026-12-27T19:00:23.534311+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [

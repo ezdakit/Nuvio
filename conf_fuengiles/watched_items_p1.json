@@ -1,5 +1,17 @@
 [
   {
+    "content_id": "tt8463714",
+    "content_type": "series",
+    "created_at": "2026-12-27T18:44:25.7337+00:00",
+    "episode": 1,
+    "id": "9db32720-94d0-4498-97ed-98c2518214ef",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Agatha Christie: El misterio de la guía de ferrocarriles",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798397064746
+  },
+  {
     "content_id": "tt34691287",
     "content_type": "movie",
     "created_at": "2026-12-27T17:44:16.895009+00:00",
