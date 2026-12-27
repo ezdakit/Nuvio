@@ -1,0 +1,19 @@
+name: Diagnóstico PeLis (temporal, solo lectura)
+on:
+  push:
+    branches: [claude/project-thread-vsp1y0]
+    paths: [.github/workflows/diag-pelis.yml]
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      NUVIO_URL: https://api.nuvio.tv
+      NUVIO_EMAIL: ${{ secrets.NUVIO_EMAIL }}
+      NUVIO_PASSWORD: ${{ secrets.NUVIO_PASSWORD }}
+      NUVIO_PUBLISHABLE_KEY: ${{ secrets.NUVIO_PUBLISHABLE_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -I ids/diag_pelis.py
