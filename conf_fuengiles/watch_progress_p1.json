@@ -2,6 +2,20 @@
   {
     "content_id": "tt8463714",
     "content_type": "series",
+    "duration": 3502640,
+    "episode": 2,
+    "id": "fcacd75c-9183-46da-853c-d215d6a23a45",
+    "last_watched": 1798398392778,
+    "position": 422117,
+    "profile_id": 1,
+    "progress_key": "tt8463714_s1e2",
+    "season": 1,
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "video_id": "tt8463714:1:2"
+  },
+  {
+    "content_id": "tt8463714",
+    "content_type": "series",
     "duration": 3354044,
     "episode": 1,
     "id": "04335711-c83d-428f-b4ab-00fd72766f53",
