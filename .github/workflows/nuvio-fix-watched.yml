@@ -3,8 +3,9 @@ name: Reparar vistos (IDs de Cinemeta)
 # Deja el historial y el progreso de cada perfil con IDs de IMDb (tt…), los de
 # Cinemeta: deshace los duplicados que creó "Unificar vistos" y pasa a tt… lo que
 # se guardó con tmdb:… desde el addon de TMDB. Antes de borrar un tmdb:… se
-# asegura de que existe el mismo registro con tt…. No toca la biblioteca.
-# El script está en ids/reparar_vistos.py.
+# asegura de que existe el mismo registro con tt….
+# Con "biblioteca" marcado hace lo mismo con los títulos de la biblioteca.
+# Los scripts están en ids/reparar_vistos.py e ids/biblioteca_a_imdb.py.
 #
 # En un pull request que lo cambie se lanza solo, siempre en modo prueba.
 
@@ -23,6 +24,10 @@ on:
         description: "Perfiles: 'todos' o lista separada por comas"
         type: string
         default: "todos"
+      biblioteca:
+        description: "Pasar también a tt… los títulos de la biblioteca con tmdb:…"
+        type: boolean
+        default: true
   pull_request:
     paths:
       - ids/**
@@ -45,6 +50,7 @@ jobs:
       DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run == false) && 'false' || 'true' }}
       CONFIRM: ${{ inputs.confirm }}
       PROFILES: ${{ inputs.profiles || 'todos' }}
+      BIBLIOTECA: ${{ github.event_name != 'workflow_dispatch' || inputs.biblioteca }}
       NUVIO_EMAIL: ${{ secrets.NUVIO_EMAIL }}
       NUVIO_PASSWORD: ${{ secrets.NUVIO_PASSWORD }}
       NUVIO_PUBLISHABLE_KEY: ${{ secrets.NUVIO_PUBLISHABLE_KEY }}
@@ -67,6 +73,10 @@ jobs:
             *) [[ "$PROFILES" =~ ^[1-6](,[1-6])*$ ]] || { echo "::error::profiles debe ser 'todos' o números de 1 a 6 separados por comas"; exit 1; } ;;
           esac
           python3 -I ids/reparar_vistos.py
+          if [[ "$BIBLIOTECA" == "true" ]]; then
+            echo; echo "===== Biblioteca ====="
+            python3 -I ids/biblioteca_a_imdb.py
+          fi
 
       - name: Guardar informe
         if: always()
