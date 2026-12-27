@@ -1,5 +1,80 @@
 [
   {
+    "added_at": 1798292627300,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/w1280/lNpkvX2s8LGB0mjGODMT4o6Up7j.jpg",
+    "content_id": "tt0141842",
+    "content_type": "series",
+    "created_at": "2026-12-26T13:43:47.361817+00:00",
+    "description": "Los Soprano (The Sopranos) es una serie de televisión estadounidense creada y producida por David Chase. La serie se estrenó en Estados Unidos el 10 de enero de 1999 por el canal de televisión por cable HBO, que la emitió ininterrumpidamente hasta su desenlace, el 10 de junio de 2007. La trama de la serie gira en torno al mafioso de Nueva Jersey Tony Soprano (James Gandolfini) y las dificultades que enfrenta tanto en su hogar como en la organización criminal que dirige. A su vez, la serie también se centra en la historia de los personajes cercanos a Tony, especialmente su esposa Carmela (Edie Falco) y su sobrino y protegido Christopher Moltisanti (Michael Imperioli).",
+    "genres": [
+      "Crimen",
+      "Drama"
+    ],
+    "id": "780c2709-c30a-475f-87bb-e4df7a05dfda",
+    "imdb_rating": 8.7,
+    "logo": "https://image.tmdb.org/t/p/w500/mfIihXrXUHmca7k7cYGupu6DGXQ.png",
+    "name": "Los Soprano",
+    "poster": "https://image.tmdb.org/t/p/w500/p7XPjx5jTFl32TGbbIW8exdY8QW.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 1,
+    "release_info": "1999–2007",
+    "status": "plantowatch",
+    "status_updated_at": 0,
+    "updated_at": "2026-12-26T13:43:47.361817+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1798292115820,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/w1280/i7rIj4qYEJJXDrI5PXw7o0oXHDp.jpg",
+    "content_id": "tt50695450",
+    "content_type": "series",
+    "created_at": "2026-12-26T13:35:16.098419+00:00",
+    "description": "Serie documental que reconstruye la desaparición de Santiago Corella, \"El Nani\", tras ser detenido en 1983. Su caso, el primero de un desaparecido en democracia, destapó una trama de corrupción policial. A través de una investigación periodística, testimonios y archivos de época, retrata también la España marcada por ETA, la heroína y la delicuencia juvenil.",
+    "genres": [
+      "Documental"
+    ],
+    "id": "6f792662-17ba-4a54-8486-24e5ef7a9634",
+    "imdb_rating": null,
+    "logo": "https://image.tmdb.org/t/p/w500/58b7c1db8aBw90Ki6wdnSqS1Umk.png",
+    "name": "Los años sucios, ¿dónde está el Nani?",
+    "poster": "https://image.tmdb.org/t/p/w500/eAZ67wSaVIlfJU4GBQ4QjUDKtGM.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 1,
+    "release_info": "2026",
+    "status": "plantowatch",
+    "status_updated_at": 0,
+    "updated_at": "2026-12-26T13:35:16.098419+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1798291748558,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/w1280/xYtMLZ76qJiVDLWMYr3m4jjM39n.jpg",
+    "content_id": "tt30249123",
+    "content_type": "series",
+    "created_at": "2026-12-26T13:29:09.589318+00:00",
+    "description": "Alison Woods, camarera que sufre sordera, trabaja para mantener a su madre y a sí misma. La policía pide a Alison que lea los labios de las conversaciones con peligrosos criminales. Alison empieza a enamorarse de uno de los sospechosos.",
+    "genres": [
+      "Crimen",
+      "Drama",
+      "Misterio"
+    ],
+    "id": "8aa2e396-91f0-47a2-a7bd-c5cc832e0253",
+    "imdb_rating": 6.7,
+    "logo": null,
+    "name": "Código de silencio",
+    "poster": "https://image.tmdb.org/t/p/w500/5f43SmvMuOnKAaFMnAZH8uIBcS6.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 1,
+    "release_info": "2025",
+    "status": "plantowatch",
+    "status_updated_at": 0,
+    "updated_at": "2026-12-26T13:29:09.589318+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
     "added_at": 1798216274953,
     "addon_base_url": "https://stremio.nebula.dns.army/addon/7b0c…[oculto 32]",
     "background": "https://image.tmdb.org/t/p/w1280/un5fEbM3dDqe4V5i0z7VjKX6kmA.jpg",
@@ -77,28 +152,6 @@
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
-    "added_at": 1797721063699,
-    "addon_base_url": "https://v3-cinemeta.strem.io",
-    "background": "https://images.metahub.space/background/medium/tt2649356/img",
-    "content_id": "tt2649356",
-    "content_type": "series",
-    "created_at": "2026-12-19T22:57:44.441858+00:00",
-    "description": null,
-    "genres": [],
-    "id": "cf238319-ea43-4b55-b983-9be66840b656",
-    "imdb_rating": null,
-    "logo": null,
-    "name": "Sharp Objects",
-    "poster": "https://images.metahub.space/poster/small/tt2649356/img",
-    "poster_shape": "POSTER",
-    "profile_id": 1,
-    "release_info": "2018",
-    "status": "plantowatch",
-    "status_updated_at": 0,
-    "updated_at": "2026-12-19T22:57:44.441858+00:00",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
-  },
-  {
     "added_at": 1797126023826,
     "addon_base_url": "https://stremio.nebula.dns.army/addon/7b0c…[oculto 32]",
     "background": "https://image.tmdb.org/t/p/w1280/uXY6k8Gd45cTGzlz5s0A2ejDBXa.jpg",
@@ -146,32 +199,6 @@
     "status": "plantowatch",
     "status_updated_at": 0,
     "updated_at": "2026-12-12T23:15:49.338501+00:00",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
-  },
-  {
-    "added_at": 1797100346124,
-    "addon_base_url": null,
-    "background": "https://image.tmdb.org/t/p/w1280/AvW9iAzyN1fAatrqz0z00cacXZs.jpg",
-    "content_id": "tt16528504",
-    "content_type": "series",
-    "created_at": "2026-12-12T18:32:24.962507+00:00",
-    "description": "Ambientada en los extravagantes años 30, reúne a artistas surrealistas de renombre mundial, incluidos los jóvenes Dalí y Magritte, que se encuentran atrapados en una lujosa mansión con un misterioso asesino en serie suelto.",
-    "genres": [
-      "Crimen",
-      "Drama",
-      "Misterio"
-    ],
-    "id": "81137caa-0ac9-443c-b910-bcf7007a1eff",
-    "imdb_rating": 5,
-    "logo": "https://image.tmdb.org/t/p/w500/gR5hMcD6EKdgzCjj1quxLHDb5ec.png",
-    "name": "Esto no es un misterioso asesinato",
-    "poster": "https://image.tmdb.org/t/p/w500/5N1TuJorGi0avy16ORWkjNbHkeq.jpg",
-    "poster_shape": "POSTER",
-    "profile_id": 1,
-    "release_info": "2025",
-    "status": "plantowatch",
-    "status_updated_at": 0,
-    "updated_at": "2026-12-12T18:32:24.962507+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -417,31 +444,6 @@
     "status": "watching",
     "status_updated_at": 0,
     "updated_at": "2026-12-01T17:16:54.097714+00:00",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
-  },
-  {
-    "added_at": 1795990963938,
-    "addon_base_url": "",
-    "background": "https://artworks.thetvdb.com/banners/v4/series/430654/backgrounds/6b088f1588d98.jpg",
-    "content_id": "tt26598805",
-    "content_type": "series",
-    "created_at": "2026-11-29T22:22:49.377072+00:00",
-    "description": "Cuando una víctima del famoso asesino en serie Jurek Walter reaparece viva de manera inesperada, el inspector Jonah Lynn inicia una carrera contrarreloj para encontrar a la única persona que sigue desaparecida, mientras que su protegida, Saga Bauer, se infiltra para obtener respuestas directamente del asesino.",
-    "genres": [
-      "Thriller",
-      "Mystery"
-    ],
-    "id": "97b45893-7274-4276-a667-acf669c01562",
-    "imdb_rating": 7.4,
-    "logo": null,
-    "name": "Nocturno",
-    "poster": "https://aiometadata.elfhosted.com/poster-cache/proxy/poster/series/tt26598805?fallback=https%3A%2F%2Fartworks.thetvdb.com%2Fbanners%2Fv4%2Fseries%2F430654%2Fposters%2F6af2453ed0bd9.jpg&lang=es-ES&key=t0-f…[oculto 12]",
-    "poster_shape": "POSTER",
-    "profile_id": 1,
-    "release_info": "2026-",
-    "status": "watching",
-    "status_updated_at": 0,
-    "updated_at": "2026-11-29T22:22:49.377072+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   }
 ]

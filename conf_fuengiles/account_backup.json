@@ -4,12 +4,13 @@
     "collections": 5,
     "home_catalog_settings": 5,
     "library_items": 52,
+    "media_feedback": 0,
     "plugins": 0,
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 188,
-    "watched_items": 309
+    "watch_progress": 206,
+    "watched_items": 331
   },
   "data": {
     "addons": [
@@ -19193,6 +19194,72 @@
     ],
     "library_items": [
       {
+        "added_at": 1798292627300,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/lNpkvX2s8LGB0mjGODMT4o6Up7j.jpg",
+        "content_id": "tt0141842",
+        "content_type": "series",
+        "created_at": "2026-12-26T13:43:47.361817+00:00",
+        "description": "Los Soprano (The Sopranos) es una serie de televisión estadounidense creada y producida por David Chase. La serie se estrenó en Estados Unidos el 10 de enero de 1999 por el canal de televisión por cable HBO, que la emitió ininterrumpidamente hasta su desenlace, el 10 de junio de 2007. La trama de la serie gira en torno al mafioso de Nueva Jersey Tony Soprano (James Gandolfini) y las dificultades que enfrenta tanto en su hogar como en la organización criminal que dirige. A su vez, la serie también se centra en la historia de los personajes cercanos a Tony, especialmente su esposa Carmela (Edie Falco) y su sobrino y protegido Christopher Moltisanti (Michael Imperioli).",
+        "genres": [
+          "Crimen",
+          "Drama"
+        ],
+        "imdb_rating": 8.7,
+        "name": "Los Soprano",
+        "poster": "https://image.tmdb.org/t/p/w500/p7XPjx5jTFl32TGbbIW8exdY8QW.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 1,
+        "release_info": "1999–2007",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-26T13:43:47.361817+00:00"
+      },
+      {
+        "added_at": 1798292115820,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/i7rIj4qYEJJXDrI5PXw7o0oXHDp.jpg",
+        "content_id": "tt50695450",
+        "content_type": "series",
+        "created_at": "2026-12-26T13:35:16.098419+00:00",
+        "description": "Serie documental que reconstruye la desaparición de Santiago Corella, \"El Nani\", tras ser detenido en 1983. Su caso, el primero de un desaparecido en democracia, destapó una trama de corrupción policial. A través de una investigación periodística, testimonios y archivos de época, retrata también la España marcada por ETA, la heroína y la delicuencia juvenil.",
+        "genres": [
+          "Documental"
+        ],
+        "imdb_rating": null,
+        "name": "Los años sucios, ¿dónde está el Nani?",
+        "poster": "https://image.tmdb.org/t/p/w500/eAZ67wSaVIlfJU4GBQ4QjUDKtGM.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 1,
+        "release_info": "2026",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-26T13:35:16.098419+00:00"
+      },
+      {
+        "added_at": 1798291748558,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/xYtMLZ76qJiVDLWMYr3m4jjM39n.jpg",
+        "content_id": "tt30249123",
+        "content_type": "series",
+        "created_at": "2026-12-26T13:29:09.589318+00:00",
+        "description": "Alison Woods, camarera que sufre sordera, trabaja para mantener a su madre y a sí misma. La policía pide a Alison que lea los labios de las conversaciones con peligrosos criminales. Alison empieza a enamorarse de uno de los sospechosos.",
+        "genres": [
+          "Crimen",
+          "Drama",
+          "Misterio"
+        ],
+        "imdb_rating": 6.7,
+        "name": "Código de silencio",
+        "poster": "https://image.tmdb.org/t/p/w500/5f43SmvMuOnKAaFMnAZH8uIBcS6.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 1,
+        "release_info": "2025",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-26T13:29:09.589318+00:00"
+      },
+      {
         "added_at": 1798216274953,
         "addon_base_url": "https://stremio.nebula.dns.army/addon/7b0c…[oculto 32]",
         "background": "https://image.tmdb.org/t/p/w1280/un5fEbM3dDqe4V5i0z7VjKX6kmA.jpg",
@@ -19261,25 +19328,6 @@
         "updated_at": "2026-12-23T16:03:55.654596+00:00"
       },
       {
-        "added_at": 1797721063699,
-        "addon_base_url": "https://v3-cinemeta.strem.io",
-        "background": "https://images.metahub.space/background/medium/tt2649356/img",
-        "content_id": "tt2649356",
-        "content_type": "series",
-        "created_at": "2026-12-19T22:57:44.441858+00:00",
-        "description": null,
-        "genres": [],
-        "imdb_rating": null,
-        "name": "Sharp Objects",
-        "poster": "https://images.metahub.space/poster/small/tt2649356/img",
-        "poster_shape": "POSTER",
-        "profile_id": 1,
-        "release_info": "2018",
-        "status": "plantowatch",
-        "status_updated_at": 0,
-        "updated_at": "2026-12-19T22:57:44.441858+00:00"
-      },
-      {
         "added_at": 1797126023826,
         "addon_base_url": "https://stremio.nebula.dns.army/addon/7b0c…[oculto 32]",
         "background": "https://image.tmdb.org/t/p/w1280/uXY6k8Gd45cTGzlz5s0A2ejDBXa.jpg",
@@ -19322,29 +19370,6 @@
         "status": "plantowatch",
         "status_updated_at": 0,
         "updated_at": "2026-12-12T23:15:49.338501+00:00"
-      },
-      {
-        "added_at": 1797100346124,
-        "addon_base_url": null,
-        "background": "https://image.tmdb.org/t/p/w1280/AvW9iAzyN1fAatrqz0z00cacXZs.jpg",
-        "content_id": "tt16528504",
-        "content_type": "series",
-        "created_at": "2026-12-12T18:32:24.962507+00:00",
-        "description": "Ambientada en los extravagantes años 30, reúne a artistas surrealistas de renombre mundial, incluidos los jóvenes Dalí y Magritte, que se encuentran atrapados en una lujosa mansión con un misterioso asesino en serie suelto.",
-        "genres": [
-          "Crimen",
-          "Drama",
-          "Misterio"
-        ],
-        "imdb_rating": 5,
-        "name": "Esto no es un misterioso asesinato",
-        "poster": "https://image.tmdb.org/t/p/w500/5N1TuJorGi0avy16ORWkjNbHkeq.jpg",
-        "poster_shape": "POSTER",
-        "profile_id": 1,
-        "release_info": "2025",
-        "status": "plantowatch",
-        "status_updated_at": 0,
-        "updated_at": "2026-12-12T18:32:24.962507+00:00"
       },
       {
         "added_at": 1796939129562,
@@ -19560,28 +19585,6 @@
         "status": "watching",
         "status_updated_at": 0,
         "updated_at": "2026-12-01T17:16:54.097714+00:00"
-      },
-      {
-        "added_at": 1795990963938,
-        "addon_base_url": "",
-        "background": "https://artworks.thetvdb.com/banners/v4/series/430654/backgrounds/6b088f1588d98.jpg",
-        "content_id": "tt26598805",
-        "content_type": "series",
-        "created_at": "2026-11-29T22:22:49.377072+00:00",
-        "description": "Cuando una víctima del famoso asesino en serie Jurek Walter reaparece viva de manera inesperada, el inspector Jonah Lynn inicia una carrera contrarreloj para encontrar a la única persona que sigue desaparecida, mientras que su protegida, Saga Bauer, se infiltra para obtener respuestas directamente del asesino.",
-        "genres": [
-          "Thriller",
-          "Mystery"
-        ],
-        "imdb_rating": 7.4,
-        "name": "Nocturno",
-        "poster": "https://aiometadata.elfhosted.com/poster-cache/proxy/poster/series/tt26598805?fallback=https%3A%2F%2Fartworks.thetvdb.com%2Fbanners%2Fv4%2Fseries%2F430654%2Fposters%2F6af2453ed0bd9.jpg&lang=es-ES&key=t0-f…[oculto 12]",
-        "poster_shape": "POSTER",
-        "profile_id": 1,
-        "release_info": "2026-",
-        "status": "watching",
-        "status_updated_at": 0,
-        "updated_at": "2026-11-29T22:22:49.377072+00:00"
       },
       {
         "added_at": 1798071898937,
@@ -20337,6 +20340,7 @@
         "updated_at": "2026-12-11T14:11:08.583555+00:00"
       }
     ],
+    "media_feedback": [],
     "plugins": [],
     "profile_settings_blobs": [
       {
@@ -20647,7 +20651,8 @@
                 "type": "string_set",
                 "value": [
                   "Nebula Hub «beta»",
-                  "PeLis"
+                  "PeLis",
+                  "Reborn «beta»"
                 ]
               },
               "stream_auto_play_selected_plugins": {
@@ -20656,7 +20661,7 @@
               },
               "stream_auto_play_timeout_seconds": {
                 "type": "int",
-                "value": 8
+                "value": 10
               },
               "stream_reuse_last_link_enabled": {
                 "type": "boolean",
@@ -20895,7 +20900,6 @@
                   "tt31262522",
                   "tt31510819",
                   "tt32474482",
-                  "tt33270224",
                   "tt47021035",
                   "tt5866074",
                   "tt6601950",
@@ -20919,7 +20923,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-25T23:15:13.083183+00:00"
+        "updated_at": "2026-12-26T12:31:27.665674+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:32.444865+00:00",
@@ -22641,6 +22645,162 @@
     ],
     "watch_progress": [
       {
+        "content_id": "tt8463714",
+        "content_type": "series",
+        "duration": 3354044,
+        "episode": 1,
+        "last_watched": 1798334444877,
+        "position": 93747,
+        "profile_id": 1,
+        "progress_key": "tt8463714_s1e1",
+        "season": 1,
+        "video_id": "tt8463714:1:1"
+      },
+      {
+        "content_id": "tt30249123",
+        "content_type": "series",
+        "duration": 2709418,
+        "episode": 3,
+        "last_watched": 1798333754432,
+        "position": 2709418,
+        "profile_id": 1,
+        "progress_key": "tt30249123_s1e3",
+        "season": 1,
+        "video_id": "tt30249123:1:3"
+      },
+      {
+        "content_id": "tt30249123",
+        "content_type": "series",
+        "duration": 2606293,
+        "episode": 2,
+        "last_watched": 1798330876398,
+        "position": 2606293,
+        "profile_id": 1,
+        "progress_key": "tt30249123_s1e2",
+        "season": 1,
+        "video_id": "tt30249123:1:2"
+      },
+      {
+        "content_id": "tt30249123",
+        "content_type": "series",
+        "duration": 2753696,
+        "episode": 1,
+        "last_watched": 1798326725574,
+        "position": 2753696,
+        "profile_id": 1,
+        "progress_key": "tt30249123_s1e1",
+        "season": 1,
+        "video_id": "tt30249123:1:1"
+      },
+      {
+        "content_id": "tt50695450",
+        "content_type": "series",
+        "duration": 3372704,
+        "episode": 1,
+        "last_watched": 1798324155168,
+        "position": 630161,
+        "profile_id": 1,
+        "progress_key": "tt50695450_s1e1",
+        "season": 1,
+        "video_id": "tt50695450:1:1"
+      },
+      {
+        "content_id": "tt0141842",
+        "content_type": "series",
+        "duration": 2687744,
+        "episode": 3,
+        "last_watched": 1798301605667,
+        "position": 2687744,
+        "profile_id": 1,
+        "progress_key": "tt0141842_s1e3",
+        "season": 1,
+        "video_id": "tt0141842:1:3"
+      },
+      {
+        "content_id": "tt0141842",
+        "content_type": "series",
+        "duration": 2983680,
+        "episode": 2,
+        "last_watched": 1798298919426,
+        "position": 2983680,
+        "profile_id": 1,
+        "progress_key": "tt0141842_s1e2",
+        "season": 1,
+        "video_id": "tt0141842:1:2"
+      },
+      {
+        "content_id": "tt0141842",
+        "content_type": "series",
+        "duration": 3601536,
+        "episode": 1,
+        "last_watched": 1798296009774,
+        "position": 3601536,
+        "profile_id": 1,
+        "progress_key": "tt0141842_s1e1",
+        "season": 1,
+        "video_id": "tt0141842:1:1"
+      },
+      {
+        "content_id": "tt33270224",
+        "content_type": "series",
+        "duration": 2452653,
+        "episode": 4,
+        "last_watched": 1798290833010,
+        "position": 2452653,
+        "profile_id": 1,
+        "progress_key": "tt33270224_s1e4",
+        "season": 1,
+        "video_id": "tt33270224:1:4"
+      },
+      {
+        "content_id": "tt30852970",
+        "content_type": "movie",
+        "duration": 5444000,
+        "episode": null,
+        "last_watched": 1798288178290,
+        "position": 11924,
+        "profile_id": 1,
+        "progress_key": "tt30852970",
+        "season": null,
+        "video_id": "tt30852970"
+      },
+      {
+        "content_id": "tt7830806",
+        "content_type": "movie",
+        "duration": 5841952,
+        "episode": null,
+        "last_watched": 1798288080390,
+        "position": 3867,
+        "profile_id": 1,
+        "progress_key": "tt7830806",
+        "season": null,
+        "video_id": "tt7830806"
+      },
+      {
+        "content_id": "tt0066817",
+        "content_type": "movie",
+        "duration": 7029398,
+        "episode": null,
+        "last_watched": 1798287996043,
+        "position": 5170,
+        "profile_id": 1,
+        "progress_key": "tt0066817",
+        "season": null,
+        "video_id": "tt0066817"
+      },
+      {
+        "content_id": "tt0060504",
+        "content_type": "movie",
+        "duration": 6460128,
+        "episode": null,
+        "last_watched": 1798287210386,
+        "position": 20602,
+        "profile_id": 1,
+        "progress_key": "tt0060504",
+        "season": null,
+        "video_id": "tt0060504"
+      },
+      {
         "content_id": "tt36482679",
         "content_type": "movie",
         "duration": 5286336,
@@ -23795,10 +23955,70 @@
       {
         "content_id": "tt0410975",
         "content_type": "series",
+        "duration": 2621024,
+        "episode": 18,
+        "last_watched": 1798353294860,
+        "position": 907586,
+        "profile_id": 4,
+        "progress_key": "tt0410975_s1e18",
+        "season": 1,
+        "video_id": "tt0410975:1:18"
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "duration": 2599514,
+        "episode": 17,
+        "last_watched": 1798352462598,
+        "position": 2599514,
+        "profile_id": 4,
+        "progress_key": "tt0410975_s1e17",
+        "season": 1,
+        "video_id": "tt0410975:1:17"
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "duration": 2621184,
+        "episode": 16,
+        "last_watched": 1798349912726,
+        "position": 2621184,
+        "profile_id": 4,
+        "progress_key": "tt0410975_s1e16",
+        "season": 1,
+        "video_id": "tt0410975:1:16"
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "duration": 2603977,
+        "episode": 15,
+        "last_watched": 1798347464849,
+        "position": 2603977,
+        "profile_id": 4,
+        "progress_key": "tt0410975_s1e15",
+        "season": 1,
+        "video_id": "tt0410975:1:15"
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "duration": 2619008,
+        "episode": 14,
+        "last_watched": 1798345158315,
+        "position": 2619008,
+        "profile_id": 4,
+        "progress_key": "tt0410975_s1e14",
+        "season": 1,
+        "video_id": "tt0410975:1:14"
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
         "duration": 2609024,
         "episode": 13,
-        "last_watched": 1798215891511,
-        "position": 2117332,
+        "last_watched": 1798342559027,
+        "position": 2609024,
         "profile_id": 4,
         "progress_key": "tt0410975_s1e13",
         "season": 1,
@@ -24898,6 +25118,176 @@
       }
     ],
     "watched_items": [
+      {
+        "content_id": "tt30249123",
+        "content_type": "series",
+        "created_at": "2026-12-27T01:09:17.841869+00:00",
+        "episode": 3,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Código de silencio",
+        "watched_at": 1798333754432
+      },
+      {
+        "content_id": "tt30249123",
+        "content_type": "series",
+        "created_at": "2026-12-27T00:21:19.787536+00:00",
+        "episode": 2,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Código de silencio",
+        "watched_at": 1798330876398
+      },
+      {
+        "content_id": "tt30249123",
+        "content_type": "series",
+        "created_at": "2026-12-26T23:12:06.480765+00:00",
+        "episode": 1,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Código de silencio",
+        "watched_at": 1798326725574
+      },
+      {
+        "content_id": "tt0141842",
+        "content_type": "series",
+        "created_at": "2026-12-26T16:13:26.499755+00:00",
+        "episode": 3,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Los Soprano",
+        "watched_at": 1798301605667
+      },
+      {
+        "content_id": "tt0141842",
+        "content_type": "series",
+        "created_at": "2026-12-26T15:28:40.23303+00:00",
+        "episode": 2,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Los Soprano",
+        "watched_at": 1798298919426
+      },
+      {
+        "content_id": "tt0141842",
+        "content_type": "series",
+        "created_at": "2026-12-26T14:40:10.520415+00:00",
+        "episode": 1,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Los Soprano",
+        "watched_at": 1798296009774
+      },
+      {
+        "content_id": "tt33322062",
+        "content_type": "series",
+        "created_at": "2026-12-26T13:29:50.699657+00:00",
+        "episode": 1,
+        "profile_id": 1,
+        "season": 1,
+        "title": "La mujer danesa",
+        "watched_at": 1798291790139
+      },
+      {
+        "content_id": "tt33322062",
+        "content_type": "series",
+        "created_at": "2026-12-26T13:29:50.699657+00:00",
+        "episode": 2,
+        "profile_id": 1,
+        "season": 1,
+        "title": "La mujer danesa",
+        "watched_at": 1798291790139
+      },
+      {
+        "content_id": "tt33322062",
+        "content_type": "series",
+        "created_at": "2026-12-26T13:29:50.699657+00:00",
+        "episode": 3,
+        "profile_id": 1,
+        "season": 1,
+        "title": "La mujer danesa",
+        "watched_at": 1798291790139
+      },
+      {
+        "content_id": "tt33322062",
+        "content_type": "series",
+        "created_at": "2026-12-26T13:29:50.699657+00:00",
+        "episode": 4,
+        "profile_id": 1,
+        "season": 1,
+        "title": "La mujer danesa",
+        "watched_at": 1798291790139
+      },
+      {
+        "content_id": "tt33322062",
+        "content_type": "series",
+        "created_at": "2026-12-26T13:29:50.699657+00:00",
+        "episode": 5,
+        "profile_id": 1,
+        "season": 1,
+        "title": "La mujer danesa",
+        "watched_at": 1798291790139
+      },
+      {
+        "content_id": "tt33322062",
+        "content_type": "series",
+        "created_at": "2026-12-26T13:29:50.699657+00:00",
+        "episode": 6,
+        "profile_id": 1,
+        "season": 1,
+        "title": "La mujer danesa",
+        "watched_at": 1798291790139
+      },
+      {
+        "content_id": "tt32146322",
+        "content_type": "series",
+        "created_at": "2026-12-26T13:26:54.88468+00:00",
+        "episode": 1,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Un hombre mejor",
+        "watched_at": 1798291614310
+      },
+      {
+        "content_id": "tt32146322",
+        "content_type": "series",
+        "created_at": "2026-12-26T13:26:54.88468+00:00",
+        "episode": 2,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Un hombre mejor",
+        "watched_at": 1798291614310
+      },
+      {
+        "content_id": "tt32146322",
+        "content_type": "series",
+        "created_at": "2026-12-26T13:26:54.88468+00:00",
+        "episode": 3,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Un hombre mejor",
+        "watched_at": 1798291614310
+      },
+      {
+        "content_id": "tt32146322",
+        "content_type": "series",
+        "created_at": "2026-12-26T13:26:54.88468+00:00",
+        "episode": 4,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Un hombre mejor",
+        "watched_at": 1798291614310
+      },
+      {
+        "content_id": "tt33270224",
+        "content_type": "series",
+        "created_at": "2026-12-26T13:13:53.616341+00:00",
+        "episode": 4,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Cupertino",
+        "watched_at": 1798290833010
+      },
       {
         "content_id": "tt36482679",
         "content_type": "movie",
@@ -27151,6 +27541,56 @@
       {
         "content_id": "tt0410975",
         "content_type": "series",
+        "created_at": "2026-12-27T06:21:03.57958+00:00",
+        "episode": 17,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Mujeres desesperadas",
+        "watched_at": 1798352462598
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "created_at": "2026-12-27T05:38:33.816444+00:00",
+        "episode": 16,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Mujeres desesperadas",
+        "watched_at": 1798349912726
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "created_at": "2026-12-27T04:57:45.636277+00:00",
+        "episode": 15,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Mujeres desesperadas",
+        "watched_at": 1798347464849
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "created_at": "2026-12-27T04:19:19.144831+00:00",
+        "episode": 14,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Mujeres desesperadas",
+        "watched_at": 1798345158315
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
+        "created_at": "2026-12-27T03:36:00.055436+00:00",
+        "episode": 13,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Mujeres desesperadas",
+        "watched_at": 1798342559027
+      },
+      {
+        "content_id": "tt0410975",
+        "content_type": "series",
         "created_at": "2026-12-25T07:17:44.344294+00:00",
         "episode": 12,
         "profile_id": 4,
@@ -27990,7 +28430,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-26T06:38:05.674428+00:00",
+  "exported_at": "2026-12-27T06:38:06.045381+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [
