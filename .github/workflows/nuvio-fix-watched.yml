@@ -50,7 +50,7 @@ jobs:
       DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run == false) && 'false' || 'true' }}
       CONFIRM: ${{ inputs.confirm }}
       PROFILES: ${{ inputs.profiles || 'todos' }}
-      BIBLIOTECA: ${{ inputs.biblioteca != false }}
+      BIBLIOTECA: ${{ github.event_name != 'workflow_dispatch' || inputs.biblioteca }}
       NUVIO_EMAIL: ${{ secrets.NUVIO_EMAIL }}
       NUVIO_PASSWORD: ${{ secrets.NUVIO_PASSWORD }}
       NUVIO_PUBLISHABLE_KEY: ${{ secrets.NUVIO_PUBLISHABLE_KEY }}
