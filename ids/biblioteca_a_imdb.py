@@ -100,21 +100,25 @@ def main():
             continue
 
         keys = [x["content_id"] for x in borrar]
-        args = {"p_profile_id": p}
-        if "p_origin_client_id" in firma:
-            args["p_origin_client_id"] = CLIENT_ID
-        if "p_keys" in firma:
-            args["p_keys"] = keys
-        elif "p_content_ids" in firma:
-            args["p_content_ids"] = keys
-        elif "p_items" in firma:
-            args["p_items"] = [{"content_id": x["content_id"], "content_type": x["content_type"]} for x in borrar]
-        else:
+        if "p_keys" not in firma:
             sys.exit(f"::error::No sé cómo llamar a sync_delete_library_items: {list(firma)}")
-        rpc(hdr, "sync_delete_library_items", args)
-        despues = {x["content_id"] for x in rpc(hdr, "sync_pull_library", {"p_profile_id": p}) or []}
-        quedan = [k for k in keys if k in despues]
-        print(f"  Perfil {p}: OK, quedan con tmdb:… {len(quedan)} {quedan if quedan else ''}")
+        # p_keys es jsonb sin formato documentado: se prueba con objetos y, si no
+        # borra nada, con el content_id a secas. Se comprueba releyendo.
+        quedan = keys
+        for formato in ([{"content_id": x["content_id"], "content_type": x["content_type"]} for x in borrar], keys):
+            try:
+                rpc(hdr, "sync_delete_library_items",
+                    {"p_profile_id": p, "p_origin_client_id": CLIENT_ID, "p_keys": formato})
+            except RuntimeError as e:
+                print(f"  (formato no aceptado: {e})")
+            despues = {x["content_id"] for x in rpc(hdr, "sync_pull_library", {"p_profile_id": p}) or []}
+            quedan = [k for k in keys if k in despues]
+            if not quedan:
+                break
+        if quedan:
+            print(f"::error::Perfil {p}: no se pudieron borrar {quedan}")
+        else:
+            print(f"  Perfil {p}: OK, ya no queda ninguno con tmdb:…")
 
     print(f"\nTotal: {total} títulos " + ("por pasar a tt… (simulación, Nuvio no se ha modificado)."
                                        if DRY_RUN else "procesados."))
