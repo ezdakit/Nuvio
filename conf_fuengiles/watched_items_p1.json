@@ -1,5 +1,17 @@
 [
   {
+    "content_id": "tt34691287",
+    "content_type": "movie",
+    "created_at": "2026-12-27T17:44:16.895009+00:00",
+    "episode": null,
+    "id": "a6b4d770-ad76-4e59-9fc5-c56ef295099d",
+    "profile_id": 1,
+    "season": null,
+    "title": "Atrapada en las vacaciones",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798393455912
+  },
+  {
     "content_id": "tt30249123",
     "content_type": "series",
     "created_at": "2026-12-27T01:09:17.841869+00:00",

@@ -1,6 +1,6 @@
 {
   "counts": {
-    "addons": 7,
+    "addons": 6,
     "collections": 5,
     "home_catalog_settings": 5,
     "library_items": 52,
@@ -9,36 +9,27 @@
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 206,
-    "watched_items": 331
+    "watch_progress": 208,
+    "watched_items": 332
   },
   "data": {
     "addons": [
       {
-        "created_at": "2026-12-19T00:56:43.430705+00:00",
+        "created_at": "2026-12-27T16:25:01.573047+00:00",
         "enabled": true,
-        "name": "Cinemeta",
+        "name": "AIOMetadata  | ElfHosted",
         "profile_id": 1,
         "sort_order": 0,
-        "updated_at": "2026-12-26T01:14:59.819607+00:00",
-        "url": "https://v3-cinemeta.strem.io/manifest.json"
-      },
-      {
-        "created_at": "2026-12-19T00:56:43.430705+00:00",
-        "enabled": false,
-        "name": "The Movie Database Addon",
-        "profile_id": 1,
-        "sort_order": 1,
-        "updated_at": "2026-12-26T01:14:59.82035+00:00",
-        "url": "https://tmdb.elfhosted.com/N4Ig…[oculto 932]/manifest.json"
+        "updated_at": "2026-12-27T16:25:16.371536+00:00",
+        "url": "https://aiometadata.elfhosted.com/stremio/e96f…[oculto 36]/manifest.json"
       },
       {
         "created_at": "2026-12-19T00:56:43.430705+00:00",
         "enabled": true,
         "name": "PeLis",
         "profile_id": 1,
-        "sort_order": 2,
-        "updated_at": "2026-12-26T01:14:59.820397+00:00",
+        "sort_order": 3,
+        "updated_at": "2026-12-27T16:25:16.384924+00:00",
         "url": "https://pelis-addon.com/q83y…[oculto 24]/manifest.json"
       },
       {
@@ -46,8 +37,8 @@
         "enabled": true,
         "name": "Reborn «beta»",
         "profile_id": 1,
-        "sort_order": 3,
-        "updated_at": "2026-12-26T01:14:59.821022+00:00",
+        "sort_order": 4,
+        "updated_at": "2026-12-27T16:25:16.402661+00:00",
         "url": "https://stremio.reborn.dns.army/addon/0251…[oculto 32]/manifest.json"
       },
       {
@@ -55,8 +46,8 @@
         "enabled": true,
         "name": "Nebula Hub «beta»",
         "profile_id": 1,
-        "sort_order": 4,
-        "updated_at": "2026-12-26T01:14:59.8208+00:00",
+        "sort_order": 5,
+        "updated_at": "2026-12-27T16:25:16.402728+00:00",
         "url": "https://stremio.nebula.dns.army/addon/7b0c…[oculto 32]/manifest.json"
       },
       {
@@ -64,8 +55,8 @@
         "enabled": true,
         "name": "Peerflix AD",
         "profile_id": 1,
-        "sort_order": 5,
-        "updated_at": "2026-12-26T01:14:59.823359+00:00",
+        "sort_order": 6,
+        "updated_at": "2026-12-27T16:25:16.410556+00:00",
         "url": "https://addon.peerflix.mov/enc_…[oculto 344]/manifest.json"
       },
       {
@@ -73,8 +64,8 @@
         "enabled": true,
         "name": "OpenSubtitles v3",
         "profile_id": 1,
-        "sort_order": 6,
-        "updated_at": "2026-12-26T01:14:59.823027+00:00",
+        "sort_order": 7,
+        "updated_at": "2026-12-27T16:25:16.412215+00:00",
         "url": "https://opensubtitles-v3.strem.io/manifest.json"
       }
     ],
@@ -17907,6 +17898,17 @@
               "type": "movie"
             },
             {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-tendencia",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-tendencia",
+              "order": 7,
+              "type": "movie"
+            },
+            {
               "addon_id": "tmdb-addon",
               "catalog_id": "tmdb.latest",
               "collection_id": "",
@@ -17914,6 +17916,17 @@
               "enabled": false,
               "is_collection": false,
               "key": "tmdb-addon:series:tmdb.latest",
+              "order": 8,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-tendencia",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-tendencia",
               "order": 8,
               "type": "series"
             },
@@ -17929,6 +17942,17 @@
               "type": "movie"
             },
             {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-estrenos",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-estrenos",
+              "order": 9,
+              "type": "movie"
+            },
+            {
               "addon_id": "tmdb-addon",
               "catalog_id": "tmdb.trending",
               "collection_id": "",
@@ -17936,6 +17960,17 @@
               "enabled": false,
               "is_collection": false,
               "key": "tmdb-addon:series:tmdb.trending",
+              "order": 10,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-estrenos",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-estrenos",
               "order": 10,
               "type": "series"
             },
@@ -17951,6 +17986,17 @@
               "type": "movie"
             },
             {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-parati",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-parati",
+              "order": 11,
+              "type": "movie"
+            },
+            {
               "addon_id": "tmdb-addon",
               "catalog_id": "tmdb.top",
               "collection_id": "",
@@ -17958,6 +18004,17 @@
               "enabled": false,
               "is_collection": false,
               "key": "tmdb-addon:series:tmdb.top",
+              "order": 12,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-parati",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-parati",
               "order": 12,
               "type": "series"
             },
@@ -17973,6 +18030,17 @@
               "type": "movie"
             },
             {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-nuevos",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-nuevos",
+              "order": 13,
+              "type": "movie"
+            },
+            {
               "addon_id": "tmdb-addon",
               "catalog_id": "tmdb.year",
               "collection_id": "",
@@ -17984,6 +18052,17 @@
               "type": "series"
             },
             {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-nuevos",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "key": "org.nebula.catalog:series:nebula-nuevos",
+              "order": 14,
+              "type": "series"
+            },
+            {
               "addon_id": "tmdb-addon",
               "catalog_id": "tmdb.language",
               "collection_id": "",
@@ -17991,6 +18070,17 @@
               "enabled": false,
               "is_collection": false,
               "key": "tmdb-addon:movie:tmdb.language",
+              "order": 15,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.nebula.catalog",
+              "catalog_id": "nebula-populares",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": true,
+              "is_collection": false,
+              "key": "org.nebula.catalog:movie:nebula-populares",
               "order": 15,
               "type": "movie"
             },
@@ -18007,112 +18097,13 @@
             },
             {
               "addon_id": "org.nebula.catalog",
-              "catalog_id": "nebula-tendencia",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "org.nebula.catalog:movie:nebula-tendencia",
-              "order": 17,
-              "type": "movie"
-            },
-            {
-              "addon_id": "org.nebula.catalog",
-              "catalog_id": "nebula-tendencia",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "org.nebula.catalog:series:nebula-tendencia",
-              "order": 18,
-              "type": "series"
-            },
-            {
-              "addon_id": "org.nebula.catalog",
-              "catalog_id": "nebula-estrenos",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "org.nebula.catalog:movie:nebula-estrenos",
-              "order": 19,
-              "type": "movie"
-            },
-            {
-              "addon_id": "org.nebula.catalog",
-              "catalog_id": "nebula-estrenos",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "org.nebula.catalog:series:nebula-estrenos",
-              "order": 20,
-              "type": "series"
-            },
-            {
-              "addon_id": "org.nebula.catalog",
-              "catalog_id": "nebula-parati",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "org.nebula.catalog:movie:nebula-parati",
-              "order": 21,
-              "type": "movie"
-            },
-            {
-              "addon_id": "org.nebula.catalog",
-              "catalog_id": "nebula-parati",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "org.nebula.catalog:series:nebula-parati",
-              "order": 22,
-              "type": "series"
-            },
-            {
-              "addon_id": "org.nebula.catalog",
-              "catalog_id": "nebula-nuevos",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "org.nebula.catalog:movie:nebula-nuevos",
-              "order": 23,
-              "type": "movie"
-            },
-            {
-              "addon_id": "org.nebula.catalog",
-              "catalog_id": "nebula-nuevos",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "org.nebula.catalog:series:nebula-nuevos",
-              "order": 24,
-              "type": "series"
-            },
-            {
-              "addon_id": "org.nebula.catalog",
-              "catalog_id": "nebula-populares",
-              "collection_id": "",
-              "custom_title": "",
-              "enabled": true,
-              "is_collection": false,
-              "key": "org.nebula.catalog:movie:nebula-populares",
-              "order": 25,
-              "type": "movie"
-            },
-            {
-              "addon_id": "org.nebula.catalog",
               "catalog_id": "nebula-populares",
               "collection_id": "",
               "custom_title": "",
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:series:nebula-populares",
-              "order": 26,
+              "order": 16,
               "type": "series"
             },
             {
@@ -18123,7 +18114,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:movie:nebula-valoradas",
-              "order": 27,
+              "order": 17,
               "type": "movie"
             },
             {
@@ -18134,7 +18125,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:series:nebula-valoradas",
-              "order": 28,
+              "order": 18,
               "type": "series"
             },
             {
@@ -18145,7 +18136,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:movie:nebula-m-accion",
-              "order": 29,
+              "order": 19,
               "type": "movie"
             },
             {
@@ -18156,7 +18147,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:movie:nebula-m-comedia",
-              "order": 30,
+              "order": 20,
               "type": "movie"
             },
             {
@@ -18167,7 +18158,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:movie:nebula-m-terror",
-              "order": 31,
+              "order": 21,
               "type": "movie"
             },
             {
@@ -18178,7 +18169,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:movie:nebula-m-suspense",
-              "order": 32,
+              "order": 22,
               "type": "movie"
             },
             {
@@ -18189,7 +18180,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:movie:nebula-m-scifi",
-              "order": 33,
+              "order": 23,
               "type": "movie"
             },
             {
@@ -18200,7 +18191,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:movie:nebula-m-drama",
-              "order": 34,
+              "order": 24,
               "type": "movie"
             },
             {
@@ -18211,7 +18202,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:movie:nebula-m-crimen",
-              "order": 35,
+              "order": 25,
               "type": "movie"
             },
             {
@@ -18222,7 +18213,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:movie:nebula-m-aventura",
-              "order": 36,
+              "order": 26,
               "type": "movie"
             },
             {
@@ -18233,7 +18224,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:movie:nebula-m-animacion",
-              "order": 37,
+              "order": 27,
               "type": "movie"
             },
             {
@@ -18244,7 +18235,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:movie:nebula-m-fantasia",
-              "order": 38,
+              "order": 28,
               "type": "movie"
             },
             {
@@ -18255,7 +18246,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:movie:nebula-m-romance",
-              "order": 39,
+              "order": 29,
               "type": "movie"
             },
             {
@@ -18266,7 +18257,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:movie:nebula-m-familiares",
-              "order": 40,
+              "order": 30,
               "type": "movie"
             },
             {
@@ -18277,7 +18268,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:movie:nebula-m-anime",
-              "order": 41,
+              "order": 31,
               "type": "movie"
             },
             {
@@ -18288,7 +18279,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:movie:nebula-m-documentales",
-              "order": 42,
+              "order": 32,
               "type": "movie"
             },
             {
@@ -18299,7 +18290,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:movie:nebula-m-belicas",
-              "order": 43,
+              "order": 33,
               "type": "movie"
             },
             {
@@ -18310,7 +18301,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:movie:nebula-m-musicales",
-              "order": 44,
+              "order": 34,
               "type": "movie"
             },
             {
@@ -18321,7 +18312,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:movie:nebula-m-western",
-              "order": 45,
+              "order": 35,
               "type": "movie"
             },
             {
@@ -18332,7 +18323,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:series:nebula-s-drama",
-              "order": 46,
+              "order": 36,
               "type": "series"
             },
             {
@@ -18343,7 +18334,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:series:nebula-s-crimen",
-              "order": 47,
+              "order": 37,
               "type": "series"
             },
             {
@@ -18354,7 +18345,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:series:nebula-s-comedia",
-              "order": 48,
+              "order": 38,
               "type": "series"
             },
             {
@@ -18365,7 +18356,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:series:nebula-s-accion",
-              "order": 49,
+              "order": 39,
               "type": "series"
             },
             {
@@ -18376,7 +18367,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:series:nebula-s-scifi",
-              "order": 50,
+              "order": 40,
               "type": "series"
             },
             {
@@ -18387,7 +18378,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:series:nebula-s-animacion",
-              "order": 51,
+              "order": 41,
               "type": "series"
             },
             {
@@ -18398,7 +18389,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:series:nebula-s-anime",
-              "order": 52,
+              "order": 42,
               "type": "series"
             },
             {
@@ -18409,7 +18400,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:series:nebula-s-infantiles",
-              "order": 53,
+              "order": 43,
               "type": "series"
             },
             {
@@ -18420,7 +18411,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:series:nebula-s-documentales",
-              "order": 54,
+              "order": 44,
               "type": "series"
             },
             {
@@ -18431,7 +18422,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:series:nebula-s-telenovelas",
-              "order": 55,
+              "order": 45,
               "type": "series"
             },
             {
@@ -18442,7 +18433,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:series:nebula-s-belicas",
-              "order": 56,
+              "order": 46,
               "type": "series"
             },
             {
@@ -18453,7 +18444,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:series:nebula-s-western",
-              "order": 57,
+              "order": 47,
               "type": "series"
             },
             {
@@ -18464,7 +18455,7 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:movie:nebula-todo",
-              "order": 58,
+              "order": 48,
               "type": "movie"
             },
             {
@@ -18475,13 +18466,486 @@
               "enabled": true,
               "is_collection": false,
               "key": "org.nebula.catalog:series:nebula-todo",
+              "order": 49,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-tendencia",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-tendencia",
+              "order": 50,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-tendencia",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:series:reborn-tendencia",
+              "order": 51,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-estrenos",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-estrenos",
+              "order": 52,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-estrenos",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:series:reborn-estrenos",
+              "order": 53,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-parati",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-parati",
+              "order": 54,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-parati",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:series:reborn-parati",
+              "order": 55,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-nuevos",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-nuevos",
+              "order": 56,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-nuevos",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:series:reborn-nuevos",
+              "order": 57,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-populares",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-populares",
+              "order": 58,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-populares",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:series:reborn-populares",
               "order": 59,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-valoradas",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-valoradas",
+              "order": 60,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-valoradas",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:series:reborn-valoradas",
+              "order": 61,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-m-accion",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-m-accion",
+              "order": 62,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-m-comedia",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-m-comedia",
+              "order": 63,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-m-terror",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-m-terror",
+              "order": 64,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-m-suspense",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-m-suspense",
+              "order": 65,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-m-scifi",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-m-scifi",
+              "order": 66,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-m-drama",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-m-drama",
+              "order": 67,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-m-crimen",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-m-crimen",
+              "order": 68,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-m-aventura",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-m-aventura",
+              "order": 69,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-m-animacion",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-m-animacion",
+              "order": 70,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-m-fantasia",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-m-fantasia",
+              "order": 71,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-m-romance",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-m-romance",
+              "order": 72,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-m-familiares",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-m-familiares",
+              "order": 73,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-m-anime",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-m-anime",
+              "order": 74,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-m-documentales",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-m-documentales",
+              "order": 75,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-m-belicas",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-m-belicas",
+              "order": 76,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-m-musicales",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-m-musicales",
+              "order": 77,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-m-western",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-m-western",
+              "order": 78,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-s-drama",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:series:reborn-s-drama",
+              "order": 79,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-s-crimen",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:series:reborn-s-crimen",
+              "order": 80,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-s-comedia",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:series:reborn-s-comedia",
+              "order": 81,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-s-accion",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:series:reborn-s-accion",
+              "order": 82,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-s-scifi",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:series:reborn-s-scifi",
+              "order": 83,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-s-animacion",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:series:reborn-s-animacion",
+              "order": 84,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-s-anime",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:series:reborn-s-anime",
+              "order": 85,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-s-infantiles",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:series:reborn-s-infantiles",
+              "order": 86,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-s-documentales",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:series:reborn-s-documentales",
+              "order": 87,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-s-telenovelas",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:series:reborn-s-telenovelas",
+              "order": 88,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-s-belicas",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:series:reborn-s-belicas",
+              "order": 89,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-s-western",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:series:reborn-s-western",
+              "order": 90,
+              "type": "series"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-todo",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:movie:reborn-todo",
+              "order": 91,
+              "type": "movie"
+            },
+            {
+              "addon_id": "org.reborn.catalog",
+              "catalog_id": "reborn-todo",
+              "collection_id": "",
+              "custom_title": "",
+              "enabled": false,
+              "is_collection": false,
+              "key": "org.reborn.catalog:series:reborn-todo",
+              "order": 92,
               "type": "series"
             }
           ],
           "show_catalog_type": true
         },
-        "updated_at": "2026-12-14T19:02:28.58937+00:00"
+        "updated_at": "2026-12-27T16:40:17.88544+00:00"
       },
       {
         "platform": "home_catalog_shared",
@@ -21109,7 +21573,7 @@
             "experience_settings": {
               "mode": {
                 "type": "string",
-                "value": "ESSENTIAL"
+                "value": "ADVANCED"
               }
             },
             "layout_settings": {
@@ -21196,6 +21660,10 @@
               "preferred_audio_language": {
                 "type": "string",
                 "value": "es"
+              },
+              "preload_next_episode_sources": {
+                "type": "boolean",
+                "value": true
               },
               "secondary_preferred_audio_language": {
                 "type": "string",
@@ -21324,11 +21792,19 @@
                 "type": "string",
                 "value": "false"
               },
+              "sub_is_forced|tt18270542": {
+                "type": "string",
+                "value": "false"
+              },
               "sub_lang|tmdb:218344": {
                 "type": "string",
                 "value": "es"
               },
               "sub_lang|tmdb:225385": {
+                "type": "string",
+                "value": "es"
+              },
+              "sub_lang|tt18270542": {
                 "type": "string",
                 "value": "es"
               },
@@ -21344,6 +21820,10 @@
                 "type": "string",
                 "value": "es"
               },
+              "sub_name|tt18270542": {
+                "type": "string",
+                "value": "es"
+              },
               "sub_track_id|tmdb:218344": {
                 "type": "string",
                 "value": "4"
@@ -21352,11 +21832,19 @@
                 "type": "string",
                 "value": "5"
               },
+              "sub_track_id|tt18270542": {
+                "type": "string",
+                "value": "5"
+              },
               "sub_type|tmdb:218344": {
                 "type": "string",
                 "value": "INTERNAL"
               },
               "sub_type|tmdb:225385": {
+                "type": "string",
+                "value": "INTERNAL"
+              },
+              "sub_type|tt18270542": {
                 "type": "string",
                 "value": "INTERNAL"
               },
@@ -21402,7 +21890,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-23T18:50:11.970541+00:00"
+        "updated_at": "2026-12-27T16:57:24.012404+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:34.317292+00:00",
@@ -22645,6 +23133,18 @@
     ],
     "watch_progress": [
       {
+        "content_id": "tt34691287",
+        "content_type": "movie",
+        "duration": 6424640,
+        "episode": null,
+        "last_watched": 1798393455912,
+        "position": 6424640,
+        "profile_id": 1,
+        "progress_key": "tt34691287",
+        "season": null,
+        "video_id": "tt34691287"
+      },
+      {
         "content_id": "tt8463714",
         "content_type": "series",
         "duration": 3354044,
@@ -23593,6 +24093,18 @@
         "video_id": "tt26598805:1:1"
       },
       {
+        "content_id": "tt18270542",
+        "content_type": "movie",
+        "duration": 7171296,
+        "episode": null,
+        "last_watched": 1798391502746,
+        "position": 2791416,
+        "profile_id": 2,
+        "progress_key": "tt18270542",
+        "season": null,
+        "video_id": "tt18270542"
+      },
+      {
         "content_id": "tt26420234",
         "content_type": "movie",
         "duration": 6316435,
@@ -23957,8 +24469,8 @@
         "content_type": "series",
         "duration": 2621024,
         "episode": 18,
-        "last_watched": 1798353294860,
-        "position": 907586,
+        "last_watched": 1798380949155,
+        "position": 1344918,
         "profile_id": 4,
         "progress_key": "tt0410975_s1e18",
         "season": 1,
@@ -25118,6 +25630,16 @@
       }
     ],
     "watched_items": [
+      {
+        "content_id": "tt34691287",
+        "content_type": "movie",
+        "created_at": "2026-12-27T17:44:16.895009+00:00",
+        "episode": null,
+        "profile_id": 1,
+        "season": null,
+        "title": "Atrapada en las vacaciones",
+        "watched_at": 1798393455912
+      },
       {
         "content_id": "tt30249123",
         "content_type": "series",
@@ -28430,7 +28952,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-27T06:38:06.045381+00:00",
+  "exported_at": "2026-12-27T18:02:25.581925+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [
