@@ -322,7 +322,7 @@
           },
           "stream_auto_play_timeout_seconds": {
             "type": "int",
-            "value": 10
+            "value": 6
           },
           "stream_reuse_last_link_enabled": {
             "type": "boolean",
@@ -473,6 +473,10 @@
             "type": "string",
             "value": "https://subs5.strem.io/en/download/sube…[oculto 24]/src-api/file/1962766706"
           },
+          "sub_is_forced|tt16358384": {
+            "type": "string",
+            "value": "false"
+          },
           "sub_is_forced|tt26598805": {
             "type": "string",
             "value": "false"
@@ -482,6 +486,10 @@
             "value": "false"
           },
           "sub_lang|tt0248654": {
+            "type": "string",
+            "value": "es"
+          },
+          "sub_lang|tt16358384": {
             "type": "string",
             "value": "es"
           },
@@ -497,6 +505,10 @@
             "type": "string",
             "value": "es"
           },
+          "sub_name|tt16358384": {
+            "type": "string",
+            "value": "Completos Castellano"
+          },
           "sub_name|tt26598805": {
             "type": "string",
             "value": "es"
@@ -504,6 +516,10 @@
           "sub_name|tt28535715": {
             "type": "string",
             "value": "es"
+          },
+          "sub_track_id|tt16358384": {
+            "type": "string",
+            "value": "4"
           },
           "sub_track_id|tt26598805": {
             "type": "string",
@@ -516,6 +532,10 @@
           "sub_type|tt0248654": {
             "type": "string",
             "value": "ADDON"
+          },
+          "sub_type|tt16358384": {
+            "type": "string",
+            "value": "INTERNAL"
           },
           "sub_type|tt2649356": {
             "type": "string",
@@ -552,15 +572,19 @@
               "tt0108757",
               "tt0203259",
               "tt0922037",
+              "tt10332508",
               "tt11041332",
               "tt1196946",
               "tt1327801",
               "tt1358522",
+              "tt16528504",
               "tt21952924",
               "tt27995113",
               "tt31262522",
               "tt31510819",
+              "tt31937954",
               "tt32474482",
+              "tt37522545",
               "tt47021035",
               "tt5866074",
               "tt6601950",
@@ -584,7 +608,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-26T12:31:27.665674+00:00",
+    "updated_at": "2026-12-27T23:29:54.076249+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -1474,11 +1498,28 @@
             "value": true
           }
         },
-        "trakt_settings": {}
+        "trakt_settings": {
+          "library_source_mode": {
+            "type": "string",
+            "value": "LOCAL"
+          },
+          "remembered_library_source_mode": {
+            "type": "string",
+            "value": "TRAKT"
+          },
+          "remembered_watch_progress_source": {
+            "type": "string",
+            "value": "TRAKT"
+          },
+          "watch_progress_source": {
+            "type": "string",
+            "value": "NUVIO_SYNC"
+          }
+        }
       },
       "version": 1
     },
-    "updated_at": "2026-12-05T04:31:42.602064+00:00",
+    "updated_at": "2026-12-27T21:12:21.987528+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -1853,9 +1894,25 @@
           }
         },
         "track_preference": {
+          "sub_addon_id|tt0073629": {
+            "type": "string",
+            "value": "13897257"
+          },
+          "sub_addon_name|tt0073629": {
+            "type": "string",
+            "value": "OpenSubtitles v3"
+          },
+          "sub_addon_url|tt0073629": {
+            "type": "string",
+            "value": "https://subs5.strem.io/en/download/sube…[oculto 24]/src-api/file/1962461683"
+          },
           "sub_is_forced|tt0410975": {
             "type": "string",
             "value": "false"
+          },
+          "sub_lang|tt0073629": {
+            "type": "string",
+            "value": "es"
           },
           "sub_lang|tt0410975": {
             "type": "string",
@@ -1868,6 +1925,10 @@
           "sub_track_id|tt0410975": {
             "type": "string",
             "value": "4"
+          },
+          "sub_type|tt0073629": {
+            "type": "string",
+            "value": "ADDON"
           },
           "sub_type|tt0410975": {
             "type": "string",
@@ -1901,7 +1962,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-25T06:55:15.73466+00:00",
+    "updated_at": "2026-12-28T01:16:30.808284+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {

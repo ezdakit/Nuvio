@@ -1,5 +1,53 @@
 [
   {
+    "content_id": "tt16358384",
+    "content_type": "series",
+    "created_at": "2026-12-28T00:07:26.045109+00:00",
+    "episode": 1,
+    "id": "c8fec997-6db8-492f-890e-888dd6e2c7fc",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Tulsa King",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798416442675
+  },
+  {
+    "content_id": "tt0141842",
+    "content_type": "series",
+    "created_at": "2026-12-27T23:01:18.578916+00:00",
+    "episode": 4,
+    "id": "d416c66e-bb05-4732-8383-a157c61d2c8f",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Los Soprano",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798412477353
+  },
+  {
+    "content_id": "tt8463714",
+    "content_type": "series",
+    "created_at": "2026-12-27T21:00:45.488478+00:00",
+    "episode": 3,
+    "id": "82d11dbf-e558-44d0-b05f-5a8d4f3bdf5b",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Agatha Christie: El misterio de la guía de ferrocarriles",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798405244359
+  },
+  {
+    "content_id": "tt8463714",
+    "content_type": "series",
+    "created_at": "2026-12-27T19:55:08.015718+00:00",
+    "episode": 2,
+    "id": "dad92f1b-00ec-4962-ae90-96db2ccc0bae",
+    "profile_id": 1,
+    "season": 1,
+    "title": "Agatha Christie: El misterio de la guía de ferrocarriles",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798401306858
+  },
+  {
     "content_id": "tt8463714",
     "content_type": "series",
     "created_at": "2026-12-27T18:44:25.7337+00:00",

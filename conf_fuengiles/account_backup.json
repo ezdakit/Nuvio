@@ -3,14 +3,14 @@
     "addons": 6,
     "collections": 5,
     "home_catalog_settings": 5,
-    "library_items": 52,
+    "library_items": 48,
     "media_feedback": 0,
     "plugins": 0,
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 209,
-    "watched_items": 333
+    "watch_progress": 198,
+    "watched_items": 344
   },
   "data": {
     "addons": [
@@ -19680,97 +19680,6 @@
         "updated_at": "2026-12-26T13:43:47.361817+00:00"
       },
       {
-        "added_at": 1798292115820,
-        "addon_base_url": null,
-        "background": "https://image.tmdb.org/t/p/w1280/i7rIj4qYEJJXDrI5PXw7o0oXHDp.jpg",
-        "content_id": "tt50695450",
-        "content_type": "series",
-        "created_at": "2026-12-26T13:35:16.098419+00:00",
-        "description": "Serie documental que reconstruye la desaparición de Santiago Corella, \"El Nani\", tras ser detenido en 1983. Su caso, el primero de un desaparecido en democracia, destapó una trama de corrupción policial. A través de una investigación periodística, testimonios y archivos de época, retrata también la España marcada por ETA, la heroína y la delicuencia juvenil.",
-        "genres": [
-          "Documental"
-        ],
-        "imdb_rating": null,
-        "name": "Los años sucios, ¿dónde está el Nani?",
-        "poster": "https://image.tmdb.org/t/p/w500/eAZ67wSaVIlfJU4GBQ4QjUDKtGM.jpg",
-        "poster_shape": "POSTER",
-        "profile_id": 1,
-        "release_info": "2026",
-        "status": "plantowatch",
-        "status_updated_at": 0,
-        "updated_at": "2026-12-26T13:35:16.098419+00:00"
-      },
-      {
-        "added_at": 1798291748558,
-        "addon_base_url": null,
-        "background": "https://image.tmdb.org/t/p/w1280/xYtMLZ76qJiVDLWMYr3m4jjM39n.jpg",
-        "content_id": "tt30249123",
-        "content_type": "series",
-        "created_at": "2026-12-26T13:29:09.589318+00:00",
-        "description": "Alison Woods, camarera que sufre sordera, trabaja para mantener a su madre y a sí misma. La policía pide a Alison que lea los labios de las conversaciones con peligrosos criminales. Alison empieza a enamorarse de uno de los sospechosos.",
-        "genres": [
-          "Crimen",
-          "Drama",
-          "Misterio"
-        ],
-        "imdb_rating": 6.7,
-        "name": "Código de silencio",
-        "poster": "https://image.tmdb.org/t/p/w500/5f43SmvMuOnKAaFMnAZH8uIBcS6.jpg",
-        "poster_shape": "POSTER",
-        "profile_id": 1,
-        "release_info": "2025",
-        "status": "plantowatch",
-        "status_updated_at": 0,
-        "updated_at": "2026-12-26T13:29:09.589318+00:00"
-      },
-      {
-        "added_at": 1798216274953,
-        "addon_base_url": "https://stremio.nebula.dns.army/addon/7b0c…[oculto 32]",
-        "background": "https://image.tmdb.org/t/p/w1280/un5fEbM3dDqe4V5i0z7VjKX6kmA.jpg",
-        "content_id": "tt18270542",
-        "content_type": "movie",
-        "created_at": "2026-12-25T16:31:15.720761+00:00",
-        "description": "En la retrofuturista ciudad de Metropia, el detective privado Raymond Gunn se ve envuelto en un caso de alienígenas, asesinatos y una estrella del pop llamada Venus Nova.",
-        "genres": [
-          "Animación",
-          "Ciencia ficción",
-          "Crimen",
-          "Misterio"
-        ],
-        "imdb_rating": 7.5,
-        "name": "Ray Gunn",
-        "poster": "https://images.metahub.space/poster/small/tt18270542/img",
-        "poster_shape": "POSTER",
-        "profile_id": 1,
-        "release_info": "2026",
-        "status": "plantowatch",
-        "status_updated_at": 0,
-        "updated_at": "2026-12-25T16:31:15.720761+00:00"
-      },
-      {
-        "added_at": 1798070302800,
-        "addon_base_url": null,
-        "background": "https://image.tmdb.org/t/p/w1280/8YpyZsbpaEMBbMXbobxXPFEmQwq.jpg",
-        "content_id": "tt37522545",
-        "content_type": "series",
-        "created_at": "2026-12-23T23:58:23.239673+00:00",
-        "description": "Un oso aparece muerto misteriosamente en el Valle de Arán durante el confinamiento por la pandemia del coronavirus. A partir de ese suceso, se inicia una investigación judicial sin precedentes en España, en la que la muerte del animal es tratada como un asesinato. Este hecho saca a la luz profundas tensiones entre los habitantes del valle, el ecologismo y las políticas europeas. Pues los sospechosos son los habitantes del lugar, donde solo unos pocos lucharán por evitar que el conflicto estalle con consecuencias irreparables.",
-        "genres": [
-          "Misterio",
-          "Drama",
-          "Crimen"
-        ],
-        "imdb_rating": 6,
-        "name": "Matar a un oso",
-        "poster": "https://image.tmdb.org/t/p/w500/bRtvuNPAfmDeIVSEvbL6vCqwvCp.jpg",
-        "poster_shape": "POSTER",
-        "profile_id": 1,
-        "release_info": "2026",
-        "status": "plantowatch",
-        "status_updated_at": 0,
-        "updated_at": "2026-12-23T23:58:23.239673+00:00"
-      },
-      {
         "added_at": 1798041833898,
         "addon_base_url": "https://stremio.nebula.dns.army/addon/7b0c…[oculto 32]",
         "background": "https://image.tmdb.org/t/p/w1280/rKL1oWbuC1rfMCg6sSsWlqHPPem.jpg",
@@ -19815,27 +19724,6 @@
         "updated_at": "2026-12-13T01:40:27.841923+00:00"
       },
       {
-        "added_at": 1797117348298,
-        "addon_base_url": "https://pelis-addon.com/q83y…[oculto 24]",
-        "background": "https://image.tmdb.org/t/p/w1280/4DqrbOv2NFHh0J5W4y4e2FYN2sr.jpg",
-        "content_id": "tt38973703",
-        "content_type": "movie",
-        "created_at": "2026-12-27T19:19:07.658426+00:00",
-        "description": "Un frenético thriller donde nada es lo que parece.",
-        "genres": [
-          "Suspense"
-        ],
-        "imdb_rating": null,
-        "name": "En nombre de otro",
-        "poster": "https://postersplus.slokker.cc/poster?tmdb_id=1623160&imdb_id=tt38973703&stremio_id=tmdb%3A1623160&type=movie&shape=poster&pc=stremio_tv_nuvio&tg=off&bgr=custom&bgo=0.2&bgh=0.15&vpct=1&vpcb=1&vcb=0.30&vcs=muted&sm=notch&_vcb=1.00&_vcs=shade&_sm=sash&bp=top_left&fti=1&rdm=2&nsfsr=0.075&nsyo=0.95&soo10=1&mw=lb:.99,tk:.01&tw=tk:.8,rt:.2&ll=es-es&lbr=0.12&lba=1&rsd=0&sbsw=2.00&sbsh=1.20&sp=default2,-watchlist,-trending,-trending_broad,-cast,-returning,-airing,-premiere,-cancelled,-ended,-physical,-streaming,-cinema,-production,-renewed&_sp=default2,-watchlist,-trending,-trending_broad,-cast&bdm=0",
-        "poster_shape": "POSTER",
-        "profile_id": 1,
-        "release_info": "2026",
-        "status": "plantowatch",
-        "status_updated_at": 0,
-        "updated_at": "2026-12-27T19:19:07.658426+00:00"
-      },
-      {
         "added_at": 1796939129562,
         "addon_base_url": null,
         "background": "https://image.tmdb.org/t/p/w1280/k0BY5D4Ya6NHhsvNYMmaabpvUtS.jpg",
@@ -19877,27 +19765,6 @@
         "status": "plantowatch",
         "status_updated_at": 0,
         "updated_at": "2026-12-09T00:21:41.268427+00:00"
-      },
-      {
-        "added_at": 1796775520963,
-        "addon_base_url": null,
-        "background": "https://image.tmdb.org/t/p/w1280/lXO7fIOQtqJZaMCpqgH8Mp4Ko4N.jpg",
-        "content_id": "tt6212496",
-        "content_type": "movie",
-        "created_at": "2026-12-09T00:18:39.038859+00:00",
-        "description": "Una humorista en apuros regresa a Texas para ver a su gato enfermo y enfrentarse a un pasado conflictivo. Y todo ello quedándose en casa de su ex y su nueva novia.",
-        "genres": [
-          "Comedia"
-        ],
-        "imdb_rating": 6.1,
-        "name": "Mr. Roosevelt",
-        "poster": "https://image.tmdb.org/t/p/w500/cm5glzIq5F3OiYw6SZbD0P8cllz.jpg",
-        "poster_shape": "POSTER",
-        "profile_id": 1,
-        "release_info": "2017",
-        "status": "plantowatch",
-        "status_updated_at": 0,
-        "updated_at": "2026-12-09T00:18:39.038859+00:00"
       },
       {
         "added_at": 1796763656494,
@@ -20049,6 +19916,52 @@
         "status": "watching",
         "status_updated_at": 0,
         "updated_at": "2026-12-01T17:16:54.097714+00:00"
+      },
+      {
+        "added_at": 1798418002662,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/xz9YhlTE5gdr1mrQkY01vDvQF59.jpg",
+        "content_id": "tt31289994",
+        "content_type": "series",
+        "created_at": "2026-12-28T00:33:21.375227+00:00",
+        "description": "Un librero en Tulsa (Arizona) se convierte en periodista de investigación para destapar la corrupción local. Cuando sus pesquisas dan con conexiones siniestras, tendrá que proteger tanto a su familia como a la verdad.",
+        "genres": [
+          "Comedia",
+          "Crimen",
+          "Drama"
+        ],
+        "imdb_rating": 6.9,
+        "name": "Verdades ocultas",
+        "poster": "https://image.tmdb.org/t/p/w500/jgfHT7oLJtBDlRABiTTEp2AEret.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 2,
+        "release_info": "2025–",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-28T00:33:21.375227+00:00"
+      },
+      {
+        "added_at": 1798414631225,
+        "addon_base_url": null,
+        "background": "https://image.tmdb.org/t/p/w1280/8YpyZsbpaEMBbMXbobxXPFEmQwq.jpg",
+        "content_id": "tt37522545",
+        "content_type": "series",
+        "created_at": "2026-12-27T23:37:09.954581+00:00",
+        "description": "Un oso aparece muerto misteriosamente en el Valle de Arán durante el confinamiento por la pandemia del coronavirus. A partir de ese suceso, se inicia una investigación judicial sin precedentes en España, en la que la muerte del animal es tratada como un asesinato. Este hecho saca a la luz profundas tensiones entre los habitantes del valle, el ecologismo y las políticas europeas. Pues los sospechosos son los habitantes del lugar, donde solo unos pocos lucharán por evitar que el conflicto estalle con consecuencias irreparables.",
+        "genres": [
+          "Misterio",
+          "Drama",
+          "Crimen"
+        ],
+        "imdb_rating": 6,
+        "name": "Matar a un oso",
+        "poster": "https://image.tmdb.org/t/p/w500/bRtvuNPAfmDeIVSEvbL6vCqwvCp.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 2,
+        "release_info": "2026",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-27T23:37:09.954581+00:00"
       },
       {
         "added_at": 1798071898937,
@@ -21125,7 +21038,7 @@
               },
               "stream_auto_play_timeout_seconds": {
                 "type": "int",
-                "value": 10
+                "value": 6
               },
               "stream_reuse_last_link_enabled": {
                 "type": "boolean",
@@ -21276,6 +21189,10 @@
                 "type": "string",
                 "value": "https://subs5.strem.io/en/download/sube…[oculto 24]/src-api/file/1962766706"
               },
+              "sub_is_forced|tt16358384": {
+                "type": "string",
+                "value": "false"
+              },
               "sub_is_forced|tt26598805": {
                 "type": "string",
                 "value": "false"
@@ -21285,6 +21202,10 @@
                 "value": "false"
               },
               "sub_lang|tt0248654": {
+                "type": "string",
+                "value": "es"
+              },
+              "sub_lang|tt16358384": {
                 "type": "string",
                 "value": "es"
               },
@@ -21300,6 +21221,10 @@
                 "type": "string",
                 "value": "es"
               },
+              "sub_name|tt16358384": {
+                "type": "string",
+                "value": "Completos Castellano"
+              },
               "sub_name|tt26598805": {
                 "type": "string",
                 "value": "es"
@@ -21307,6 +21232,10 @@
               "sub_name|tt28535715": {
                 "type": "string",
                 "value": "es"
+              },
+              "sub_track_id|tt16358384": {
+                "type": "string",
+                "value": "4"
               },
               "sub_track_id|tt26598805": {
                 "type": "string",
@@ -21319,6 +21248,10 @@
               "sub_type|tt0248654": {
                 "type": "string",
                 "value": "ADDON"
+              },
+              "sub_type|tt16358384": {
+                "type": "string",
+                "value": "INTERNAL"
               },
               "sub_type|tt2649356": {
                 "type": "string",
@@ -21355,15 +21288,19 @@
                   "tt0108757",
                   "tt0203259",
                   "tt0922037",
+                  "tt10332508",
                   "tt11041332",
                   "tt1196946",
                   "tt1327801",
                   "tt1358522",
+                  "tt16528504",
                   "tt21952924",
                   "tt27995113",
                   "tt31262522",
                   "tt31510819",
+                  "tt31937954",
                   "tt32474482",
+                  "tt37522545",
                   "tt47021035",
                   "tt5866074",
                   "tt6601950",
@@ -21387,7 +21324,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-26T12:31:27.665674+00:00"
+        "updated_at": "2026-12-27T23:29:54.076249+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:32.444865+00:00",
@@ -22265,11 +22202,28 @@
                 "value": true
               }
             },
-            "trakt_settings": {}
+            "trakt_settings": {
+              "library_source_mode": {
+                "type": "string",
+                "value": "LOCAL"
+              },
+              "remembered_library_source_mode": {
+                "type": "string",
+                "value": "TRAKT"
+              },
+              "remembered_watch_progress_source": {
+                "type": "string",
+                "value": "TRAKT"
+              },
+              "watch_progress_source": {
+                "type": "string",
+                "value": "NUVIO_SYNC"
+              }
+            }
           },
           "version": 1
         },
-        "updated_at": "2026-12-05T04:31:42.602064+00:00"
+        "updated_at": "2026-12-27T21:12:21.987528+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:36.190066+00:00",
@@ -22638,9 +22592,25 @@
               }
             },
             "track_preference": {
+              "sub_addon_id|tt0073629": {
+                "type": "string",
+                "value": "13897257"
+              },
+              "sub_addon_name|tt0073629": {
+                "type": "string",
+                "value": "OpenSubtitles v3"
+              },
+              "sub_addon_url|tt0073629": {
+                "type": "string",
+                "value": "https://subs5.strem.io/en/download/sube…[oculto 24]/src-api/file/1962461683"
+              },
               "sub_is_forced|tt0410975": {
                 "type": "string",
                 "value": "false"
+              },
+              "sub_lang|tt0073629": {
+                "type": "string",
+                "value": "es"
               },
               "sub_lang|tt0410975": {
                 "type": "string",
@@ -22653,6 +22623,10 @@
               "sub_track_id|tt0410975": {
                 "type": "string",
                 "value": "4"
+              },
+              "sub_type|tt0073629": {
+                "type": "string",
+                "value": "ADDON"
               },
               "sub_type|tt0410975": {
                 "type": "string",
@@ -22686,7 +22660,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-25T06:55:15.73466+00:00"
+        "updated_at": "2026-12-28T01:16:30.808284+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:38.075698+00:00",
@@ -23133,12 +23107,48 @@
     ],
     "watch_progress": [
       {
+        "content_id": "tt16358384",
+        "content_type": "series",
+        "duration": 2487776,
+        "episode": 1,
+        "last_watched": 1798416442675,
+        "position": 2487776,
+        "profile_id": 1,
+        "progress_key": "tt16358384_s1e1",
+        "season": 1,
+        "video_id": "tt16358384:1:1"
+      },
+      {
+        "content_id": "tt0141842",
+        "content_type": "series",
+        "duration": 3186528,
+        "episode": 4,
+        "last_watched": 1798412477353,
+        "position": 3186528,
+        "profile_id": 1,
+        "progress_key": "tt0141842_s1e4",
+        "season": 1,
+        "video_id": "tt0141842:1:4"
+      },
+      {
+        "content_id": "tt8463714",
+        "content_type": "series",
+        "duration": 3342759,
+        "episode": 3,
+        "last_watched": 1798405244359,
+        "position": 3342759,
+        "profile_id": 1,
+        "progress_key": "tt8463714_s1e3",
+        "season": 1,
+        "video_id": "tt8463714:1:3"
+      },
+      {
         "content_id": "tt8463714",
         "content_type": "series",
         "duration": 3502640,
         "episode": 2,
-        "last_watched": 1798398392778,
-        "position": 422117,
+        "last_watched": 1798401306858,
+        "position": 3502640,
         "profile_id": 1,
         "progress_key": "tt8463714_s1e2",
         "season": 1,
@@ -23205,18 +23215,6 @@
         "video_id": "tt30249123:1:1"
       },
       {
-        "content_id": "tt50695450",
-        "content_type": "series",
-        "duration": 3372704,
-        "episode": 1,
-        "last_watched": 1798324155168,
-        "position": 630161,
-        "profile_id": 1,
-        "progress_key": "tt50695450_s1e1",
-        "season": 1,
-        "video_id": "tt50695450:1:1"
-      },
-      {
         "content_id": "tt0141842",
         "content_type": "series",
         "duration": 2687744,
@@ -23265,54 +23263,6 @@
         "video_id": "tt33270224:1:4"
       },
       {
-        "content_id": "tt30852970",
-        "content_type": "movie",
-        "duration": 5444000,
-        "episode": null,
-        "last_watched": 1798288178290,
-        "position": 11924,
-        "profile_id": 1,
-        "progress_key": "tt30852970",
-        "season": null,
-        "video_id": "tt30852970"
-      },
-      {
-        "content_id": "tt7830806",
-        "content_type": "movie",
-        "duration": 5841952,
-        "episode": null,
-        "last_watched": 1798288080390,
-        "position": 3867,
-        "profile_id": 1,
-        "progress_key": "tt7830806",
-        "season": null,
-        "video_id": "tt7830806"
-      },
-      {
-        "content_id": "tt0066817",
-        "content_type": "movie",
-        "duration": 7029398,
-        "episode": null,
-        "last_watched": 1798287996043,
-        "position": 5170,
-        "profile_id": 1,
-        "progress_key": "tt0066817",
-        "season": null,
-        "video_id": "tt0066817"
-      },
-      {
-        "content_id": "tt0060504",
-        "content_type": "movie",
-        "duration": 6460128,
-        "episode": null,
-        "last_watched": 1798287210386,
-        "position": 20602,
-        "profile_id": 1,
-        "progress_key": "tt0060504",
-        "season": null,
-        "video_id": "tt0060504"
-      },
-      {
         "content_id": "tt36482679",
         "content_type": "movie",
         "duration": 5286336,
@@ -23323,30 +23273,6 @@
         "progress_key": "tt36482679",
         "season": null,
         "video_id": "tt36482679"
-      },
-      {
-        "content_id": "tt38681832",
-        "content_type": "movie",
-        "duration": 6622400,
-        "episode": null,
-        "last_watched": 1798248244440,
-        "position": 179345,
-        "profile_id": 1,
-        "progress_key": "tt38681832",
-        "season": null,
-        "video_id": "tt38681832"
-      },
-      {
-        "content_id": "tt39384188",
-        "content_type": "movie",
-        "duration": 5846720,
-        "episode": null,
-        "last_watched": 1798247780284,
-        "position": 5024,
-        "profile_id": 1,
-        "progress_key": "tt39384188",
-        "season": null,
-        "video_id": "tt39384188"
       },
       {
         "content_id": "tt26598805",
@@ -23385,18 +23311,6 @@
         "video_id": "tt37522545:1:1"
       },
       {
-        "content_id": "tt13918446",
-        "content_type": "series",
-        "duration": 3689568,
-        "episode": 1,
-        "last_watched": 1798219926693,
-        "position": 255697,
-        "profile_id": 1,
-        "progress_key": "tt13918446_s1e1",
-        "season": 1,
-        "video_id": "tt13918446:1:1"
-      },
-      {
         "content_id": "tt37593192",
         "content_type": "movie",
         "duration": 6172864,
@@ -23407,18 +23321,6 @@
         "progress_key": "tt37593192",
         "season": null,
         "video_id": "tt37593192"
-      },
-      {
-        "content_id": "tt16995302",
-        "content_type": "movie",
-        "duration": 6814176,
-        "episode": null,
-        "last_watched": 1798218091926,
-        "position": 11762,
-        "profile_id": 1,
-        "progress_key": "tt16995302",
-        "season": null,
-        "video_id": "tt16995302"
       },
       {
         "content_id": "tt2649356",
@@ -23455,18 +23357,6 @@
         "progress_key": "tt2649356_s1e6",
         "season": 1,
         "video_id": "tt2649356:1:6"
-      },
-      {
-        "content_id": "tt2321555",
-        "content_type": "movie",
-        "duration": 6530496,
-        "episode": null,
-        "last_watched": 1798118974294,
-        "position": 539252,
-        "profile_id": 1,
-        "progress_key": "tt2321555",
-        "season": null,
-        "video_id": "tt2321555"
       },
       {
         "content_id": "tt2649356",
@@ -23553,78 +23443,6 @@
         "video_id": "tt2649356:1:1"
       },
       {
-        "content_id": "tt10332508",
-        "content_type": "series",
-        "duration": 1246897,
-        "episode": 1,
-        "last_watched": 1797725225437,
-        "position": 635060,
-        "profile_id": 1,
-        "progress_key": "tt10332508_s1e1",
-        "season": 1,
-        "video_id": "tt10332508:1:1"
-      },
-      {
-        "content_id": "tt10332508",
-        "content_type": "series",
-        "duration": 1430458,
-        "episode": 10,
-        "last_watched": 1797724538004,
-        "position": 1430458,
-        "profile_id": 1,
-        "progress_key": "tt10332508_s2e10",
-        "season": 2,
-        "video_id": "tt10332508:2:10"
-      },
-      {
-        "content_id": "tt10332508",
-        "content_type": "series",
-        "duration": 1362904,
-        "episode": 1,
-        "last_watched": 1797724443647,
-        "position": 204809,
-        "profile_id": 1,
-        "progress_key": "tt10332508_s3e1",
-        "season": 3,
-        "video_id": "tt10332508:3:1"
-      },
-      {
-        "content_id": "tt18270542",
-        "content_type": "movie",
-        "duration": 7171072,
-        "episode": null,
-        "last_watched": 1797719290884,
-        "position": 783602,
-        "profile_id": 1,
-        "progress_key": "tt18270542",
-        "season": null,
-        "video_id": "tt18270542"
-      },
-      {
-        "content_id": "tt31937954",
-        "content_type": "series",
-        "duration": 2803634,
-        "episode": 2,
-        "last_watched": 1797718324786,
-        "position": 83530,
-        "profile_id": 1,
-        "progress_key": "tt31937954_s1e2",
-        "season": 1,
-        "video_id": "tt31937954:1:2"
-      },
-      {
-        "content_id": "tt31937954",
-        "content_type": "series",
-        "duration": 2870492,
-        "episode": 1,
-        "last_watched": 1797717129358,
-        "position": 2870492,
-        "profile_id": 1,
-        "progress_key": "tt31937954_s1e1",
-        "season": 1,
-        "video_id": "tt31937954:1:1"
-      },
-      {
         "content_id": "tt16528504",
         "content_type": "series",
         "duration": 3342112,
@@ -23647,42 +23465,6 @@
         "progress_key": "tt14371256",
         "season": null,
         "video_id": "tt14371256"
-      },
-      {
-        "content_id": "tt33451014",
-        "content_type": "movie",
-        "duration": 8130528,
-        "episode": null,
-        "last_watched": 1797701860065,
-        "position": 382254,
-        "profile_id": 1,
-        "progress_key": "tt33451014",
-        "season": null,
-        "video_id": "tt33451014"
-      },
-      {
-        "content_id": "tt34382912",
-        "content_type": "movie",
-        "duration": 5406272,
-        "episode": null,
-        "last_watched": 1797701255915,
-        "position": 437144,
-        "profile_id": 1,
-        "progress_key": "tt34382912",
-        "season": null,
-        "video_id": "tt34382912"
-      },
-      {
-        "content_id": "tt45368240",
-        "content_type": "movie",
-        "duration": 10462592,
-        "episode": null,
-        "last_watched": 1797700112248,
-        "position": 12999,
-        "profile_id": 1,
-        "progress_key": "tt45368240",
-        "season": null,
-        "video_id": "tt45368240"
       },
       {
         "content_id": "tt33270224",
@@ -23731,18 +23513,6 @@
         "progress_key": "tt0412142_s1e3",
         "season": 1,
         "video_id": "tt0412142:1:3"
-      },
-      {
-        "content_id": "tt0284978",
-        "content_type": "movie",
-        "duration": 5739776,
-        "episode": null,
-        "last_watched": 1797448734048,
-        "position": 134763,
-        "profile_id": 1,
-        "progress_key": "tt0284978",
-        "season": null,
-        "video_id": "tt0284978"
       },
       {
         "content_id": "tt14413964",
@@ -24109,8 +23879,8 @@
         "content_type": "movie",
         "duration": 7171296,
         "episode": null,
-        "last_watched": 1798391502746,
-        "position": 2791416,
+        "last_watched": 1798422183992,
+        "position": 6071616,
         "profile_id": 2,
         "progress_key": "tt18270542",
         "season": null,
@@ -24477,6 +24247,102 @@
         "video_id": "tt32338669"
       },
       {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "duration": 2749621,
+        "episode": 1,
+        "last_watched": 1798439516799,
+        "position": 177241,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s3e1",
+        "season": 3,
+        "video_id": "tt0098749:3:1"
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "duration": 2710976,
+        "episode": 28,
+        "last_watched": 1798439248153,
+        "position": 2710976,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s2e28",
+        "season": 2,
+        "video_id": "tt0098749:2:28"
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "duration": 2716505,
+        "episode": 27,
+        "last_watched": 1798436552096,
+        "position": 2716505,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s2e27",
+        "season": 2,
+        "video_id": "tt0098749:2:27"
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "duration": 2661700,
+        "episode": 26,
+        "last_watched": 1798433892060,
+        "position": 2661700,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s2e26",
+        "season": 2,
+        "video_id": "tt0098749:2:26"
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "duration": 2775355,
+        "episode": 25,
+        "last_watched": 1798431615056,
+        "position": 2775355,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s2e25",
+        "season": 2,
+        "video_id": "tt0098749:2:25"
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "duration": 2745701,
+        "episode": 24,
+        "last_watched": 1798429038116,
+        "position": 2745701,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s2e24",
+        "season": 2,
+        "video_id": "tt0098749:2:24"
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "duration": 2774976,
+        "episode": 23,
+        "last_watched": 1798426321671,
+        "position": 2774976,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s2e23",
+        "season": 2,
+        "video_id": "tt0098749:2:23"
+      },
+      {
+        "content_id": "tt0073629",
+        "content_type": "movie",
+        "duration": 5920918,
+        "episode": null,
+        "last_watched": 1798424979333,
+        "position": 5920918,
+        "profile_id": 4,
+        "progress_key": "tt0073629",
+        "season": null,
+        "video_id": "tt0073629"
+      },
+      {
         "content_id": "tt39384188",
         "content_type": "movie",
         "duration": 5846720,
@@ -24487,18 +24353,6 @@
         "progress_key": "tt39384188",
         "season": null,
         "video_id": "tt39384188"
-      },
-      {
-        "content_id": "tt0098749",
-        "content_type": "series",
-        "duration": 2774976,
-        "episode": 23,
-        "last_watched": 1798397744663,
-        "position": 1463185,
-        "profile_id": 4,
-        "progress_key": "tt0098749_s2e23",
-        "season": 2,
-        "video_id": "tt0098749:2:23"
       },
       {
         "content_id": "tt0410975",
@@ -24667,18 +24521,6 @@
         "progress_key": "tt0410975_s1e5",
         "season": 1,
         "video_id": "tt0410975:1:5"
-      },
-      {
-        "content_id": "tt0073629",
-        "content_type": "movie",
-        "duration": 5920918,
-        "episode": null,
-        "last_watched": 1798073687342,
-        "position": 713933,
-        "profile_id": 4,
-        "progress_key": "tt0073629",
-        "season": null,
-        "video_id": "tt0073629"
       },
       {
         "content_id": "tt1327801",
@@ -25642,6 +25484,46 @@
       }
     ],
     "watched_items": [
+      {
+        "content_id": "tt16358384",
+        "content_type": "series",
+        "created_at": "2026-12-28T00:07:26.045109+00:00",
+        "episode": 1,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Tulsa King",
+        "watched_at": 1798416442675
+      },
+      {
+        "content_id": "tt0141842",
+        "content_type": "series",
+        "created_at": "2026-12-27T23:01:18.578916+00:00",
+        "episode": 4,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Los Soprano",
+        "watched_at": 1798412477353
+      },
+      {
+        "content_id": "tt8463714",
+        "content_type": "series",
+        "created_at": "2026-12-27T21:00:45.488478+00:00",
+        "episode": 3,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Agatha Christie: El misterio de la guía de ferrocarriles",
+        "watched_at": 1798405244359
+      },
+      {
+        "content_id": "tt8463714",
+        "content_type": "series",
+        "created_at": "2026-12-27T19:55:08.015718+00:00",
+        "episode": 2,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Agatha Christie: El misterio de la guía de ferrocarriles",
+        "watched_at": 1798401306858
+      },
       {
         "content_id": "tt8463714",
         "content_type": "series",
@@ -28083,6 +27965,76 @@
         "watched_at": 1796922032883
       },
       {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "created_at": "2026-12-28T06:27:29.52237+00:00",
+        "episode": 28,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1798439248153
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "created_at": "2026-12-28T05:42:33.499666+00:00",
+        "episode": 27,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1798436552096
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "created_at": "2026-12-28T04:58:13.471378+00:00",
+        "episode": 26,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1798433892060
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "created_at": "2026-12-28T04:20:16.298957+00:00",
+        "episode": 25,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1798431615056
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "created_at": "2026-12-28T03:37:19.271909+00:00",
+        "episode": 24,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1798429038116
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "created_at": "2026-12-28T02:52:03.073391+00:00",
+        "episode": 23,
+        "profile_id": 4,
+        "season": 2,
+        "title": "Sensación de vivir",
+        "watched_at": 1798426321671
+      },
+      {
+        "content_id": "tt0073629",
+        "content_type": "movie",
+        "created_at": "2026-12-28T02:29:40.458868+00:00",
+        "episode": null,
+        "profile_id": 4,
+        "season": null,
+        "title": "The Rocky Horror Picture Show",
+        "watched_at": 1798424979333
+      },
+      {
         "content_id": "tt0410975",
         "content_type": "series",
         "created_at": "2026-12-27T06:21:03.57958+00:00",
@@ -28974,7 +28926,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-27T19:19:54.425788+00:00",
+  "exported_at": "2026-12-28T06:37:55.200546+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [
