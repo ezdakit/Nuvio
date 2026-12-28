@@ -50,24 +50,24 @@ mp, ma = (req(base[k] + "/manifest.json") or {} for k in ("pelis", "aio"))
 print("AIOMetadata version", ma.get("version"), "| catálogos en total:", len(ma.get("catalogs", [])))
 imp = [c for c in ma.get("catalogs", []) if "custom." in c["id"]]
 print("importados:", [(c["type"], c.get("name")) for c in imp])
-first = None
-for c in mp.get("catalogs", []):
-    orig = cat(base["pelis"], c)
-    tail = re.sub(r"[^a-zA-Z0-9]", "_", c["id"])
-    m = [x for x in imp if x["id"].endswith(tail) and x["type"] == c["type"]]
-    print(f"\n== {c['type']} {c['id']}: PeLis {len(orig)}", dict(collections.Counter(kind(x['id']) for x in orig)))
-    if not m:
-        print("   sin catálogo importado equivalente"); continue
-    new = cat(base["aio"], m[0])
-    print(f"   importado {len(new)}", dict(collections.Counter(kind(x['id']) for x in new)))
+from concurrent.futures import ThreadPoolExecutor
+cats = mp.get("catalogs", [])
+match = [next((x for x in imp if re.sub(r"[^a-zA-Z0-9]", "_", c["id"]) in x["id"]), None) for c in cats]
+with ThreadPoolExecutor(8) as ex:
+    origs = list(ex.map(lambda c: cat(base["pelis"], c), cats))
+    news = list(ex.map(lambda c: cat(base["aio"], c) if c else [], match))
+for c, m, orig, new in zip(cats, match, origs, news):
+    print(f"\n== {c['type']} {c['id']} -> {m and m.get('name')}")
+    print("   PeLis:", len(orig), dict(collections.Counter(kind(x["id"]) for x in orig)))
+    print("   importado:", len(new), dict(collections.Counter((kind(x["id"]), x.get("type")) for x in new)))
     for x in new:
-        if kind(x["id"]) != "tt":
-            print("   no IMDb:", x["id"], "|", x.get("name"))
-    if new and not first and c["type"] == "movie":
-        first = (orig[0]["id"] if orig else None, new[0]["id"], new[0].get("name"))
-if first:
-    print("\nenlaces de PeLis para", first[2])
-    r = req(f"{base['pelis']}/stream/movie/{first[1]}.json")
-    print("  ", kind(first[1]), len((r or {}).get("streams") or []))
+        if kind(x["id"]) != "tt" or re.search("ray gunn|nombre de otro", x.get("name", ""), re.I):
+            print("   ", x["id"], "|", x.get("name"))
+    print("   primeros PeLis:", [x.get("name") for x in orig[:5]])
+    print("   primeros importados:", [x.get("name") for x in new[:5]])
+mv = next((n[0] for c, n in zip(cats, news) if c["type"] == "movie" and n), None)
+if mv:
+    r = req(f"{base['pelis']}/stream/movie/{mv['id']}.json")
+    print("\nenlaces de PeLis pidiendo", mv["id"], mv.get("name"), ":", len((r or {}).get("streams") or []))
 w = req(API + "/rest/v1/watched_items?select=content_id,title,profile_id&content_id=like.tmdb*", headers=H)
 print("\nvistos con ID de TMDB:", w if w is None else [(x["profile_id"], x["content_id"], x["title"]) for x in w])
