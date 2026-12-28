@@ -42,7 +42,7 @@ for a in addons:
 
 
 def cat(b, c):
-    r = req(f"{b}/catalog/{c['type']}/{urllib.parse.quote(c['id'], safe='')}.json")
+    r = req(f"{b}/catalog/{urllib.parse.quote(c['type'], safe='')}/{urllib.parse.quote(c['id'], safe='')}.json")
     return (r or {}).get("metas") or []
 
 
