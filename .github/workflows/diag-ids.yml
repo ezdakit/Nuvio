@@ -10,7 +10,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: python3 diag/ids_catalogos.py
+      # Mismo login que el backup
+      - run: |
+          set -euo pipefail
+          code=$(jq -n --arg e "$NUVIO_EMAIL" --arg p "$NUVIO_PASSWORD" '{email:$e, password:$p}' \
+            | curl -sS -D "$RUNNER_TEMP/h" -o "$RUNNER_TEMP/t" -w '%{http_code}' "https://api.nuvio.tv/auth/v1/token?grant_type=password" \
+                -H "apikey: $NUVIO_PUBLISHABLE_KEY" -H "Content-Type: application/json" -d @-)
+          if [ "$code" != 200 ]; then
+            echo "login HTTP $code"; grep -iE '^(retry-after|x-ratelimit|server):' "$RUNNER_TEMP/h" || true
+            jq -r '.error_code // .code // empty' "$RUNNER_TEMP/t" || true; exit 1
+          fi
+          TOKEN=$(jq -r .access_token "$RUNNER_TEMP/t"); echo "::add-mask::$TOKEN"
+          TOKEN="$TOKEN" python3 diag/ids_catalogos.py
         env:
           NUVIO_EMAIL: ${{ secrets.NUVIO_EMAIL }}
           NUVIO_PASSWORD: ${{ secrets.NUVIO_PASSWORD }}

@@ -6,7 +6,7 @@ KEY = os.environ["NUVIO_PUBLISHABLE_KEY"]
 
 
 def req(url, body=None, headers=None):
-    h = {"User-Agent": "Mozilla/5.0", "Accept": "application/json", **(headers or {})}
+    h = {"User-Agent": "nuvio-diag/1.0", "Accept": "application/json", **(headers or {})}
     data = None if body is None else json.dumps(body).encode()
     if data:
         h["Content-Type"] = "application/json"
@@ -14,7 +14,8 @@ def req(url, body=None, headers=None):
         with urllib.request.urlopen(urllib.request.Request(url, data, h), timeout=90) as r:
             return json.load(r)
     except Exception as e:
-        print("   ERROR", type(e).__name__, getattr(e, "code", ""))
+        print("   ERROR", type(e).__name__, getattr(e, "code", ""),
+              "retry-after:", (getattr(e, "headers", None) or {}).get("Retry-After"))
         return None
 
 
@@ -22,12 +23,7 @@ def kind(i):
     return "tt" if re.match(r"tt\d+$", str(i)) else str(i).split(":")[0]
 
 
-tok = req(API + "/auth/v1/token?grant_type=password",
-          {"email": os.environ["NUVIO_EMAIL"], "password": os.environ["NUVIO_PASSWORD"]}, {"apikey": KEY})
-if not tok:
-    raise SystemExit("login fallido")
-tok = tok["access_token"]
-print("::add-mask::" + tok)
+tok = os.environ["TOKEN"]
 H = {"apikey": KEY, "Authorization": "Bearer " + tok}
 addons = req(API + "/rest/v1/addons?select=url,name,enabled,profile_id,sort_order&profile_id=eq.1&order=sort_order", headers=H) or []
 base = {}
