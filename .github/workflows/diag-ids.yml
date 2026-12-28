@@ -1,0 +1,17 @@
+name: Diagnóstico de IDs (temporal)
+on:
+  push:
+    branches: [claude/project-thread-m194k5]
+    paths: [diag/**, .github/workflows/diag-ids.yml]
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 diag/ids_catalogos.py
+        env:
+          NUVIO_EMAIL: ${{ secrets.NUVIO_EMAIL }}
+          NUVIO_PASSWORD: ${{ secrets.NUVIO_PASSWORD }}
+          NUVIO_PUBLISHABLE_KEY: ${{ secrets.NUVIO_PUBLISHABLE_KEY }}
