@@ -2,16 +2,19 @@ name: Copiar perfil principal a otra cuenta
 
 # Copia el perfil principal (1) de esta cuenta al perfil principal (1) de OTRA cuenta de Nuvio.
 # Se elige qué partes copiar; cada una SUSTITUYE a la del destino:
-#   copy_addons       addons                          obligatorio: pelis_url, alldebrid_key
+#   copy_addons       addons                          obligatorio: alldebrid_key y las URLs de sus addons
 #   copy_settings     ajustes de todas las plataformas
 #   copy_home         pantalla de inicio
 #   copy_collections  colecciones
 #   copy_keys         claves de TMDB / MDBList          obligatorio: al menos una de las dos
 # Siempre obligatorios: dest_email y dest_password.
-# Ajustes, inicio y colecciones usan el id del PeLis del destino: se saca de pelis_url o, si no se
-# indica, del PeLis que ya tenga instalado el destino.
 #
-# Los 5 datos de la cuenta de destino (email, contraseña y claves de AllDebrid, TMDB y MDBList)
+# PeLis, AIOMetadata, Nebula y Reborn son personales: cada cuenta usa los SUYOS. Sus URLs se indican
+# en pelis_url, aiometadata_url, nebula_url y reborn_url o, si se dejan vacías, se usan las que el
+# destino ya tenga instaladas. Si falta alguna, el workflow se para antes de tocar nada. Las del
+# origen nunca se copian. Inicio, ajustes y colecciones se adaptan al PeLis y al AIOMetadata del destino.
+#
+# Los datos de la cuenta de destino (email, contraseña, claves de API y URLs de sus addons)
 # se piden al lanzar el workflow, se usan durante la ejecución y no se guardan en ningún sitio:
 # - Se leen del fichero del evento ($GITHUB_EVENT_PATH) y se enmascaran antes de cualquier salida.
 #   Nunca se usan como ${{ inputs.* }}, porque GitHub escribiría su valor en el log (el repo es público).
@@ -23,12 +26,13 @@ name: Copiar perfil principal a otra cuenta
 # Addons con credenciales:
 # - Peerflix: la URL de origen está cifrada (enc_...), así que se reconstruye en claro con
 #   PEERFLIX_OPTIONS y la clave de AllDebrid del destino. Sin clave, Peerflix queda sin debrid.
-# - PeLis: su configurador pide un captcha, así que la URL no se puede generar aquí. pelis_url
-#   (generada a mano en pelis-addon.com con la clave del destino) sustituye a la tuya; el id del
-#   addon (community.pelis.spanish.<hash>) se cambia también en el inicio, los ajustes (destacado
-#   de TV) y las colecciones.
+# - PeLis, Nebula y Reborn: sus configuradores piden una verificación (captcha / Cloudflare) y llevan
+#   dentro la clave de AllDebrid, así que se generan a mano y se pega la URL.
+# - AIOMetadata: no pide captcha, pero las normas de ElfHosted no permiten el uso automatizado de su
+#   instancia pública: también se crea a mano, importando los catálogos del PeLis del destino.
 # - Cualquier otra URL con "alldebrid=..." en claro: se sustituye la clave por la del destino.
-# - El resto de addons se copian tal cual (el log avisa de los que llevan un token en la URL).
+# - Otros addons con un token o configuración propia en la URL: NO se copian (el log lo avisa).
+# - El resto de addons se copian tal cual.
 
 on:
   workflow_dispatch:
@@ -42,7 +46,7 @@ on:
         required: true
         type: string
       copy_addons:
-        description: "Copiar addons (necesita pelis_url y alldebrid_key)"
+        description: "Copiar addons (necesita alldebrid_key y las URLs de abajo)"
         type: boolean
         default: true
       copy_settings:
@@ -77,7 +81,22 @@ on:
         default: ""
         type: string
       pelis_url:
-        description: "URL de PeLis del destino (obligatoria si se copian addons; si no, se usa la que tenga instalada)"
+        description: "URL de PeLis del destino (vacío = la que ya tenga instalada)"
+        required: false
+        default: ""
+        type: string
+      aiometadata_url:
+        description: "URL de AIOMetadata del destino, con los catálogos de su PeLis (vacío = la que ya tenga)"
+        required: false
+        default: ""
+        type: string
+      nebula_url:
+        description: "URL de Nebula del destino (vacío = la que ya tenga)"
+        required: false
+        default: ""
+        type: string
+      reborn_url:
+        description: "URL de Reborn del destino (vacío = la que ya tenga)"
         required: false
         default: ""
         type: string
@@ -113,6 +132,9 @@ jobs:
       # máximo 20 enlaces por calidad e idioma y 10 por idioma.
       PEERFLIX_OPTIONS: "language=es-es,en|qualityfilter=screener,unknown,vhs|debridoptions=nocatalog,nodownloadlinks|sort=language-desc|limitpq=20|limit=10"
       PELIS_BASE: https://pelis-addon.com
+      AIOMETADATA_BASE: https://aiometadata.elfhosted.com/stremio
+      NEBULA_BASE: https://stremio.nebula.dns.army/addon
+      REBORN_BASE: https://stremio.reborn.dns.army/addon
       # Modo de la interfaz de TV en el destino: ESSENTIAL (sencillo), ADVANCED o vacío (igual que el origen)
       EXPERIENCE_MODE: ESSENTIAL
       DRY_RUN: ${{ inputs.dry_run }}
@@ -136,11 +158,23 @@ jobs:
           inp() { jq -r --arg k "$1" '.inputs[$k] // "" | gsub("^\\s+|\\s+$"; "")' "$GITHUB_EVENT_PATH"; }
           DEST_EMAIL=$(inp dest_email); DEST_PASSWORD=$(inp dest_password)
           AD_KEY=$(inp alldebrid_key); TMDB_KEY=$(inp tmdb_key); MDBLIST_KEY=$(inp mdblist_key)
-          # URL de PeLis: se admite con o sin /manifest.json o /configure al final
-          PELIS_URL=$(inp pelis_url | sed -E 's#/+(manifest\.json|configure)?/*$##')
-          PELIS_TOKEN=${PELIS_URL#"$PELIS_BASE"/}
-          [[ -n "$PELIS_URL" ]] || PELIS_TOKEN=""
-          for v in "$DEST_EMAIL" "$DEST_PASSWORD" "$AD_KEY" "$TMDB_KEY" "$MDBLIST_KEY" "$PELIS_TOKEN"; do
+          # Addons personales: cada cuenta usa los suyos
+          SERVICES=(pelis aiometadata nebula reborn)
+          declare -A BASE=([pelis]="$PELIS_BASE" [aiometadata]="$AIOMETADATA_BASE" [nebula]="$NEBULA_BASE" [reborn]="$REBORN_BASE")
+          declare -A LABEL=([pelis]=PeLis [aiometadata]=AIOMetadata [nebula]=Nebula [reborn]=Reborn)
+          declare -A IN=() SRC=() DST=()
+          # Las URLs se admiten con stremio:// y con o sin /manifest.json o /configure al final
+          clean_url() { sed -E 's#^stremio://#https://#; s#/+(manifest\.json|configure)?/*$##'; }
+          # mask_url <url>: enmascara la URL y cada trozo que pueda ser un código
+          mask_url() {
+            [[ -n "$1" ]] || return 0
+            echo "::add-mask::$1"
+            sed -E 's#^[a-z]+://[^/]*##' <<<"$1" | tr '/#=?&' '\n' | while IFS= read -r v; do
+              if (( ${#v} > 8 )) && [[ "$v" != manifest.json && "$v" != configure ]]; then echo "::add-mask::$v"; fi
+            done
+          }
+          for s in "${SERVICES[@]}"; do mask_url "$(inp "${s}_url")"; IN[$s]=$(inp "${s}_url" | clean_url); done
+          for v in "$DEST_EMAIL" "$DEST_PASSWORD" "$AD_KEY" "$TMDB_KEY" "$MDBLIST_KEY"; do
             if [[ -n "$v" ]]; then echo "::add-mask::$v"; fi
           done
 
@@ -159,7 +193,6 @@ jobs:
             || { echo "::error::No has elegido ninguna parte que copiar."; exit 1; }
           FALTA=()
           if on "$COPY_ADDONS"; then
-            [[ -n "$PELIS_URL" ]] || FALTA+=("pelis_url (copiar addons): genera el PeLis del destino en pelis-addon.com/configure")
             [[ -n "$AD_KEY" ]]    || FALTA+=("alldebrid_key (copiar addons)")
           fi
           if on "$COPY_KEYS" && [[ -z "$TMDB_KEY" && -z "$MDBLIST_KEY" ]]; then
@@ -168,9 +201,12 @@ jobs:
           if (( ${#FALTA[@]} )); then
             for f in "${FALTA[@]}"; do echo "::error::Falta $f"; done; exit 1
           fi
-          if [[ -n "$PELIS_URL" && ! "$PELIS_URL" =~ ^https://pelis-addon\.com/[A-Za-z0-9_-]+$ ]]; then
-            echo "::error::pelis_url debe ser la URL del addon de PeLis (https://pelis-addon.com/<código>/manifest.json)."; exit 1
-          fi
+          for s in "${SERVICES[@]}"; do
+            rest=${IN[$s]#"${BASE[$s]}"/}
+            if [[ -n "${IN[$s]}" ]] && { [[ "$rest" == "${IN[$s]}" ]] || [[ ! "$rest" =~ ^[A-Za-z0-9_-]+$ ]]; }; then
+              echo "::error::${s}_url no es la URL del addon de ${LABEL[$s]}: debe ser ${BASE[$s]}/<código>/manifest.json."; exit 1
+            fi
+          done
           for k in "$AD_KEY" "$TMDB_KEY" "$MDBLIST_KEY"; do
             [[ "$k" =~ ^[A-Za-z0-9._-]*$ ]] || { echo "::error::Alguna clave de API tiene caracteres no válidos (espacios, barras...). Revísala."; exit 1; }
           done
@@ -232,7 +268,7 @@ jobs:
 
           echo "Prueba (dry run): $DRY_RUN"
           echo "Partes: addons=$COPY_ADDONS  ajustes=$COPY_SETTINGS  inicio=$COPY_HOME  colecciones=$COPY_COLLECTIONS  claves=$COPY_KEYS"
-          echo "Claves recibidas: PeLis=$([[ -n $PELIS_URL ]] && echo sí || echo no)  AllDebrid=$([[ -n $AD_KEY ]] && echo sí || echo no)  TMDB=$([[ -n $TMDB_KEY ]] && echo sí || echo no)  MDBList=$([[ -n $MDBLIST_KEY ]] && echo sí || echo no)"
+          echo "Claves recibidas: AllDebrid=$([[ -n $AD_KEY ]] && echo sí || echo no)  TMDB=$([[ -n $TMDB_KEY ]] && echo sí || echo no)  MDBList=$([[ -n $MDBLIST_KEY ]] && echo sí || echo no)"
 
           # --- Perfiles ---
           src_pull sync_pull_profiles "$WORK/src_profiles.json" '{}'
@@ -240,10 +276,10 @@ jobs:
             || { echo "::error::La cuenta de origen no tiene perfil principal."; exit 1; }
           dst_pull sync_pull_profiles "$WORK/dst_profiles.json" '{}'
           if jq -e 'any(.[]?; .profile_index == 1)' "$WORK/dst_profiles.json" >/dev/null; then
-            echo "Destino: perfil principal '$(jq -r '.[] | select(.profile_index == 1) | .name' "$WORK/dst_profiles.json")' (se conservan su nombre, avatar y color)"
+            CREATE_PROFILE=false
+            echo "Destino: ya tiene perfil principal (se conservan su nombre, avatar y color)"
           elif [[ "$(jq 'length' "$WORK/dst_profiles.json")" == 0 ]]; then
-            echo "Destino: la cuenta no tiene perfiles; se crea el perfil principal."
-            push sync_push_profiles '{"p_client_max_profiles":6,"p_profiles":[{"profile_index":1,"name":"Principal","avatar_color_hex":"#6F8EAA"}]}'
+            CREATE_PROFILE=true
           else
             echo "::error::La cuenta de destino tiene perfiles pero no el principal (1). Revísala en la app."; exit 1
           fi
@@ -253,69 +289,142 @@ jobs:
           src_get "profile_settings_blobs?select=platform,settings_json&profile_id=eq.1" "$WORK/src_settings.json"
           src_get "home_catalog_settings?select=platform,settings_json&profile_id=eq.1" "$WORK/src_home.json"
           src_pull sync_pull_collections "$WORK/src_collections.json" '{"p_profile_id":1}'
-          # Las URLs de los addons de origen llevan credenciales: se enmascaran sus partes
-          jq -r '.[].url | split("/")[3:][] | select(length > 8 and . != "manifest.json")' "$WORK/src_addons.json" | while IFS= read -r v; do echo "::add-mask::$v"; done
+          dst_get "addons?select=url,name,enabled,sort_order&profile_id=eq.1&order=sort_order.asc" "$WORK/dst_addons.json"
+          # Las URLs de los addons llevan credenciales: se enmascaran sus partes
+          jq -r '.[].url' "$WORK/src_addons.json" "$WORK/dst_addons.json" | while IFS= read -r u; do mask_url "$u"; done
 
-          # --- PeLis: URL del destino y cambio de id del addon ---
-          SRC_PELIS=$(jq -r --arg b "$PELIS_BASE/" '[.[].url | select(startswith($b))][0] // empty' "$WORK/src_addons.json")
-          manifest_id() {
-            curl -fsS --max-time 30 "$1/manifest.json" | jq -er '.id' \
-              || { echo "::error::No se pudo leer el manifest de PeLis ($2)." >&2; exit 1; }
+          # --- Addons personales: URL del origen y del destino ---
+          # installed <fichero> <base>: URL instalada (mejor si está activada)
+          installed() {
+            jq -r --arg b "$2/" '[.[] | select(.url | startswith($b))] | sort_by(.enabled == false) | .[0].url // empty' "$1" | clean_url
           }
-          # PeLis del destino: el de pelis_url o, si no se indica, el que ya tenga instalado
-          DST_PELIS="$PELIS_URL"; DST_PELIS_ORIGEN="pelis_url"
-          if [[ -z "$DST_PELIS" ]] && { on "$COPY_SETTINGS" || on "$COPY_HOME" || on "$COPY_COLLECTIONS"; }; then
-            dst_get "addons?select=url&profile_id=eq.1" "$WORK/dst_pelis.json"
-            DST_PELIS=$(jq -r --arg b "$PELIS_BASE/" '[.[].url | select(startswith($b))][0] // empty' "$WORK/dst_pelis.json" | sed -E 's#/+(manifest\.json)?/*$##')
-            DST_PELIS_ORIGEN="PeLis instalado en el destino"
-            if [[ -n "$DST_PELIS" ]]; then echo "::add-mask::${DST_PELIS#"$PELIS_BASE"/}"; fi
-            if [[ -z "$DST_PELIS" && -n "$SRC_PELIS" ]]; then
-              echo "::error::El destino no tiene PeLis instalado y no has indicado pelis_url: el inicio, los ajustes y las colecciones quedarían apuntando a tu PeLis. Indica pelis_url."; exit 1
+          uses_catalogs() { on "$COPY_SETTINGS" || on "$COPY_HOME" || on "$COPY_COLLECTIONS"; }
+          FALTA=()
+          for s in "${SERVICES[@]}"; do
+            SRC[$s]=$(installed "$WORK/src_addons.json" "${BASE[$s]}")
+            if [[ -z "${SRC[$s]}" ]]; then
+              if [[ -n "${IN[$s]}" ]]; then echo "::warning::El perfil de origen no tiene ${LABEL[$s]} instalado: se ignora ${s}_url."; fi
+              DST[$s]=""; continue
             fi
+            DST[$s]="${IN[$s]:-$(installed "$WORK/dst_addons.json" "${BASE[$s]}")}"
+            if [[ "${DST[$s]}" == "${SRC[$s]}" ]]; then
+              if [[ -n "${IN[$s]}" ]]; then echo "::error::${s}_url es la tuya (la de la cuenta de origen). Indica la del destino."; exit 1; fi
+              echo "::warning::El destino tiene instalado TU ${LABEL[$s]}: no se reutiliza."
+              DST[$s]=""
+            fi
+            if [[ -n "${DST[$s]}" ]]; then
+              echo "${LABEL[$s]} del destino: $([[ -n "${IN[$s]}" ]] && echo "${s}_url" || echo "el que ya tiene instalado")"
+              continue
+            fi
+            ENABLED=$(jq -r --arg b "${BASE[$s]}/" 'any(.[]; (.url | startswith($b)) and .enabled != false)' "$WORK/src_addons.json")
+            # PeLis y AIOMetadata hacen falta también para los catálogos; los demás, solo para copiar addons
+            if on "$COPY_ADDONS" && [[ "$ENABLED" == true ]]; then FALTA+=("${s}_url")
+            elif [[ "$s" == pelis ]] && uses_catalogs; then FALTA+=("${s}_url")
+            elif [[ "$s" == aiometadata && "$ENABLED" == true ]] && uses_catalogs; then FALTA+=("${s}_url")
+            fi
+          done
+          if (( ${#FALTA[@]} )); then
+            for f in "${FALTA[@]}"; do echo "::error::Falta $f: el destino no tiene ese addon con su propia configuración. Créala (ver README) y pega su URL."; done; exit 1
           fi
-          if [[ -n "$DST_PELIS" && -n "$SRC_PELIS" ]]; then
-            OLD_PELIS_ID=$(manifest_id "$SRC_PELIS" "origen")
-            NEW_PELIS_ID=$(manifest_id "$DST_PELIS" "destino: revisa $DST_PELIS_ORIGEN")
-            echo "PeLis: id del addon $OLD_PELIS_ID -> $NEW_PELIS_ID ($DST_PELIS_ORIGEN)"
-            if [[ "$OLD_PELIS_ID" != "$NEW_PELIS_ID" ]]; then
-              # Sustitución literal (no regex) en todos los textos de inicio, ajustes y colecciones
-              for f in src_settings src_home src_collections; do
-                jq --arg o "$OLD_PELIS_ID" --arg n "$NEW_PELIS_ID" \
-                  'walk(if type == "string" then split($o) | join($n) else . end)' \
-                  "$WORK/$f.json" > "$WORK/$f.tmp" && mv "$WORK/$f.tmp" "$WORK/$f.json"
-              done
-            fi
-          elif [[ -z "$SRC_PELIS" && -n "$PELIS_URL" ]]; then
-            echo "::warning::El perfil de origen no tiene PeLis instalado: se ignora pelis_url."
+
+          # manifest <url> <salida> <nombre>
+          manifest() {
+            curl -fsSL --retry 2 --max-time 30 "$1/manifest.json" > "$2" 2>/dev/null && jq -e '.id | type == "string"' "$2" >/dev/null 2>&1 \
+              || { echo "::error::No se pudo leer el manifest de $3. Revisa la URL."; exit 1; }
+          }
+          for s in "${SERVICES[@]}"; do
+            if [[ -n "${DST[$s]}" ]]; then manifest "${DST[$s]}" "$WORK/m_$s.json" "${LABEL[$s]} (destino)"; fi
+          done
+
+          # --- PeLis: cambio de id del addon en inicio, ajustes y colecciones ---
+          if [[ -n "${DST[pelis]}" ]] && uses_catalogs; then
+            manifest "${SRC[pelis]}" "$WORK/m_src_pelis.json" "PeLis (origen)"
+            # El id aparece con puntos (catálogos de PeLis) y con guiones bajos (los importados en AIOMetadata)
+            for f in src_settings src_home src_collections; do
+              jq --slurpfile o "$WORK/m_src_pelis.json" --slurpfile n "$WORK/m_pelis.json" '
+                def us: gsub("[^A-Za-z0-9]"; "_");
+                $o[0].id as $o | $n[0].id as $n |
+                walk(if type == "string" then split($o) | join($n) | split($o | us) | join($n | us) else . end)' \
+                "$WORK/$f.json" > "$WORK/$f.tmp" && mv "$WORK/$f.tmp" "$WORK/$f.json"
+            done
+            echo "PeLis: catálogos adaptados al PeLis del destino."
+          fi
+
+          # --- AIOMetadata: tipo de cada catálogo, que depende de la configuración de cada cuenta ---
+          # (p. ej. "Películas" en una y "movie" en otra). Solo si el id del catálogo es único en su manifest.
+          if [[ -n "${DST[aiometadata]}" ]] && uses_catalogs; then
+            jq '[.catalogs[]? | {id, type}] | group_by(.id) | map(select(length == 1)[0] | {key: .id, value: .type}) | from_entries' \
+              "$WORK/m_aiometadata.json" > "$WORK/aio_types.json"
+            jq --slurpfile m "$WORK/m_aiometadata.json" --slurpfile t "$WORK/aio_types.json" '
+              $m[0].id as $aid | $t[0] as $t |
+              walk(if type == "object" and .addon_id? == $aid and ($t[.catalog_id // ""] != null) then
+                     .type = $t[.catalog_id] | if has("key") then .key = "\($aid):\(.type):\(.catalog_id)" else . end
+                   else . end)' "$WORK/src_home.json" > "$WORK/src_home.tmp" && mv "$WORK/src_home.tmp" "$WORK/src_home.json"
+            # Destacado de TV: "<addon>_<tipo>_<catálogo>", suelto o dentro de una lista JSON en texto
+            jq --slurpfile m "$WORK/m_aiometadata.json" --slurpfile t "$WORK/aio_types.json" '
+              def lit: gsub("(?<c>[^A-Za-z0-9_ -])"; "\\\(.c)");
+              $m[0].id as $aid | ($t[0] | to_entries) as $t |
+              walk(if type == "string" and contains($aid + "_") then
+                     reduce $t[] as $c (.; if contains($c.key) then
+                       gsub("(?<p>^|\")" + ($aid | lit) + "_[^_\"]+_" + ($c.key | lit) + "(?=$|\")"; "\(.p)\($aid)_\($c.value)_\($c.key)")
+                     else . end)
+                   else . end)' "$WORK/src_settings.json" > "$WORK/src_settings.tmp" && mv "$WORK/src_settings.tmp" "$WORK/src_settings.json"
+          fi
+
+          # --- Las filas visibles del inicio deben existir en los addons del destino ---
+          if on "$COPY_HOME"; then
+            MAL=false
+            for s in "${SERVICES[@]}"; do
+              [[ -n "${DST[$s]}" ]] || continue
+              NO=$(jq -rn --slurpfile h "$WORK/src_home.json" --slurpfile m "$WORK/m_$s.json" '
+                [$m[0].catalogs[]? | "\(.type):\(.id)"] as $c |
+                [$h[0][].settings_json.items[]? | select(.addon_id == $m[0].id and .enabled != false) | "\(.type):\(.catalog_id)"]
+                | unique - $c | length')
+              if [[ "$NO" == 0 ]]; then continue; fi
+              if [[ "$s" == aiometadata ]]; then
+                MAL=true; echo "::error::El AIOMetadata del destino no tiene $NO de los catálogos que se ven en tu inicio. Importa en él los 4 catálogos de SU PeLis (ver README) y vuelve a lanzarlo."
+              else
+                echo "::warning::${LABEL[$s]} del destino no tiene $NO de las filas que se ven en tu inicio: no saldrán. Revisa las filas elegidas en su configurador."
+              fi
+            done
+            if on "$MAL"; then exit 1; fi
+          fi
+
+          if on "$CREATE_PROFILE"; then
+            echo "Destino: la cuenta no tiene perfiles; se crea el perfil principal."
+            push sync_push_profiles '{"p_client_max_profiles":6,"p_profiles":[{"profile_index":1,"name":"Principal","avatar_color_hex":"#6F8EAA"}]}'
           fi
 
           # --- 1. Addons (sustituyen a los del destino) ---
           if on "$COPY_ADDONS"; then
             echo; echo "===== Addons ====="
-            jq --arg base "$PEERFLIX_BASE" --arg opts "$PEERFLIX_OPTIONS" --arg ad "$AD_KEY" \
-               --arg pb "$PELIS_BASE/" --arg pelis "$PELIS_URL" '
+            for s in "${SERVICES[@]}"; do
+              jq -nc --arg n "${LABEL[$s]}" --arg b "${BASE[$s]}/" --arg u "${DST[$s]}" '{n:$n,b:$b,u:$u}'
+            done | jq -s . > "$WORK/services.json"
+            # Cada addon con su nota para el log; url null = no se copia
+            jq --arg base "$PEERFLIX_BASE" --arg opts "$PEERFLIX_OPTIONS" --arg ad "$AD_KEY" --slurpfile svc "$WORK/services.json" '
               ($opts | gsub("\\|"; "%7C")) as $o |
-              [ .[] | {url, name, enabled, sort_order} |
-                if $pelis != "" and (.url | startswith($pb)) then
-                  .url = $pelis
-                elif (.url | startswith($base)) then
+              # de cada addon personal se copia uno solo (el activado, si lo hay)
+              . as $all | ($svc[0] | map(. as $s | {key: .b, value: ([$all[] | select(.url | startswith($s.b))] | sort_by(.enabled == false) | .[0].url)}) | from_entries) as $first |
+              [ .[] | {url, name, enabled, sort_order} | .url as $u |
+                ([$svc[0][] | select(.b as $b | $u | startswith($b))][0]) as $s |
+                if $s != null then
+                  if $s.u == "" then .url = null | .nota = "NO se copia: está desactivado y el destino no tiene el suyo"
+                  elif $u != $first[$s.b] then .url = null | .nota = "NO se copia: repetido"
+                  else .url = $s.u + "/manifest.json" | .nota = "URL de \($s.n) del destino" end
+                elif ($u | startswith($base)) then
                   .url = $base + "/" + $o + (if $ad == "" then "" else "%7Calldebrid=" + $ad end)
-                elif (.url | test("alldebrid=")) then
-                  (if $ad == "" then .url |= sub("(%7C|\\|)?alldebrid=[^|%/]+"; "")
-                   else .url |= sub("alldebrid=[^|%/]+"; "alldebrid=" + $ad) end)
-                else . end
-                | with_entries(select(.value != null)) ]' "$WORK/src_addons.json" > "$WORK/new_addons.json"
-            jq -r --arg base "$PEERFLIX_BASE" --arg pelis "$PELIS_URL" '.[] |
-              "  \(.sort_order // "-"). \(.name // .url | tostring)" +
-              ( if $pelis != "" and .url == $pelis then "  -> URL de PeLis del destino"
-                elif (.url | startswith($base)) then "  -> URL rehecha con la clave de AllDebrid del destino"
-                elif (.url | test("alldebrid=")) then "  -> clave de AllDebrid sustituida"
-                elif (.url | split("/")[3:] | any(length > 8 and . != "manifest.json")) then "  -> AVISO: la URL lleva un token o configuración propia y se copia tal cual"
-                else "" end )' "$WORK/new_addons.json"
+                  | .nota = "URL rehecha con la clave de AllDebrid del destino"
+                elif ($u | test("alldebrid=")) then
+                  .url |= sub("alldebrid=[^|%/]+"; "alldebrid=" + $ad) | .nota = "clave de AllDebrid sustituida"
+                elif ($u | split("/")[3:] | any(length > 8 and . != "manifest.json")) then
+                  .url = null | .nota = "AVISO: NO se copia porque la URL lleva un token o configuración propia; instálalo a mano en el destino"
+                else . end ]' "$WORK/src_addons.json" > "$WORK/plan_addons.json"
+            jq -r '.[] | "  \(.sort_order // "-"). \(.name // "(sin nombre)")" + (if .nota then "  -> " + .nota else "" end)' "$WORK/plan_addons.json"
+            jq 'map(select(.url != null) | del(.nota) | with_entries(select(.value != null)))' "$WORK/plan_addons.json" > "$WORK/new_addons.json"
             if [[ -z "$AD_KEY" ]] && jq -e --arg base "$PEERFLIX_BASE" 'any(.[]; .url | startswith($base))' "$WORK/new_addons.json" >/dev/null; then
               echo "::warning::Sin clave de AllDebrid: Peerflix se instala sin debrid."
             fi
-            dst_get "addons?select=url,name,enabled,sort_order&profile_id=eq.1&order=sort_order.asc" "$WORK/dst_addons.json"
             echo "  Addons en el destino: $(jq length "$WORK/dst_addons.json") -> $(jq length "$WORK/new_addons.json")"
             push sync_push_addons "$(jq -nc --slurpfile a "$WORK/new_addons.json" '{p_profile_id:1,p_addons:$a[0]}')"
           else
@@ -389,6 +498,8 @@ jobs:
             echo "  Colecciones: $(jq length <<<"$DST_C") -> $(jq length <<<"$SRC_C")"
             if [[ "$(jq -S . <<<"$SRC_C")" == "$(jq -S . <<<"$DST_C")" ]]; then
               echo "      (sin cambios)"
+            elif [[ "$(jq length <<<"$SRC_C")" == 0 ]]; then
+              echo "::warning::El perfil de origen no tiene colecciones: se conservan las del destino en vez de borrarlas."
             else
               push sync_push_collections "$(jq -c '{p_profile_id:1,p_collections_json:.}' <<<"$SRC_C")"
             fi
