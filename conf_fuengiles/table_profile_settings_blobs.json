@@ -800,10 +800,18 @@
         "experience_settings": {
           "mode": {
             "type": "string",
-            "value": "ADVANCED"
+            "value": "ESSENTIAL"
           }
         },
         "layout_settings": {
+          "always_show_landscape_clearlogo": {
+            "type": "boolean",
+            "value": true
+          },
+          "card_depth_enabled": {
+            "type": "boolean",
+            "value": true
+          },
           "discover_location": {
             "type": "string",
             "value": "OFF"
@@ -864,13 +872,17 @@
             "type": "boolean",
             "value": true
           },
+          "poster_card_corner_radius_dp": {
+            "type": "int",
+            "value": 4
+          },
           "poster_card_height_dp": {
             "type": "int",
-            "value": 189
+            "value": 210
           },
           "poster_card_width_dp": {
             "type": "int",
-            "value": 126
+            "value": 140
           },
           "selected_layout": {
             "type": "string",
@@ -907,7 +919,9 @@
           "stream_auto_play_selected_addons": {
             "type": "string_set",
             "value": [
-              "PeLis"
+              "Nebula Hub «beta»",
+              "PeLis",
+              "Reborn «beta»"
             ]
           },
           "stream_auto_play_selected_plugins": {
@@ -1117,7 +1131,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-27T16:57:24.012404+00:00",
+    "updated_at": "2026-12-29T10:14:37.363984+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -1313,6 +1327,14 @@
           }
         },
         "layout_settings": {
+          "always_show_landscape_clearlogo": {
+            "type": "boolean",
+            "value": true
+          },
+          "card_depth_enabled": {
+            "type": "boolean",
+            "value": true
+          },
           "discover_location": {
             "type": "string",
             "value": "OFF"
@@ -1373,13 +1395,17 @@
             "type": "boolean",
             "value": true
           },
+          "poster_card_corner_radius_dp": {
+            "type": "int",
+            "value": 4
+          },
           "poster_card_height_dp": {
             "type": "int",
-            "value": 189
+            "value": 210
           },
           "poster_card_width_dp": {
             "type": "int",
-            "value": 126
+            "value": 140
           },
           "selected_layout": {
             "type": "string",
@@ -1397,6 +1423,10 @@
             "type": "string",
             "value": "es"
           },
+          "preload_next_episode_sources": {
+            "type": "boolean",
+            "value": true
+          },
           "secondary_preferred_audio_language": {
             "type": "string",
             "value": "original"
@@ -1412,7 +1442,9 @@
           "stream_auto_play_selected_addons": {
             "type": "string_set",
             "value": [
-              "PeLis"
+              "Nebula Hub «beta»",
+              "PeLis",
+              "Reborn «beta»"
             ]
           },
           "stream_auto_play_selected_plugins": {
@@ -1519,7 +1551,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-27T21:12:21.987528+00:00",
+    "updated_at": "2026-12-29T10:14:40.174051+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -1715,6 +1747,14 @@
           }
         },
         "layout_settings": {
+          "always_show_landscape_clearlogo": {
+            "type": "boolean",
+            "value": true
+          },
+          "card_depth_enabled": {
+            "type": "boolean",
+            "value": true
+          },
           "discover_location": {
             "type": "string",
             "value": "OFF"
@@ -1775,13 +1815,17 @@
             "type": "boolean",
             "value": true
           },
+          "poster_card_corner_radius_dp": {
+            "type": "int",
+            "value": 4
+          },
           "poster_card_height_dp": {
             "type": "int",
-            "value": 189
+            "value": 210
           },
           "poster_card_width_dp": {
             "type": "int",
-            "value": 126
+            "value": 140
           },
           "selected_layout": {
             "type": "string",
@@ -1799,6 +1843,10 @@
             "type": "string",
             "value": "es"
           },
+          "preload_next_episode_sources": {
+            "type": "boolean",
+            "value": true
+          },
           "secondary_preferred_audio_language": {
             "type": "string",
             "value": "original"
@@ -1814,7 +1862,9 @@
           "stream_auto_play_selected_addons": {
             "type": "string_set",
             "value": [
-              "PeLis"
+              "Nebula Hub «beta»",
+              "PeLis",
+              "Reborn «beta»"
             ]
           },
           "stream_auto_play_selected_plugins": {
@@ -1962,7 +2012,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-28T01:16:30.808284+00:00",
+    "updated_at": "2026-12-29T10:14:42.88036+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -2158,6 +2208,14 @@
           }
         },
         "layout_settings": {
+          "always_show_landscape_clearlogo": {
+            "type": "boolean",
+            "value": true
+          },
+          "card_depth_enabled": {
+            "type": "boolean",
+            "value": true
+          },
           "discover_location": {
             "type": "string",
             "value": "OFF"
@@ -2218,13 +2276,17 @@
             "type": "boolean",
             "value": true
           },
+          "poster_card_corner_radius_dp": {
+            "type": "int",
+            "value": 4
+          },
           "poster_card_height_dp": {
             "type": "int",
-            "value": 189
+            "value": 210
           },
           "poster_card_width_dp": {
             "type": "int",
-            "value": 126
+            "value": 140
           },
           "selected_layout": {
             "type": "string",
@@ -2242,6 +2304,10 @@
             "type": "string",
             "value": "es"
           },
+          "preload_next_episode_sources": {
+            "type": "boolean",
+            "value": true
+          },
           "secondary_preferred_audio_language": {
             "type": "string",
             "value": "original"
@@ -2257,7 +2323,9 @@
           "stream_auto_play_selected_addons": {
             "type": "string_set",
             "value": [
-              "PeLis"
+              "Nebula Hub «beta»",
+              "PeLis",
+              "Reborn «beta»"
             ]
           },
           "stream_auto_play_selected_plugins": {
@@ -2347,7 +2415,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-05T04:32:31.545395+00:00",
+    "updated_at": "2026-12-29T10:14:45.788813+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   }
 ]
