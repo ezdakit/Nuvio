@@ -134,15 +134,17 @@ Sirve para configurar la cuenta de Nuvio de otra persona igual que tu perfil pri
 
 | Parte | Por defecto | Qué copia | Necesita |
 |---|---|---|---|
-| `copy_addons` | sí | Addons | `pelis_url` y `alldebrid_key` |
+| `copy_addons` | sí | Addons | `alldebrid_key` y las URLs de sus addons personales |
 | `copy_settings` | sí | Ajustes de todas las plataformas | — |
 | `copy_home` | sí | Pantalla de inicio | — |
-| `copy_collections` | sí | Colecciones | — |
+| `copy_collections` | sí | Colecciones (si tu perfil no tiene ninguna, se conservan las del destino) | — |
 | `copy_keys` | sí | Claves de API de TMDB y MDBList | `tmdb_key` y/o `mdblist_key` |
 
 Siempre hacen falta `dest_email` y `dest_password`. Si falta algún dato que necesita una parte elegida, el workflow se para antes de tocar nada y dice cuál.
 
-Ajustes, inicio y colecciones apuntan a los catálogos de PeLis por su id, que es distinto en cada cuenta. El workflow usa el id del PeLis de `pelis_url` o, si no la indicas, el del PeLis que ya tenga instalado el destino. Si el destino no tiene PeLis y no hay `pelis_url`, se para.
+**Addons personales.** PeLis, AIOMetadata, Nebula y Reborn llevan dentro la configuración de cada uno (Nebula y Reborn, también la clave de AllDebrid), así que cada cuenta usa los suyos y los tuyos nunca se copian. Para cada uno se usa la URL que indiques o, si la dejas vacía, la que el destino ya tenga instalada. Si falta alguna, o si pegas la tuya por error, el workflow se para antes de tocar nada.
+
+Ajustes, inicio y colecciones se adaptan solos al PeLis y al AIOMetadata del destino. Si su AIOMetadata no tiene los catálogos que se ven en tu inicio, el workflow también se para.
 
 No copia biblioteca, progreso, historial, Trakt, pistas recordadas, ni tus claves de AnimeSkip, IntroDB o debrid integrado. Tampoco cambia el nombre, avatar ni color de su perfil. La interfaz de TV queda en modo sencillo (`EXPERIENCE_MODE` en el workflow).
 
@@ -152,7 +154,7 @@ No copia biblioteca, progreso, historial, Trakt, pistas recordadas, ni tus clave
 | `copy_*` | Partes que se copian (tabla de arriba). |
 | `alldebrid_key` | Clave de AllDebrid del destino. Obligatoria si se copian addons. |
 | `tmdb_key`, `mdblist_key` | Claves de API del destino. Con `copy_keys` hace falta al menos una; la que se deje vacía se conserva. |
-| `pelis_url` | URL de PeLis del destino (ver abajo). Obligatoria si se copian addons; si no, se usa el PeLis que ya tenga el destino. |
+| `pelis_url`, `aiometadata_url`, `nebula_url`, `reborn_url` | URLs de los addons personales del destino (ver abajo). Vacías = las que ya tenga instaladas. |
 | `confirm` | `COPIAR A OTRA CUENTA` |
 
 **Los datos no se guardan.** El workflow los lee del evento de la ejecución y los enmascara antes de escribir nada en el log, que es público. No se escriben en el repo. Aun así, el formulario de GitHub los muestra en claro mientras se escriben.
@@ -160,9 +162,12 @@ No copia biblioteca, progreso, historial, Trakt, pistas recordadas, ni tus clave
 **Addons con credenciales:**
 
 - **Peerflix**: tu URL está cifrada (`enc_…`), así que se rehace en claro con `PEERFLIX_OPTIONS` (definido en el workflow) y la clave de AllDebrid del destino. `PEERFLIX_OPTIONS` copia tu configuración actual: audio en español de España e inglés; sin Screener, VHS ni calidad desconocida; sin catálogo ni enlaces de descarga; orden por idioma; máximo 20 enlaces por calidad e idioma y 10 por idioma. Si cambias tu Peerflix, actualízalo (el configurador de Peerflix muestra estos mismos parámetros en la dirección de la página).
-- **PeLis**: su configurador pide un captcha, así que la URL no se puede generar desde el workflow. Para cada amigo, entra en [pelis-addon.com/configure](https://pelis-addon.com/configure), añade AllDebrid con su clave (lo demás por defecto: todas las resoluciones, enlaces no cacheados y los 4 catálogos), pulsa **Generar addon** y pega la URL en `pelis_url`. El workflow cambia también el id del addon (`community.pelis.spanish.<código>`) en el inicio, el destacado de TV y las colecciones, para que los catálogos sigan apareciendo. Tu código de PeLis nunca se copia a la otra cuenta.
+- **PeLis**: su configurador pide un captcha, así que la URL no se puede generar desde el workflow. Para cada amigo, entra en [pelis-addon.com/configure](https://pelis-addon.com/configure), añade AllDebrid con su clave (lo demás por defecto: todas las resoluciones, enlaces no cacheados y los 4 catálogos), pulsa **Generar addon** y pega la URL en `pelis_url`.
+- **AIOMetadata** (después de PeLis): entra en [aiometadata.elfhosted.com/configure](https://aiometadata.elfhosted.com/configure), ponlo en castellano y, en los catálogos, usa **Custom Manifest** para importar los 4 de la URL de PeLis **de tu amigo**. Deja activados solo esos 4, guarda con una contraseña y pega la URL en `aiometadata_url`. Técnicamente se podría crear con un script, pero las [normas de ElfHosted](https://docs.elfhosted.com/legal/public-instances/) no permiten el uso automatizado de la instancia pública.
+- **Nebula** y **Reborn**: en [Nebula](https://stremio.nebula.dns.army/) y [Reborn](https://stremio.reborn.dns.army/), pega la clave de AllDebrid de tu amigo, pulsa **Crear mi addon** y copia la dirección del addon en `nebula_url` y `reborn_url`. Las dos pasan una verificación de Cloudflare, por eso no se pueden crear desde el workflow.
 - **Otras URL con `alldebrid=`** en claro: se cambia la clave por la del destino.
-- **El resto** se copia tal cual. Si alguna URL lleva un token propio, el log lo avisa.
+- **Otros addons con un token o configuración propia** en la URL: no se copian, y el log lo avisa. Instálalos a mano en el destino.
+- **El resto** se copia tal cual.
 
 Si la cuenta de destino aún no tiene perfiles, se crea el perfil principal.
 
