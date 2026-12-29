@@ -2,7 +2,7 @@ name: Copiar perfil principal a otra cuenta
 
 # Copia el perfil principal (1) de esta cuenta al perfil principal (1) de OTRA cuenta de Nuvio.
 # Se elige qué partes copiar; cada una SUSTITUYE a la del destino:
-#   copy_addons       addons                          obligatorio: alldebrid_key y las URLs de sus addons
+#   copy_addons       addons                          necesita: alldebrid_key y las URLs de sus addons
 #   copy_settings     ajustes de todas las plataformas
 #   copy_home         pantalla de inicio
 #   copy_collections  colecciones
@@ -11,8 +11,8 @@ name: Copiar perfil principal a otra cuenta
 #
 # PeLis, AIOMetadata, Nebula y Reborn son personales: cada cuenta usa los SUYOS. Sus URLs se indican
 # en pelis_url, aiometadata_url, nebula_url y reborn_url o, si se dejan vacías, se usan las que el
-# destino ya tenga instaladas. Si falta alguna, el workflow se para antes de tocar nada. Las del
-# origen nunca se copian. Inicio, ajustes y colecciones se adaptan al PeLis y al AIOMetadata del destino.
+# destino ya tenga instaladas. Si falta alguna, el workflow se para antes de tocar nada (o sigue sin
+# ese addon con allow_missing_addons). Las del origen nunca se copian. Inicio, ajustes y colecciones se adaptan al PeLis y al AIOMetadata del destino.
 #
 # Los datos de la cuenta de destino (email, contraseña, claves de API y URLs de sus addons)
 # se piden al lanzar el workflow, se usan durante la ejecución y no se guardan en ningún sitio:
@@ -20,7 +20,7 @@ name: Copiar perfil principal a otra cuenta
 #   Nunca se usan como ${{ inputs.* }}, porque GitHub escribiría su valor en el log (el repo es público).
 # - No se escriben en el repo ni en artefactos.
 #
-# Qué NO se copia: biblioteca, progreso, historial, Trakt, pistas recordadas por título, y las
+# Qué NO se copia nunca: biblioteca, progreso, historial, la cuenta de Trakt, y las
 # claves propias de esta cuenta (AnimeSkip, IntroDB, debrid integrado): el destino conserva las suyas.
 #
 # Addons con credenciales:
@@ -31,7 +31,7 @@ name: Copiar perfil principal a otra cuenta
 # - AIOMetadata: no pide captcha, pero las normas de ElfHosted no permiten el uso automatizado de su
 #   instancia pública: también se crea a mano, importando los catálogos del PeLis del destino.
 # - Cualquier otra URL con "alldebrid=..." en claro: se sustituye la clave por la del destino.
-# - Otros addons con un token o configuración propia en la URL: NO se copian (el log lo avisa).
+# - Otros addons con una clave o configuración propia en la URL: según other_addons.
 # - El resto de addons se copian tal cual.
 
 on:
@@ -58,15 +58,45 @@ on:
         type: boolean
         default: true
       copy_collections:
-        description: "Copiar colecciones"
+        description: "Copiar colecciones: deja las mismas que las tuyas (si no tienes ninguna, borra las del destino)"
         type: boolean
         default: true
       copy_keys:
         description: "Copiar claves de API (necesita tmdb_key y/o mdblist_key)"
         type: boolean
         default: true
+      copy_theme_color:
+        description: "Ajustes: copiar también el color de tema"
+        type: boolean
+        default: true
+      copy_trakt:
+        description: "Ajustes: copiar también los de Trakt (no la cuenta)"
+        type: boolean
+        default: false
+      copy_track_preferences:
+        description: "Ajustes: copiar también las pistas de audio y subtítulos recordadas por título"
+        type: boolean
+        default: false
+      experience_mode:
+        description: "Ajustes: interfaz de la TV en el destino"
+        type: choice
+        options: [sencillo, avanzado, igual_que_origen]
+        default: sencillo
+      other_addons:
+        description: "Otros addons con una clave o configuración tuya en la URL"
+        type: choice
+        options: [parar, no_copiar, copiar]
+        default: parar
+      allow_missing_addons:
+        description: "Seguir aunque falten la URL o la clave de algún addon (ese addon no se copia)"
+        type: boolean
+        default: false
+      allow_missing_rows:
+        description: "Seguir aunque los addons del destino no tengan alguna fila visible de tu inicio"
+        type: boolean
+        default: false
       alldebrid_key:
-        description: "Clave de API de AllDebrid del destino (obligatoria si se copian addons)"
+        description: "Clave de API de AllDebrid del destino (la necesita Peerflix)"
         required: false
         default: ""
         type: string
@@ -135,8 +165,6 @@ jobs:
       AIOMETADATA_BASE: https://aiometadata.elfhosted.com/stremio
       NEBULA_BASE: https://stremio.nebula.dns.army/addon
       REBORN_BASE: https://stremio.reborn.dns.army/addon
-      # Modo de la interfaz de TV en el destino: ESSENTIAL (sencillo), ADVANCED o vacío (igual que el origen)
-      EXPERIENCE_MODE: ESSENTIAL
       DRY_RUN: ${{ inputs.dry_run }}
       CONFIRM: ${{ inputs.confirm }}
       COPY_ADDONS: ${{ inputs.copy_addons }}
@@ -144,6 +172,13 @@ jobs:
       COPY_HOME: ${{ inputs.copy_home }}
       COPY_COLLECTIONS: ${{ inputs.copy_collections }}
       COPY_KEYS: ${{ inputs.copy_keys }}
+      COPY_THEME_COLOR: ${{ inputs.copy_theme_color }}
+      COPY_TRAKT: ${{ inputs.copy_trakt }}
+      COPY_TRACKS: ${{ inputs.copy_track_preferences }}
+      EXPERIENCE_MODE: ${{ inputs.experience_mode }}
+      OTHER_ADDONS: ${{ inputs.other_addons }}
+      ALLOW_MISSING_ADDONS: ${{ inputs.allow_missing_addons }}
+      ALLOW_MISSING_ROWS: ${{ inputs.allow_missing_rows }}
       NUVIO_EMAIL: ${{ secrets.NUVIO_EMAIL }}
       NUVIO_PASSWORD: ${{ secrets.NUVIO_PASSWORD }}
       NUVIO_PUBLISHABLE_KEY: ${{ secrets.NUVIO_PUBLISHABLE_KEY }}
@@ -192,9 +227,6 @@ jobs:
           on "$COPY_ADDONS" || on "$COPY_SETTINGS" || on "$COPY_HOME" || on "$COPY_COLLECTIONS" || on "$COPY_KEYS" \
             || { echo "::error::No has elegido ninguna parte que copiar."; exit 1; }
           FALTA=()
-          if on "$COPY_ADDONS"; then
-            [[ -n "$AD_KEY" ]]    || FALTA+=("alldebrid_key (copiar addons)")
-          fi
           if on "$COPY_KEYS" && [[ -z "$TMDB_KEY" && -z "$MDBLIST_KEY" ]]; then
             FALTA+=("tmdb_key y/o mdblist_key (copiar claves de API)")
           fi
@@ -268,6 +300,8 @@ jobs:
 
           echo "Prueba (dry run): $DRY_RUN"
           echo "Partes: addons=$COPY_ADDONS  ajustes=$COPY_SETTINGS  inicio=$COPY_HOME  colecciones=$COPY_COLLECTIONS  claves=$COPY_KEYS"
+          echo "Ajustes: color de tema=$COPY_THEME_COLOR  Trakt=$COPY_TRAKT  pistas=$COPY_TRACKS  interfaz de TV=$EXPERIENCE_MODE"
+          echo "Otros addons con clave propia: $OTHER_ADDONS   Seguir si faltan addons: $ALLOW_MISSING_ADDONS   Seguir si faltan filas: $ALLOW_MISSING_ROWS"
           echo "Claves recibidas: AllDebrid=$([[ -n $AD_KEY ]] && echo sí || echo no)  TMDB=$([[ -n $TMDB_KEY ]] && echo sí || echo no)  MDBList=$([[ -n $MDBLIST_KEY ]] && echo sí || echo no)"
 
           # --- Perfiles ---
@@ -316,15 +350,32 @@ jobs:
               echo "${LABEL[$s]} del destino: $([[ -n "${IN[$s]}" ]] && echo "${s}_url" || echo "el que ya tiene instalado")"
               continue
             fi
-            ENABLED=$(jq -r --arg b "${BASE[$s]}/" 'any(.[]; (.url | startswith($b)) and .enabled != false)' "$WORK/src_addons.json")
-            # PeLis y AIOMetadata hacen falta también para los catálogos; los demás, solo para copiar addons
-            if on "$COPY_ADDONS" && [[ "$ENABLED" == true ]]; then FALTA+=("${s}_url")
-            elif [[ "$s" == pelis ]] && uses_catalogs; then FALTA+=("${s}_url")
-            elif [[ "$s" == aiometadata && "$ENABLED" == true ]] && uses_catalogs; then FALTA+=("${s}_url")
+            # Todos hacen falta para copiar addons o el inicio; PeLis y AIOMetadata, también para ajustes y colecciones
+            if on "$COPY_ADDONS" || on "$COPY_HOME"; then FALTA+=("${s}_url (${LABEL[$s]})")
+            elif [[ "$s" == pelis || "$s" == aiometadata ]] && uses_catalogs; then FALTA+=("${s}_url (${LABEL[$s]})")
             fi
           done
+          if on "$COPY_ADDONS" && [[ -z "$AD_KEY" ]]; then
+            NEED_AD=$(jq -r --arg base "$PEERFLIX_BASE" '[.[] | select((.url | startswith($base)) or (.url | test("alldebrid="))) | .name // "addon sin nombre"] | join(", ")' "$WORK/src_addons.json")
+            if [[ -n "$NEED_AD" ]]; then FALTA+=("alldebrid_key ($NEED_AD)"); fi
+          fi
           if (( ${#FALTA[@]} )); then
-            for f in "${FALTA[@]}"; do echo "::error::Falta $f: el destino no tiene ese addon con su propia configuración. Créala (ver README) y pega su URL."; done; exit 1
+            for f in "${FALTA[@]}"; do
+              if on "$ALLOW_MISSING_ADDONS"; then echo "::warning::Falta $f: se sigue sin ese addon; sus filas del inicio no saldrán hasta que se instale."
+              else echo "::error::Falta $f. Indícala (ver README) o marca allow_missing_addons para seguir sin ese addon."; fi
+            done
+            on "$ALLOW_MISSING_ADDONS" || exit 1
+          fi
+
+          # Otros addons con una clave o configuración propia en la URL
+          if on "$COPY_ADDONS" && [[ "$OTHER_ADDONS" == parar ]]; then
+            OTROS=$(jq -r --arg base "$PEERFLIX_BASE" --args '
+              [.[] | .url as $u | select(all($ARGS.positional[]; . as $b | $u | startswith($b) | not) and ($u | startswith($base) | not)
+                and ($u | test("alldebrid=") | not) and ($u | split("/")[3:] | any(length > 8 and . != "manifest.json"))) | .name // "(sin nombre)"]
+              | join(", ")' "${BASE[@]}" < "$WORK/src_addons.json")
+            if [[ -n "$OTROS" ]]; then
+              echo "::error::Estos addons llevan una clave o configuración tuya en la URL: $OTROS. Elige en other_addons si se copian tal cual (copiar) o no (no_copiar)."; exit 1
+            fi
           fi
 
           # manifest <url> <salida> <nombre>
@@ -381,10 +432,10 @@ jobs:
                 [$h[0][].settings_json.items[]? | select(.addon_id == $m[0].id and .enabled != false) | "\(.type):\(.catalog_id)"]
                 | unique - $c | length')
               if [[ "$NO" == 0 ]]; then continue; fi
-              if [[ "$s" == aiometadata ]]; then
-                MAL=true; echo "::error::El AIOMetadata del destino no tiene $NO de los catálogos que se ven en tu inicio. Importa en él los 4 catálogos de SU PeLis (ver README) y vuelve a lanzarlo."
+              if on "$ALLOW_MISSING_ROWS"; then
+                echo "::warning::${LABEL[$s]} del destino no tiene $NO de las filas que se ven en tu inicio: no saldrán."
               else
-                echo "::warning::${LABEL[$s]} del destino no tiene $NO de las filas que se ven en tu inicio: no saldrán. Revisa las filas elegidas en su configurador."
+                MAL=true; echo "::error::${LABEL[$s]} del destino no tiene $NO de las filas que se ven en tu inicio. Actívalas en su configurador (en AIOMetadata, importa los 4 catálogos de SU PeLis; ver README) o marca allow_missing_rows para seguir sin ellas."
               fi
             done
             if on "$MAL"; then exit 1; fi
@@ -402,29 +453,29 @@ jobs:
               jq -nc --arg n "${LABEL[$s]}" --arg b "${BASE[$s]}/" --arg u "${DST[$s]}" '{n:$n,b:$b,u:$u}'
             done | jq -s . > "$WORK/services.json"
             # Cada addon con su nota para el log; url null = no se copia
-            jq --arg base "$PEERFLIX_BASE" --arg opts "$PEERFLIX_OPTIONS" --arg ad "$AD_KEY" --slurpfile svc "$WORK/services.json" '
+            jq --arg base "$PEERFLIX_BASE" --arg opts "$PEERFLIX_OPTIONS" --arg ad "$AD_KEY" --arg otros "$OTHER_ADDONS" --slurpfile svc "$WORK/services.json" '
               ($opts | gsub("\\|"; "%7C")) as $o |
               # de cada addon personal se copia uno solo (el activado, si lo hay)
               . as $all | ($svc[0] | map(. as $s | {key: .b, value: ([$all[] | select(.url | startswith($s.b))] | sort_by(.enabled == false) | .[0].url)}) | from_entries) as $first |
               [ .[] | {url, name, enabled, sort_order} | .url as $u |
                 ([$svc[0][] | select(.b as $b | $u | startswith($b))][0]) as $s |
                 if $s != null then
-                  if $s.u == "" then .url = null | .nota = "NO se copia: está desactivado y el destino no tiene el suyo"
+                  if $s.u == "" then .url = null | .nota = "NO se copia: el destino no tiene el suyo"
                   elif $u != $first[$s.b] then .url = null | .nota = "NO se copia: repetido"
                   else .url = $s.u + "/manifest.json" | .nota = "URL de \($s.n) del destino" end
+                elif $ad == "" and (($u | startswith($base)) or ($u | test("alldebrid="))) then
+                  .url = null | .nota = "NO se copia: falta la clave de AllDebrid del destino"
                 elif ($u | startswith($base)) then
-                  .url = $base + "/" + $o + (if $ad == "" then "" else "%7Calldebrid=" + $ad end)
+                  .url = $base + "/" + $o + "%7Calldebrid=" + $ad
                   | .nota = "URL rehecha con la clave de AllDebrid del destino"
                 elif ($u | test("alldebrid=")) then
                   .url |= sub("alldebrid=[^|%/]+"; "alldebrid=" + $ad) | .nota = "clave de AllDebrid sustituida"
                 elif ($u | split("/")[3:] | any(length > 8 and . != "manifest.json")) then
-                  .url = null | .nota = "AVISO: NO se copia porque la URL lleva un token o configuración propia; instálalo a mano en el destino"
+                  if $otros == "copiar" then .nota = "AVISO: se copia tal cual, con tu clave o configuración en la URL"
+                  else .url = null | .nota = "NO se copia: lleva una clave o configuración tuya en la URL" end
                 else . end ]' "$WORK/src_addons.json" > "$WORK/plan_addons.json"
             jq -r '.[] | "  \(.sort_order // "-"). \(.name // "(sin nombre)")" + (if .nota then "  -> " + .nota else "" end)' "$WORK/plan_addons.json"
             jq 'map(select(.url != null) | del(.nota) | with_entries(select(.value != null)))' "$WORK/plan_addons.json" > "$WORK/new_addons.json"
-            if [[ -z "$AD_KEY" ]] && jq -e --arg base "$PEERFLIX_BASE" 'any(.[]; .url | startswith($base))' "$WORK/new_addons.json" >/dev/null; then
-              echo "::warning::Sin clave de AllDebrid: Peerflix se instala sin debrid."
-            fi
             echo "  Addons en el destino: $(jq length "$WORK/dst_addons.json") -> $(jq length "$WORK/new_addons.json")"
             push sync_push_addons "$(jq -nc --slurpfile a "$WORK/new_addons.json" '{p_profile_id:1,p_addons:$a[0]}')"
           else
@@ -433,9 +484,17 @@ jobs:
 
           # --- 2. Ajustes por plataforma ---
           if on "$COPY_SETTINGS"; then
-            # Del destino se conservan: Trakt, pistas recordadas y las claves de AnimeSkip/IntroDB
-            KEEP_SECTIONS='["trakt_settings","trakt_settings_payload","trakt_comments_settings","track_preference","animeskip_settings"]'
-            KEEP_KEYS='{"player_settings":["animeskip_client_id","introdb_api_key"]}'
+            # Del destino se conservan siempre las claves de AnimeSkip/IntroDB; lo demás, según lo elegido
+            KEEP_SECTIONS=$(jq -nc --arg trakt "$COPY_TRAKT" --arg tracks "$COPY_TRACKS" '["animeskip_settings"]
+              + (if $trakt == "true" then [] else ["trakt_settings","trakt_settings_payload","trakt_comments_settings"] end)
+              + (if $tracks == "true" then [] else ["track_preference"] end)')
+            KEEP_KEYS=$(jq -nc --arg color "$COPY_THEME_COLOR" '{player_settings:["animeskip_client_id","introdb_api_key"]}
+              + (if $color == "true" then {} else {theme_settings:["selected_theme"]} end)')
+            case "$EXPERIENCE_MODE" in
+              sencillo) EXPERIENCE_VALUE=ESSENTIAL ;;
+              avanzado) EXPERIENCE_VALUE=ADVANCED ;;
+              *)        EXPERIENCE_VALUE="" ;;
+            esac
             echo; echo "===== Ajustes ====="
             dst_get "profile_settings_blobs?select=platform,settings_json&profile_id=eq.1" "$WORK/dst_settings.json"
             for P in $(jq -r '.[].platform' "$WORK/src_settings.json" | sort -u); do
@@ -456,8 +515,8 @@ jobs:
                             + (($df[$e.key] // {}) | with_entries(select(.key as $x | $e.value | index($x)))) )
                         else . end)
                   )' > "$WORK/new.json"
-              if [[ "$P" == "tv" && -n "$EXPERIENCE_MODE" ]]; then
-                jq --arg m "$EXPERIENCE_MODE" '.features.experience_settings.mode = {"type":"string","value":$m}' \
+              if [[ "$P" == "tv" && -n "$EXPERIENCE_VALUE" ]]; then
+                jq --arg m "$EXPERIENCE_VALUE" '.features.experience_settings.mode = {"type":"string","value":$m}' \
                   "$WORK/new.json" > "$WORK/new2.json" && mv "$WORK/new2.json" "$WORK/new.json"
               fi
               echo "  Ajustes [$P]:"
@@ -498,9 +557,10 @@ jobs:
             echo "  Colecciones: $(jq length <<<"$DST_C") -> $(jq length <<<"$SRC_C")"
             if [[ "$(jq -S . <<<"$SRC_C")" == "$(jq -S . <<<"$DST_C")" ]]; then
               echo "      (sin cambios)"
-            elif [[ "$(jq length <<<"$SRC_C")" == 0 ]]; then
-              echo "::warning::El perfil de origen no tiene colecciones: se conservan las del destino en vez de borrarlas."
             else
+              if [[ "$(jq length <<<"$SRC_C")" == 0 ]]; then
+                echo "::warning::Tu perfil no tiene colecciones: se borran las $(jq length <<<"$DST_C") del destino. Para conservarlas, desmarca copy_collections."
+              fi
               push sync_push_collections "$(jq -c '{p_profile_id:1,p_collections_json:.}' <<<"$SRC_C")"
             fi
           else
