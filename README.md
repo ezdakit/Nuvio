@@ -137,22 +137,36 @@ Sirve para configurar la cuenta de Nuvio de otra persona igual que tu perfil pri
 | `copy_addons` | sí | Addons | `alldebrid_key` y las URLs de sus addons personales |
 | `copy_settings` | sí | Ajustes de todas las plataformas | — |
 | `copy_home` | sí | Pantalla de inicio | — |
-| `copy_collections` | sí | Colecciones (si tu perfil no tiene ninguna, se conservan las del destino) | — |
+| `copy_collections` | sí | Colecciones. Quedan iguales que las tuyas: si no tienes ninguna, **se borran las del destino** | — |
 | `copy_keys` | sí | Claves de API de TMDB y MDBList | `tmdb_key` y/o `mdblist_key` |
 
 Siempre hacen falta `dest_email` y `dest_password`. Si falta algún dato que necesita una parte elegida, el workflow se para antes de tocar nada y dice cuál.
 
-**Addons personales.** PeLis, AIOMetadata, Nebula y Reborn llevan dentro la configuración de cada uno (Nebula y Reborn, también la clave de AllDebrid), así que cada cuenta usa los suyos y los tuyos nunca se copian. Para cada uno se usa la URL que indiques o, si la dejas vacía, la que el destino ya tenga instalada. Si falta alguna, o si pegas la tuya por error, el workflow se para antes de tocar nada.
+**Addons personales.** PeLis, AIOMetadata, Nebula y Reborn llevan dentro la configuración de cada uno (Nebula y Reborn, también la clave de AllDebrid), así que cada cuenta usa los suyos y los tuyos nunca se copian. Para cada uno se usa la URL que indiques o, si la dejas vacía, la que el destino ya tenga instalada. Si falta alguna, el workflow se para antes de tocar nada, salvo que elijas seguir sin ella (`allow_missing_addons`). Si pegas la tuya por error, se para siempre.
 
-Ajustes, inicio y colecciones se adaptan solos al PeLis y al AIOMetadata del destino. Si su AIOMetadata no tiene los catálogos que se ven en tu inicio, el workflow también se para.
+Ajustes, inicio y colecciones se adaptan solos al PeLis y al AIOMetadata del destino. Si sus addons no tienen alguna de las filas que se ven en tu inicio, el workflow también se para, salvo que elijas seguir (`allow_missing_rows`).
 
-No copia biblioteca, progreso, historial, Trakt, pistas recordadas, ni tus claves de AnimeSkip, IntroDB o debrid integrado. Tampoco cambia el nombre, avatar ni color de su perfil. La interfaz de TV queda en modo sencillo (`EXPERIENCE_MODE` en el workflow).
+**Opciones:**
+
+| Opción | Por defecto | Qué hace |
+|---|---|---|
+| `copy_theme_color` | sí | Copia el color de tema. Si no, el destino conserva el suyo. |
+| `copy_trakt` | no | Copia los ajustes de Trakt (no la cuenta). |
+| `copy_track_preferences` | no | Copia las pistas de audio y subtítulos recordadas en cada título. |
+| `experience_mode` | `sencillo` | Interfaz de la TV del destino: `sencillo`, `avanzado` o `igual_que_origen`. |
+| `other_addons` | `parar` | Qué hacer con otros addons que lleven una clave o configuración tuya en la URL: `parar` y decir cuáles son, `no_copiar` o `copiar` tal cual. |
+| `allow_missing_addons` | no | Sigue aunque falte la URL o la clave de algún addon. Ese addon no se copia. |
+| `allow_missing_rows` | no | Sigue aunque a los addons del destino les falten filas visibles de tu inicio. Esas filas no salen. |
+
+Las tres primeras y `experience_mode` solo cuentan si se copian los ajustes.
+
+No copia nunca la biblioteca, el progreso, el historial, la cuenta de Trakt ni tus claves de AnimeSkip, IntroDB o debrid integrado. Tampoco cambia el nombre, avatar ni color de su perfil.
 
 | Parámetro | Uso |
 |---|---|
 | `dest_email`, `dest_password` | Cuenta de Nuvio de destino. |
 | `copy_*` | Partes que se copian (tabla de arriba). |
-| `alldebrid_key` | Clave de AllDebrid del destino. Obligatoria si se copian addons. |
+| `alldebrid_key` | Clave de AllDebrid del destino. La necesita Peerflix. |
 | `tmdb_key`, `mdblist_key` | Claves de API del destino. Con `copy_keys` hace falta al menos una; la que se deje vacía se conserva. |
 | `pelis_url`, `aiometadata_url`, `nebula_url`, `reborn_url` | URLs de los addons personales del destino (ver abajo). Vacías = las que ya tenga instaladas. |
 | `confirm` | `COPIAR A OTRA CUENTA` |
@@ -166,7 +180,7 @@ No copia biblioteca, progreso, historial, Trakt, pistas recordadas, ni tus clave
 - **AIOMetadata** (después de PeLis): entra en [aiometadata.elfhosted.com/configure](https://aiometadata.elfhosted.com/configure), ponlo en castellano y, en los catálogos, usa **Custom Manifest** para importar los 4 de la URL de PeLis **de tu amigo**. Deja activados solo esos 4, guarda con una contraseña y pega la URL en `aiometadata_url`. Técnicamente se podría crear con un script, pero las [normas de ElfHosted](https://docs.elfhosted.com/legal/public-instances/) no permiten el uso automatizado de la instancia pública.
 - **Nebula** y **Reborn**: en [Nebula](https://stremio.nebula.dns.army/) y [Reborn](https://stremio.reborn.dns.army/), pega la clave de AllDebrid de tu amigo, pulsa **Crear mi addon** y copia la dirección del addon en `nebula_url` y `reborn_url`. Las dos pasan una verificación de Cloudflare, por eso no se pueden crear desde el workflow.
 - **Otras URL con `alldebrid=`** en claro: se cambia la clave por la del destino.
-- **Otros addons con un token o configuración propia** en la URL: no se copian, y el log lo avisa. Instálalos a mano en el destino.
+- **Otros addons con una clave o configuración propia** en la URL: según `other_addons`.
 - **El resto** se copia tal cual.
 
 Si la cuenta de destino aún no tiene perfiles, se crea el perfil principal.
