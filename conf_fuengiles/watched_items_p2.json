@@ -1,5 +1,65 @@
 [
   {
+    "content_id": "tt37593192",
+    "content_type": "movie",
+    "created_at": "2026-12-28T18:06:22.845939+00:00",
+    "episode": null,
+    "id": "d8154c5d-9684-4392-b029-3861cbae61b7",
+    "profile_id": 2,
+    "season": null,
+    "title": "Un mal día",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798481181399
+  },
+  {
+    "content_id": "tmdb:940009",
+    "content_type": "movie",
+    "created_at": "2026-12-28T12:00:55.125506+00:00",
+    "episode": null,
+    "id": "b0fcfb33-7736-4459-b882-0c2b80e5fbc9",
+    "profile_id": 2,
+    "season": null,
+    "title": "Ray Gunn",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798459253918
+  },
+  {
+    "content_id": "tt15047880",
+    "content_type": "movie",
+    "created_at": "2026-12-28T11:59:10.171375+00:00",
+    "episode": null,
+    "id": "c7039219-70e3-45f8-a0f4-ca89a0ae0f2b",
+    "profile_id": 2,
+    "season": null,
+    "title": "El día de la revelación",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798459148955
+  },
+  {
+    "content_id": "tt35538033",
+    "content_type": "movie",
+    "created_at": "2026-12-28T11:58:47.637815+00:00",
+    "episode": null,
+    "id": "b81fe898-730c-4018-86ca-186d593ff224",
+    "profile_id": 2,
+    "season": null,
+    "title": "Resident Evil",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798459126354
+  },
+  {
+    "content_id": "tt18270542",
+    "content_type": "movie",
+    "created_at": "2026-12-28T11:53:34.437186+00:00",
+    "episode": null,
+    "id": "5ace73ed-af1a-41f1-aaa0-c42baf25e967",
+    "profile_id": 2,
+    "season": null,
+    "title": "Ray Gunn",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "watched_at": 1798458813211
+  },
+  {
     "content_id": "tt36482679",
     "content_type": "movie",
     "created_at": "2026-12-25T01:57:30.993139+00:00",

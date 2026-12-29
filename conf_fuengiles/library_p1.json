@@ -1,5 +1,29 @@
 [
   {
+    "added_at": 1798469048333,
+    "addon_base_url": "https://aiometadata.elfhosted.com/stremio/e96f…[oculto 36]",
+    "background": "https://image.tmdb.org/t/p/w1280/5U7NIuRK836GutAlo7TLPfmVtGW.jpg",
+    "content_id": "tt0083399",
+    "content_type": "series",
+    "created_at": "2026-12-28T14:44:10.064814+00:00",
+    "description": "Cheers es una comedia de situación estadounidense emitida originalmente por la NBC, ambientada en un bar de Boston (Massachusetts) cuyo nombre era al igual que el de la serie: Cheers, hoy en día Cheers Beacon Hill. En el mismo, un grupo de clientes habituales del local se reunían para beber y divertirse.\nPoco después de ser estrenada en 1982, fue cancelada antes de terminar su primera temporada por sus bajos niveles de audiencia, sin embargo se decidió continuar con su emisión y la serie se convirtió en éxito de audiencia en temporadas posteriores.",
+    "genres": [
+      "Comedia"
+    ],
+    "id": "7fd03a48-7f3d-477f-9613-063ff52565b7",
+    "imdb_rating": 8,
+    "logo": null,
+    "name": "Cheers",
+    "poster": "https://artworks.thetvdb.com/banners/posters/77623-3.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 1,
+    "release_info": "1982-1993",
+    "status": "plantowatch",
+    "status_updated_at": 0,
+    "updated_at": "2026-12-28T14:44:10.064814+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
     "added_at": 1798292627300,
     "addon_base_url": null,
     "background": "https://image.tmdb.org/t/p/w1280/lNpkvX2s8LGB0mjGODMT4o6Up7j.jpg",

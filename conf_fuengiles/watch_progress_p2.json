@@ -1,12 +1,26 @@
 [
   {
+    "content_id": "tt37593192",
+    "content_type": "movie",
+    "duration": 6172864,
+    "episode": null,
+    "id": "c0deadc0-2a20-4dba-aac7-4b3c65cacf14",
+    "last_watched": 1798481181399,
+    "position": 6172864,
+    "profile_id": 2,
+    "progress_key": "tt37593192",
+    "season": null,
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "video_id": "tt37593192"
+  },
+  {
     "content_id": "tt18270542",
     "content_type": "movie",
     "duration": 7171296,
     "episode": null,
     "id": "2b2611bb-2a9c-4e38-90d4-5c78eeb05204",
-    "last_watched": 1798422183992,
-    "position": 6071616,
+    "last_watched": 1798458813211,
+    "position": 7171296,
     "profile_id": 2,
     "progress_key": "tt18270542",
     "season": null,

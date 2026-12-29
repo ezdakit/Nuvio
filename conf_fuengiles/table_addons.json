@@ -22,17 +22,6 @@
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
-    "created_at": "2026-12-27T16:25:01.573047+00:00",
-    "enabled": true,
-    "id": "d7ba2774-7435-41dd-adaa-60f92fd3b01c",
-    "name": "AIOMetadata  | ElfHosted",
-    "profile_id": 1,
-    "sort_order": 0,
-    "updated_at": "2026-12-27T16:25:16.371536+00:00",
-    "url": "https://aiometadata.elfhosted.com/stremio/e96f…[oculto 36]/manifest.json",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
-  },
-  {
     "created_at": "2026-12-26T01:14:49.472293+00:00",
     "enabled": true,
     "id": "087d1057-32c7-4588-8c7f-8fadc4ec41e7",
@@ -63,6 +52,17 @@
     "sort_order": 3,
     "updated_at": "2026-12-27T16:25:16.384924+00:00",
     "url": "https://pelis-addon.com/q83y…[oculto 24]/manifest.json",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "created_at": "2026-12-27T16:25:01.573047+00:00",
+    "enabled": true,
+    "id": "d7ba2774-7435-41dd-adaa-60f92fd3b01c",
+    "name": "AIOMetadata  | ElfHosted",
+    "profile_id": 1,
+    "sort_order": 0,
+    "updated_at": "2026-12-28T17:54:04.404831+00:00",
+    "url": "https://aiometadata.elfhosted.com/stremio/e96f…[oculto 36]/manifest.json",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   }
 ]
