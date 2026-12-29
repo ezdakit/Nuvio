@@ -10,7 +10,7 @@
     "profile_tracker_settings": 0,
     "profiles": 5,
     "watch_progress": 209,
-    "watched_items": 359
+    "watched_items": 358
   },
   "data": {
     "addons": [
@@ -6652,11 +6652,11 @@
               },
               "hero_catalog_key": {
                 "type": "string",
-                "value": "community.pelis.spanish.4d38acc56b1d_movie_new-movies"
+                "value": "aio-metadata_Películas_custom.community_pelis_spanish_4d38acc56b1d.movie.new_movies"
               },
               "hero_catalog_keys": {
                 "type": "string",
-                "value": "[\"community.pelis.spanish.4d38acc56b1d_movie_new-movies\",\"community.pelis.spanish.4d38acc56b1d_series_new-series\"]"
+                "value": "[\"aio-metadata_Películas_custom.community_pelis_spanish_4d38acc56b1d.movie.new_movies\",\"aio-metadata_series_custom.community_pelis_spanish_4d38acc56b1d.series.new_series\"]"
               },
               "hero_description_auto_scroll_enabled": {
                 "type": "boolean",
@@ -6693,6 +6693,10 @@
               "selected_layout": {
                 "type": "string",
                 "value": "MODERN"
+              },
+              "sidebar_collapsed_by_default": {
+                "type": "boolean",
+                "value": true
               }
             },
             "mdblist_settings": {
@@ -7022,7 +7026,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-27T23:29:54.076249+00:00"
+        "updated_at": "2026-12-29T10:40:32.798262+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:32.444865+00:00",
@@ -7254,11 +7258,11 @@
               },
               "hero_catalog_key": {
                 "type": "string",
-                "value": "community.pelis.spanish.4d38acc56b1d_movie_new-movies"
+                "value": "aio-metadata_Películas_custom.community_pelis_spanish_4d38acc56b1d.movie.new_movies"
               },
               "hero_catalog_keys": {
                 "type": "string",
-                "value": "[\"community.pelis.spanish.4d38acc56b1d_movie_new-movies\",\"community.pelis.spanish.4d38acc56b1d_series_new-series\"]"
+                "value": "[\"aio-metadata_Películas_custom.community_pelis_spanish_4d38acc56b1d.movie.new_movies\",\"aio-metadata_series_custom.community_pelis_spanish_4d38acc56b1d.series.new_series\"]"
               },
               "hero_description_auto_scroll_enabled": {
                 "type": "boolean",
@@ -7295,6 +7299,10 @@
               "selected_layout": {
                 "type": "string",
                 "value": "MODERN"
+              },
+              "sidebar_collapsed_by_default": {
+                "type": "boolean",
+                "value": true
               }
             },
             "mdblist_settings": {
@@ -7539,7 +7547,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-29T10:14:37.363984+00:00"
+        "updated_at": "2026-12-29T10:44:57.883038+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:34.317292+00:00",
@@ -7771,11 +7779,11 @@
               },
               "hero_catalog_key": {
                 "type": "string",
-                "value": "community.pelis.spanish.4d38acc56b1d_movie_new-movies"
+                "value": "aio-metadata_Películas_custom.community_pelis_spanish_4d38acc56b1d.movie.new_movies"
               },
               "hero_catalog_keys": {
                 "type": "string",
-                "value": "[\"community.pelis.spanish.4d38acc56b1d_movie_new-movies\",\"community.pelis.spanish.4d38acc56b1d_series_new-series\"]"
+                "value": "[\"aio-metadata_Películas_custom.community_pelis_spanish_4d38acc56b1d.movie.new_movies\",\"aio-metadata_series_custom.community_pelis_spanish_4d38acc56b1d.series.new_series\"]"
               },
               "hero_description_auto_scroll_enabled": {
                 "type": "boolean",
@@ -7812,6 +7820,10 @@
               "selected_layout": {
                 "type": "string",
                 "value": "MODERN"
+              },
+              "sidebar_collapsed_by_default": {
+                "type": "boolean",
+                "value": true
               }
             },
             "mdblist_settings": {
@@ -7953,7 +7965,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-29T10:14:40.174051+00:00"
+        "updated_at": "2026-12-29T10:44:59.727024+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:36.190066+00:00",
@@ -8185,11 +8197,11 @@
               },
               "hero_catalog_key": {
                 "type": "string",
-                "value": "community.pelis.spanish.4d38acc56b1d_movie_new-movies"
+                "value": "aio-metadata_Películas_custom.community_pelis_spanish_4d38acc56b1d.movie.new_movies"
               },
               "hero_catalog_keys": {
                 "type": "string",
-                "value": "[\"community.pelis.spanish.4d38acc56b1d_movie_new-movies\",\"community.pelis.spanish.4d38acc56b1d_series_new-series\"]"
+                "value": "[\"aio-metadata_Películas_custom.community_pelis_spanish_4d38acc56b1d.movie.new_movies\",\"aio-metadata_series_custom.community_pelis_spanish_4d38acc56b1d.series.new_series\"]"
               },
               "hero_description_auto_scroll_enabled": {
                 "type": "boolean",
@@ -8226,6 +8238,10 @@
               "selected_layout": {
                 "type": "string",
                 "value": "MODERN"
+              },
+              "sidebar_collapsed_by_default": {
+                "type": "boolean",
+                "value": true
               }
             },
             "mdblist_settings": {
@@ -8408,7 +8424,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-29T10:14:42.88036+00:00"
+        "updated_at": "2026-12-29T10:45:02.392661+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:38.075698+00:00",
@@ -8640,11 +8656,11 @@
               },
               "hero_catalog_key": {
                 "type": "string",
-                "value": "community.pelis.spanish.4d38acc56b1d_movie_new-movies"
+                "value": "aio-metadata_Películas_custom.community_pelis_spanish_4d38acc56b1d.movie.new_movies"
               },
               "hero_catalog_keys": {
                 "type": "string",
-                "value": "[\"community.pelis.spanish.4d38acc56b1d_movie_new-movies\",\"community.pelis.spanish.4d38acc56b1d_series_new-series\"]"
+                "value": "[\"aio-metadata_Películas_custom.community_pelis_spanish_4d38acc56b1d.movie.new_movies\",\"aio-metadata_series_custom.community_pelis_spanish_4d38acc56b1d.series.new_series\"]"
               },
               "hero_description_auto_scroll_enabled": {
                 "type": "boolean",
@@ -8681,6 +8697,10 @@
               "selected_layout": {
                 "type": "string",
                 "value": "MODERN"
+              },
+              "sidebar_collapsed_by_default": {
+                "type": "boolean",
+                "value": true
               }
             },
             "mdblist_settings": {
@@ -8805,7 +8825,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-29T10:14:45.788813+00:00"
+        "updated_at": "2026-12-29T10:45:04.376258+00:00"
       }
     ],
     "profile_tracker_settings": [],
@@ -13683,16 +13703,6 @@
         "watched_at": 1798481181399
       },
       {
-        "content_id": "tmdb:940009",
-        "content_type": "movie",
-        "created_at": "2026-12-28T12:00:55.125506+00:00",
-        "episode": null,
-        "profile_id": 2,
-        "season": null,
-        "title": "Ray Gunn",
-        "watched_at": 1798459253918
-      },
-      {
         "content_id": "tt15047880",
         "content_type": "movie",
         "created_at": "2026-12-28T11:59:10.171375+00:00",
@@ -14974,7 +14984,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-29T10:17:53.560263+00:00",
+  "exported_at": "2026-12-29T10:49:52.215094+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [

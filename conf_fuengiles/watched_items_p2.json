@@ -12,18 +12,6 @@
     "watched_at": 1798481181399
   },
   {
-    "content_id": "tmdb:940009",
-    "content_type": "movie",
-    "created_at": "2026-12-28T12:00:55.125506+00:00",
-    "episode": null,
-    "id": "b0fcfb33-7736-4459-b882-0c2b80e5fbc9",
-    "profile_id": 2,
-    "season": null,
-    "title": "Ray Gunn",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
-    "watched_at": 1798459253918
-  },
-  {
     "content_id": "tt15047880",
     "content_type": "movie",
     "created_at": "2026-12-28T11:59:10.171375+00:00",
