@@ -288,7 +288,8 @@ jobs:
             local payload="$2"
             local sensitive="${3:-false}"
 
-            jq -e 'type == "object"' <<<"$payload" >/dev/null
+            # Large JSON always goes through stdin: Linux rejects arguments over 128 KB
+            jq -e 'type == "object"' <<<"$payload" >/dev/null || { echo "::error::$function_name: empty or invalid payload, nothing written"; exit 1; }
             if [[ "$DRY_RUN" == "true" ]]; then
               if [[ "$sensitive" == "true" ]]; then
                 echo "DRY RUN: POST /rpc/$function_name (sensitive payload redacted)"
@@ -308,7 +309,7 @@ jobs:
               -H "Authorization: Bearer $ACCESS_TOKEN" \
               -H "Content-Type: application/json" \
               -H "Prefer: return=minimal" \
-              --data "$payload")
+              --data-binary @- <<<"$payload")
 
             if [[ "$status" -lt 200 || "$status" -ge 300 ]]; then
               echo "::error::RPC $function_name failed with HTTP $status"
@@ -342,7 +343,7 @@ jobs:
               echo "::error::restore_profiles requires profile_filter=all because sync_push_profiles is a full replace."
               exit 1
             fi
-            rpc sync_push_profiles "$(jq -nc --argjson profiles "$PROFILES" '{p_client_max_profiles:6,p_profiles:$profiles}')"
+            rpc sync_push_profiles "$(jq -c '{p_client_max_profiles:6,p_profiles:.}' <<<"$PROFILES")"
           fi
 
           for PROFILE_ID in $(profile_ids); do
@@ -354,7 +355,7 @@ jobs:
               require_file "$BACKUP_DIR/table_addons.json"
               ITEMS=$(jq --argjson p "$PROFILE_ID" '[.[] | select(.profile_id == $p) |
                 {url,name,enabled,sort_order} | with_entries(select(.value != null))]' "$BACKUP_DIR/table_addons.json")
-              rpc sync_push_addons "$(jq -nc --argjson p "$PROFILE_ID" --argjson items "$ITEMS" '{p_profile_id:$p,p_addons:$items}')" true
+              rpc sync_push_addons "$(jq -c --argjson p "$PROFILE_ID" '{p_profile_id:$p,p_addons:.}' <<<"$ITEMS")" true
             fi
 
             # 3. Public settings, one call per platform.
@@ -363,7 +364,7 @@ jobs:
               while IFS= read -r ROW; do
                 PLATFORM=$(jq -r '.platform // "tv"' <<<"$ROW")
                 SETTINGS=$(jq '.settings_json' <<<"$ROW")
-                rpc sync_push_profile_settings_blob "$(jq -nc --argjson p "$PROFILE_ID" --arg platform "$PLATFORM" --argjson settings "$SETTINGS" '{p_profile_id:$p,p_platform:$platform,p_settings_json:$settings}')"
+                rpc sync_push_profile_settings_blob "$(jq -c --argjson p "$PROFILE_ID" --arg platform "$PLATFORM" '{p_profile_id:$p,p_platform:$platform,p_settings_json:.}' <<<"$SETTINGS")"
               done < <(jq -c --argjson p "$PROFILE_ID" '.[] | select(.profile_id == $p)' "$BACKUP_DIR/table_profile_settings_blobs.json")
             fi
 
@@ -372,7 +373,7 @@ jobs:
               while IFS= read -r ROW; do
                 PLATFORM=$(jq -r '.platform // "tv"' <<<"$ROW")
                 SETTINGS=$(jq '.settings_json' <<<"$ROW")
-                rpc sync_push_home_catalog_settings "$(jq -nc --argjson p "$PROFILE_ID" --arg platform "$PLATFORM" --argjson settings "$SETTINGS" '{p_profile_id:$p,p_platform:$platform,p_settings_json:$settings}')"
+                rpc sync_push_home_catalog_settings "$(jq -c --argjson p "$PROFILE_ID" --arg platform "$PLATFORM" '{p_profile_id:$p,p_platform:$platform,p_settings_json:.}' <<<"$SETTINGS")"
               done < <(jq -c --argjson p "$PROFILE_ID" '.[] | select(.profile_id == $p)' "$BACKUP_DIR/table_home_catalog_settings.json")
             fi
 
@@ -380,7 +381,7 @@ jobs:
               FILE="$BACKUP_DIR/collections_p${PROFILE_ID}.json"
               require_file "$FILE"
               COLLECTIONS=$(jq 'if length == 0 then [] else (.[0].collections_json // []) end' "$FILE")
-              rpc sync_push_collections "$(jq -nc --argjson p "$PROFILE_ID" --argjson collections "$COLLECTIONS" '{p_profile_id:$p,p_collections_json:$collections}')"
+              rpc sync_push_collections "$(jq -c --argjson p "$PROFILE_ID" '{p_profile_id:$p,p_collections_json:.}' <<<"$COLLECTIONS")"
             fi
 
             # 4. Public non-destructive upserts, batched to 500 records.
@@ -394,7 +395,7 @@ jobs:
                 with_entries(select(.value != null))] | _nwise(500)' "$FILE" |
               while IFS= read -r BATCH; do
                 [[ $(jq 'length' <<<"$BATCH") -gt 0 ]] || continue
-                rpc sync_push_library_items "$(jq -nc --argjson p "$PROFILE_ID" --arg client "github-nuvio-restore" --argjson items "$BATCH" '{p_profile_id:$p,p_origin_client_id:$client,p_items:$items}')" true
+                rpc sync_push_library_items "$(jq -c --argjson p "$PROFILE_ID" --arg client "github-nuvio-restore" '{p_profile_id:$p,p_origin_client_id:$client,p_items:.}' <<<"$BATCH")" true
               done
             fi
 
@@ -405,7 +406,7 @@ jobs:
                 with_entries(select(.value != null))] | _nwise(500)' "$FILE" |
               while IFS= read -r BATCH; do
                 [[ $(jq 'length' <<<"$BATCH") -gt 0 ]] || continue
-                rpc sync_push_watch_progress "$(jq -nc --argjson p "$PROFILE_ID" --argjson entries "$BATCH" '{p_profile_id:$p,p_entries:$entries}')"
+                rpc sync_push_watch_progress "$(jq -c --argjson p "$PROFILE_ID" '{p_profile_id:$p,p_entries:.}' <<<"$BATCH")"
               done
             fi
 
@@ -416,7 +417,7 @@ jobs:
                 with_entries(select(.value != null))] | _nwise(500)' "$FILE" |
               while IFS= read -r BATCH; do
                 [[ $(jq 'length' <<<"$BATCH") -gt 0 ]] || continue
-                rpc sync_push_watched_items "$(jq -nc --argjson p "$PROFILE_ID" --argjson items "$BATCH" '{p_profile_id:$p,p_items:$items}')"
+                rpc sync_push_watched_items "$(jq -c --argjson p "$PROFILE_ID" '{p_profile_id:$p,p_items:.}' <<<"$BATCH")"
               done
             fi
 
@@ -424,36 +425,36 @@ jobs:
             if [[ "$RESTORE_PLUGINS" == "true" ]] && optional_file "$BACKUP_DIR/table_plugins.json"; then
               ITEMS=$(jq --argjson p "$PROFILE_ID" '[.[] | select(.profile_id == $p) |
                 del(.id,.user_id,.profile_id,.created_at,.updated_at)]' "$BACKUP_DIR/table_plugins.json")
-              rpc sync_push_plugins "$(jq -nc --argjson p "$PROFILE_ID" --argjson items "$ITEMS" '{p_profile_id:$p,p_plugins:$items}')"
+              rpc sync_push_plugins "$(jq -c --argjson p "$PROFILE_ID" '{p_profile_id:$p,p_plugins:.}' <<<"$ITEMS")"
             fi
 
             if [[ "$RESTORE_PROVIDER_CREDENTIALS" == "true" ]] && optional_file "$BACKUP_DIR/provider_credentials_p${PROFILE_ID}.json"; then
               ITEMS=$(jq '[.[] | {provider,credential_json}]' "$BACKUP_DIR/provider_credentials_p${PROFILE_ID}.json")
-              rpc sync_push_provider_credentials "$(jq -nc --argjson p "$PROFILE_ID" --argjson items "$ITEMS" '{p_profile_id:$p,p_credentials:$items}')" true
+              rpc sync_push_provider_credentials "$(jq -c --argjson p "$PROFILE_ID" '{p_profile_id:$p,p_credentials:.}' <<<"$ITEMS")" true
             fi
 
             if [[ "$RESTORE_TRACKER_SETTINGS" == "true" ]] && optional_file "$BACKUP_DIR/table_profile_tracker_settings.json"; then
               while IFS= read -r ROW; do
                 CLEAN=$(jq 'del(.id,.user_id,.profile_id,.created_at,.updated_at)' <<<"$ROW")
-                rpc upsert_profile_tracker_settings "$(jq -nc --argjson p "$PROFILE_ID" --argjson settings "$CLEAN" '{p_profile_id:$p,p_settings:$settings}')" true
+                rpc upsert_profile_tracker_settings "$(jq -c --argjson p "$PROFILE_ID" '{p_profile_id:$p,p_settings:.}' <<<"$CLEAN")" true
               done < <(jq -c --argjson p "$PROFILE_ID" '.[] | select(.profile_id == $p)' "$BACKUP_DIR/table_profile_tracker_settings.json")
             fi
 
             if [[ "$RESTORE_MEDIA_SERVERS" == "true" ]] && optional_file "$BACKUP_DIR/media_servers_p${PROFILE_ID}.json"; then
               ITEMS=$(jq '[.[] | del(.id,.user_id,.profile_id,.created_at,.updated_at)]' "$BACKUP_DIR/media_servers_p${PROFILE_ID}.json")
-              rpc sync_push_media_servers "$(jq -nc --argjson p "$PROFILE_ID" --argjson items "$ITEMS" '{p_profile_id:$p,p_servers:$items}')" true
+              rpc sync_push_media_servers "$(jq -c --argjson p "$PROFILE_ID" '{p_profile_id:$p,p_servers:.}' <<<"$ITEMS")" true
             fi
 
             if [[ "$RESTORE_CALENDAR_SERIES" == "true" ]] && optional_file "$BACKUP_DIR/calendar_series_p${PROFILE_ID}.json"; then
               ITEMS=$(jq '[.[] | del(.id,.user_id,.profile_id,.created_at,.updated_at)]' "$BACKUP_DIR/calendar_series_p${PROFILE_ID}.json")
-              rpc sync_push_calendar_series "$(jq -nc --argjson p "$PROFILE_ID" --argjson items "$ITEMS" '{p_profile_id:$p,p_series:$items}')"
+              rpc sync_push_calendar_series "$(jq -c --argjson p "$PROFILE_ID" '{p_profile_id:$p,p_series:.}' <<<"$ITEMS")"
             fi
           done
 
           # Tracker tokens are account-scoped rather than profile-scoped.
           if [[ "$RESTORE_TRACKER_TOKENS" == "true" ]] && optional_file "$BACKUP_DIR/table_user_tracker_tokens.json"; then
             ITEMS=$(jq '[.[] | del(.id,.user_id,.created_at,.updated_at)]' "$BACKUP_DIR/table_user_tracker_tokens.json")
-            rpc upsert_tracker_tokens "$(jq -nc --argjson items "$ITEMS" '{p_tokens:$items}')" true
+            rpc upsert_tracker_tokens "$(jq -c '{p_tokens:.}' <<<"$ITEMS")" true
           fi
 
           if [[ "$DRY_RUN" == "true" ]]; then
