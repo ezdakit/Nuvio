@@ -77,6 +77,9 @@ jobs:
           esac
 
           W="$RUNNER_TEMP/clean"; mkdir -p "$W/antes" "$W/despues"
+          # Los JSON grandes van siempre en ficheros: Linux no admite argumentos de más de 128 KB
+          # y los ajustes de TV los superan ("jq: Argument list too long")
+          T="$RUNNER_TEMP/clean-tmp"; mkdir -p "$T"
 
           # --- Login ---
           TOKEN=$(jq -nc --arg e "$NUVIO_EMAIL" --arg p "$NUVIO_PASSWORD" '{email:$e,password:$p}' \
@@ -89,12 +92,22 @@ jobs:
 
           get()  { curl -fsS "$NUVIO_URL/rest/v1/$1" "${HDR[@]}"; }
           rpc_read() { curl -fsS -X POST "$NUVIO_URL/rest/v1/rpc/$1" "${HDR[@]}" -d "$2"; }
+          # rpc_write <función rpc> <fichero con el cuerpo>
           rpc_write() {
+            jq -e 'type == "object" and has("p_profile_id") and (.p_settings_json | type) == "object"' "$2" >/dev/null \
+              || { echo "::error::$1: el cuerpo está vacío o incompleto; no se escribe nada."; exit 1; }
             if [[ "$DRY_RUN" == "true" ]]; then echo "DRY RUN: no se escribe $1"; return 0; fi
             local code; code=$(curl -sS -o "$W/resp" -w '%{http_code}' -X POST "$NUVIO_URL/rest/v1/rpc/$1" \
-              "${HDR[@]}" -H "Prefer: return=minimal" -d "$2")
+              "${HDR[@]}" -H "Prefer: return=minimal" --data-binary "@$2")
             [[ "$code" -ge 200 && "$code" -lt 300 ]] || { echo "::error::$1 -> HTTP $code: $(head -c 300 "$W/resp")"; exit 1; }
             echo "OK: $1"
+          }
+          # same_json <a.json> <b.json>: true si son iguales; si jq falla se para, no se da por distinto
+          same_json() {
+            local rc=0
+            jq -en --slurpfile a "$1" --slurpfile b "$2" '$a[0] == $b[0]' >/dev/null || rc=$?
+            (( rc <= 1 )) || { echo "::error::No se han podido comparar los datos (jq: $rc)."; exit 1; }
+            return "$rc"
           }
 
           # --- Estado actual ---
@@ -151,21 +164,24 @@ jobs:
             if [[ "$CLEAN_HOME" == "true" ]]; then
               while IFS= read -r ROW; do
                 PLAT=$(jq -r .platform <<<"$ROW")
+                printf '%s\n' "$ROW" > "$T/row.json"
                 NEW=$(jq -c --argjson validos "$VALIDOS" --argjson colecciones "$COLS" -f cleanup/limpiar_home.jq <<<"$ROW")
+                printf '%s\n' "$NEW" > "$T/new.json"
                 ANTES=$(jq '.settings_json.items | length' <<<"$ROW"); DESP=$(jq '.settings_json.items | length' <<<"$NEW")
                 echo "Inicio [$PLAT]: $ANTES -> $DESP entradas"
-                jq -r --argjson a "$ROW" 'def ckey: if (.key // "") != "" then .key elif .is_collection then "collection_" + (.collection_id // "") else "\(.addon_id // ""):\(.type // ""):\(.catalog_id // "")" end; .settings_json.items as $n
-                  | ($a.settings_json.items | map(ckey)) - ($n | map(ckey)) | .[] | "  - quitado: \(.)"' <<<"$NEW"
-                jq -r --argjson a "$ROW" 'def ckey: if (.key // "") != "" then .key elif .is_collection then "collection_" + (.collection_id // "") else "\(.addon_id // ""):\(.type // ""):\(.catalog_id // "")" end; ($a.settings_json.items | map(ckey)) as $old
+                jq -r --slurpfile a "$T/row.json" 'def ckey: if (.key // "") != "" then .key elif .is_collection then "collection_" + (.collection_id // "") else "\(.addon_id // ""):\(.type // ""):\(.catalog_id // "")" end; .settings_json.items as $n
+                  | ($a[0].settings_json.items | map(ckey)) - ($n | map(ckey)) | .[] | "  - quitado: \(.)"' <<<"$NEW"
+                jq -r --slurpfile a "$T/row.json" 'def ckey: if (.key // "") != "" then .key elif .is_collection then "collection_" + (.collection_id // "") else "\(.addon_id // ""):\(.type // ""):\(.catalog_id // "")" end; ($a[0].settings_json.items | map(ckey)) as $old
                   | .settings_json.items[] | select(ckey as $k | $old | index($k) | not) | "  + añadido: \(ckey)"' <<<"$NEW"
                 jq -r 'def ckey: if (.key // "") != "" then .key elif .is_collection then "collection_" + (.collection_id // "") else "\(.addon_id // ""):\(.type // ""):\(.catalog_id // "")" end; .settings_json.items[] | "  \(.order)\t\(if .enabled then "visible" else "oculto " end)\t\(ckey)"' <<<"$NEW"
                 # Catálogos de los addons que no están en la lista: la app los añade como visibles
                 jq -r --argjson validos "$VALIDOS" 'def ckey: if (.key // "") != "" then .key elif .is_collection then "collection_" + (.collection_id // "") else "\(.addon_id // ""):\(.type // ""):\(.catalog_id // "")" end; (.settings_json.items | map(ckey)) as $k
                   | $validos[] | select(. as $v | $k | index($v) | not) | "  ! no está en la lista (la app lo mostrará como visible): \(.)"' <<<"$NEW"
-                jq --argjson n "$NEW" 'map(if .id == $n.id then $n else . end)' "$W/despues/home.json" > "$W/t" && mv "$W/t" "$W/despues/home.json"
-                if ! jq -e --argjson a "$ROW" '. == $a' <<<"$NEW" >/dev/null; then
-                  rpc_write sync_push_home_catalog_settings "$(jq -nc --argjson p "$P" --arg plat "$PLAT" --argjson n "$NEW" \
-                    '{p_profile_id:$p, p_platform:$plat, p_settings_json:$n.settings_json}')"
+                jq --slurpfile n "$T/new.json" 'map(if .id == $n[0].id then $n[0] else . end)' "$W/despues/home.json" > "$W/t" && mv "$W/t" "$W/despues/home.json"
+                if ! same_json "$T/row.json" "$T/new.json"; then
+                  jq -c --argjson p "$P" --arg plat "$PLAT" \
+                    '{p_profile_id:$p, p_platform:$plat, p_settings_json:.settings_json}' "$T/new.json" > "$T/body.json"
+                  rpc_write sync_push_home_catalog_settings "$T/body.json"
                 else
                   echo "  (sin cambios)"
                 fi
@@ -175,21 +191,24 @@ jobs:
             if [[ "$CLEAN_SETTINGS" == "true" ]]; then
               while IFS= read -r ROW; do
                 PLAT=$(jq -r .platform <<<"$ROW")
+                printf '%s\n' "$ROW" > "$T/row.json"
                 NEW=$(jq -c --argjson validos "$VALIDOS_HERO" -f cleanup/limpiar_ajustes.jq <<<"$ROW")
-                if jq -e --argjson a "$ROW" '. == $a' <<<"$NEW" >/dev/null; then
+                printf '%s\n' "$NEW" > "$T/new.json"
+                if same_json "$T/row.json" "$T/new.json"; then
                   echo "Ajustes [$PLAT]: sin cambios"; continue
                 fi
                 echo "Ajustes [$PLAT]:"
                 diff <(jq -S '.settings_json.features | {layout_settings, tmdb_settings}' <<<"$ROW") \
                      <(jq -S '.settings_json.features | {layout_settings, tmdb_settings}' <<<"$NEW") | grep '^[<>]' || true
-                jq --argjson n "$NEW" 'map(if .id == $n.id then $n else . end)' "$W/despues/ajustes.json" > "$W/t" && mv "$W/t" "$W/despues/ajustes.json"
-                rpc_write sync_push_profile_settings_blob "$(jq -nc --argjson p "$P" --arg plat "$PLAT" --argjson n "$NEW" \
-                  '{p_profile_id:$p, p_platform:$plat, p_settings_json:$n.settings_json}')"
+                jq --slurpfile n "$T/new.json" 'map(if .id == $n[0].id then $n[0] else . end)' "$W/despues/ajustes.json" > "$W/t" && mv "$W/t" "$W/despues/ajustes.json"
+                jq -c --argjson p "$P" --arg plat "$PLAT" \
+                  '{p_profile_id:$p, p_platform:$plat, p_settings_json:.settings_json}' "$T/new.json" > "$T/body.json"
+                rpc_write sync_push_profile_settings_blob "$T/body.json"
               done < <(jq -c --argjson p "$P" '.[] | select(.profile_id == $p)' "$W/antes/ajustes.json")
             fi
           done
 
-          rm -f "$W/addons.json" "$W/catalogos.jsonl" "$W/resp" "$W/perfiles.json"
+          rm -rf "$T"; rm -f "$W/addons.json" "$W/catalogos.jsonl" "$W/resp" "$W/perfiles.json"
           [[ "$DRY_RUN" == "true" ]] && echo "Simulación terminada: Nuvio no se ha modificado." || echo "Limpieza aplicada."
 
       - name: Guardar antes/después para revisar
