@@ -1,7 +1,32 @@
 [
   {
+    "added_at": 1798585461447,
+    "addon_base_url": null,
+    "background": "https://image.tmdb.org/t/p/w1280/lNpkvX2s8LGB0mjGODMT4o6Up7j.jpg",
+    "content_id": "tt0141842",
+    "content_type": "series",
+    "created_at": "2026-12-29T23:04:21.417539+00:00",
+    "description": "Los Soprano (The Sopranos) es una serie de televisión estadounidense creada y producida por David Chase. La serie se estrenó en Estados Unidos el 10 de enero de 1999 por el canal de televisión por cable HBO, que la emitió ininterrumpidamente hasta su desenlace, el 10 de junio de 2007. La trama de la serie gira en torno al mafioso de Nueva Jersey Tony Soprano (James Gandolfini) y las dificultades que enfrenta tanto en su hogar como en la organización criminal que dirige. A su vez, la serie también se centra en la historia de los personajes cercanos a Tony, especialmente su esposa Carmela (Edie Falco) y su sobrino y protegido Christopher Moltisanti (Michael Imperioli).",
+    "genres": [
+      "Crimen",
+      "Drama"
+    ],
+    "id": "aa7d4389-0108-4ac2-8c07-456d5a8b9bf2",
+    "imdb_rating": 8.7,
+    "logo": "https://image.tmdb.org/t/p/w500/mfIihXrXUHmca7k7cYGupu6DGXQ.png",
+    "name": "Los Soprano",
+    "poster": "https://image.tmdb.org/t/p/w500/p7XPjx5jTFl32TGbbIW8exdY8QW.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 4,
+    "release_info": "1999–2007",
+    "status": "plantowatch",
+    "status_updated_at": 0,
+    "updated_at": "2026-12-29T23:04:21.417539+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
     "added_at": 1798073698161,
-    "addon_base_url": "https://v3-cinemeta.strem.io",
+    "addon_base_url": null,
     "background": "https://images.metahub.space/background/medium/tt0073629/img",
     "content_id": "tt0073629",
     "content_type": "movie",
@@ -16,9 +41,9 @@
     "poster_shape": "POSTER",
     "profile_id": 4,
     "release_info": "1975",
-    "status": "plantowatch",
-    "status_updated_at": 0,
-    "updated_at": "2026-12-24T00:55:00.001121+00:00",
+    "status": "completed",
+    "status_updated_at": 1798424979333,
+    "updated_at": "2026-12-29T18:04:53.192934+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -42,9 +67,9 @@
     "poster_shape": "POSTER",
     "profile_id": 4,
     "release_info": "2004",
-    "status": "plantowatch",
-    "status_updated_at": 0,
-    "updated_at": "2026-12-13T02:20:03.810367+00:00",
+    "status": "watching",
+    "status_updated_at": 1798380949155,
+    "updated_at": "2026-12-29T18:04:53.192934+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {

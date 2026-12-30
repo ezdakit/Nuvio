@@ -1,1 +1,744 @@
-[]
+[
+  {
+    "background": "https://image.tmdb.org/t/p/original/zBfnpI8883yeQkXK2kpLavHv9Yw.jpg",
+    "content_id": "tt10332508",
+    "content_type": "series",
+    "episodes": [],
+    "fetched_at": 1798566794745,
+    "logo": "https://image.tmdb.org/t/p/original/sc6Atbl8y2f2GG20O1rsL5nxv3o.png",
+    "name": "Primal",
+    "next_refresh_at": 1801158794745,
+    "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/evxTYlsABHvKkLBtwYqlW3HYnHw.jpg",
+    "updated_at": "2026-12-29T17:53:17.285376+00:00"
+  },
+  {
+    "background": "https://image.tmdb.org/t/p/original/rq8QIg9YJxQoEgKAde3PTspHtnQ.jpg",
+    "content_id": "tt14466018",
+    "content_type": "series",
+    "episodes": [
+      {
+        "episode": 6,
+        "released": "2026-11-03T20:00:00.000Z",
+        "season": 4,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/k5zkIctTVxkUqwGu7om3NOg2ND0.jpg",
+        "title": "La línea",
+        "video_id": "tt14466018:4:6"
+      }
+    ],
+    "fetched_at": 1798566794540,
+    "logo": "https://image.tmdb.org/t/p/original/9NwYkjUJQ5cHJY7pDY7NJIbG7Ks.png",
+    "name": "Blue Lights",
+    "next_refresh_at": 1799171594540,
+    "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/e0dGmNA9Wory3p526RX6oTpMVbF.jpg",
+    "updated_at": "2026-12-29T17:53:17.285376+00:00"
+  },
+  {
+    "background": "https://image.tmdb.org/t/p/original/qS46u0uZlVL7ylBELwh2djGX0oQ.jpg",
+    "content_id": "tt2407574",
+    "content_type": "series",
+    "episodes": [],
+    "fetched_at": 1798566795566,
+    "logo": "https://image.tmdb.org/t/p/original/f2nZEBavJiNgRhfloQ6q4BF1LR9.png",
+    "name": "My Mad Fat Diary",
+    "next_refresh_at": 1801158795566,
+    "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/nxAaKVzxnGeXSrMjHMtzo523DaC.jpg",
+    "updated_at": "2026-12-29T17:53:17.285376+00:00"
+  },
+  {
+    "background": "https://image.tmdb.org/t/p/original/uyL0MH8gtDlChQKpfpkVoUP41VY.jpg",
+    "content_id": "tt27995113",
+    "content_type": "series",
+    "episodes": [
+      {
+        "episode": 1,
+        "released": "2026-11-05T20:00:00.000Z",
+        "season": 2,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/y3nsWrRaokBXlUICqLKUEfR0ZDj.jpg",
+        "title": "La puerta negra",
+        "video_id": "tt27995113:2:1"
+      },
+      {
+        "episode": 2,
+        "released": "2026-11-05T20:00:00.000Z",
+        "season": 2,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/vE9pu8icYRPkgEo6iN9v7KcpU3I.jpg",
+        "title": "Apoya la cabeza en mi hombro",
+        "video_id": "tt27995113:2:2"
+      },
+      {
+        "episode": 3,
+        "released": "2026-11-05T20:00:00.000Z",
+        "season": 2,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/11oYUL5WR71XBxILuPCioVC1L3K.jpg",
+        "title": "V de veneno",
+        "video_id": "tt27995113:2:3"
+      },
+      {
+        "episode": 4,
+        "released": "2026-11-05T20:00:00.000Z",
+        "season": 2,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/3DqDmMavYKw12MGBvM0McrnjJWS.jpg",
+        "title": "La oportunidad de volverse salvaje",
+        "video_id": "tt27995113:2:4"
+      },
+      {
+        "episode": 5,
+        "released": "2026-11-05T20:00:00.000Z",
+        "season": 2,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/1D76dBINJvYOlSeGOG8RVZxPfqV.jpg",
+        "title": "Playlist para matar",
+        "video_id": "tt27995113:2:5"
+      },
+      {
+        "episode": 6,
+        "released": "2026-11-05T20:00:00.000Z",
+        "season": 2,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/3miVXRkKFLDYBQd9sej2xn2R1EI.jpg",
+        "title": "Cumbre por la paz",
+        "video_id": "tt27995113:2:6"
+      }
+    ],
+    "fetched_at": 1798566793500,
+    "logo": "https://image.tmdb.org/t/p/original/72KLqnmblntpDJ0GvvNiIzFgTD2.png",
+    "name": "Palomas negras",
+    "next_refresh_at": 1799171593500,
+    "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/3f9jMEug9je89YMT1Pkx7twcgwV.jpg",
+    "updated_at": "2026-12-29T17:53:17.285376+00:00"
+  },
+  {
+    "background": "https://image.tmdb.org/t/p/original/xz9YhlTE5gdr1mrQkY01vDvQF59.jpg",
+    "content_id": "tt31289994",
+    "content_type": "series",
+    "episodes": [
+      {
+        "episode": 4,
+        "released": "2026-10-29T00:00:00.000Z",
+        "season": 2,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/y1d7KjtOE5R9FnGYDwTjZ6WxNDM.jpg",
+        "title": "Leche cruda",
+        "video_id": "tt31289994:2:4"
+      },
+      {
+        "episode": 5,
+        "released": "2026-11-05T01:00:00.000Z",
+        "season": 2,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/8MFWmHNnb78sWENxZ4zdiJlYDqI.jpg",
+        "title": "Un perro con dos colas",
+        "video_id": "tt31289994:2:5"
+      },
+      {
+        "episode": 6,
+        "released": "2026-11-12T01:00:00.000Z",
+        "season": 2,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/iyhzyl8JOCP4knWlXuFHGBnkHyt.jpg",
+        "title": "Yendo y viniendo",
+        "video_id": "tt31289994:2:6"
+      },
+      {
+        "episode": 7,
+        "released": "2026-11-19T01:00:00.000Z",
+        "season": 2,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/aCJqFh5F3ryVAcy6QTc2noVa6bd.jpg",
+        "title": "¡Hot Weiners!",
+        "video_id": "tt31289994:2:7"
+      },
+      {
+        "episode": 8,
+        "released": "2026-11-26T01:00:00.000Z",
+        "season": 2,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/uK09cMppLwjf4WMYwOIgyapM1F8.jpg",
+        "title": "Episodio 8",
+        "video_id": "tt31289994:2:8"
+      }
+    ],
+    "fetched_at": 1798566794641,
+    "logo": "https://image.tmdb.org/t/p/original/sonyBptmsZNhHnCXPJZCZBHo85S.png",
+    "name": "Verdades ocultas",
+    "next_refresh_at": 1799171594641,
+    "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/jgfHT7oLJtBDlRABiTTEp2AEret.jpg",
+    "updated_at": "2026-12-29T17:53:17.285376+00:00"
+  },
+  {
+    "background": "https://image.tmdb.org/t/p/original/6XqCzLpb5NEdCYr9x5xLgLvMrNd.jpg",
+    "content_id": "tt32827662",
+    "content_type": "series",
+    "episodes": [],
+    "fetched_at": 1798566796074,
+    "logo": "https://image.tmdb.org/t/p/original/ZpFhEX6ebrMzFMiD1FYo3aM1NJ.png",
+    "name": "Empatía",
+    "next_refresh_at": 1801158796074,
+    "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/6HGhzruSv399nvZmLJ3Sns9ntRP.jpg",
+    "updated_at": "2026-12-29T17:53:17.285376+00:00"
+  },
+  {
+    "background": "https://image.tmdb.org/t/p/original/4R1iyHONulL1qZNBtWuVu1B9TE9.jpg",
+    "content_id": "tt35822329",
+    "content_type": "series",
+    "episodes": [],
+    "fetched_at": 1798566794690,
+    "logo": "https://image.tmdb.org/t/p/original/g5tl5QA8mPMhSwdcRH33fMz36bO.png",
+    "name": "El juego del asesino",
+    "next_refresh_at": 1801158794690,
+    "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/3Yz71kcHIUbvUN1eQOPanj9ABeG.jpg",
+    "updated_at": "2026-12-29T17:53:17.285376+00:00"
+  },
+  {
+    "background": "https://image.tmdb.org/t/p/original/lwPDW0D2m5GiUSE8MR1sqlIoh4a.jpg",
+    "content_id": "tt35926686",
+    "content_type": "series",
+    "episodes": [
+      {
+        "episode": 3,
+        "released": "2026-10-30T00:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/y9XPgCqUtQJ0qxMBT6a61bQTOSt.jpg",
+        "title": "Episodio 3",
+        "video_id": "tt35926686:1:3"
+      },
+      {
+        "episode": 4,
+        "released": "2026-10-30T00:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/wTKVIM2Bk4W6zdOeNb0sFn9siTg.jpg",
+        "title": "Episodio 4",
+        "video_id": "tt35926686:1:4"
+      },
+      {
+        "episode": 5,
+        "released": "2026-11-06T01:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/6SfaFaWmx7MK283BnWiuZAGv02g.jpg",
+        "title": "Episodio 5",
+        "video_id": "tt35926686:1:5"
+      },
+      {
+        "episode": 6,
+        "released": "2026-11-06T01:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/grEgoNmNYi1Mf91jsSrdnN63ClY.jpg",
+        "title": "Episodio 6",
+        "video_id": "tt35926686:1:6"
+      }
+    ],
+    "fetched_at": 1798566796641,
+    "logo": "https://image.tmdb.org/t/p/original/aFMyQvWsWmmLaMlf6b9RpYvSSRx.png",
+    "name": "It Gets Worse",
+    "next_refresh_at": 1799171596641,
+    "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/xm3NMFDjgPRjgCmH5uo3LuVZYBX.jpg",
+    "updated_at": "2026-12-29T17:53:17.285376+00:00"
+  },
+  {
+    "background": "https://image.tmdb.org/t/p/original/wM62vjwgxjQTlXX76xmQS1T49O2.jpg",
+    "content_id": "tt37214564",
+    "content_type": "series",
+    "episodes": [
+      {
+        "episode": 1,
+        "released": "2026-11-11T19:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/4roSrhjlKelgLxsoyKIUDeCxL6D.jpg",
+        "title": "Episodio 1",
+        "video_id": "tt37214564:1:1"
+      },
+      {
+        "episode": 2,
+        "released": "2026-11-11T19:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/xEsKLJDGYDQuijvzxiLIXSPeIeH.jpg",
+        "title": "Episodio 2",
+        "video_id": "tt37214564:1:2"
+      },
+      {
+        "episode": 3,
+        "released": "2026-11-11T19:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/cx6LUQLi9o6GjdbeMjibMI17CmT.jpg",
+        "title": "Episodio 3",
+        "video_id": "tt37214564:1:3"
+      },
+      {
+        "episode": 4,
+        "released": "2026-11-11T19:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/fzEzpzutN2hkWqG9J9BQeYI5tzn.jpg",
+        "title": "Episodio 4",
+        "video_id": "tt37214564:1:4"
+      },
+      {
+        "episode": 5,
+        "released": "2026-11-11T19:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/xu0wchNZaNZd6HX4L1dxMVcQQ0M.jpg",
+        "title": "Episodio 5",
+        "video_id": "tt37214564:1:5"
+      },
+      {
+        "episode": 6,
+        "released": "2026-11-11T19:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/cj9pY6kXfglKPZ7vISWhBJRLcN.jpg",
+        "title": "Episodio 6",
+        "video_id": "tt37214564:1:6"
+      },
+      {
+        "episode": 7,
+        "released": "2026-11-11T19:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/aig3pfQQhj9MOARyVnpuyDzk7UP.jpg",
+        "title": "Episodio 7",
+        "video_id": "tt37214564:1:7"
+      },
+      {
+        "episode": 8,
+        "released": "2026-11-11T19:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/b8q386XfF2YgtvVcPrey5ZkH4Ed.jpg",
+        "title": "Episodio 8",
+        "video_id": "tt37214564:1:8"
+      }
+    ],
+    "fetched_at": 1798566796142,
+    "logo": "https://image.tmdb.org/t/p/original/qgmaTE4OyoNBdyxIzxg3rnLiPZ9.png",
+    "name": "El claroscuro",
+    "next_refresh_at": 1799171596142,
+    "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/gSnRu5VWNeLRFQLAx3XA3P5dnH4.jpg",
+    "updated_at": "2026-12-29T17:53:17.285376+00:00"
+  },
+  {
+    "background": "https://image.tmdb.org/t/p/original/gBdiLRV3OZLfpsLHTsYKzPMFe5q.jpg",
+    "content_id": "tt3747572",
+    "content_type": "series",
+    "episodes": [],
+    "fetched_at": 1798566794556,
+    "logo": "https://image.tmdb.org/t/p/original/gnMKm2WWD263IIAnfN6cCG2fpz3.png",
+    "name": "Grantchester",
+    "next_refresh_at": 1801158794556,
+    "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/5Itrb1x7OiA5A0XUreRuevR1hA6.jpg",
+    "updated_at": "2026-12-29T17:53:17.285376+00:00"
+  },
+  {
+    "background": "https://image.tmdb.org/t/p/original/8YpyZsbpaEMBbMXbobxXPFEmQwq.jpg",
+    "content_id": "tt37522545",
+    "content_type": "series",
+    "episodes": [
+      {
+        "episode": 1,
+        "released": "2026-12-10T19:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/jmXVLsvCwVxMbYzwev7p163swYa.jpg",
+        "title": "Neus y el oso",
+        "video_id": "tt37522545:1:1"
+      },
+      {
+        "episode": 2,
+        "released": "2026-12-10T19:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/aSpYOAp1E5Rlcwbsc13YbMlQisa.jpg",
+        "title": "La jueza y el oso",
+        "video_id": "tt37522545:1:2"
+      },
+      {
+        "episode": 3,
+        "released": "2026-12-10T19:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/t6vJwOEqxDHBxoFA3eq2I7vEkpu.jpg",
+        "title": "Cachou y Lorenzo",
+        "video_id": "tt37522545:1:3"
+      },
+      {
+        "episode": 4,
+        "released": "2026-12-10T19:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/74hhoPxn7apcEbGPzgUD156CHGJ.jpg",
+        "title": "Roig y el oso",
+        "video_id": "tt37522545:1:4"
+      },
+      {
+        "episode": 5,
+        "released": "2026-12-10T19:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/89wDOw4RCXPHU6xhyNk2b3oE9Dv.jpg",
+        "title": "Farga y el oso",
+        "video_id": "tt37522545:1:5"
+      },
+      {
+        "episode": 6,
+        "released": "2026-12-10T19:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/zCWxYo1f0ltIxmJaFNZwDj30YVG.jpg",
+        "title": "Pascual y el oso",
+        "video_id": "tt37522545:1:6"
+      }
+    ],
+    "fetched_at": 1798566794870,
+    "logo": "https://image.tmdb.org/t/p/original/gdJZJ5AMaYqViF0gPnhvVH78Tr8.png",
+    "name": "Matar a un oso",
+    "next_refresh_at": 1799171594870,
+    "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/bRtvuNPAfmDeIVSEvbL6vCqwvCp.jpg",
+    "updated_at": "2026-12-29T17:53:17.285376+00:00"
+  },
+  {
+    "background": "https://image.tmdb.org/t/p/original/mCj3LbCPZo1ZMSKWSyjIJ8iQqsM.jpg",
+    "content_id": "tt39216741",
+    "content_type": "series",
+    "episodes": [],
+    "fetched_at": 1798566795941,
+    "logo": "https://image.tmdb.org/t/p/original/qqZuLcgCGqIk8VSBEoPCIEhQeCx.png",
+    "name": "El Castillo",
+    "next_refresh_at": 1801158795941,
+    "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/Inj1tjKLEywuVGbxW1GQBCjWT2.jpg",
+    "updated_at": "2026-12-29T17:53:17.285376+00:00"
+  },
+  {
+    "background": "https://image.tmdb.org/t/p/original/ygjcwHWhhCaNPaPP965Du7eR2gO.jpg",
+    "content_id": "tt39957390",
+    "content_type": "series",
+    "episodes": [
+      {
+        "episode": 1,
+        "released": "2026-11-03T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/8kPyhnlguTmV73CdG5M0OTrbLaO.jpg",
+        "title": "Hasta entonces... seré Bass Reeves",
+        "video_id": "tt39957390:1:1"
+      },
+      {
+        "episode": 2,
+        "released": "2026-11-03T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/4dBp8BRCpOhyueSWfCUN2BSlxwt.jpg",
+        "title": "Quizá te ganes un balazo",
+        "video_id": "tt39957390:1:2"
+      },
+      {
+        "episode": 3,
+        "released": "2026-11-03T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/2BIfXxi6WsGhKNlNuRGxwTFrZKZ.jpg",
+        "title": "Dudo que sea cosa de Dios",
+        "video_id": "tt39957390:1:3"
+      },
+      {
+        "episode": 4,
+        "released": "2026-11-03T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/68ZmFozQburz231ik2Hm50ICtyI.jpg",
+        "title": "Este tren pasa a ser mixto",
+        "video_id": "tt39957390:1:4"
+      },
+      {
+        "episode": 5,
+        "released": "2026-11-03T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/eDKk8gvOuLcRkSJFrlyjnZVD1vF.jpg",
+        "title": "Haré lo que sea por sobrevivir",
+        "video_id": "tt39957390:1:5"
+      },
+      {
+        "episode": 6,
+        "released": "2026-11-03T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/mmO4mn5hj1yS6FOr1yd6SoLAuSK.jpg",
+        "title": "Quien quiere un país debe matar para conseguirlo",
+        "video_id": "tt39957390:1:6"
+      }
+    ],
+    "fetched_at": 1798566797109,
+    "logo": "https://image.tmdb.org/t/p/original/2QuNyg8OaRxhBs395xAn0UdcoEa.png",
+    "name": "Bass X Machina",
+    "next_refresh_at": 1799171597109,
+    "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/q7eWmFOfdHqm15YrKiYmR8XEVRx.jpg",
+    "updated_at": "2026-12-29T17:53:17.285376+00:00"
+  },
+  {
+    "background": "https://image.tmdb.org/t/p/original/sq3p0mhsTk7WBfZlVQC4t4JPEpV.jpg",
+    "content_id": "tt41939482",
+    "content_type": "series",
+    "episodes": [
+      {
+        "episode": 1,
+        "released": "2026-12-05T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/3xZl4N6NIKgvjGXc874Sv8SsgLo.jpg",
+        "title": "Episodio 1",
+        "video_id": "tt41939482:1:1"
+      },
+      {
+        "episode": 2,
+        "released": "2026-12-06T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/sa5SxtK6hJla5UjcodiqPHK8FZM.jpg",
+        "title": "Episodio 2",
+        "video_id": "tt41939482:1:2"
+      },
+      {
+        "episode": 3,
+        "released": "2026-12-12T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/oova9EKf6fNBYIiqXZu3ed5aBBc.jpg",
+        "title": "Episodio 3",
+        "video_id": "tt41939482:1:3"
+      },
+      {
+        "episode": 4,
+        "released": "2026-12-13T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/nNJEBeEThOpN1F7D3LGd5qnA5G6.jpg",
+        "title": "Episodio 4",
+        "video_id": "tt41939482:1:4"
+      },
+      {
+        "episode": 5,
+        "released": "2026-12-19T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/8J1bFAy9f9IHyRkLp8Rtq5biqVW.jpg",
+        "title": "Episodio 5",
+        "video_id": "tt41939482:1:5"
+      },
+      {
+        "episode": 6,
+        "released": "2026-12-20T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/dl5rYscJvSJ8jT2yxTrxNmdHFPU.jpg",
+        "title": "Episodio 6",
+        "video_id": "tt41939482:1:6"
+      },
+      {
+        "episode": 7,
+        "released": "2026-12-26T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/cFikbEufF7bBK0mS4vYIa0Bj6mx.jpg",
+        "title": "Episodio 7",
+        "video_id": "tt41939482:1:7"
+      },
+      {
+        "episode": 8,
+        "released": "2026-12-27T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/8XCWc4GrxIFltPI1qK4cUEeQDeO.jpg",
+        "title": "Episodio 8",
+        "video_id": "tt41939482:1:8"
+      },
+      {
+        "episode": 9,
+        "released": "2027-01-02T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/original/sq3p0mhsTk7WBfZlVQC4t4JPEpV.jpg",
+        "title": "Episodio 9",
+        "video_id": "tt41939482:1:9"
+      },
+      {
+        "episode": 10,
+        "released": "2027-01-03T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/original/sq3p0mhsTk7WBfZlVQC4t4JPEpV.jpg",
+        "title": "Episodio 10",
+        "video_id": "tt41939482:1:10"
+      },
+      {
+        "episode": 11,
+        "released": "2027-01-09T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/original/sq3p0mhsTk7WBfZlVQC4t4JPEpV.jpg",
+        "title": "Episodio 11",
+        "video_id": "tt41939482:1:11"
+      },
+      {
+        "episode": 12,
+        "released": "2027-01-10T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/original/sq3p0mhsTk7WBfZlVQC4t4JPEpV.jpg",
+        "title": "Episodio 12",
+        "video_id": "tt41939482:1:12"
+      },
+      {
+        "episode": 13,
+        "released": "2027-01-16T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/original/sq3p0mhsTk7WBfZlVQC4t4JPEpV.jpg",
+        "title": "Episodio 13",
+        "video_id": "tt41939482:1:13"
+      },
+      {
+        "episode": 14,
+        "released": "2027-01-17T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/original/sq3p0mhsTk7WBfZlVQC4t4JPEpV.jpg",
+        "title": "Episodio 14",
+        "video_id": "tt41939482:1:14"
+      }
+    ],
+    "fetched_at": 1798566793673,
+    "logo": "https://image.tmdb.org/t/p/original/18jssjUnqEb91SBuQmFZcAGj9kF.png",
+    "name": "Joya sagrada",
+    "next_refresh_at": 1798898400000,
+    "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/l6pTdr1rxXcJKN5iGEKRrreTMgi.jpg",
+    "updated_at": "2026-12-29T17:53:17.285376+00:00"
+  },
+  {
+    "background": "https://image.tmdb.org/t/p/original/rumSTVTcuZj0khFXxXgwXouIMgg.jpg",
+    "content_id": "tt43613803",
+    "content_type": "series",
+    "episodes": [
+      {
+        "episode": 1,
+        "released": "2026-11-26T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/tlbKVi5hlgxVpH9KG1wFC5eExkl.jpg",
+        "title": "Lirio araña",
+        "video_id": "tt43613803:1:1"
+      },
+      {
+        "episode": 2,
+        "released": "2026-11-26T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/aw8hVmWzYGcyRynU7FfvpitrODf.jpg",
+        "title": "Baya zafiro",
+        "video_id": "tt43613803:1:2"
+      },
+      {
+        "episode": 3,
+        "released": "2026-11-26T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/t2nSYjmoyldl6eFSr61j65ZZWno.jpg",
+        "title": "Liriope",
+        "video_id": "tt43613803:1:3"
+      },
+      {
+        "episode": 4,
+        "released": "2026-11-26T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/1dTQ7vM3x1aTU6Tvpxe317s0Zfv.jpg",
+        "title": "Loto",
+        "video_id": "tt43613803:1:4"
+      },
+      {
+        "episode": 5,
+        "released": "2026-11-26T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/kGiQn2B1bKm04F1sQxyPJlBIiXR.jpg",
+        "title": "Uncaria rhynchophylla",
+        "video_id": "tt43613803:1:5"
+      },
+      {
+        "episode": 6,
+        "released": "2026-11-26T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/hCbOR3KReyslUM6GwmeOgQMGh79.jpg",
+        "title": "Anémona",
+        "video_id": "tt43613803:1:6"
+      },
+      {
+        "episode": 7,
+        "released": "2026-11-26T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/5H7Go6sbCm90gYTUJr3aQ6Abql5.jpg",
+        "title": "Nomeolvides",
+        "video_id": "tt43613803:1:7"
+      },
+      {
+        "episode": 8,
+        "released": "2026-11-26T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/j3WQp8unPsd2J0ZT847qg0XDg2l.jpg",
+        "title": "Tanaceto",
+        "video_id": "tt43613803:1:8"
+      },
+      {
+        "episode": 9,
+        "released": "2026-11-26T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/yg41OGQMdLP8On7oJcDT82yJN4g.jpg",
+        "title": "Planta camaleón",
+        "video_id": "tt43613803:1:9"
+      },
+      {
+        "episode": 10,
+        "released": "2026-11-26T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/zBn5GosAyG78v74IYAxNIw3O6Ek.jpg",
+        "title": "Genciana",
+        "video_id": "tt43613803:1:10"
+      },
+      {
+        "episode": 11,
+        "released": "2026-11-26T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/phlfTBf5Cc3yIt2KMUddjPKWe3E.jpg",
+        "title": "Hiedra",
+        "video_id": "tt43613803:1:11"
+      },
+      {
+        "episode": 12,
+        "released": "2026-11-26T11:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/b0Hq7wk8BwmapmrI7PdBHhvsgr6.jpg",
+        "title": "Pasionaria",
+        "video_id": "tt43613803:1:12"
+      }
+    ],
+    "fetched_at": 1798566797098,
+    "logo": "https://image.tmdb.org/t/p/original/w8LXR83apLBS8YodzovrgpbRkA8.png",
+    "name": "Fool Night",
+    "next_refresh_at": 1799171597098,
+    "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/qZb0FSpnL1vJSNl742oupBOIE3Z.jpg",
+    "updated_at": "2026-12-29T17:53:17.285376+00:00"
+  },
+  {
+    "background": "https://image.tmdb.org/t/p/original/9ims6WUxFggBrlmgA9Rew1Co5MD.jpg",
+    "content_id": "tt44079238",
+    "content_type": "series",
+    "episodes": [
+      {
+        "episode": 1,
+        "released": "2026-11-18T19:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/bN34GYLGTTH0grQUERNPHpfiVab.jpg",
+        "title": "Episodio 1",
+        "video_id": "tt44079238:1:1"
+      },
+      {
+        "episode": 2,
+        "released": "2026-11-18T19:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/90TKW7ATuezwnbUXvUUvlLcBWY4.jpg",
+        "title": "Episodio 2",
+        "video_id": "tt44079238:1:2"
+      },
+      {
+        "episode": 3,
+        "released": "2026-11-18T19:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/vMPGPkuYA4oYAtubHd7KhuHNnGc.jpg",
+        "title": "Episodio 3",
+        "video_id": "tt44079238:1:3"
+      },
+      {
+        "episode": 4,
+        "released": "2026-11-18T19:00:00.000Z",
+        "season": 1,
+        "thumbnail": "https://image.tmdb.org/t/p/w500/fkAx5hLm6rZjT5Oj4DB5jQ8CcbX.jpg",
+        "title": "Episodio 4",
+        "video_id": "tt44079238:1:4"
+      }
+    ],
+    "fetched_at": 1798566795342,
+    "logo": "https://image.tmdb.org/t/p/original/tyHxcXqXV8qCFRwMFoKSL1yxjN7.png",
+    "name": "La ley de las bestias",
+    "next_refresh_at": 1799171595342,
+    "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/u7hQSvHz05x3Z6avbLDDhGuKgE8.jpg",
+    "updated_at": "2026-12-29T17:53:17.285376+00:00"
+  },
+  {
+    "background": "https://image.tmdb.org/t/p/original/Ag8tSoa5uLQ6W9m3YR1qS0FAUyh.jpg",
+    "content_id": "tt46683025",
+    "content_type": "series",
+    "episodes": [],
+    "fetched_at": 1798566794191,
+    "logo": "https://image.tmdb.org/t/p/original/eLIvzJ14sH7ire3XUHZ2oIZb3G2.png",
+    "name": "Los crímenes del cementerio de animales: una historia de terror",
+    "next_refresh_at": 1801158794191,
+    "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/mqJ2SwlEHBzAFykQXt820xmyUMF.jpg",
+    "updated_at": "2026-12-29T17:53:17.285376+00:00"
+  }
+]

@@ -160,15 +160,15 @@
           },
           "tmdb_language": {
             "type": "string",
-            "value": "es-ES"
+            "value": "es"
           }
         },
         "trakt_comments_settings": {},
         "trakt_settings_payload": "{\"watchProgressSource\":\"NUVIO_SYNC\",\"continueWatchingDaysCap\":60,\"librarySourceMode\":\"LOCAL\",\"moreLikeThisSource\":\"TMDB\",\"simklAnimeIdPreference\":\"IMDB\",\"ratingSource\":null}"
       },
-      "version": 4
+      "version": 3
     },
-    "updated_at": "2026-12-05T02:24:13.42642+00:00",
+    "updated_at": "2026-12-29T17:12:36.119707+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -289,9 +289,21 @@
           "mdblist_enabled": {
             "type": "boolean",
             "value": true
+          },
+          "mdblist_rating_order": {
+            "type": "string",
+            "value": "imdb,tmdb,letterboxd,tomatoes,trakt,metacritic,audience,mal"
+          },
+          "mdblist_show_on_hero": {
+            "type": "boolean",
+            "value": true
           }
         },
         "player_settings": {
+          "playback_issue_reports_enabled": {
+            "type": "boolean",
+            "value": true
+          },
           "preferred_audio_language": {
             "type": "string",
             "value": "es"
@@ -612,7 +624,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-29T10:40:32.798262+00:00",
+    "updated_at": "2026-12-29T22:57:57.186209+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -774,13 +786,13 @@
           },
           "tmdb_language": {
             "type": "string",
-            "value": "es-ES"
+            "value": "es"
           }
         }
       },
-      "version": 4
+      "version": 3
     },
-    "updated_at": "2026-12-05T02:47:04.371234+00:00",
+    "updated_at": "2026-12-29T23:59:28.398677+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -901,9 +913,21 @@
           "mdblist_enabled": {
             "type": "boolean",
             "value": true
+          },
+          "mdblist_rating_order": {
+            "type": "string",
+            "value": "imdb,tmdb,letterboxd,tomatoes,trakt,metacritic,audience,mal"
+          },
+          "mdblist_show_on_hero": {
+            "type": "boolean",
+            "value": true
           }
         },
         "player_settings": {
+          "playback_issue_reports_enabled": {
+            "type": "boolean",
+            "value": true
+          },
           "preferred_audio_language": {
             "type": "string",
             "value": "es"
@@ -1139,7 +1163,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-29T10:44:57.883038+00:00",
+    "updated_at": "2026-12-29T23:59:28.776169+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -1301,13 +1325,13 @@
           },
           "tmdb_language": {
             "type": "string",
-            "value": "es-ES"
+            "value": "es"
           }
         }
       },
-      "version": 4
+      "version": 3
     },
-    "updated_at": "2026-12-05T02:47:05.986422+00:00",
+    "updated_at": "2026-12-29T23:59:30.272345+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -1428,9 +1452,21 @@
           "mdblist_enabled": {
             "type": "boolean",
             "value": true
+          },
+          "mdblist_rating_order": {
+            "type": "string",
+            "value": "imdb,tmdb,letterboxd,tomatoes,trakt,metacritic,audience,mal"
+          },
+          "mdblist_show_on_hero": {
+            "type": "boolean",
+            "value": true
           }
         },
         "player_settings": {
+          "playback_issue_reports_enabled": {
+            "type": "boolean",
+            "value": true
+          },
           "preferred_audio_language": {
             "type": "string",
             "value": "es"
@@ -1563,7 +1599,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-29T10:44:59.727024+00:00",
+    "updated_at": "2026-12-29T23:59:30.64095+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -1725,13 +1761,13 @@
           },
           "tmdb_language": {
             "type": "string",
-            "value": "es-ES"
+            "value": "es"
           }
         }
       },
-      "version": 4
+      "version": 3
     },
-    "updated_at": "2026-12-05T02:47:07.661155+00:00",
+    "updated_at": "2026-12-29T23:59:32.438048+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -1852,9 +1888,21 @@
           "mdblist_enabled": {
             "type": "boolean",
             "value": true
+          },
+          "mdblist_rating_order": {
+            "type": "string",
+            "value": "imdb,tmdb,letterboxd,tomatoes,trakt,metacritic,audience,mal"
+          },
+          "mdblist_show_on_hero": {
+            "type": "boolean",
+            "value": true
           }
         },
         "player_settings": {
+          "playback_issue_reports_enabled": {
+            "type": "boolean",
+            "value": true
+          },
           "preferred_audio_language": {
             "type": "string",
             "value": "es"
@@ -2028,7 +2076,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-29T10:45:02.392661+00:00",
+    "updated_at": "2026-12-29T23:59:32.850157+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -2190,13 +2238,13 @@
           },
           "tmdb_language": {
             "type": "string",
-            "value": "es-ES"
+            "value": "es"
           }
         }
       },
-      "version": 4
+      "version": 3
     },
-    "updated_at": "2026-12-05T02:47:09.259973+00:00",
+    "updated_at": "2026-12-29T23:59:34.469081+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -2317,9 +2365,21 @@
           "mdblist_enabled": {
             "type": "boolean",
             "value": true
+          },
+          "mdblist_rating_order": {
+            "type": "string",
+            "value": "imdb,tmdb,letterboxd,tomatoes,trakt,metacritic,audience,mal"
+          },
+          "mdblist_show_on_hero": {
+            "type": "boolean",
+            "value": true
           }
         },
         "player_settings": {
+          "playback_issue_reports_enabled": {
+            "type": "boolean",
+            "value": true
+          },
           "preferred_audio_language": {
             "type": "string",
             "value": "es"
@@ -2435,7 +2495,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-29T10:45:04.376258+00:00",
+    "updated_at": "2026-12-29T23:59:34.743973+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   }
 ]
