@@ -523,7 +523,7 @@
           },
           "sub_name|tt16358384": {
             "type": "string",
-            "value": "Completos Castellano"
+            "value": "es"
           },
           "sub_name|tt26598805": {
             "type": "string",
@@ -535,7 +535,7 @@
           },
           "sub_track_id|tt16358384": {
             "type": "string",
-            "value": "4"
+            "value": "5"
           },
           "sub_track_id|tt26598805": {
             "type": "string",
@@ -624,7 +624,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-29T22:57:57.186209+00:00",
+    "updated_at": "2026-12-30T23:34:34.337624+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -816,7 +816,7 @@
         "experience_settings": {
           "mode": {
             "type": "string",
-            "value": "ESSENTIAL"
+            "value": "ADVANCED"
           }
         },
         "layout_settings": {
@@ -1069,6 +1069,10 @@
             "type": "string",
             "value": "false"
           },
+          "sub_is_forced|tt37522545": {
+            "type": "string",
+            "value": "false"
+          },
           "sub_lang|tmdb:218344": {
             "type": "string",
             "value": "es"
@@ -1078,6 +1082,10 @@
             "value": "es"
           },
           "sub_lang|tt18270542": {
+            "type": "string",
+            "value": "es"
+          },
+          "sub_lang|tt37522545": {
             "type": "string",
             "value": "es"
           },
@@ -1097,6 +1105,10 @@
             "type": "string",
             "value": "es"
           },
+          "sub_name|tt37522545": {
+            "type": "string",
+            "value": "Castellano Completos Planos"
+          },
           "sub_track_id|tmdb:218344": {
             "type": "string",
             "value": "4"
@@ -1108,6 +1120,10 @@
           "sub_track_id|tt18270542": {
             "type": "string",
             "value": "5"
+          },
+          "sub_track_id|tt37522545": {
+            "type": "string",
+            "value": "3"
           },
           "sub_type|tmdb:218344": {
             "type": "string",
@@ -1124,6 +1140,10 @@
           "sub_type|tt27995113": {
             "type": "string",
             "value": "DISABLED"
+          },
+          "sub_type|tt37522545": {
+            "type": "string",
+            "value": "INTERNAL"
           },
           "sub_type|tt41939482": {
             "type": "string",
@@ -1163,7 +1183,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-29T23:59:28.776169+00:00",
+    "updated_at": "2026-12-30T17:10:36.944368+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {

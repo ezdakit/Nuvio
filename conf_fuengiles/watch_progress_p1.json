@@ -2,6 +2,20 @@
   {
     "content_id": "tt16358384",
     "content_type": "series",
+    "duration": 2542624,
+    "episode": 7,
+    "id": "cf9ff6ff-f835-4a81-8ce4-ac167f5ec43b",
+    "last_watched": 1798673765487,
+    "position": 2542624,
+    "profile_id": 1,
+    "progress_key": "tt16358384_s1e7",
+    "season": 1,
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2",
+    "video_id": "tt16358384:1:7"
+  },
+  {
+    "content_id": "tt16358384",
+    "content_type": "series",
     "duration": 2368800,
     "episode": 6,
     "id": "49d6f0fd-f477-4ffd-a534-26676f8bd6f0",

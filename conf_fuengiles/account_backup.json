@@ -9,8 +9,8 @@
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 219,
-    "watched_items": 368
+    "watch_progress": 222,
+    "watched_items": 371
   },
   "data": {
     "addons": [
@@ -7067,7 +7067,7 @@
               },
               "sub_name|tt16358384": {
                 "type": "string",
-                "value": "Completos Castellano"
+                "value": "es"
               },
               "sub_name|tt26598805": {
                 "type": "string",
@@ -7079,7 +7079,7 @@
               },
               "sub_track_id|tt16358384": {
                 "type": "string",
-                "value": "4"
+                "value": "5"
               },
               "sub_track_id|tt26598805": {
                 "type": "string",
@@ -7168,7 +7168,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-29T22:57:57.186209+00:00"
+        "updated_at": "2026-12-30T23:34:34.337624+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:32.444865+00:00",
@@ -7354,7 +7354,7 @@
             "experience_settings": {
               "mode": {
                 "type": "string",
-                "value": "ESSENTIAL"
+                "value": "ADVANCED"
               }
             },
             "layout_settings": {
@@ -7607,6 +7607,10 @@
                 "type": "string",
                 "value": "false"
               },
+              "sub_is_forced|tt37522545": {
+                "type": "string",
+                "value": "false"
+              },
               "sub_lang|tmdb:218344": {
                 "type": "string",
                 "value": "es"
@@ -7616,6 +7620,10 @@
                 "value": "es"
               },
               "sub_lang|tt18270542": {
+                "type": "string",
+                "value": "es"
+              },
+              "sub_lang|tt37522545": {
                 "type": "string",
                 "value": "es"
               },
@@ -7635,6 +7643,10 @@
                 "type": "string",
                 "value": "es"
               },
+              "sub_name|tt37522545": {
+                "type": "string",
+                "value": "Castellano Completos Planos"
+              },
               "sub_track_id|tmdb:218344": {
                 "type": "string",
                 "value": "4"
@@ -7646,6 +7658,10 @@
               "sub_track_id|tt18270542": {
                 "type": "string",
                 "value": "5"
+              },
+              "sub_track_id|tt37522545": {
+                "type": "string",
+                "value": "3"
               },
               "sub_type|tmdb:218344": {
                 "type": "string",
@@ -7662,6 +7678,10 @@
               "sub_type|tt27995113": {
                 "type": "string",
                 "value": "DISABLED"
+              },
+              "sub_type|tt37522545": {
+                "type": "string",
+                "value": "INTERNAL"
               },
               "sub_type|tt41939482": {
                 "type": "string",
@@ -7701,7 +7721,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-29T23:59:28.776169+00:00"
+        "updated_at": "2026-12-30T17:10:36.944368+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:34.317292+00:00",
@@ -9085,6 +9105,18 @@
       {
         "content_id": "tt16358384",
         "content_type": "series",
+        "duration": 2542624,
+        "episode": 7,
+        "last_watched": 1798673765487,
+        "position": 2542624,
+        "profile_id": 1,
+        "progress_key": "tt16358384_s1e7",
+        "season": 1,
+        "video_id": "tt16358384:1:7"
+      },
+      {
+        "content_id": "tt16358384",
+        "content_type": "series",
         "duration": 2368800,
         "episode": 6,
         "last_watched": 1798590318857,
@@ -9971,6 +10003,42 @@
         "video_id": "tt26598805:1:1"
       },
       {
+        "content_id": "tt37522545",
+        "content_type": "series",
+        "duration": 2828448,
+        "episode": 3,
+        "last_watched": 1798676186152,
+        "position": 2828448,
+        "profile_id": 2,
+        "progress_key": "tt37522545_s1e3",
+        "season": 1,
+        "video_id": "tt37522545:1:3"
+      },
+      {
+        "content_id": "tt37522545",
+        "content_type": "series",
+        "duration": 2925984,
+        "episode": 2,
+        "last_watched": 1798653654802,
+        "position": 2925984,
+        "profile_id": 2,
+        "progress_key": "tt37522545_s1e2",
+        "season": 1,
+        "video_id": "tt37522545:1:2"
+      },
+      {
+        "content_id": "tt26420234",
+        "content_type": "movie",
+        "duration": 6316435,
+        "episode": null,
+        "last_watched": 1798650418223,
+        "position": 3460796,
+        "profile_id": 2,
+        "progress_key": "tt26420234",
+        "season": null,
+        "video_id": "tt26420234"
+      },
+      {
         "content_id": "tt37593192",
         "content_type": "movie",
         "duration": 6172864,
@@ -9993,18 +10061,6 @@
         "progress_key": "tt18270542",
         "season": null,
         "video_id": "tt18270542"
-      },
-      {
-        "content_id": "tt26420234",
-        "content_type": "movie",
-        "duration": 6316435,
-        "episode": null,
-        "last_watched": 1798247555201,
-        "position": 3433818,
-        "profile_id": 2,
-        "progress_key": "tt26420234",
-        "season": null,
-        "video_id": "tt26420234"
       },
       {
         "content_id": "tt36482679",
@@ -11712,6 +11768,16 @@
       }
     ],
     "watched_items": [
+      {
+        "content_id": "tt16358384",
+        "content_type": "series",
+        "created_at": "2026-12-30T23:36:06.972144+00:00",
+        "episode": 7,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Tulsa King",
+        "watched_at": 1798673765487
+      },
       {
         "content_id": "tt16358384",
         "content_type": "series",
@@ -14053,6 +14119,26 @@
         "watched_at": 1795989413721
       },
       {
+        "content_id": "tt37522545",
+        "content_type": "series",
+        "created_at": "2026-12-31T00:16:27.614509+00:00",
+        "episode": 3,
+        "profile_id": 2,
+        "season": 1,
+        "title": "Matar a un oso",
+        "watched_at": 1798676186152
+      },
+      {
+        "content_id": "tt37522545",
+        "content_type": "series",
+        "created_at": "2026-12-30T18:00:57.080431+00:00",
+        "episode": 2,
+        "profile_id": 2,
+        "season": 1,
+        "title": "Matar a un oso",
+        "watched_at": 1798653654802
+      },
+      {
         "content_id": "tt37593192",
         "content_type": "movie",
         "created_at": "2026-12-28T18:06:22.845939+00:00",
@@ -15394,7 +15480,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-30T06:38:12.594692+00:00",
+  "exported_at": "2026-12-31T06:37:55.563466+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [
