@@ -1,5 +1,57 @@
 [
   {
+    "added_at": 1798739783141,
+    "addon_base_url": "",
+    "background": "https://image.tmdb.org/t/p/w1280/eUr4FdIkP2fgyrnH76Xb1OTxbwk.jpg",
+    "content_id": "tt3640276",
+    "content_type": "series",
+    "created_at": "2026-12-31T17:56:23.392905+00:00",
+    "description": "En una ciudad rural aparentemente tranquila, el residente más reciente, el inspector detective Mike Shepherd, descubre que el asesinato acecha incluso en el lugar más acogedor.",
+    "genres": [
+      "Misterio",
+      "Drama",
+      "Crimen"
+    ],
+    "id": "8e329396-0b7d-4ce0-b7ce-12357e424c5f",
+    "imdb_rating": 7.9,
+    "logo": null,
+    "name": "Los misterios de Brokenwood",
+    "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/rvrTqaNTE5m0FVGrGA37FDK0ArB.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 2,
+    "release_info": "2014-",
+    "status": "plantowatch",
+    "status_updated_at": 0,
+    "updated_at": "2026-12-31T17:56:23.392905+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "added_at": 1798739455313,
+    "addon_base_url": "",
+    "background": "https://image.tmdb.org/t/p/w1280/arkMY4AQgkKFzp780jRSq6mAxIl.jpg",
+    "content_id": "tt8297022",
+    "content_type": "series",
+    "created_at": "2026-12-31T17:50:55.205167+00:00",
+    "description": "La joven arquitecta Alejandra acaba de ganar junto a su socia la obra de un rascacielos millonario. Llama a su marido, Óscar, para contárselo; él está en Frankfurt. Horas después, un guardia civil le dice que han encontrado el coche de su marido hundido en L’Albufera... con él dentro. ¿Se ha suicidado? ¿Estaba en Frankfurt? Entre sus pertenencias, un segundo móvil que escondía su segunda vida con otra mujer, Verónica...",
+    "genres": [
+      "Drama",
+      "Misterio",
+      "Crimen"
+    ],
+    "id": "3099af01-a69e-46ea-86cf-87dabfbcb3a7",
+    "imdb_rating": 7.1,
+    "logo": null,
+    "name": "El embarcadero",
+    "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/dFuTT1nRzSFknNQuFEvtpb5QZ3O.jpg",
+    "poster_shape": "POSTER",
+    "profile_id": 2,
+    "release_info": "2019-2020",
+    "status": "plantowatch",
+    "status_updated_at": 0,
+    "updated_at": "2026-12-31T17:50:55.205167+00:00",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
     "added_at": 1798418002662,
     "addon_base_url": null,
     "background": "https://image.tmdb.org/t/p/w1280/xz9YhlTE5gdr1mrQkY01vDvQF59.jpg",

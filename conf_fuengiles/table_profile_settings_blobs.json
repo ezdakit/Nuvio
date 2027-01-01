@@ -1069,6 +1069,10 @@
             "type": "string",
             "value": "false"
           },
+          "sub_is_forced|tt27369017": {
+            "type": "string",
+            "value": "false"
+          },
           "sub_is_forced|tt37522545": {
             "type": "string",
             "value": "false"
@@ -1082,6 +1086,10 @@
             "value": "es"
           },
           "sub_lang|tt18270542": {
+            "type": "string",
+            "value": "es"
+          },
+          "sub_lang|tt27369017": {
             "type": "string",
             "value": "es"
           },
@@ -1105,6 +1113,10 @@
             "type": "string",
             "value": "es"
           },
+          "sub_name|tt27369017": {
+            "type": "string",
+            "value": "es"
+          },
           "sub_name|tt37522545": {
             "type": "string",
             "value": "Castellano Completos Planos"
@@ -1121,9 +1133,13 @@
             "type": "string",
             "value": "5"
           },
+          "sub_track_id|tt27369017": {
+            "type": "string",
+            "value": "5"
+          },
           "sub_track_id|tt37522545": {
             "type": "string",
-            "value": "3"
+            "value": "4"
           },
           "sub_type|tmdb:218344": {
             "type": "string",
@@ -1134,6 +1150,10 @@
             "value": "INTERNAL"
           },
           "sub_type|tt18270542": {
+            "type": "string",
+            "value": "INTERNAL"
+          },
+          "sub_type|tt27369017": {
             "type": "string",
             "value": "INTERNAL"
           },
@@ -1148,6 +1168,10 @@
           "sub_type|tt41939482": {
             "type": "string",
             "value": "ADDON"
+          },
+          "sub_type|tt8297022": {
+            "type": "string",
+            "value": "DISABLED"
           }
         },
         "trailer_settings": {
@@ -1183,7 +1207,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-30T17:10:36.944368+00:00",
+    "updated_at": "2027-01-01T03:33:48.618742+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -1644,11 +1668,13 @@
         "poster_card_style_settings_payload": "",
         "stream_badge_settings": {},
         "theme_settings": {},
-        "tmdb_settings": {}
+        "tmdb_settings": {},
+        "trakt_comments_settings": {},
+        "trakt_settings_payload": ""
       },
       "version": 4
     },
-    "updated_at": "2026-12-04T22:15:36.190066+00:00",
+    "updated_at": "2027-01-01T00:26:30.827833+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {

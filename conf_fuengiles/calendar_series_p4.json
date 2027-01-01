@@ -71,5 +71,17 @@
     "next_refresh_at": 1801159503426,
     "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/hykXzftTZwYj6fyxr3liq1E3M3v.jpg",
     "updated_at": "2026-12-29T18:05:03.619284+00:00"
+  },
+  {
+    "background": "https://image.tmdb.org/t/p/original/lNpkvX2s8LGB0mjGODMT4o6Up7j.jpg",
+    "content_id": "tt0141842",
+    "content_type": "series",
+    "episodes": [],
+    "fetched_at": 1798762753521,
+    "logo": "https://image.tmdb.org/t/p/original/mfIihXrXUHmca7k7cYGupu6DGXQ.png",
+    "name": "Los Soprano",
+    "next_refresh_at": 1801354753521,
+    "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/p7XPjx5jTFl32TGbbIW8exdY8QW.jpg",
+    "updated_at": "2027-01-01T00:19:13.662206+00:00"
   }
 ]

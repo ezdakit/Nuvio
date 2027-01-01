@@ -3,14 +3,14 @@
     "addons": 6,
     "collections": 5,
     "home_catalog_settings": 5,
-    "library_items": 55,
+    "library_items": 57,
     "media_feedback": 0,
     "plugins": 0,
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 222,
-    "watched_items": 371
+    "watch_progress": 234,
+    "watched_items": 381
   },
   "data": {
     "addons": [
@@ -5724,6 +5724,52 @@
         "updated_at": "2026-12-01T17:16:54.097714+00:00"
       },
       {
+        "added_at": 1798739783141,
+        "addon_base_url": "",
+        "background": "https://image.tmdb.org/t/p/w1280/eUr4FdIkP2fgyrnH76Xb1OTxbwk.jpg",
+        "content_id": "tt3640276",
+        "content_type": "series",
+        "created_at": "2026-12-31T17:56:23.392905+00:00",
+        "description": "En una ciudad rural aparentemente tranquila, el residente más reciente, el inspector detective Mike Shepherd, descubre que el asesinato acecha incluso en el lugar más acogedor.",
+        "genres": [
+          "Misterio",
+          "Drama",
+          "Crimen"
+        ],
+        "imdb_rating": 7.9,
+        "name": "Los misterios de Brokenwood",
+        "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/rvrTqaNTE5m0FVGrGA37FDK0ArB.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 2,
+        "release_info": "2014-",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-31T17:56:23.392905+00:00"
+      },
+      {
+        "added_at": 1798739455313,
+        "addon_base_url": "",
+        "background": "https://image.tmdb.org/t/p/w1280/arkMY4AQgkKFzp780jRSq6mAxIl.jpg",
+        "content_id": "tt8297022",
+        "content_type": "series",
+        "created_at": "2026-12-31T17:50:55.205167+00:00",
+        "description": "La joven arquitecta Alejandra acaba de ganar junto a su socia la obra de un rascacielos millonario. Llama a su marido, Óscar, para contárselo; él está en Frankfurt. Horas después, un guardia civil le dice que han encontrado el coche de su marido hundido en L’Albufera... con él dentro. ¿Se ha suicidado? ¿Estaba en Frankfurt? Entre sus pertenencias, un segundo móvil que escondía su segunda vida con otra mujer, Verónica...",
+        "genres": [
+          "Drama",
+          "Misterio",
+          "Crimen"
+        ],
+        "imdb_rating": 7.1,
+        "name": "El embarcadero",
+        "poster": "https://image.tmdb.org/t/p/w600_and_h900_bestv2/dFuTT1nRzSFknNQuFEvtpb5QZ3O.jpg",
+        "poster_shape": "POSTER",
+        "profile_id": 2,
+        "release_info": "2019-2020",
+        "status": "plantowatch",
+        "status_updated_at": 0,
+        "updated_at": "2026-12-31T17:50:55.205167+00:00"
+      },
+      {
         "added_at": 1798418002662,
         "addon_base_url": null,
         "background": "https://image.tmdb.org/t/p/w1280/xz9YhlTE5gdr1mrQkY01vDvQF59.jpg",
@@ -6257,9 +6303,9 @@
         "poster_shape": "POSTER",
         "profile_id": 4,
         "release_info": "1999–2007",
-        "status": "plantowatch",
-        "status_updated_at": 0,
-        "updated_at": "2026-12-29T23:04:21.417539+00:00"
+        "status": "watching",
+        "status_updated_at": 1798588282616,
+        "updated_at": "2027-01-01T00:19:13.016923+00:00"
       },
       {
         "added_at": 1798073698161,
@@ -7607,6 +7653,10 @@
                 "type": "string",
                 "value": "false"
               },
+              "sub_is_forced|tt27369017": {
+                "type": "string",
+                "value": "false"
+              },
               "sub_is_forced|tt37522545": {
                 "type": "string",
                 "value": "false"
@@ -7620,6 +7670,10 @@
                 "value": "es"
               },
               "sub_lang|tt18270542": {
+                "type": "string",
+                "value": "es"
+              },
+              "sub_lang|tt27369017": {
                 "type": "string",
                 "value": "es"
               },
@@ -7643,6 +7697,10 @@
                 "type": "string",
                 "value": "es"
               },
+              "sub_name|tt27369017": {
+                "type": "string",
+                "value": "es"
+              },
               "sub_name|tt37522545": {
                 "type": "string",
                 "value": "Castellano Completos Planos"
@@ -7659,9 +7717,13 @@
                 "type": "string",
                 "value": "5"
               },
+              "sub_track_id|tt27369017": {
+                "type": "string",
+                "value": "5"
+              },
               "sub_track_id|tt37522545": {
                 "type": "string",
-                "value": "3"
+                "value": "4"
               },
               "sub_type|tmdb:218344": {
                 "type": "string",
@@ -7672,6 +7734,10 @@
                 "value": "INTERNAL"
               },
               "sub_type|tt18270542": {
+                "type": "string",
+                "value": "INTERNAL"
+              },
+              "sub_type|tt27369017": {
                 "type": "string",
                 "value": "INTERNAL"
               },
@@ -7686,6 +7752,10 @@
               "sub_type|tt41939482": {
                 "type": "string",
                 "value": "ADDON"
+              },
+              "sub_type|tt8297022": {
+                "type": "string",
+                "value": "DISABLED"
               }
             },
             "trailer_settings": {
@@ -7721,7 +7791,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-30T17:10:36.944368+00:00"
+        "updated_at": "2027-01-01T03:33:48.618742+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:34.317292+00:00",
@@ -8174,11 +8244,13 @@
             "poster_card_style_settings_payload": "",
             "stream_badge_settings": {},
             "theme_settings": {},
-            "tmdb_settings": {}
+            "tmdb_settings": {},
+            "trakt_comments_settings": {},
+            "trakt_settings_payload": ""
           },
           "version": 4
         },
-        "updated_at": "2026-12-04T22:15:36.190066+00:00"
+        "updated_at": "2027-01-01T00:26:30.827833+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:36.37927+00:00",
@@ -9105,6 +9177,18 @@
       {
         "content_id": "tt16358384",
         "content_type": "series",
+        "duration": 2144032,
+        "episode": 8,
+        "last_watched": 1798765171274,
+        "position": 302475,
+        "profile_id": 1,
+        "progress_key": "tt16358384_s1e8",
+        "season": 1,
+        "video_id": "tt16358384:1:8"
+      },
+      {
+        "content_id": "tt16358384",
+        "content_type": "series",
         "duration": 2542624,
         "episode": 7,
         "last_watched": 1798673765487,
@@ -10003,11 +10087,83 @@
         "video_id": "tt26598805:1:1"
       },
       {
+        "content_id": "tt27369017",
+        "content_type": "movie",
+        "duration": 9441312,
+        "episode": null,
+        "last_watched": 1798774417865,
+        "position": 9441312,
+        "profile_id": 2,
+        "progress_key": "tt27369017",
+        "season": null,
+        "video_id": "tt27369017"
+      },
+      {
+        "content_id": "tt8297022",
+        "content_type": "series",
+        "duration": 3035959,
+        "episode": 2,
+        "last_watched": 1798744241257,
+        "position": 677373,
+        "profile_id": 2,
+        "progress_key": "tt8297022_s1e2",
+        "season": 1,
+        "video_id": "tt8297022:1:2"
+      },
+      {
+        "content_id": "tt8297022",
+        "content_type": "series",
+        "duration": 3147625,
+        "episode": 1,
+        "last_watched": 1798743287698,
+        "position": 3147625,
+        "profile_id": 2,
+        "progress_key": "tt8297022_s1e1",
+        "season": 1,
+        "video_id": "tt8297022:1:1"
+      },
+      {
+        "content_id": "tt37522545",
+        "content_type": "series",
+        "duration": 3261614,
+        "episode": 6,
+        "last_watched": 1798739126685,
+        "position": 3261614,
+        "profile_id": 2,
+        "progress_key": "tt37522545_s1e6",
+        "season": 1,
+        "video_id": "tt37522545:1:6"
+      },
+      {
+        "content_id": "tt37522545",
+        "content_type": "series",
+        "duration": 3015200,
+        "episode": 5,
+        "last_watched": 1798719532250,
+        "position": 3015200,
+        "profile_id": 2,
+        "progress_key": "tt37522545_s1e5",
+        "season": 1,
+        "video_id": "tt37522545:1:5"
+      },
+      {
+        "content_id": "tt37522545",
+        "content_type": "series",
+        "duration": 2408864,
+        "episode": 4,
+        "last_watched": 1798716708876,
+        "position": 2408864,
+        "profile_id": 2,
+        "progress_key": "tt37522545_s1e4",
+        "season": 1,
+        "video_id": "tt37522545:1:4"
+      },
+      {
         "content_id": "tt37522545",
         "content_type": "series",
         "duration": 2828448,
         "episode": 3,
-        "last_watched": 1798676186152,
+        "last_watched": 1798713667770,
         "position": 2828448,
         "profile_id": 2,
         "progress_key": "tt37522545_s1e3",
@@ -10413,6 +10569,78 @@
       {
         "content_id": "tt0141842",
         "content_type": "series",
+        "duration": 3101698,
+        "episode": 9,
+        "last_watched": 1798774281353,
+        "position": 3101698,
+        "profile_id": 4,
+        "progress_key": "tt0141842_s1e9",
+        "season": 1,
+        "video_id": "tt0141842:1:9"
+      },
+      {
+        "content_id": "tt0141842",
+        "content_type": "series",
+        "duration": 2934720,
+        "episode": 8,
+        "last_watched": 1798772607758,
+        "position": 2934720,
+        "profile_id": 4,
+        "progress_key": "tt0141842_s1e8",
+        "season": 1,
+        "video_id": "tt0141842:1:8"
+      },
+      {
+        "content_id": "tt13918446",
+        "content_type": "series",
+        "duration": 3765248,
+        "episode": 2,
+        "last_watched": 1798767520951,
+        "position": 3765248,
+        "profile_id": 4,
+        "progress_key": "tt13918446_s1e2",
+        "season": 1,
+        "video_id": "tt13918446:1:2"
+      },
+      {
+        "content_id": "tt13918446",
+        "content_type": "series",
+        "duration": 3689536,
+        "episode": 1,
+        "last_watched": 1798764521178,
+        "position": 267142,
+        "profile_id": 4,
+        "progress_key": "tt13918446_s1e1",
+        "season": 1,
+        "video_id": "tt13918446:1:1"
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "duration": 2719568,
+        "episode": 12,
+        "last_watched": 1798763233593,
+        "position": 9259,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s3e12",
+        "season": 3,
+        "video_id": "tt0098749:3:12"
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "duration": 2758768,
+        "episode": 11,
+        "last_watched": 1798762958245,
+        "position": 2483099,
+        "profile_id": 4,
+        "progress_key": "tt0098749_s3e11",
+        "season": 3,
+        "video_id": "tt0098749:3:11"
+      },
+      {
+        "content_id": "tt0141842",
+        "content_type": "series",
         "duration": 3093728,
         "episode": 7,
         "last_watched": 1798588282616,
@@ -10421,18 +10649,6 @@
         "progress_key": "tt0141842_s1e7",
         "season": 1,
         "video_id": "tt0141842:1:7"
-      },
-      {
-        "content_id": "tt0098749",
-        "content_type": "series",
-        "duration": 2759173,
-        "episode": 11,
-        "last_watched": 1798586522527,
-        "position": 2449982,
-        "profile_id": 4,
-        "progress_key": "tt0098749_s3e11",
-        "season": 3,
-        "video_id": "tt0098749:3:11"
       },
       {
         "content_id": "tt0098749",
@@ -14119,6 +14335,56 @@
         "watched_at": 1795989413721
       },
       {
+        "content_id": "tt27369017",
+        "content_type": "movie",
+        "created_at": "2027-01-01T03:33:38.162166+00:00",
+        "episode": null,
+        "profile_id": 2,
+        "season": null,
+        "title": "Hope",
+        "watched_at": 1798774417865
+      },
+      {
+        "content_id": "tt8297022",
+        "content_type": "series",
+        "created_at": "2026-12-31T18:54:47.111508+00:00",
+        "episode": 1,
+        "profile_id": 2,
+        "season": 1,
+        "title": "El embarcadero",
+        "watched_at": 1798743287698
+      },
+      {
+        "content_id": "tt37522545",
+        "content_type": "series",
+        "created_at": "2026-12-31T17:45:26.428763+00:00",
+        "episode": 6,
+        "profile_id": 2,
+        "season": 1,
+        "title": "Matar a un oso",
+        "watched_at": 1798739126685
+      },
+      {
+        "content_id": "tt37522545",
+        "content_type": "series",
+        "created_at": "2026-12-31T12:18:52.211322+00:00",
+        "episode": 5,
+        "profile_id": 2,
+        "season": 1,
+        "title": "Matar a un oso",
+        "watched_at": 1798719532250
+      },
+      {
+        "content_id": "tt37522545",
+        "content_type": "series",
+        "created_at": "2026-12-31T11:31:48.862044+00:00",
+        "episode": 4,
+        "profile_id": 2,
+        "season": 1,
+        "title": "Matar a un oso",
+        "watched_at": 1798716708876
+      },
+      {
         "content_id": "tt37522545",
         "content_type": "series",
         "created_at": "2026-12-31T00:16:27.614509+00:00",
@@ -14126,7 +14392,7 @@
         "profile_id": 2,
         "season": 1,
         "title": "Matar a un oso",
-        "watched_at": 1798676186152
+        "watched_at": 1798713667770
       },
       {
         "content_id": "tt37522545",
@@ -14407,6 +14673,56 @@
         "season": null,
         "title": "El motín",
         "watched_at": 1796922032883
+      },
+      {
+        "content_id": "tt0141842",
+        "content_type": "series",
+        "created_at": "2027-01-01T03:31:21.880453+00:00",
+        "episode": 9,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Los Soprano",
+        "watched_at": 1798774281354
+      },
+      {
+        "content_id": "tt0141842",
+        "content_type": "series",
+        "created_at": "2027-01-01T03:03:28.376763+00:00",
+        "episode": 8,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Los Soprano",
+        "watched_at": 1798772607758
+      },
+      {
+        "content_id": "tt13918446",
+        "content_type": "series",
+        "created_at": "2027-01-01T01:38:39.940438+00:00",
+        "episode": 2,
+        "profile_id": 4,
+        "season": 1,
+        "title": "Harry Potter",
+        "watched_at": 1798767529174
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "created_at": "2027-01-01T00:22:38.62035+00:00",
+        "episode": null,
+        "profile_id": 4,
+        "season": null,
+        "title": "Sensación de vivir",
+        "watched_at": 1798762958245
+      },
+      {
+        "content_id": "tt0098749",
+        "content_type": "series",
+        "created_at": "2027-01-01T00:22:38.62035+00:00",
+        "episode": 11,
+        "profile_id": 4,
+        "season": 3,
+        "title": "Presunción de inocencia",
+        "watched_at": 1798762958245
       },
       {
         "content_id": "tt0141842",
@@ -15480,7 +15796,7 @@
       }
     ]
   },
-  "exported_at": "2026-12-31T06:37:55.563466+00:00",
+  "exported_at": "2027-01-01T06:38:15.21436+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [
