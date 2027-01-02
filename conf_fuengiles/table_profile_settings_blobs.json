@@ -327,9 +327,8 @@
           "stream_auto_play_selected_addons": {
             "type": "string_set",
             "value": [
-              "Nebula Hub «beta»",
-              "PeLis",
-              "Reborn «beta»"
+              "Nebula",
+              "PeLis"
             ]
           },
           "stream_auto_play_selected_plugins": {
@@ -338,7 +337,7 @@
           },
           "stream_auto_play_timeout_seconds": {
             "type": "int",
-            "value": 6
+            "value": 5
           },
           "stream_reuse_last_link_enabled": {
             "type": "boolean",
@@ -469,6 +468,10 @@
             "type": "string",
             "value": "subsense-srt-opensubtitles-spa-0"
           },
+          "sub_addon_id|tt38773219": {
+            "type": "string",
+            "value": "14276845"
+          },
           "sub_addon_id|tt45368240": {
             "type": "string",
             "value": "14206626"
@@ -477,6 +480,10 @@
             "type": "string",
             "value": "SubSense"
           },
+          "sub_addon_name|tt38773219": {
+            "type": "string",
+            "value": "OpenSubtitles v3"
+          },
           "sub_addon_name|tt45368240": {
             "type": "string",
             "value": "OpenSubtitles v3"
@@ -484,6 +491,10 @@
           "sub_addon_url|tt0248654": {
             "type": "string",
             "value": "https://dl.opensubtitles.org/en/download/src-api/vrf-19c80c52/file/1951969100.srt"
+          },
+          "sub_addon_url|tt38773219": {
+            "type": "string",
+            "value": "https://subs5.strem.io/en/download/sube…[oculto 24]/src-api/file/1962835307"
           },
           "sub_addon_url|tt45368240": {
             "type": "string",
@@ -517,13 +528,17 @@
             "type": "string",
             "value": "es"
           },
+          "sub_lang|tt38773219": {
+            "type": "string",
+            "value": "es"
+          },
           "sub_lang|tt45368240": {
             "type": "string",
             "value": "es"
           },
           "sub_name|tt16358384": {
             "type": "string",
-            "value": "es"
+            "value": "Castellano (Completos)"
           },
           "sub_name|tt26598805": {
             "type": "string",
@@ -568,6 +583,10 @@
           "sub_type|tt33451014": {
             "type": "string",
             "value": "DISABLED"
+          },
+          "sub_type|tt38773219": {
+            "type": "string",
+            "value": "ADDON"
           },
           "sub_type|tt45368240": {
             "type": "string",
@@ -624,7 +643,7 @@
       },
       "version": 1
     },
-    "updated_at": "2026-12-30T23:34:34.337624+00:00",
+    "updated_at": "2027-01-02T01:49:25.538651+00:00",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {

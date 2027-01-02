@@ -5,42 +5,9 @@
     "id": "33dc16a4-4bd6-4887-b949-0b2cd681f18a",
     "name": "PeLis",
     "profile_id": 1,
-    "sort_order": 1,
-    "updated_at": "2026-12-29T16:49:11.229266+00:00",
-    "url": "https://pelis-addon.com/q83y…[oculto 24]",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
-  },
-  {
-    "created_at": "2026-12-29T16:49:11.229266+00:00",
-    "enabled": true,
-    "id": "7a073e14-ef9d-48fc-b705-b5204a455470",
-    "name": "Reborn «beta»",
-    "profile_id": 1,
     "sort_order": 2,
-    "updated_at": "2026-12-29T16:49:11.229266+00:00",
-    "url": "https://stremio.reborn.dns.army/addon/0251…[oculto 32]",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
-  },
-  {
-    "created_at": "2026-12-29T16:49:11.229266+00:00",
-    "enabled": true,
-    "id": "d143efb0-29cd-4a96-ad94-2ac7fb77bab2",
-    "name": "Nebula Hub «beta»",
-    "profile_id": 1,
-    "sort_order": 3,
-    "updated_at": "2026-12-29T16:49:11.229266+00:00",
-    "url": "https://stremio.nebula.dns.army/addon/7b0c…[oculto 32]",
-    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
-  },
-  {
-    "created_at": "2026-12-29T16:49:11.229266+00:00",
-    "enabled": true,
-    "id": "8c35842e-bb5b-4e2a-a259-5cfee1a408d1",
-    "name": "Peerflix AD",
-    "profile_id": 1,
-    "sort_order": 4,
-    "updated_at": "2026-12-29T16:49:11.229266+00:00",
-    "url": "https://addon.peerflix.mov/enc_…[oculto 344]",
+    "updated_at": "2027-01-02T01:45:32.873795+00:00",
+    "url": "https://pelis-addon.com/q83y…[oculto 24]",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -49,9 +16,20 @@
     "id": "c826a5eb-85a2-46d1-927b-db684e15c9b3",
     "name": "OpenSubtitles v3",
     "profile_id": 1,
-    "sort_order": 5,
-    "updated_at": "2026-12-29T16:49:11.229266+00:00",
+    "sort_order": 4,
+    "updated_at": "2027-01-02T01:45:32.873944+00:00",
     "url": "https://opensubtitles-v3.strem.io",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "created_at": "2026-12-29T16:49:11.229266+00:00",
+    "enabled": true,
+    "id": "8c35842e-bb5b-4e2a-a259-5cfee1a408d1",
+    "name": "Peerflix AD",
+    "profile_id": 1,
+    "sort_order": 3,
+    "updated_at": "2027-01-02T01:45:32.872914+00:00",
+    "url": "https://addon.peerflix.mov/enc_…[oculto 344]",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   },
   {
@@ -61,8 +39,19 @@
     "name": "AIOMetadata  | ElfHosted",
     "profile_id": 1,
     "sort_order": 0,
-    "updated_at": "2026-12-29T17:36:28.311253+00:00",
+    "updated_at": "2027-01-02T01:45:32.872779+00:00",
     "url": "https://aiometadata.elfhosted.com/stremio/e96f…[oculto 36]/manifest.json",
+    "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
+  },
+  {
+    "created_at": "2027-01-02T01:14:02.091979+00:00",
+    "enabled": true,
+    "id": "7937b9ba-f409-4467-85fa-ab51273feadd",
+    "name": "Nebula",
+    "profile_id": 1,
+    "sort_order": 1,
+    "updated_at": "2027-01-02T01:45:32.872454+00:00",
+    "url": "https://stremio.nebula.sarl/u/8ea0…[oculto 32]/manifest.json",
     "user_id": "27442522-b429-4c54-bd8e-04202afef6c2"
   }
 ]

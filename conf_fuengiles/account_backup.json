@@ -1,6 +1,6 @@
 {
   "counts": {
-    "addons": 6,
+    "addons": 5,
     "collections": 5,
     "home_catalog_settings": 5,
     "library_items": 57,
@@ -9,8 +9,8 @@
     "profile_settings_blobs": 15,
     "profile_tracker_settings": 0,
     "profiles": 5,
-    "watch_progress": 234,
-    "watched_items": 381
+    "watch_progress": 237,
+    "watched_items": 385
   },
   "data": {
     "addons": [
@@ -20,43 +20,34 @@
         "name": "AIOMetadata  | ElfHosted",
         "profile_id": 1,
         "sort_order": 0,
-        "updated_at": "2026-12-29T17:36:28.311253+00:00",
+        "updated_at": "2027-01-02T01:45:32.872779+00:00",
         "url": "https://aiometadata.elfhosted.com/stremio/e96f…[oculto 36]/manifest.json"
+      },
+      {
+        "created_at": "2027-01-02T01:14:02.091979+00:00",
+        "enabled": true,
+        "name": "Nebula",
+        "profile_id": 1,
+        "sort_order": 1,
+        "updated_at": "2027-01-02T01:45:32.872454+00:00",
+        "url": "https://stremio.nebula.sarl/u/8ea0…[oculto 32]/manifest.json"
       },
       {
         "created_at": "2026-12-29T16:49:11.229266+00:00",
         "enabled": true,
         "name": "PeLis",
         "profile_id": 1,
-        "sort_order": 1,
-        "updated_at": "2026-12-29T16:49:11.229266+00:00",
-        "url": "https://pelis-addon.com/q83y…[oculto 24]"
-      },
-      {
-        "created_at": "2026-12-29T16:49:11.229266+00:00",
-        "enabled": true,
-        "name": "Reborn «beta»",
-        "profile_id": 1,
         "sort_order": 2,
-        "updated_at": "2026-12-29T16:49:11.229266+00:00",
-        "url": "https://stremio.reborn.dns.army/addon/0251…[oculto 32]"
-      },
-      {
-        "created_at": "2026-12-29T16:49:11.229266+00:00",
-        "enabled": true,
-        "name": "Nebula Hub «beta»",
-        "profile_id": 1,
-        "sort_order": 3,
-        "updated_at": "2026-12-29T16:49:11.229266+00:00",
-        "url": "https://stremio.nebula.dns.army/addon/7b0c…[oculto 32]"
+        "updated_at": "2027-01-02T01:45:32.873795+00:00",
+        "url": "https://pelis-addon.com/q83y…[oculto 24]"
       },
       {
         "created_at": "2026-12-29T16:49:11.229266+00:00",
         "enabled": true,
         "name": "Peerflix AD",
         "profile_id": 1,
-        "sort_order": 4,
-        "updated_at": "2026-12-29T16:49:11.229266+00:00",
+        "sort_order": 3,
+        "updated_at": "2027-01-02T01:45:32.872914+00:00",
         "url": "https://addon.peerflix.mov/enc_…[oculto 344]"
       },
       {
@@ -64,8 +55,8 @@
         "enabled": true,
         "name": "OpenSubtitles v3",
         "profile_id": 1,
-        "sort_order": 5,
-        "updated_at": "2026-12-29T16:49:11.229266+00:00",
+        "sort_order": 4,
+        "updated_at": "2027-01-02T01:45:32.873944+00:00",
         "url": "https://opensubtitles-v3.strem.io"
       }
     ],
@@ -6917,9 +6908,8 @@
               "stream_auto_play_selected_addons": {
                 "type": "string_set",
                 "value": [
-                  "Nebula Hub «beta»",
-                  "PeLis",
-                  "Reborn «beta»"
+                  "Nebula",
+                  "PeLis"
                 ]
               },
               "stream_auto_play_selected_plugins": {
@@ -6928,7 +6918,7 @@
               },
               "stream_auto_play_timeout_seconds": {
                 "type": "int",
-                "value": 6
+                "value": 5
               },
               "stream_reuse_last_link_enabled": {
                 "type": "boolean",
@@ -7059,6 +7049,10 @@
                 "type": "string",
                 "value": "subsense-srt-opensubtitles-spa-0"
               },
+              "sub_addon_id|tt38773219": {
+                "type": "string",
+                "value": "14276845"
+              },
               "sub_addon_id|tt45368240": {
                 "type": "string",
                 "value": "14206626"
@@ -7067,6 +7061,10 @@
                 "type": "string",
                 "value": "SubSense"
               },
+              "sub_addon_name|tt38773219": {
+                "type": "string",
+                "value": "OpenSubtitles v3"
+              },
               "sub_addon_name|tt45368240": {
                 "type": "string",
                 "value": "OpenSubtitles v3"
@@ -7074,6 +7072,10 @@
               "sub_addon_url|tt0248654": {
                 "type": "string",
                 "value": "https://dl.opensubtitles.org/en/download/src-api/vrf-19c80c52/file/1951969100.srt"
+              },
+              "sub_addon_url|tt38773219": {
+                "type": "string",
+                "value": "https://subs5.strem.io/en/download/sube…[oculto 24]/src-api/file/1962835307"
               },
               "sub_addon_url|tt45368240": {
                 "type": "string",
@@ -7107,13 +7109,17 @@
                 "type": "string",
                 "value": "es"
               },
+              "sub_lang|tt38773219": {
+                "type": "string",
+                "value": "es"
+              },
               "sub_lang|tt45368240": {
                 "type": "string",
                 "value": "es"
               },
               "sub_name|tt16358384": {
                 "type": "string",
-                "value": "es"
+                "value": "Castellano (Completos)"
               },
               "sub_name|tt26598805": {
                 "type": "string",
@@ -7158,6 +7164,10 @@
               "sub_type|tt33451014": {
                 "type": "string",
                 "value": "DISABLED"
+              },
+              "sub_type|tt38773219": {
+                "type": "string",
+                "value": "ADDON"
               },
               "sub_type|tt45368240": {
                 "type": "string",
@@ -7214,7 +7224,7 @@
           },
           "version": 1
         },
-        "updated_at": "2026-12-30T23:34:34.337624+00:00"
+        "updated_at": "2027-01-02T01:49:25.538651+00:00"
       },
       {
         "created_at": "2026-12-04T22:15:32.444865+00:00",
@@ -9175,12 +9185,60 @@
     ],
     "watch_progress": [
       {
+        "content_id": "tt1845307",
+        "content_type": "series",
+        "duration": 1233632,
+        "episode": 2,
+        "last_watched": 1798855302365,
+        "position": 15184,
+        "profile_id": 1,
+        "progress_key": "tt1845307_s1e2",
+        "season": 1,
+        "video_id": "tt1845307:1:2"
+      },
+      {
+        "content_id": "tt16358384",
+        "content_type": "series",
+        "duration": 2631744,
+        "episode": 2,
+        "last_watched": 1798851339073,
+        "position": 2631744,
+        "profile_id": 1,
+        "progress_key": "tt16358384_s2e2",
+        "season": 2,
+        "video_id": "tt16358384:2:2"
+      },
+      {
+        "content_id": "tt16358384",
+        "content_type": "series",
+        "duration": 2542048,
+        "episode": 1,
+        "last_watched": 1798848745479,
+        "position": 2542048,
+        "profile_id": 1,
+        "progress_key": "tt16358384_s2e1",
+        "season": 2,
+        "video_id": "tt16358384:2:1"
+      },
+      {
+        "content_id": "tt16358384",
+        "content_type": "series",
+        "duration": 2210400,
+        "episode": 9,
+        "last_watched": 1798844599498,
+        "position": 2210400,
+        "profile_id": 1,
+        "progress_key": "tt16358384_s1e9",
+        "season": 1,
+        "video_id": "tt16358384:1:9"
+      },
+      {
         "content_id": "tt16358384",
         "content_type": "series",
         "duration": 2144032,
         "episode": 8,
-        "last_watched": 1798765171274,
-        "position": 302475,
+        "last_watched": 1798842314454,
+        "position": 2144032,
         "profile_id": 1,
         "progress_key": "tt16358384_s1e8",
         "season": 1,
@@ -9293,18 +9351,6 @@
         "progress_key": "tt16358384_s1e2",
         "season": 1,
         "video_id": "tt16358384:1:2"
-      },
-      {
-        "content_id": "tt1845307",
-        "content_type": "series",
-        "duration": 1233632,
-        "episode": 2,
-        "last_watched": 1798469097040,
-        "position": 1157,
-        "profile_id": 1,
-        "progress_key": "tt1845307_s1e2",
-        "season": 1,
-        "video_id": "tt1845307:1:2"
       },
       {
         "content_id": "tt1845307",
@@ -11984,6 +12030,46 @@
       }
     ],
     "watched_items": [
+      {
+        "content_id": "tt16358384",
+        "content_type": "series",
+        "created_at": "2027-01-02T00:55:40.532069+00:00",
+        "episode": 2,
+        "profile_id": 1,
+        "season": 2,
+        "title": "Tulsa King",
+        "watched_at": 1798851339073
+      },
+      {
+        "content_id": "tt16358384",
+        "content_type": "series",
+        "created_at": "2027-01-02T00:12:26.969102+00:00",
+        "episode": 1,
+        "profile_id": 1,
+        "season": 2,
+        "title": "Tulsa King",
+        "watched_at": 1798848745479
+      },
+      {
+        "content_id": "tt16358384",
+        "content_type": "series",
+        "created_at": "2027-01-01T23:03:19.961904+00:00",
+        "episode": 9,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Tulsa King",
+        "watched_at": 1798844599498
+      },
+      {
+        "content_id": "tt16358384",
+        "content_type": "series",
+        "created_at": "2027-01-01T22:25:14.919835+00:00",
+        "episode": 8,
+        "profile_id": 1,
+        "season": 1,
+        "title": "Tulsa King",
+        "watched_at": 1798842314454
+      },
       {
         "content_id": "tt16358384",
         "content_type": "series",
@@ -15796,7 +15882,7 @@
       }
     ]
   },
-  "exported_at": "2027-01-01T06:38:15.21436+00:00",
+  "exported_at": "2027-01-02T06:38:11.834764+00:00",
   "format": "nuvio_account_backup",
   "scope": "account",
   "sensitive_data_excluded": [
